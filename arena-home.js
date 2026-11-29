@@ -2,12 +2,10 @@
   'use strict';
 
   const byId = id => document.getElementById(id);
-  const TOURNAMENTS = 'Турнирная сетка.dc.html';
+  const { tournamentFields, tournamentHref, publicURL, read: readContent } = window.BXArenaContent;
   const NEWS_PAGE = 'Новости арены.dc.html';
   const NEWS = NEWS_PAGE + '#feed';
   const STREAMS = 'Расписание стримов.dc.html';
-  const API = 'https://fewfpimbfgxlzghfqkmc.supabase.co/rest/v1/';
-  const PUBLIC_KEY = 'sb_publishable_5Pgf3aTIsP_HwmrO5RakEA_H4DF7Mny';
   const SITE_UPDATES = [{
     id: 'home-bx-teaser-2026-11-18',
     title: 'Видеознакомство с BX Arena',
@@ -41,14 +39,6 @@
     use.setAttribute('href', '#i-' + name);
     svg.append(use);
     return svg;
-  }
-
-  function publicURL(value, fallback = '') {
-    try {
-      const url = new URL(value);
-      if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password) return url.href;
-    } catch {}
-    return fallback;
   }
 
   function setting(key, value) {
@@ -329,9 +319,8 @@
     const start = showDate(eventDate, event?.starts_at);
 
     const action = byId('tournament-action');
-    const url = publicURL(live ? event?.bracket_url : event?.registration_url);
-    external(action, url || TOURNAMENTS);
-    action.querySelector('span').textContent = url ? (live ? 'Смотреть сетку' : 'Регистрация') : 'Открыть каталог';
+    external(action, tournamentHref(event?.id));
+    action.querySelector('span').textContent = event ? 'Открыть турнир' : 'Открыть каталог';
     nextStart = !live && Number.isFinite(start) ? start : 0;
     tick();
   }
@@ -516,7 +505,7 @@
       date: Date.parse(event.starts_at),
       label: event.status === 'live' ? 'Идёт сейчас' : 'Скоро',
       title: event.title,
-      href: publicURL(event.status === 'live' ? event.bracket_url : event.registration_url, TOURNAMENTS)
+      href: tournamentHref(event.id)
     }));
     const results = finished.map(event => ({
       key: 'result-' + event.id,
@@ -525,26 +514,15 @@
       date: Date.parse(event.ends_at || event.starts_at),
       label: 'Завершён',
       title: event.title,
-      href: publicURL(event.bracket_url, TOURNAMENTS)
+      href: tournamentHref(event.id)
     }));
     const recent = results.sort((a, b) => (b.date || 0) - (a.date || 0));
     return [...events.filter(row => row.label === 'Идёт сейчас'), ...recent, ...events.filter(row => row.label === 'Скоро')];
   }
 
   async function read(table, params) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-    try {
-      const response = await fetch(API + table + '?' + new URLSearchParams(params), {
-        headers: { apikey: PUBLIC_KEY }, signal: controller.signal
-      });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const data = await response.json();
-      if (!Array.isArray(data)) throw new Error('Unexpected response');
-      return data.filter(row => row && typeof row.title === 'string' && row.title.trim());
-    } finally {
-      clearTimeout(timeout);
-    }
+    const data = await readContent(table, params);
+    return data.filter(row => typeof row.title === 'string' && row.title.trim());
   }
 
   async function load() {
@@ -555,11 +533,10 @@
     feed.setAttribute('aria-busy', 'true');
     widget.setAttribute('aria-busy', 'true');
     const now = new Date().toISOString();
-    const fields = 'id,title,description,status,starts_at,ends_at,registration_url,bracket_url';
     try {
       const requests = await Promise.allSettled([
         read('tournaments', {
-          select: fields, is_published: 'eq.true',
+          select: tournamentFields, is_published: 'eq.true',
           or: '(status.eq.live,and(status.eq.upcoming,starts_at.gt.' + now + '))', order: 'starts_at.asc', limit: '20'
         }),
         read('news_posts', {
@@ -567,7 +544,7 @@
           is_published: 'eq.true', order: 'published_at.desc.nullslast', limit: '20'
         }),
         read('tournaments', {
-          select: fields, is_published: 'eq.true', status: 'eq.completed', order: 'ends_at.desc.nullslast', limit: '20'
+          select: tournamentFields, is_published: 'eq.true', status: 'eq.completed', order: 'ends_at.desc.nullslast', limit: '20'
         }),
         read('stream_events', {
           select: 'id,title,platform,stream_url,starts_at,status', is_published: 'eq.true',
@@ -606,7 +583,7 @@
       if (featured) nextItems.unshift({
         id: 'tournament-' + featured.id + '-' + featured.starts_at + '-' + featured.status,
         title: featured.title, text: featured.status === 'live' ? 'Турнир идёт' : 'Опубликован анонс турнира',
-        href: '#next-tournament'
+        href: tournamentHref(featured.id)
       });
       nextItems.push(...SITE_UPDATES);
       if (JSON.stringify(nextItems) !== JSON.stringify(notificationItems)) {

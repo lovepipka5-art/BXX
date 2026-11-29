@@ -1,86 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-<link rel="stylesheet" href="arena-theme.css?v=20261117-tournament-grid">
-<link rel="stylesheet" href="arena-navigation.css?v=1"><link rel="stylesheet" href="arena-auth.css?v=1"><script src="arena-auth.js?v=1" defer></script></head>
-<body class="arena-shell-page"><script src="arena-navigation.js?v=1"></script>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;color-scheme:dark}
-  body{background:#08080a;color:#f4f4f5;font-family:'Oswald',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  a:hover{color:var(--accent,#ff2130)}
-  input,button{font-family:inherit}
-  button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  :focus-visible{outline:2px solid var(--accent,#ff2130);outline-offset:3px}
-  nav a:hover{transform:translateY(-2px)}
-  ::selection{background:#ff2130;color:#fff}
-  ::-webkit-scrollbar{width:11px;height:11px}
-  ::-webkit-scrollbar-track{background:#0c0c0f}
-  ::-webkit-scrollbar-thumb{background:#26262c;border:2px solid #0c0c0f}
-  ::-webkit-scrollbar-thumb:hover{background:var(--accent,#ff2130)}
-  [data-reveal]{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
-  [data-reveal].r-in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  [data-reveal]{opacity:1!important;transform:none!important}
-}
-  @keyframes heroRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  @keyframes shine{0%{left:-60%}60%,100%{left:130%}}
-  @keyframes bgLogoPulse{0%,100%{opacity:.05}50%{opacity:.1}}
-  @keyframes xBlink{0%,90%,100%{opacity:1;filter:none}92%{opacity:.28}94%{opacity:1;filter:drop-shadow(0 0 22px var(--accent,#ff2130))}96%{opacity:.42}98%{opacity:1;filter:drop-shadow(0 0 28px var(--accent,#ff2130))}}
-
-  </style>
-</helmet>
-<div class="arena-shell-content" style="{{ rootStyle }}">
-  
-  <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(75% 45% at 50% 0%, color-mix(in srgb,var(--accent,#ff2130) 10%, transparent), transparent 70%)"></div>
-  <div style="position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 120% at 50% 40%, transparent 58%, #000 130%)"></div>
-  <div style="position:fixed;top:0;left:0;width:540px;height:540px;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(closest-side, color-mix(in srgb,var(--accent,#ff2130) 13%, transparent), transparent);mix-blend-mode:screen"></div>
-  <div style="position:fixed;top:0;left:0;height:3px;width:0%;z-index:130;background:linear-gradient(90deg,var(--accent,#ff2130),#ff7a3d);box-shadow:0 0 12px var(--accent,#ff2130)"></div>
-
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="i-fight" viewBox="0 0 24 24"><path d="m4 3 6 2 10 13-2 2L5 10zM20 3l-6 2-3 4M8 14l-4 4 2 2 4-3M3 15l6 6M15 21l6-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v7m-5 1h10"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h5v5H3zM3 16h5v5H3zM16 9h5v6h-5zM8 5h4v13H8m4-6h4"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M8 18h8"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol><symbol id="i-discord" viewBox="0 0 24 24"><path d="M8 4 4 6 2 17l5 3 2-3m7-13 4 2 2 11-5 3-2-3M7 6a14 14 0 0 1 10 0M6 16a14 14 0 0 0 12 0"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol></svg>
-<div class="arena-page-topbar"><span class="arena-breadcrumb">Арена / <strong>Турнирная сетка</strong></span><button type="button" class="bx-menu-button" data-arena-menu aria-label="Открыть меню" aria-expanded="false" aria-controls="bx-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="arena-account-link" href="Bender X Arena.dc.html#register">Мой аккаунт ↗</a></div>
-<div class="arena-bottom-nav" role="navigation" aria-label="Быстрые переходы"><a href="Bender X Arena.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Главная</span></a><a href="Турнирная сетка.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Турниры</span></a><a href="Расписание стримов.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Стримы</span></a><a href="Bender X Arena.dc.html#register"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Аккаунт</span></a></div>
-
-  <header class="bracket-hero" style="position:relative;z-index:3;overflow:hidden;padding:clamp(112px,14vh,150px) clamp(18px,4vw,44px) clamp(30px,4vw,46px);border-bottom:1px solid #ffffff10">
-    <div style="position:absolute;inset:0;pointer-events:none;z-index:0">
-      <img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="" style="position:absolute;right:2%;top:46%;width:min(46vw,520px);height:auto;transform:translateY(-50%);animation:bgLogoPulse 8s ease-in-out infinite;mix-blend-mode:screen">
-      <div style="position:absolute;left:-1%;bottom:-14%;font-family:'Russo One',sans-serif;font-size:17vw;line-height:.78;color:transparent;-webkit-text-stroke:1px #ffffff0a;white-space:nowrap">PLAYOFF</div>
-    </div>
-    <div style="position:relative;z-index:2;max-width:1480px;margin:0 auto">
-      <a href="Bender%20X%20Arena.dc.html#hero" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#83838d;transition:color .2s;animation:heroRise .6s both">← На главную</a>
-      <div style="display:flex;align-items:center;gap:12px;margin-top:16px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--accent,#ff2130);animation:heroRise .6s .06s both">
-        <span style="font-family:'Russo One',sans-serif;font-size:13px;color:#4a4a52">04</span>
-        <span style="width:44px;height:1px;background:color-mix(in srgb,var(--accent,#ff2130) 60%, transparent)"></span>MORTAL KOMBAT · СОРЕВНОВАНИЯ
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Турниры · Bender X Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="arena-theme.css?v=20261117-tournament-grid">
+  <link rel="stylesheet" href="arena-navigation.css?v=1">
+  <link rel="stylesheet" href="arena-auth.css?v=1">
+  <link rel="stylesheet" href="arena-tournaments.css?v=1">
+  <script src="arena-auth.js?v=1" defer></script>
+  <script src="arena-content.js?v=1" defer></script>
+  <script src="arena-tournaments.js?v=1" defer></script>
+</head>
+<body class="arena-shell-page bx-tournaments">
+<script src="arena-navigation.js?v=1"></script>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h5v5H3zM3 16h5v5H3zM16 9h5v6h-5zM8 5h4v13H8m4-6h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol></svg>
+<div class="arena-shell-content">
+<div class="arena-page-topbar"><span class="arena-breadcrumb">Арена / <strong>Турниры</strong></span><button type="button" class="bx-menu-button" data-arena-menu aria-label="Открыть меню" aria-expanded="false" aria-controls="bx-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="arena-account-link" href="Bender X Arena.dc.html#register">Мой аккаунт ↗</a></div>
+<div class="arena-bottom-nav" role="navigation" aria-label="Быстрые переходы"><a href="Bender X Arena.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Главная</span></a><a href="Турнирная сетка.dc.html" aria-current="page"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Турниры</span></a><a href="Расписание стримов.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Стримы</span></a><a href="Bender X Arena.dc.html#register"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Аккаунт</span></a></div>
+  <main id="main">
+    <header class="bx-tourney-hero">
+      <div class="bx-tourney-frame">
+        <a id="tournament-back" href="Турнирная сетка.dc.html#tournaments" hidden>Все турниры</a>
+        <p id="tournament-hero-meta">Bender X Arena</p>
+        <h1 id="tournament-heading">Турниры арены</h1>
+        <p id="tournament-hero-description">Выбирай свой следующий турнир и следи за результатами.</p>
+        <a id="catalog-jump" class="arena-reset arena-tournament-primary" href="#tournaments">К календарю</a>
       </div>
-      <h1 style="font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(42px,7vw,104px);line-height:.86;text-transform:uppercase;letter-spacing:-.022em;margin-top:12px;text-shadow:0 8px 40px #000;animation:heroRise .7s .12s both">Турниры <span style="display:inline-block;color:var(--accent,#ff2130);animation:xBlink 6s 2.4s infinite">арены</span></h1>
-      <p style="max-width:520px;margin-top:16px;font-size:clamp(14px,1.4vw,17px);font-weight:300;line-height:1.6;color:#9a9aa4;animation:heroRise .7s .18s both">Выбирай турнир, открывай регистрацию и следи за сеткой. Все опубликованные события и завершённые соревнования — в одном месте.</p>
-    </div>
-  </header>
-<section id="tournaments" aria-labelledby="catalog-title"><div>
-<div class="arena-news-heading"><div><span class="arena-news-kicker">ВЫБЕРИ СВОЙ СЛЕДУЮЩИЙ БОЙ</span><h2 id="catalog-title">Календарь соревнований</h2></div><button type="button" class="arena-filter" onClick="{{ reload }}" disabled="{{ loading }}">Обновить</button></div>
-<div class="arena-news-controls"><label class="arena-news-search">Поиск турнира<input type="search" placeholder="Название, игра или описание" value="{{ query }}" onInput="{{ onSearch }}" aria-controls="tournament-results"></label><div class="arena-roster-filters" role="group" aria-label="Статус турнира"><sc-for list="{{ filters }}" as="filter"><button type="button" class="arena-filter" aria-pressed="{{ filter.active }}" onClick="{{ filter.onPick }}">{{ filter.label }} · {{ filter.count }}</button></sc-for></div></div>
-<p class="arena-news-status" role="status" aria-live="polite">{{ statusText }}</p><p class="arena-stream-timezone">Время по Москве · Регистрация и сетки открываются на площадке организатора.</p>
-<sc-if value="{{ hasError }}"><div class="arena-empty"><h2>Не удалось загрузить турниры</h2><p>Проверь соединение и повтори попытку.</p><button class="arena-reset" onClick="{{ reload }}">Повторить загрузку</button></div></sc-if>
-<sc-if value="{{ empty }}"><div class="arena-tournament-empty"><div class="arena-tournament-emblem" aria-hidden="true">BX</div><span class="arena-news-kicker">СЛЕДУЮЩИЙ ТУРНИР ГОТОВИТСЯ</span><h2>Арена ждёт своих бойцов</h2><p>Здесь появятся даты, регистрация и сетки после публикации первых событий. Следи за анонсами сообщества.</p><a class="arena-reset" href="https://discord.com/invite/qqctMjCTeg" target="_blank" rel="noopener noreferrer">Сообщество арены ↗</a></div></sc-if>
-<sc-if value="{{ noMatches }}"><div class="arena-empty"><h2>Турниры не найдены</h2><p>Попробуй другой запрос или выбери все события.</p><button class="arena-reset" onClick="{{ reset }}">Сбросить фильтры</button></div></sc-if>
-<div class="arena-tournament-viewbar"><span>Сначала текущие и ближайшие события</span><div role="group" aria-label="Вид каталога"><button type="button" class="arena-filter" aria-pressed="{{ gridActive }}" onClick="{{ showGrid }}">Карточки</button><button type="button" class="arena-filter" aria-pressed="{{ listActive }}" onClick="{{ showList }}">Список</button></div></div><div id="tournament-results" class="arena-tournament-grid arena-tournament-grid-v2" data-view="{{ view }}" aria-busy="{{ loading }}"><sc-for list="{{ events }}" as="event"><article class="arena-tournament-card" data-status="{{ event.status }}" data-featured="{{ event.featured }}">
-<div class="arena-tournament-top"><span>{{ event.game }}</span><b>{{ event.statusLabel }}</b></div>
-<div class="arena-event-dateband"><div><strong>{{ event.day }}</strong><span>{{ event.month }}</span></div><p><b>{{ event.time }}</b><span>МСК · {{ event.year }}</span></p><svg class="arena-event-bracket" viewBox="0 0 96 64" aria-hidden="true"><path d="M4 8h20v16H4m20-8h20v32H24m-20-8h20v16H4m40-24h20v16H44m20-8h24"/></svg></div><div class="arena-tournament-copy"><p class="arena-news-kicker">{{ event.date }}</p><h3>{{ event.title }}</h3><details class="arena-event-details"><summary>О турнире <span aria-hidden="true">+</span></summary><p class="arena-tournament-description">{{ event.description }}</p></details><sc-if value="{{ event.end }}"><p class="arena-tournament-end">Окончание: {{ event.end }}</p></sc-if></div>
-<div class="arena-tournament-actions"><sc-if value="{{ event.registration }}"><a class="arena-reset arena-tournament-primary" href="{{ event.registration }}" target="_blank" rel="noopener noreferrer">Регистрация ↗</a></sc-if><sc-if value="{{ event.bracket }}"><a class="arena-reset" href="{{ event.bracket }}" target="_blank" rel="noopener noreferrer">Смотреть сетку ↗</a></sc-if><sc-if value="{{ event.noLinks }}"><span>{{ event.linkNote }}</span></sc-if></div>
-</article></sc-for></div>
-<div class="arena-tournament-guide"><div><span>01 / ВЫБОР</span><h3>Найди соревнование</h3><p>Выбирай ближайший турнир или возвращайся к завершённым событиям.</p></div><div><span>02 / УЧАСТИЕ</span><h3>Изучи условия</h3><p>Регистрация ведёт на страницу организатора с правилами и требованиями.</p></div><div><span>03 / РЕЗУЛЬТАТ</span><h3>Следи за сеткой</h3><p>Открывай доступную сетку и проверяй результаты на площадке турнира.</p></div></div>
-</div></section><footer style="position:relative;z-index:3;border-top:1px solid #ffffff12;background:#0a0a0d;padding:clamp(38px,4.6vw,60px) clamp(18px,4vw,44px) 28px">
+    </header>
+
+    <section id="tournaments" class="bx-tourney-frame bx-tourney-section" aria-labelledby="catalog-title">
+      <div class="arena-news-heading">
+        <h2 id="catalog-title">Календарь соревнований</h2>
+        <button id="tournament-reload" type="button" class="arena-filter" hidden>Обновить</button>
+      </div>
+      <div id="catalog-controls" hidden>
+        <div class="arena-news-controls">
+          <label class="arena-news-search">Поиск турнира
+            <input id="tournament-search" type="search" placeholder="Название, игра или описание" aria-controls="tournament-results">
+          </label>
+          <div id="tournament-filters" class="arena-roster-filters" role="group" aria-label="Статус турнира"></div>
+        </div>
+        <div class="arena-tournament-viewbar">
+          <span>Время по Москве</span>
+          <div role="group" aria-label="Вид каталога">
+            <button type="button" class="arena-filter" data-view="grid" aria-pressed="true" aria-controls="tournament-results">Карточки</button>
+            <button type="button" class="arena-filter" data-view="list" aria-pressed="false" aria-controls="tournament-results">Список</button>
+          </div>
+        </div>
+      </div>
+      <p id="catalog-status" class="arena-news-status" role="status"></p>
+      <div id="tournament-results" class="arena-tournament-grid arena-tournament-grid-v2" data-view="grid"></div>
+      <div id="catalog-feedback" hidden></div>
+      <noscript><p>Включи JavaScript, чтобы загрузить календарь.</p></noscript>
+    </section>
+
+    <section id="tournament-detail" class="bx-tourney-frame bx-tourney-section" aria-labelledby="tournament-heading" hidden>
+      <p id="detail-status" class="arena-news-status" role="status"></p>
+      <div id="detail-info" hidden></div>
+      <div id="detail-feedback" hidden></div>
+    </section>
+  </main>
+  <footer style="position:relative;z-index:3;border-top:1px solid #ffffff12;background:#0a0a0d;padding:clamp(38px,4.6vw,60px) clamp(18px,4vw,44px) 28px">
     <div style="max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between">
       <a href="Bender%20X%20Arena.dc.html#hero" style="display:inline-flex;align-items:center;gap:10px">
         <img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="Bender X Arena" style="height:44px;width:auto;display:block;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent,#ff2130) 45%, transparent))">
@@ -97,46 +81,7 @@
       <span>© 2026 BENDER X ARENA. Все права защищены.</span>
       <span style="max-width:560px;text-align:right">Bender X Arena — оригинальный вымышленный проект. Не связан с Mortal Kombat / NetherRealm Studios и не использует их персонажей.</span>
     </div>
-  </footer></div></x-dc><script type="text/x-dc" data-dc-script>class Component extends DCLogic {
-  state={rows:[],loading:true,error:false,query:'',status:'all',view:'grid'};
-  componentDidMount(){this.loadTournaments();}
-  componentWillUnmount(){this.disposed=true;this.controller?.abort();}
-  async loadTournaments(){
-    if(this.busy)return;
-    this.busy=true;this.setState({loading:true,error:false});
-    this.controller=new AbortController();
-    const timer=setTimeout(()=>this.controller.abort(),12000);
-    try{
-      const params=new URLSearchParams({select:'id,title,description,game,status,starts_at,ends_at,registration_url,bracket_url',is_published:'eq.true',order:'starts_at.asc.nullslast',limit:'1000'});
-      const response=await fetch('https://fewfpimbfgxlzghfqkmc.supabase.co/rest/v1/tournaments?'+params,{headers:{apikey:'sb_publishable_5Pgf3aTIsP_HwmrO5RakEA_H4DF7Mny'},signal:this.controller.signal});
-      if(!response.ok)throw new Error('Streams request failed');
-      const rows=await response.json();
-      if(!Array.isArray(rows))throw new Error('Invalid streams response');
-      if(!this.disposed)this.setState({rows,loading:false,error:false});
-    }catch(error){if(!this.disposed)this.setState({loading:false,error:true});}
-    finally{clearTimeout(timer);this.busy=false;}
-  }
-  renderVals(){
-    const S=this.state, labels={all:'Все',live:'Идут сейчас',upcoming:'Ближайшие',completed:'Завершённые',cancelled:'Отменённые'};
-    const safe=v=>{try{const u=new URL(String(v||''));return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}};
-    const stamp=v=>Number.isFinite(Date.parse(v))?Date.parse(v):Infinity;
-    const date=v=>Number.isFinite(stamp(v))?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'}).format(new Date(v)):'Дата уточняется';
-    const time=v=>Number.isFinite(stamp(v))?new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(v)):'—';
-    const query=S.query.trim().toLocaleLowerCase('ru'),priority={live:0,upcoming:1,completed:2,cancelled:3};
-    const rows=S.rows.filter(r=>(S.status==='all'||r.status===S.status)&&[r.title,r.description,r.game].some(v=>String(v||'').toLocaleLowerCase('ru').includes(query))).sort((a,b)=>(priority[a.status]??4)-(priority[b.status]??4)||(!Number.isFinite(stamp(a.starts_at))?(!Number.isFinite(stamp(b.starts_at))?0:1):!Number.isFinite(stamp(b.starts_at))?-1:a.status==='completed'?stamp(b.starts_at)-stamp(a.starts_at):stamp(a.starts_at)-stamp(b.starts_at)));
-    const events=rows.map((r,index)=>{const registration=r.status==='upcoming'?safe(r.registration_url):'',bracket=safe(r.bracket_url);return{
-      featured:index===0&&(r.status==='live'||r.status==='upcoming'),
-      day:Number.isFinite(stamp(r.starts_at))?new Intl.DateTimeFormat('ru-RU',{day:'2-digit',timeZone:'Europe/Moscow'}).format(new Date(r.starts_at)):'—',
-      month:Number.isFinite(stamp(r.starts_at))?new Intl.DateTimeFormat('ru-RU',{month:'long',timeZone:'Europe/Moscow'}).format(new Date(r.starts_at)):'Дата уточняется',
-      year:Number.isFinite(stamp(r.starts_at))?new Intl.DateTimeFormat('ru-RU',{year:'numeric',timeZone:'Europe/Moscow'}).format(new Date(r.starts_at)):'—',
-      title:r.title||'Турнир арены',description:r.description||'Подробности будут опубликованы организатором.',game:r.game||'Игра уточняется',
-      status:r.status,statusLabel:labels[r.status]||'Статус уточняется',date:date(r.starts_at),time:time(r.starts_at),
-      end:Number.isFinite(stamp(r.ends_at))?date(r.ends_at)+' · '+time(r.ends_at):'',registration,bracket,noLinks:!registration&&!bracket,
-      linkNote:r.status==='cancelled'?'Турнир отменён':r.status==='completed'?'Сетка пока не опубликована':'Ссылки скоро появятся'};});
-    return {rootStyle:{position:'relative',minHeight:'100vh'},events,view:S.view||'grid',gridActive:S.view!=='list',listActive:S.view==='list',showGrid:()=>this.setState({view:'grid'}),showList:()=>this.setState({view:'list'}),query:S.query,loading:S.loading,hasError:S.error,
-      filters:Object.entries(labels).map(([id,label])=>({label,count:id==='all'?S.rows.length:S.rows.filter(r=>r.status===id).length,active:S.status===id,onPick:()=>this.setState({status:id})})),
-      statusText:S.loading?'Загружаем турниры…':S.error?'Не удалось обновить каталог':'Найдено турниров: '+events.length,
-      empty:!S.loading&&!S.error&&!S.rows.length,noMatches:!S.loading&&!S.error&&S.rows.length>0&&!events.length,
-      reload:()=>this.loadTournaments(),onSearch:e=>this.setState({query:e.target.value}),reset:()=>this.setState({query:'',status:'all'})};
-  }
-}</script></body></html>
+  </footer>
+</div>
+</body>
+</html>

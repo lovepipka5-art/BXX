@@ -12,6 +12,8 @@
   --bx-red-line: #7a2525;
   --bx-control-line: #b75151;
   --bx-red-surface: #290e0e;
+  --bx-red-poster: #9b1118;
+  --bx-red-deep: #3a090d;
   --bx-action: #c7151c;
   --bx-action-hover: #db1a21;
   --bx-display: Oswald, 'Arial Narrow', Arial, sans-serif;
@@ -183,9 +185,10 @@ body.bx-home {
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(440px, 39vw, 560px);
+  min-height: clamp(408px, 34vw, 512px);
   overflow: hidden;
   border: 1px solid var(--bx-red-line);
+  border-top: 3px solid var(--bx-red);
   background: var(--bx-ink);
 }
 .bx-home .poster-stage {
@@ -194,18 +197,16 @@ body.bx-home {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 83% 48%, #510707 0, #180909 50%, var(--bx-ink) 75%);
+  background: radial-gradient(ellipse at 83% 48%, var(--bx-red-deep) 0, var(--bx-ink) 68%);
 }
 .bx-home .poster-stage::before {
   content: "";
   position: absolute;
   inset: 0;
-  clip-path: polygon(60% 0, 100% 0, 100% 100%, 40% 100%);
+  clip-path: polygon(66% 0, 100% 0, 100% 100%, 38% 100%);
   background:
-    linear-gradient(112deg, #fff0 58%, #fff3 58.12%, #fff0 58.3% 84%, #22000080 84.2%),
-    repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 48px),
-    linear-gradient(154deg, #340606 14%, #c71118 65%, #480606 100%);
+    repeating-linear-gradient(118deg, transparent 0 64px, #ffffff24 64px 66px, transparent 66px 89px),
+    linear-gradient(130deg, var(--bx-red-deep) 32%, var(--bx-red-poster) 72%, var(--bx-red) 100%);
 }
 .bx-home .poster-stage::after {
   content: "";
@@ -213,8 +214,7 @@ body.bx-home {
   z-index: 2;
   inset: 0;
   background: linear-gradient(90deg, var(--bx-ink) 0%, #080808ef 29%, #08080870 46%, transparent 64%),
-    linear-gradient(0deg, #080808cc, transparent 29%),
-    linear-gradient(160deg, transparent 69%, #08080877);
+    linear-gradient(0deg, #080808d9, transparent 31%);
 }
 .bx-home .poster-light {
   position: absolute;
@@ -227,7 +227,7 @@ body.bx-home {
 .bx-home .hero-bx-stage {
   position: absolute;
   z-index: 1;
-  inset: 0 -4% 0 37%;
+  inset: 0 -1% 0 40%;
   perspective: 1150px;
 }
 .bx-home .hero-bx-motion {
@@ -238,9 +238,9 @@ body.bx-home {
 }
 .bx-home .hero-bx {
   position: absolute;
-  top: 53%;
+  top: 49%;
   left: 50%;
-  width: min(100%, 720px);
+  width: min(100%, 656px);
   max-width: none;
   height: auto;
   filter: drop-shadow(16px 32px 20px #000a);
@@ -260,22 +260,22 @@ body.bx-home {
   position: relative;
   width: 68%;
   min-width: 0;
-  padding: clamp(28px, 4.3vw, 66px);
+  padding: clamp(28px, 4vw, 60px);
   animation: bx-poster-in .52s var(--bx-ease) both;
 }
 .bx-home .hero-tag {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--bx-white);
-  font-size: 12px;
+  color: var(--bx-muted);
+  font-size: 13px;
   font-weight: 700;
 }
 .bx-home .hero-tag::before { content: ""; width: 28px; height: 2px; background: var(--bx-red); flex: none; }
 .bx-home #hero-title {
-  margin: clamp(19px, 2.1vw, 32px) 0 22px;
-  font: 700 clamp(64px, 8.7vw, 138px)/.89 var(--bx-display);
-  font-size: clamp(54px, 11.2cqw, 138px);
+  margin: clamp(16px, 1.8vw, 28px) 0 18px;
+  font: 700 clamp(64px, 8.7vw, 144px)/.89 var(--bx-display);
+  font-size: clamp(54px, 11.5cqw, 144px);
   white-space: nowrap;
   letter-spacing: -.047em;
   text-transform: uppercase;
@@ -285,13 +285,6 @@ body.bx-home {
 .bx-home .hero-slogan {
   font: 500 clamp(19px, 2.05vw, 29px)/1.2 var(--bx-display);
   text-transform: uppercase;
-}
-.bx-home .hero-intro {
-  max-width: 43ch;
-  margin-top: 9px;
-  color: var(--bx-muted);
-  font-size: clamp(13px, 1.2vw, 16px);
-  line-height: 1.55;
 }
 .bx-home .btn {
   display: inline-flex;
@@ -313,10 +306,12 @@ body.bx-home {
 .bx-home .btn:active { transform: scale(.98); }
 .bx-home .btn .icon { width: 17px; height: 17px; }
 .bx-home .poster-cta {
-  margin-top: 25px;
-  padding-inline: 19px;
+  margin-top: 24px;
+  min-height: 48px;
+  padding-inline: 24px;
   border-color: var(--bx-action);
   background: var(--bx-action);
+  font-size: 14px;
 }
 .bx-home .poster-cta:hover { background: var(--bx-action-hover); }
 .bx-home #poster-motion {
@@ -448,8 +443,8 @@ html.bx-teaser-open { overflow: hidden; }
 .bx-home .arena-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
   border: 1px solid var(--bx-line);
-  border-top: 0;
   background: var(--bx-surface);
 }
 .bx-home .arena-shortcuts a {
@@ -475,24 +470,23 @@ html.bx-teaser-open { overflow: hidden; }
 }
 .bx-home .shortcut-copy { display: grid; gap: 2px; min-width: 0; line-height: 1.22; }
 .bx-home .shortcut-copy strong { font-size: 14px; font-weight: 800; }
-.bx-home .shortcut-copy small { color: var(--bx-muted); font-size: 11px; }
-.bx-home .shortcut-arrow { margin-left: auto; width: 16px; height: 16px; color: var(--bx-red-soft); }
+.bx-home .shortcut-copy small { color: var(--bx-muted); font-size: 12px; }
 .bx-home .arena-program {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: 14px;
-  margin-top: 20px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-top: 16px;
   scroll-margin-top: 24px;
 }
 .bx-home .program-card {
   position: relative;
   isolation: isolate;
   min-width: 0;
-  min-height: 204px;
+  min-height: 216px;
   overflow: hidden;
   border: 1px solid var(--bx-line);
-  border-top-color: var(--bx-red);
-  background: #170b0b;
+  border-top: 2px solid var(--bx-red);
+  background: var(--bx-red-deep);
   transition: border-color .2s;
 }
 .bx-home .program-card.stream-feature {
@@ -506,10 +500,11 @@ html.bx-teaser-open { overflow: hidden; }
   z-index: -2;
   inset: 0 0 0 auto;
   display: block;
-  width: 59%;
+  width: 62%;
   height: 100%;
   object-fit: cover;
   object-position: center 53%;
+  clip-path: polygon(29% 0, 100% 0, 100% 100%, 0 100%);
   transition: transform .4s var(--bx-ease);
 }
 .bx-home .stream-feature .program-art { object-position: center 43%; }
@@ -519,7 +514,7 @@ html.bx-teaser-open { overflow: hidden; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #170b0b 33%, #170b0bee 45%, #170b0b2c 75%, transparent),
+  background: linear-gradient(90deg, var(--bx-ink) 12%, var(--bx-red-deep) 32%, #3a090dbd 50%, transparent 86%),
     linear-gradient(0deg, #080808b0, transparent 40%);
   pointer-events: none;
 }
@@ -532,15 +527,15 @@ html.bx-teaser-open { overflow: hidden; }
   flex-direction: column;
   align-items: flex-start;
   min-height: 100%;
-  width: min(81%, 49ch);
-  padding: 20px clamp(14px, 2vw, 24px);
+  width: min(83%, 52ch);
+  padding: 20px clamp(16px, 2.2vw, 28px);
 }
 .bx-home .program-label {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--bx-white);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 .bx-home .program-label .icon { width: 17px; height: 17px; color: var(--bx-red-soft); }
@@ -558,7 +553,7 @@ html.bx-teaser-open { overflow: hidden; }
 .bx-home .program-content h2 {
   margin: 10px 0 5px;
   color: #fff;
-  font: 600 clamp(24px, 2.55vw, 34px)/1.12 var(--bx-display);
+  font: 600 clamp(24px, 2.75vw, 40px)/1.12 var(--bx-display);
   overflow-wrap: anywhere;
   text-shadow: 0 2px 12px #080808;
 }
@@ -575,6 +570,8 @@ html.bx-teaser-open { overflow: hidden; }
   border-color: var(--bx-control-line);
 }
 .bx-home .program-content .event-action:hover { background: var(--bx-red-surface); border-color: var(--bx-red-soft); }
+.bx-home .next-tournament .event-action { border-color: var(--bx-action); background: var(--bx-action); }
+.bx-home .next-tournament .event-action:hover { border-color: var(--bx-red-soft); background: var(--bx-action-hover); }
 .bx-home #tournament-details { max-width: 100%; margin-top: 4px; color: var(--bx-muted); }
 .bx-home #tournament-details summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 13px; }
 .bx-home #tournament-description { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -854,20 +851,19 @@ html.bx-teaser-open { overflow: hidden; }
   .bx-home .mobile-brand img { display: block; object-fit: contain; }
   .bx-home .breadcrumb, .bx-home .search { display: none; }
   .bx-home .notification-panel { position: fixed; top: 64px; right: 14px; }
-  .bx-home .arena-poster { display: grid; align-content: end; grid-template-columns: minmax(0, 1fr); min-height: 417px; }
-  .bx-home .hero-content { width: 100%; padding: 26px 20px 17px; }
-  .bx-home .hero-tag { font-size: 11px; gap: 8px; }
+  .bx-home .arena-poster { display: grid; align-content: end; grid-template-columns: minmax(0, 1fr); min-height: 366px; }
+  .bx-home .hero-content { width: 100%; padding: 36px 20px 16px; }
+  .bx-home .hero-tag { font-size: 12px; gap: 8px; }
   .bx-home .hero-tag::before { width: 18px; }
-  .bx-home #hero-title { font-size: clamp(48px, 13.4vw, 86px); margin: 20px 0 16px; }
+  .bx-home #hero-title { font-size: clamp(48px, 14.3vw, 88px); margin: 16px 0 14px; }
   .bx-home .hero-slogan { font-size: clamp(18px, 4.6vw, 26px); }
-  .bx-home .hero-intro { max-width: 40ch; font-size: 13px; }
-  .bx-home .poster-cta { margin-top: 20px; }
-  .bx-home .hero-bx-stage { inset: -8% -25% 4% 13%; }
-  .bx-home .hero-bx { width: min(118%, 615px); top: 49%; left: 58%; opacity: .88; }
-  .bx-home .poster-stage::before { clip-path: polygon(47% 0, 100% 0, 100% 100%, 16% 100%); }
+  .bx-home .poster-cta { margin-top: 16px; }
+  .bx-home .hero-bx-stage { inset: -16% -24% 14% 23%; }
+  .bx-home .hero-bx { width: min(118%, 615px); top: 49%; left: 58%; opacity: .89; }
+  .bx-home .poster-stage::before { clip-path: polygon(74% 0, 100% 0, 100% 100%, 22% 100%); }
   .bx-home .poster-stage::after {
-    background: linear-gradient(90deg, #080808f2 0, #080808b3 39%, #08080859 72%, #08080820),
-      linear-gradient(0deg, #080808eb, #080808cc 25%, transparent 62%);
+    background: linear-gradient(90deg, #080808f2 0, #080808b3 28%, #08080859 70%, #08080820),
+      linear-gradient(0deg, #080808 4%, #080808c9 25%, transparent 70%);
   }
   .bx-home #poster-motion { right: 10px; bottom: 10px; }
   .bx-home .hero-teaser {
@@ -891,12 +887,10 @@ html.bx-teaser-open { overflow: hidden; }
   }
   .bx-home .shortcut-icon { width: 27px; height: 27px; }
   .bx-home .shortcut-icon .icon { width: 16px; height: 16px; }
-  .bx-home .shortcut-copy strong { font-size: 11px; }
-  .bx-home .shortcut-copy small { font-size: 9px; }
-  .bx-home .arena-shortcuts .shortcut-arrow { display: none; }
-  .bx-home .arena-program { margin-top: 14px; }
-  .bx-home .program-content { padding: 17px 14px; }
-  .bx-home .program-label { font-size: 11px; }
+  .bx-home .shortcut-copy strong { font-size: 12px; }
+  .bx-home .shortcut-copy small { font-size: 11px; }
+  .bx-home .arena-program, .bx-home .arena-shortcuts { margin-top: 12px; }
+  .bx-home .program-content { padding: 16px; }
   .bx-home .program-content .btn { min-height: 44px; font-size: 12px; }
   .bx-home .arena-desk { margin-top: 27px; }
   .bx-home .hub-filters { gap: 3px; }
