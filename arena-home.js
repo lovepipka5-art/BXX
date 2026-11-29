@@ -251,8 +251,8 @@
     featuredId = event?.id;
 
     tournament.dataset.eventState = live ? 'live' : event ? 'upcoming' : failed ? 'error' : 'empty';
-    byId('tournament-state').textContent = live ? 'Турнир идёт' : 'Ближайший турнир';
-    byId('tournament-title').textContent = event?.title || 'Турниры';
+    byId('tournament-state').textContent = live ? 'Турнир идёт' : event ? 'Ближайший турнир' : 'Афиша турниров';
+    byId('tournament-title').textContent = event?.title || 'Календарь турниров';
     const note = byId('tournament-note');
     note.hidden = !!event;
     note.textContent = failed ? 'Не удалось загрузить анонсы.' : 'Следующая дата ещё не объявлена.';
