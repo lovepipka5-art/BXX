@@ -54,8 +54,8 @@ function ready(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
- $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением';
- $('bx-auth-caption').textContent=signup?'Твой ник, твой стиль, твоя арена.':emailOnly?'Пришлём ссылку на почту твоего аккаунта.':'Войди и продолжай на этой странице.';
+ $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'Вход в аккаунт';
+ $('bx-auth-caption').textContent=signup?'Выбери никнейм для профиля и подтверди почту.':emailOnly?'Пришлём ссылку на почту твоего аккаунта.':'Войди по почте или через Discord.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
  $('bx-auth-password').minLength=signup?8:1;$('bx-auth-password').autocomplete=signup?'new-password':'current-password';
@@ -92,10 +92,13 @@ function mount(){
  const button=document.createElement('button');button.type='button';button.id='bx-auth-trigger';button.textContent='Войти';button.className='bx-auth-trigger';button.setAttribute('aria-label','Войти или зарегистрироваться');
  (topbar||document.body).append(button);
  const dialog=document.createElement('dialog');dialog.id='bx-auth-dialog';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');
- dialog.innerHTML=`<button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button><span class="bx-auth-brand">BX / ARENA</span>
+ dialog.innerHTML=`<div class="bx-auth-layout">
+ <div class="bx-auth-art" aria-hidden="true">BENDER X ARENA</div>
+ <div class="bx-auth-content">
+ <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
  <form id="bx-auth-form"><fieldset id="bx-auth-fields">
  <div class="bx-auth-modes" role="group" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" aria-pressed="false">Регистрация</button></div>
- <h2 id="bx-auth-title">С возвращением</h2><p id="bx-auth-caption">Войди и продолжай на этой странице.</p>
+ <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p>
  <label id="bx-auth-name-label" hidden>Никнейм<input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" disabled></label>
  <label>Почта<input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label>
  <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" id="bx-auth-show" aria-pressed="false" aria-controls="bx-auth-password">Показать</button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
@@ -103,7 +106,7 @@ function mount(){
  <button id="bx-auth-submit" type="submit">Войти</button>
  <button id="bx-auth-discord" type="button">Продолжить с Discord</button>
  <button id="bx-auth-help" type="button">Не помню пароль</button>
- </fieldset></form>`;
+ </fieldset></form></div></div>`;
  document.body.append(dialog);
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('bx-auth-open');$('bx-auth-password').value='';if(trigger?.isConnected)trigger.focus();});
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}});

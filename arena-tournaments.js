@@ -17,10 +17,8 @@
   };
   const priority = Object.keys(labels);
   const moscow = { timeZone: 'Europe/Moscow' };
-  const day = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: '2-digit' });
-  const month = new Intl.DateTimeFormat('ru-RU', { ...moscow, month: 'long' });
+  const shortDate = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: '2-digit', month: '2-digit', year: 'numeric' });
   const date = new Intl.DateTimeFormat('ru-RU', { ...moscow, day: 'numeric', month: 'long', year: 'numeric' });
-  const year = new Intl.DateTimeFormat('ru-RU', { ...moscow, year: 'numeric' });
   const time = new Intl.DateTimeFormat('ru-RU', { ...moscow, hour: '2-digit', minute: '2-digit' });
   const params = new URLSearchParams(location.search);
 
@@ -92,34 +90,28 @@
     return node;
   }
 
-  function tournamentCard(event, featured) {
-    const card = element('article', 'arena-tournament-card');
+  function tournamentCard(event) {
+    const card = element('article', 'bx-tourney-row');
     card.dataset.status = event.status || '';
-    card.dataset.featured = String(featured);
-    const top = element('div', 'arena-tournament-top');
-    top.append(element('span', '', event.game || 'Игра уточняется'), element('b', '', status(event)));
-    const dateband = element('div', 'arena-event-dateband');
+
     const start = Date.parse(event.starts_at);
     const hasDate = Number.isFinite(start);
-    const calendar = element(hasDate ? 'time' : 'div', 'bx-card-date');
-    if (hasDate) calendar.dateTime = event.starts_at;
-    calendar.append(
-      element('strong', '', hasDate ? day.format(start) : '—'),
-      element('span', '', hasDate ? month.format(start) : 'Дата уточняется')
-    );
-    const clock = element('p');
-    if (hasDate) clock.append(element('b', '', time.format(start)), element('span', '', 'МСК · ' + year.format(start)));
-    dateband.append(calendar, clock);
+    const calendar = element(hasDate ? 'time' : 'div', 'bx-tourney-date');
+    if (hasDate) {
+      calendar.dateTime = event.starts_at;
+      calendar.append(element('strong', '', shortDate.format(start)), element('span', '', time.format(start) + ' МСК'));
+    } else {
+      calendar.textContent = 'Дата уточняется';
+    }
 
-    const copy = element('div', 'arena-tournament-copy');
-    copy.append(element('h3', '', title(event)));
-    if (description(event)) copy.append(element('p', 'arena-tournament-description bx-card-summary', description(event)));
+    const badge = element('span', 'bx-tourney-status', status(event));
+    const copy = element('div', 'bx-tourney-copy');
+    copy.append(element('h3', '', title(event)), element('p', '', event.game || 'Игра уточняется'));
 
-    const actions = element('div', 'arena-tournament-actions');
-    const open = link('Открыть турнир', tournamentHref(event.id), featured);
+    const open = link('Открыть турнир', tournamentHref(event.id));
+    open.classList.add('bx-tourney-open');
     open.setAttribute('aria-label', 'Открыть турнир «' + title(event) + '»');
-    actions.append(open);
-    card.append(top, dateband, copy, actions);
+    card.append(calendar, badge, copy, open);
     return card;
   }
 
@@ -145,8 +137,7 @@
         control.textContent = (key === 'all' ? 'Все' : labels[key]) + ' · ' + count;
         control.setAttribute('aria-pressed', String(key === selection));
       }
-      list.replaceChildren(...filtered.map((row, index) => tournamentCard(row,
-        index === 0 && ['live', 'upcoming'].includes(row.status))));
+      list.replaceChildren(...filtered.map(tournamentCard));
       message.textContent = 'Найдено турниров: ' + filtered.length;
       problem.hidden = filtered.length > 0;
       if (!filtered.length) {
@@ -253,8 +244,13 @@
     const name = title(event);
     document.title = name + ' · Bender X Arena';
     byId('tournament-heading').textContent = name;
-    byId('tournament-hero-meta').textContent = status(event);
-    byId('tournament-hero-description').textContent = event.game || 'Игра уточняется';
+    const meta = byId('tournament-hero-meta');
+    meta.textContent = status(event);
+    meta.dataset.status = event.status || '';
+    meta.hidden = false;
+    const game = byId('tournament-hero-description');
+    game.textContent = event.game || 'Игра уточняется';
+    game.hidden = false;
 
     const schedule = element('dl', 'bx-event-schedule');
     const addDate = (label, value) => {
@@ -291,9 +287,6 @@
     } else if (event.status !== 'cancelled') {
       notes.push('Сетка пока не опубликована.');
     }
-    if (registrationOpen || bracket) {
-      notes.unshift('Ссылки организатора открываются в новой вкладке.');
-    }
     const start = Date.parse(event.starts_at);
     if (event.status === 'upcoming' && start > Date.now()) {
       actions.append(button('Добавить в календарь', () => downloadCalendar(event, start, Date.parse(event.ends_at))));
@@ -309,11 +302,9 @@
     const overview = byId('detail-info');
     const problem = byId('detail-feedback');
     byId('tournaments').hidden = true;
-    byId('catalog-jump').hidden = true;
     byId('tournament-detail').hidden = false;
     byId('tournament-back').hidden = false;
     byId('tournament-heading').textContent = 'Турнир';
-    byId('tournament-hero-description').textContent = '';
     document.body.classList.add('bx-tournament-detail');
 
     function missing() {

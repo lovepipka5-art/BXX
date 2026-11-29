@@ -6,29 +6,29 @@
   <title>Турниры · Bender X Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="arena-theme.css?v=20261117-tournament-grid">
   <link rel="stylesheet" href="arena-navigation.css?v=1">
-  <link rel="stylesheet" href="arena-auth.css?v=1">
-  <link rel="stylesheet" href="arena-tournaments.css?v=1">
-  <script src="arena-auth.js?v=1" defer></script>
+  <link rel="stylesheet" href="arena-auth.css?v=2">
+  <link rel="stylesheet" href="arena-editorial.css?v=1">
+  <link rel="stylesheet" href="arena-tournaments.css?v=2">
+  <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-tournaments.js?v=1" defer></script>
+  <script src="arena-tournaments.js?v=2" defer></script>
 </head>
 <body class="arena-shell-page bx-tournaments">
-<script src="arena-navigation.js?v=1"></script>
+<script src="arena-navigation.js?v=2"></script>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h5v5H3zM3 16h5v5H3zM16 9h5v6h-5zM8 5h4v13H8m4-6h4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol></svg>
 <div class="arena-shell-content">
-<div class="arena-page-topbar"><span class="arena-breadcrumb">Арена / <strong>Турниры</strong></span><button type="button" class="bx-menu-button" data-arena-menu aria-label="Открыть меню" aria-expanded="false" aria-controls="bx-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="arena-account-link" href="Bender X Arena.dc.html#register">Мой аккаунт ↗</a></div>
+<div class="arena-page-topbar"><span class="arena-breadcrumb">Арена / <strong>Турниры</strong></span><button type="button" class="bx-menu-button" data-arena-menu aria-label="Открыть меню" aria-expanded="false" aria-controls="bx-navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="arena-account-link" href="Bender X Arena.dc.html#register">Мой аккаунт</a></div>
 <div class="arena-bottom-nav" role="navigation" aria-label="Быстрые переходы"><a href="Bender X Arena.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Главная</span></a><a href="Турнирная сетка.dc.html" aria-current="page"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Турниры</span></a><a href="Расписание стримов.dc.html"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Стримы</span></a><a href="Bender X Arena.dc.html#register"><svg class="arena-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Аккаунт</span></a></div>
   <main id="main">
     <header class="bx-tourney-hero">
       <div class="bx-tourney-frame">
         <a id="tournament-back" href="Турнирная сетка.dc.html#tournaments" hidden>Все турниры</a>
-        <p id="tournament-hero-meta">Bender X Arena</p>
+        <p id="tournament-hero-meta" hidden></p>
         <h1 id="tournament-heading">Турниры арены</h1>
-        <p id="tournament-hero-description">Выбирай свой следующий турнир и следи за результатами.</p>
-        <a id="catalog-jump" class="arena-reset arena-tournament-primary" href="#tournaments">К календарю</a>
+        <p id="tournament-hero-description" hidden></p>
       </div>
     </header>
 
@@ -47,13 +47,13 @@
         <div class="arena-tournament-viewbar">
           <span>Время по Москве</span>
           <div role="group" aria-label="Вид каталога">
-            <button type="button" class="arena-filter" data-view="grid" aria-pressed="true" aria-controls="tournament-results">Карточки</button>
-            <button type="button" class="arena-filter" data-view="list" aria-pressed="false" aria-controls="tournament-results">Список</button>
+            <button type="button" class="arena-filter" data-view="list" aria-pressed="true" aria-controls="tournament-results">Список</button>
+            <button type="button" class="arena-filter" data-view="grid" aria-pressed="false" aria-controls="tournament-results">Карточки</button>
           </div>
         </div>
       </div>
       <p id="catalog-status" class="arena-news-status" role="status"></p>
-      <div id="tournament-results" class="arena-tournament-grid arena-tournament-grid-v2" data-view="grid"></div>
+      <div id="tournament-results" class="bx-tourney-results" data-view="list"></div>
       <div id="catalog-feedback" hidden></div>
       <noscript><p>Включи JavaScript, чтобы загрузить календарь.</p></noscript>
     </section>
@@ -64,22 +64,22 @@
       <div id="detail-feedback" hidden></div>
     </section>
   </main>
-  <footer style="position:relative;z-index:3;border-top:1px solid #ffffff12;background:#0a0a0d;padding:clamp(38px,4.6vw,60px) clamp(18px,4vw,44px) 28px">
-    <div style="max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between">
-      <a href="Bender%20X%20Arena.dc.html#hero" style="display:inline-flex;align-items:center;gap:10px">
-        <img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="Bender X Arena" style="height:44px;width:auto;display:block;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent,#ff2130) 45%, transparent))">
-        <span style="font-family:'Russo One',sans-serif;font-size:16px;letter-spacing:.05em">BENDER<span style="color:var(--accent,#ff2130)"> X </span>ARENA</span>
+  <footer class="bx-tourney-footer">
+    <div class="bx-tourney-footer-main">
+      <a href="Bender%20X%20Arena.dc.html#hero" class="bx-tourney-footer-brand">
+        <img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="" width="44" height="44">
+        <span>BENDER X ARENA</span>
       </a>
-      <div style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#83838d">
-        <a href="%D0%91%D0%BE%D0%B9%D1%86%D1%8B%20%D0%B0%D1%80%D0%B5%D0%BD%D1%8B.dc.html" style="transition:color .2s">Бойцы арены</a>
-        <a href="%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%B8%D0%BC%D0%BE%D0%B2.dc.html" style="transition:color .2s">Расписание</a>
-        <a href="%D0%A2%D0%BE%D0%BF%20%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2.dc.html" style="transition:color .2s">Топ игроков</a>
-        <a href="%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D0%B0%D1%80%D0%B5%D0%BD%D1%8B.dc.html" style="transition:color .2s">Новости</a>
+      <div class="bx-tourney-footer-links">
+        <a href="%D0%91%D0%BE%D0%B9%D1%86%D1%8B%20%D0%B0%D1%80%D0%B5%D0%BD%D1%8B.dc.html">Бойцы арены</a>
+        <a href="%D0%A0%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D1%80%D0%B8%D0%BC%D0%BE%D0%B2.dc.html">Расписание</a>
+        <a href="%D0%A2%D0%BE%D0%BF%20%D0%B8%D0%B3%D1%80%D0%BE%D0%BA%D0%BE%D0%B2.dc.html">Топ игроков</a>
+        <a href="%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D0%B0%D1%80%D0%B5%D0%BD%D1%8B.dc.html">Новости</a>
       </div>
     </div>
-    <div style="max-width:1480px;margin:30px auto 0;padding-top:20px;border-top:1px solid #ffffff10;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:#5f5f68">
+    <div class="bx-tourney-footer-legal">
       <span>© 2026 BENDER X ARENA. Все права защищены.</span>
-      <span style="max-width:560px;text-align:right">Bender X Arena — оригинальный вымышленный проект. Не связан с Mortal Kombat / NetherRealm Studios и не использует их персонажей.</span>
+      <span>Bender X Arena — оригинальный вымышленный проект. Не связан с Mortal Kombat / NetherRealm Studios и не использует их персонажей.</span>
     </div>
   </footer>
 </div>

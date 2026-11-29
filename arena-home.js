@@ -15,8 +15,8 @@
     cover: 'uploads/bx-arena-teaser.webp'
   }, {
     id: 'home-bx-program-2026-11-18',
-    title: 'Афиша и эфиры на главной',
-    text: 'Ближайший турнир и трансляцию теперь можно найти сразу под обложкой.',
+    title: 'Расписание на главной',
+    text: 'Ближайший турнир и трансляция под обложкой.',
     date: '2026-11-18T00:00:00+03:00',
     href: '#arena-program',
     cover: 'uploads/bx-fightstick.webp'
@@ -127,64 +127,6 @@
   const guide = byId('arena-guide');
   guide.open = setting('bxx-hub-guide-open') !== '0';
   guide.addEventListener('toggle', () => setting('bxx-hub-guide-open', guide.open ? '1' : '0'));
-
-  // Animate the existing BX art. Pause off screen and respect the OS motion setting.
-  const poster = byId('hero');
-  const motionButton = byId('poster-motion');
-  const reducesMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let posterVisible = true;
-  let userPaused = setting('bxx-poster-paused') === '1';
-  let pointerFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
-
-  function clearParallax() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    poster.style.removeProperty('--bx-x');
-    poster.style.removeProperty('--bx-y');
-  }
-
-  function updateMotion() {
-    const paused = userPaused || reducesMotion.matches || document.hidden || !posterVisible;
-    poster.dataset.motionPaused = String(paused);
-    motionButton.setAttribute('aria-pressed', String(userPaused));
-    // Keep the toggle's accessible name stable and expose state via aria-pressed.
-    motionButton.title = userPaused ? 'Возобновить анимацию BX' : 'Пауза анимации BX';
-    motionButton.hidden = reducesMotion.matches;
-    if (paused) clearParallax();
-  }
-
-  motionButton.addEventListener('click', () => {
-    userPaused = !userPaused;
-    setting('bxx-poster-paused', userPaused ? '1' : '0');
-    updateMotion();
-  });
-  reducesMotion.addEventListener('change', updateMotion);
-  finePointer.addEventListener('change', clearParallax);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      posterVisible = entry.isIntersecting;
-      updateMotion();
-    });
-    observer.observe(poster);
-  }
-  poster.addEventListener('pointermove', event => {
-    if (!finePointer.matches || event.pointerType !== 'mouse' || poster.dataset.motionPaused === 'true') return;
-    const rect = poster.getBoundingClientRect();
-    pointerX = 20 * ((event.clientX - rect.left) / rect.width - .5);
-    pointerY = 16 * ((event.clientY - rect.top) / rect.height - .5);
-    if (!pointerFrame) {
-      pointerFrame = requestAnimationFrame(() => {
-        poster.style.setProperty('--bx-x', pointerX.toFixed(1) + 'px');
-        poster.style.setProperty('--bx-y', pointerY.toFixed(1) + 'px');
-        pointerFrame = 0;
-      });
-    }
-  }, { passive: true });
-  poster.addEventListener('pointerleave', clearParallax);
-  updateMotion();
 
   const bell = byId('notification-toggle');
   const notifications = byId('notification-panel');
@@ -310,7 +252,7 @@
 
     tournament.dataset.eventState = live ? 'live' : event ? 'upcoming' : failed ? 'error' : 'empty';
     byId('tournament-state').textContent = live ? 'Турнир идёт' : 'Ближайший турнир';
-    byId('tournament-title').textContent = event?.title || 'Турнирная сетка';
+    byId('tournament-title').textContent = event?.title || 'Турниры';
     const note = byId('tournament-note');
     note.hidden = !!event;
     note.textContent = failed ? 'Не удалось загрузить анонсы.' : 'Следующая дата ещё не объявлена.';
@@ -602,7 +544,6 @@
   retry.addEventListener('click', load);
   newsRetry.addEventListener('click', load);
   document.addEventListener('visibilitychange', () => {
-    updateMotion();
     if (!document.hidden) {
       tick();
       load();

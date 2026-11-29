@@ -1,29 +1,351 @@
-.arena-page-topbar>.arena-account-link,.topbar>.top-login{display:none!important}
-.bx-auth-trigger{display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;margin-left:auto;min-height:44px;padding:10px 20px;border:1px solid #a12e41;border-radius:6px;background:#b51e34;color:#fff;font:700 13px/1.4 Manrope,Arial,sans-serif;cursor:pointer}
-.bx-auth-trigger:hover{background:#d32941}.bx-auth-trigger.is-profile{width:44px;padding:0;border-radius:50%;background:#28151d;border-color:#885060}.bx-auth-trigger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;display:block}
-.bx-auth-open{overflow:hidden}
-#bx-auth-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:28px;border:1px solid #58313d;border-radius:12px;background:#141014;color:#f5eef1;box-shadow:0 24px 100px #0009;font:14px/1.5 Manrope,Arial,sans-serif;text-align:left}
-#bx-auth-dialog::backdrop{background:#060408bf;backdrop-filter:blur(5px)}
-#bx-auth-dialog [hidden]{display:none!important}#bx-auth-dialog *{box-sizing:border-box}
-#bx-auth-dialog button{cursor:pointer;font:600 13px/1.4 Manrope,Arial,sans-serif;color:#f5eef1}
-#bx-auth-dialog button:disabled{opacity:.6;cursor:wait}
-#bx-auth-close{position:absolute;right:14px;top:12px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:transparent;font-size:26px!important}
-.bx-auth-brand{display:block;font:600 14px/1.5 Oswald,Arial,sans-serif;letter-spacing:.12em;color:#ed8799;margin:0 0 24px}
-#bx-auth-dialog fieldset{border:0;padding:0;margin:0;min-width:0}
-.bx-auth-modes{display:flex;gap:6px;background:#0b080b;padding:4px;border-radius:6px;margin-bottom:22px}
-.bx-auth-modes button{flex:1;min-height:40px;background:none;border:1px solid transparent;border-radius:4px}
-.bx-auth-modes button[aria-pressed=true]{background:#381a26;border-color:#703246}
-#bx-auth-dialog h2{font:600 30px/1.2 Oswald,Arial,sans-serif;margin:0 0 8px}
-#bx-auth-caption{font-size:12px;line-height:1.6;color:#bfadb6;margin:0 0 24px}
-#bx-auth-dialog label{display:block;font-size:12px;font-weight:600;margin:0 0 8px;color:#d4c5cd}
-#bx-auth-dialog input{display:block;width:100%;min-height:46px;border:1px solid #58313d;border-radius:5px;background:#0c090c;color:#fff;font:16px/1.5 Manrope,Arial,sans-serif;padding:10px 12px;margin:7px 0 18px}
-.bx-auth-password{position:relative}.bx-auth-password input{padding-right:88px;margin-bottom:0}
-#bx-auth-show{position:absolute;right:4px;top:4px;height:38px;background:none;border:0;padding:8px;font-size:11px!important}
-#bx-auth-hint{font-size:11px;color:#bfadb6;margin:8px 0 0}
-#bx-auth-message{font-size:12px;line-height:1.6;color:#f0bdc8;overflow-wrap:anywhere;margin:16px 0}
-#bx-auth-message:empty{margin:12px 0}
-#bx-auth-submit,#bx-auth-discord{display:block;width:100%;min-height:46px;border:1px solid #73364b;border-radius:5px;margin:10px 0 0;padding:12px}
-#bx-auth-submit{background:#bd2038;border-color:#bd2038}#bx-auth-discord{background:#282137}
-#bx-auth-help{display:block;margin:12px auto 0;border:0;background:none;min-height:40px;color:#cbb7c3!important}
-#bx-auth-dialog :focus-visible,.bx-auth-trigger:focus-visible{outline:2px solid #ff7b92;outline-offset:3px}
-@media(max-width:760px){.bx-auth-trigger{padding:10px 16px;font-size:12px}.arena-page-topbar{gap:12px!important}.arena-page-topbar .arena-breadcrumb{min-width:0}#bx-auth-dialog{padding:24px 20px;border-radius:10px}}
+.arena-page-topbar > .arena-account-link,
+.topbar > .top-login {
+  display: none !important;
+}
+
+.bx-auth-trigger,
+#bx-auth-dialog {
+  --bx-auth-canvas: var(--editorial-canvas, #101012);
+  --bx-auth-surface: var(--editorial-surface, #19191c);
+  --bx-auth-divider: var(--editorial-line, #343438);
+  --bx-auth-control: #68686c;
+  --bx-auth-text: var(--editorial-text, #f4f2ef);
+  --bx-auth-muted: var(--editorial-muted, #b7b6ba);
+  --bx-auth-red: var(--editorial-red, #d6212b);
+  --bx-auth-primary: var(--editorial-action, #ba1924);
+  --bx-auth-focus: var(--editorial-focus, #f5a4a9);
+  --bx-auth-display: var(--editorial-display, Oswald, "Arial Narrow", Arial, sans-serif);
+  --bx-auth-ui: var(--editorial-body, Manrope, Arial, sans-serif);
+}
+
+.bx-auth-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 10px 20px;
+  border: 1px solid var(--bx-auth-divider);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--bx-auth-text);
+  font: 700 13px/1.4 var(--bx-auth-ui);
+  cursor: pointer;
+}
+
+.bx-auth-trigger:hover { background: var(--bx-auth-surface); }
+
+#bx-auth-submit:hover {
+  background: var(--bx-auth-red);
+}
+
+.bx-auth-trigger.is-profile {
+  width: 44px;
+  padding: 0;
+  border-color: var(--bx-auth-control);
+  background: var(--bx-auth-surface);
+}
+
+.bx-auth-trigger svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.bx-auth-open {
+  overflow: hidden;
+}
+
+#bx-auth-dialog {
+  box-sizing: border-box;
+  width: min(744px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--bx-auth-control);
+  border-radius: 2px;
+  background: var(--bx-auth-surface);
+  color: var(--bx-auth-text);
+  font: 14px/1.55 var(--bx-auth-ui);
+  text-align: left;
+}
+
+#bx-auth-dialog::backdrop {
+  background: #050506cf;
+}
+
+#bx-auth-dialog [hidden] {
+  display: none !important;
+}
+
+#bx-auth-dialog * {
+  box-sizing: border-box;
+}
+
+.bx-auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+
+.bx-auth-art {
+  background: var(--bx-auth-canvas) url("uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png") center 51% / 93% auto no-repeat;
+  border-top: 3px solid var(--bx-auth-red);
+  border-right: 1px solid var(--bx-auth-divider);
+  padding: 20px 24px;
+  color: var(--bx-auth-muted);
+  font: 500 14px/1.4 var(--bx-auth-display);
+  letter-spacing: .1em;
+}
+
+.bx-auth-content {
+  position: relative;
+  min-width: 0;
+  padding: 24px 32px 28px;
+}
+
+#bx-auth-dialog button {
+  font: 700 14px/1.4 var(--bx-auth-ui);
+  color: var(--bx-auth-text);
+  cursor: pointer;
+}
+
+#bx-auth-dialog button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#bx-auth-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+
+#bx-auth-close:hover {
+  border-color: var(--bx-auth-divider);
+  background: var(--bx-auth-canvas);
+}
+
+#bx-auth-dialog form,
+#bx-auth-dialog fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bx-auth-modes {
+  display: flex;
+  gap: 16px;
+  margin: 0 48px 24px 0;
+  border-bottom: 1px solid var(--bx-auth-divider);
+}
+
+#bx-auth-dialog .bx-auth-modes button {
+  min-height: 44px;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--bx-auth-muted);
+}
+
+#bx-auth-dialog .bx-auth-modes button:hover,
+#bx-auth-dialog .bx-auth-modes button[aria-pressed="true"] {
+  color: var(--bx-auth-text);
+}
+
+#bx-auth-dialog .bx-auth-modes button[aria-pressed="true"] {
+  border-bottom-color: var(--bx-auth-red);
+}
+
+#bx-auth-dialog h2 {
+  margin: 0 0 8px;
+  font: 600 clamp(28px, 5vw, 36px)/1.15 var(--bx-auth-display);
+}
+
+#bx-auth-caption {
+  margin: 0 0 24px;
+  color: var(--bx-auth-muted);
+}
+
+#bx-auth-dialog label {
+  display: block;
+  margin: 0;
+  color: var(--bx-auth-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#bx-auth-dialog input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 6px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--bx-auth-control);
+  border-radius: 2px;
+  background: var(--bx-auth-canvas);
+  color: var(--bx-auth-text);
+  font: 16px/1.5 var(--bx-auth-ui);
+}
+
+#bx-auth-dialog input::placeholder {
+  color: var(--bx-auth-muted);
+}
+
+.bx-auth-password {
+  position: relative;
+}
+
+#bx-auth-dialog .bx-auth-password input {
+  margin-bottom: 0;
+  padding-inline-end: 96px;
+}
+
+#bx-auth-dialog #bx-auth-show {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--bx-auth-muted);
+  font-size: 13px;
+}
+
+#bx-auth-show:hover,
+#bx-auth-help:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#bx-auth-hint,
+#bx-auth-message {
+  margin: 8px 0 0;
+  color: var(--bx-auth-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#bx-auth-message {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-inline-start: 2px solid var(--bx-auth-red);
+  background: var(--bx-auth-canvas);
+  color: var(--bx-auth-text);
+}
+
+#bx-auth-message:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+}
+
+#bx-auth-submit,
+#bx-auth-discord {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--bx-auth-control);
+  border-radius: 2px;
+  background: var(--bx-auth-surface);
+}
+
+#bx-auth-submit {
+  margin-top: 20px;
+  border-color: var(--bx-auth-primary);
+  background: var(--bx-auth-primary);
+}
+
+#bx-auth-discord {
+  margin-top: 10px;
+}
+
+#bx-auth-discord:hover {
+  border-color: var(--bx-auth-muted);
+  background: var(--bx-auth-canvas);
+}
+
+#bx-auth-dialog #bx-auth-help {
+  display: block;
+  min-height: 44px;
+  margin: 6px auto 0;
+  padding: 4px 8px 0;
+  border: 0;
+  background: none;
+  color: var(--bx-auth-muted);
+  font-size: 13px;
+}
+
+#bx-auth-dialog :focus-visible,
+.bx-auth-trigger:focus-visible {
+  outline: 2px solid var(--bx-auth-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .bx-auth-trigger {
+    padding-inline: 16px;
+  }
+
+  .arena-page-topbar {
+    gap: 12px !important;
+  }
+
+  .arena-page-topbar .arena-breadcrumb {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  #bx-auth-dialog {
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+  }
+
+  .bx-auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bx-auth-art {
+    display: none;
+  }
+
+  .bx-auth-content {
+    padding: 16px 16px 18px;
+  }
+
+  #bx-auth-close {
+    top: 16px;
+    right: 12px;
+  }
+
+  .bx-auth-modes {
+    margin-bottom: 18px;
+  }
+
+  #bx-auth-caption {
+    margin-bottom: 18px;
+  }
+}
