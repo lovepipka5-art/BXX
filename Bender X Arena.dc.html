@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="arena-navigation.css?v=1">
   <link rel="stylesheet" href="arena-auth.css?v=2">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=8">
+  <link rel="stylesheet" href="arena-home.css?v=9">
   <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-home.js?v=7" defer></script>
@@ -57,42 +57,41 @@
 
     <main id="main" tabindex="-1">
       <div class="arena-program" id="arena-program">
-        <div class="home-fixture">
-          <section id="hero" class="hero arena-poster" aria-labelledby="hero-title">
-            <div class="poster-stage" aria-hidden="true">
-              <img src="uploads/bx-fightstick.webp" alt="" width="480" height="480" fetchpriority="high">
+        <section id="hero" class="hero arena-poster" aria-labelledby="hero-title">
+          <div class="poster-stage" aria-hidden="true">
+            <img src="uploads/bx-red-stage.webp" alt="" width="1600" height="1067" fetchpriority="high">
+          </div>
+          <div class="hero-content">
+            <p class="hero-context">Турниры по Mortal Kombat 1</p>
+            <h1 id="hero-title">Арена, где<br>рождаются<br><span>чемпионы</span></h1>
+            <div class="hero-actions">
+              <a class="btn hero-primary" href="Турнирная сетка.dc.html">К турнирам</a>
+              <a class="hero-teaser" id="teaser-link" href="uploads/bx-arena-teaser.mp4" aria-haspopup="dialog" aria-controls="arena-teaser">
+                <svg class="icon teaser-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
+                Смотреть тизер
+              </a>
             </div>
-            <div class="hero-content">
-              <h1 id="hero-title">Турниры<br>по <span>MK1</span></h1>
-              <p class="hero-slogan">Арена, где рождаются чемпионы.</p>
-              <div class="hero-actions">
-                <a class="hero-teaser" id="teaser-link" href="uploads/bx-arena-teaser.mp4" aria-haspopup="dialog" aria-controls="arena-teaser">
-                  <svg class="icon teaser-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
-                  Смотреть тизер
-                </a>
-              </div>
+          </div>
+        </section>
+        <article class="next-tournament program-card" id="next-tournament" aria-labelledby="tournament-title" data-event-state="loading">
+          <div class="program-content">
+            <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span id="tournament-state">Ближайший турнир</span></p>
+            <h2 id="tournament-title">Турниры</h2>
+            <p id="tournament-note" class="program-note">Проверяем анонсы…</p>
+            <time id="tournament-date" hidden></time>
+            <details id="tournament-details" hidden>
+              <summary>О турнире</summary>
+              <p id="tournament-description"></p>
+            </details>
+            <div class="tournament-clock" id="countdown" role="timer" aria-label="До старта" hidden>
+              <small class="clock-caption" aria-hidden="true">До старта</small>
+              <span><b id="count-days">00</b><small>дн</small></span>
+              <span><b id="count-hours">00</b><small>ч</small></span>
+              <span><b id="count-minutes">00</b><small>мин</small></span>
             </div>
-          </section>
-          <article class="next-tournament program-card" id="next-tournament" aria-labelledby="tournament-title" data-event-state="loading">
-            <div class="program-content">
-              <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span id="tournament-state">Ближайший турнир</span></p>
-              <h2 id="tournament-title">Турниры</h2>
-              <p id="tournament-note" class="program-note">Проверяем анонсы…</p>
-              <time id="tournament-date" hidden></time>
-              <details id="tournament-details" hidden>
-                <summary>О турнире</summary>
-                <p id="tournament-description"></p>
-              </details>
-              <div class="tournament-clock" id="countdown" role="timer" aria-label="До старта" hidden>
-                <small class="clock-caption" aria-hidden="true">До старта</small>
-                <span><b id="count-days">00</b><small>дн</small></span>
-                <span><b id="count-hours">00</b><small>ч</small></span>
-                <span><b id="count-minutes">00</b><small>мин</small></span>
-              </div>
-              <a class="btn event-action" id="tournament-action" href="Турнирная сетка.dc.html"><span>Открыть каталог</span></a>
-            </div>
-          </article>
-        </div>
+            <a class="btn event-action" id="tournament-action" href="Турнирная сетка.dc.html"><span>Открыть каталог</span></a>
+          </div>
+        </article>
         <article class="program-card stream-feature" aria-labelledby="stream-title" id="next-stream" data-event-state="loading">
           <div class="program-content">
             <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span id="stream-state">Ближайший эфир</span></p>
@@ -173,6 +172,7 @@
     </nav>
     <footer class="footer">
       <strong>BENDER <span>X</span> ARENA</strong>
+      <a href="https://www.pexels.com/photo/dramatic-portrait-with-red-background-29657382/" target="_blank" rel="noopener noreferrer">Фото · Ander Masó</a>
       <a href="О арене.dc.html">Об арене <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </footer>
   </div>
