@@ -9,14 +9,15 @@
   <link rel="icon" href="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="arena-navigation.css?v=1">
   <link rel="stylesheet" href="arena-auth.css?v=2">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=10">
+  <link rel="stylesheet" href="arena-home.css?v=11">
   <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-home.js?v=8" defer></script>
+  <script src="arena-home.js?v=9" defer></script>
+  <script src="arena-home-bracket.js?v=1" defer></script>
 </head>
 <body class="bx-home">
   <script src="arena-navigation.js?v=2"></script>
@@ -32,10 +33,12 @@
         <span>BENDER <b>X</b> ARENA</span>
       </a>
       <nav class="home-navigation" aria-label="Главная навигация">
-        <a href="Турнирная сетка.dc.html">Турниры</a>
-        <a href="Топ игроков.dc.html">Рейтинг</a>
-        <a href="Расписание стримов.dc.html">Стримы</a>
-        <a href="Новости арены.dc.html">Новости</a>
+        <a href="#hero" aria-current="page">Главная</a>
+        <a href="Бойцы арены.dc.html">Бойцы</a>
+        <a href="#schedule">Стримы</a>
+        <a href="Топ игроков.dc.html">Топ</a>
+        <a href="#bracket">Сетка</a>
+        <a href="#news">Новости</a>
       </nav>
       <div class="search" role="search">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
@@ -66,9 +69,24 @@
           <div class="hero-content">
             <p class="hero-context">Турниры по Mortal Kombat 1</p>
             <h1 id="hero-title">BENDER <span>X</span> ARENA</h1>
-            <p class="hero-slogan">Арена, где рождаются чемпионы.</p>
+            <p class="hero-slogan"><span>16 бойцов</span><span>Один трон</span><span>Ноль пощады</span></p>
+            <p class="hero-motto">Арена, где рождаются чемпионы.</p>
+            <div class="hero-versus" aria-label="Бойцы арены">
+              <a class="hero-fighter hero-fighter-left" href="Бойцы арены.dc.html">
+                <span class="fighter-glyph" aria-hidden="true">К</span>
+                <span class="fighter-corner" aria-hidden="true">P1</span>
+                <strong>Кримзон</strong><small>Берсерк</small>
+              </a>
+              <span class="hero-vs" aria-hidden="true">VS</span>
+              <a class="hero-fighter hero-fighter-right" href="Бойцы арены.dc.html">
+                <span class="fighter-glyph" aria-hidden="true">В</span>
+                <span class="fighter-corner" aria-hidden="true">P2</span>
+                <strong>Вайпер</strong><small>Ассасин</small>
+              </a>
+            </div>
             <div class="hero-actions">
               <a class="btn hero-primary" href="Турнирная сетка.dc.html">К турнирам</a>
+              <a class="btn hero-entry" href="#register">Вступить</a>
               <a class="hero-teaser" id="teaser-link" href="uploads/bx-arena-teaser.mp4" aria-haspopup="dialog" aria-controls="arena-teaser">
                 <svg class="icon teaser-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
                 Смотреть тизер
@@ -89,6 +107,7 @@
             <svg class="icon play-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
           </button>
         </div>
+        <div class="classic-score">
         <article class="next-tournament program-card" id="next-tournament" aria-labelledby="tournament-title" data-event-state="loading">
           <div class="program-content">
             <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span id="tournament-state">Ближайший турнир</span></p>
@@ -101,43 +120,25 @@
             </details>
             <div class="tournament-clock" id="countdown" role="timer" aria-label="До старта" hidden>
               <small class="clock-caption" aria-hidden="true">До старта</small>
-              <span><b id="count-days">00</b><small>дн</small></span>
-              <span><b id="count-hours">00</b><small>ч</small></span>
-              <span><b id="count-minutes">00</b><small>мин</small></span>
+              <span><b id="count-days">00</b><small>дней</small></span>
+              <span><b id="count-hours">00</b><small>часов</small></span>
+              <span><b id="count-minutes">00</b><small>минут</small></span>
+              <span><b id="count-seconds">00</b><small>секунд</small></span>
             </div>
             <a class="btn event-action" id="tournament-action" href="Турнирная сетка.dc.html"><span>Открыть каталог</span></a>
           </div>
         </article>
-        <article class="program-card stream-feature" aria-labelledby="stream-title" id="next-stream" data-event-state="loading">
-          <div class="program-content">
-            <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span id="stream-state">Ближайший эфир</span></p>
-            <h2 id="stream-title">Эфиры BX</h2>
-            <p id="stream-note" class="program-note">Проверяем расписание…</p>
-            <time id="stream-date" hidden></time>
-            <a class="btn event-action" id="stream-action" href="Расписание стримов.dc.html"><span>К расписанию</span></a>
-          </div>
-        </article>
+          <nav class="classic-score-links" aria-label="Турнирные разделы">
+            <a href="Турнирная сетка.dc.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg>Турниры</a>
+            <a href="#bracket"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>Сетка</a>
+            <a href="#schedule"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Эфиры</a>
+          </nav>
+        </div>
       </div>
 
-      <nav class="arena-shortcuts" aria-label="Быстрые переходы с главной">
-        <a href="Топ игроков.dc.html">
-          <span class="shortcut-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg></span>
-          <span class="shortcut-copy"><strong>Рейтинг</strong><small>Таблица игроков</small></span>
-        </a>
-        <a href="Бойцы арены.dc.html">
-          <span class="shortcut-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fight"/></svg></span>
-          <span class="shortcut-copy"><strong>Бойцы арены</strong><small>Профили участников</small></span>
-        </a>
-        <a href="https://discord.com/invite/qqctMjCTeg" target="_blank" rel="noopener noreferrer">
-          <span class="shortcut-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg></span>
-          <span class="shortcut-copy"><strong>Спарринги</strong><small>Discord</small></span>
-        </a>
-      </nav>
-
-      <div class="arena-desk">
-        <section class="arena-news-widget" id="news-widget" aria-labelledby="news-widget-title">
+        <section class="arena-news-widget" id="news" aria-labelledby="news-widget-title">
           <header class="feed-heading">
-            <h2 id="news-widget-title">Новости арены</h2>
+            <div><p class="classic-kicker">Сводка</p><h2 id="news-widget-title">Новости арены</h2></div>
             <a href="Новости арены.dc.html#feed">Все новости <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </header>
           <p id="news-status" class="feed-status" role="status">Загружаем новости…</p>
@@ -148,7 +149,81 @@
           <noscript><p>Открой <a href="Новости арены.dc.html#feed">все новости</a>, чтобы увидеть публикации.</p></noscript>
         </section>
 
-        <aside class="arena-rail" id="register" aria-label="Турниры и знакомство с ареной">
+      <section id="schedule" class="classic-section" aria-labelledby="schedule-title">
+        <header class="classic-heading">
+          <p class="classic-kicker">Эфир</p>
+          <h2 id="schedule-title">Расписание стримов</h2>
+        </header>
+        <div id="home-streams" class="classic-stream-grid">
+        <article class="program-card stream-feature" aria-labelledby="stream-title" id="next-stream" data-event-state="loading">
+          <div class="program-content">
+            <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span id="stream-state">Ближайший эфир</span></p>
+            <h3 id="stream-title">Эфиры BX</h3>
+            <p id="stream-note" class="program-note">Проверяем расписание…</p>
+            <time id="stream-date" hidden></time>
+            <a class="btn event-action" id="stream-action" href="Расписание стримов.dc.html"><span>К расписанию</span></a>
+          </div>
+        </article>
+          <div id="extra-streams" class="classic-extra-streams"></div>
+        </div>
+      </section>
+
+      <nav class="classic-portals" aria-label="Бойцы и рейтинг">
+        <a class="classic-portal" href="Бойцы арены.dc.html">
+          <span class="portal-glyph" aria-hidden="true">BX</span>
+          <p class="classic-kicker">Ростер</p>
+          <strong>Бойцы арены</strong>
+          <p>Профили, классы и особые приёмы бойцов BX.</p>
+          <span class="portal-action">Смотреть бойцов</span>
+        </a>
+        <a class="classic-portal portal-ranking" href="Топ игроков.dc.html">
+          <span class="portal-glyph" aria-hidden="true">01</span>
+          <p class="classic-kicker">Рейтинг</p>
+          <strong>Топ игроков</strong>
+          <p>Пьедестал и таблица игроков арены.</p>
+          <span class="portal-action">Открыть рейтинг</span>
+        </a>
+      </nav>
+
+      <section id="bracket" class="home-demo-bracket" aria-labelledby="demo-bracket-title" hidden>
+        <div class="demo-bracket-header">
+          <div>
+            <p class="demo-bracket-label">Демо-сетка · топ-8</p>
+            <h2 id="demo-bracket-title">Турнирная сетка</h2>
+            <p id="demo-bracket-help">Выбирай победителя в каждой паре, чтобы заполнить сетку до финала.</p>
+          </div>
+          <div class="demo-bracket-actions">
+            <button id="demo-bracket-reset" type="button">Сбросить сетку</button>
+            <a href="Турнирная сетка.dc.html">К турнирам</a>
+          </div>
+        </div>
+        <div class="demo-bracket-scroll" role="region" aria-label="Демонстрационная сетка плей-офф" aria-describedby="demo-bracket-help" tabindex="0">
+          <div class="demo-bracket-grid">
+            <section class="demo-bracket-round" aria-labelledby="demo-quarter-title">
+              <h3 id="demo-quarter-title">1/4 финала</h3>
+              <div class="demo-bracket-matches" data-demo-round="0"></div>
+            </section>
+            <section class="demo-bracket-round" aria-labelledby="demo-semi-title">
+              <h3 id="demo-semi-title">1/2 финала</h3>
+              <div class="demo-bracket-matches" data-demo-round="1"></div>
+            </section>
+            <section class="demo-bracket-round" aria-labelledby="demo-final-title">
+              <h3 id="demo-final-title">Финал</h3>
+              <div class="demo-bracket-matches" data-demo-round="2"></div>
+            </section>
+            <section class="demo-bracket-round demo-bracket-winner" aria-labelledby="demo-champion-title">
+              <h3 id="demo-champion-title">Чемпион</h3>
+              <div id="demo-champion" class="demo-bracket-champion">
+                <span id="demo-champion-glyph" aria-hidden="true">?</span>
+                <strong id="demo-champion-name">Титул свободен</strong>
+                <small id="demo-champion-tag" hidden></small>
+              </div>
+            </section>
+          </div>
+        </div>
+        <p id="demo-bracket-status" class="demo-bracket-status" role="status"></p>
+      </section>
+
           <section class="home-feed" id="home-feed" aria-labelledby="home-feed-title">
             <h2 id="home-feed-title">Сейчас на арене</h2>
             <div class="hub-filters" role="group" aria-label="Турниры и результаты">
@@ -163,21 +238,40 @@
               <button type="button" id="feed-retry" hidden>Повторить загрузку</button>
             </div>
           </section>
-          <section id="home-player" class="arena-player" aria-labelledby="account-title" hidden>
-            <span class="player-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span>
-            <div><p>Моя арена</p><h2 id="account-title">Профиль игрока</h2></div>
-            <a href="account.html" aria-label="Открыть личный кабинет"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </section>
-          <details id="arena-guide" class="arena-guide" open>
-            <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Первый турнир</span><span class="guide-plus" aria-hidden="true"></span></summary>
-            <ol>
-              <li><a href="account.html" data-bx-auth="register"><span>Создай профиль</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a href="Турнирная сетка.dc.html"><span>Найди турнир и проверь правила</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a href="https://discord.com/invite/qqctMjCTeg" target="_blank" rel="noopener noreferrer"><span>Договорись о спарринге</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-            </ol>
+
+      <section class="classic-register" id="register" aria-labelledby="classic-register-title">
+        <img class="classic-register-mark" src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="" width="480" height="480" loading="lazy" decoding="async">
+        <div class="classic-register-intro">
+          <h2 id="classic-register-title">Вступай<br>в <span>битву</span></h2>
+          <p>Создай профиль, найди турнир и проверь условия участия.</p>
+          <details id="arena-guide" class="classic-register-guide" open>
+            <summary>Первый турнир</summary>
+            <ul>
+              <li><a href="account.html" data-bx-auth="register">Профиль игрока</a></li>
+              <li><a href="Турнирная сетка.dc.html">Календарь турниров</a></li>
+            </ul>
           </details>
-        </aside>
-      </div>
+        </div>
+        <div class="classic-register-panel">
+          <section id="home-player" aria-labelledby="account-title" hidden>
+            <p>Моя арена</p>
+            <h3 id="account-title">Профиль игрока</h3>
+            <a class="classic-register-control" href="account.html">Открыть личный кабинет</a>
+          </section>
+          <section class="classic-register-guest" aria-labelledby="classic-register-signin">
+            <h3 id="classic-register-signin">Вход на арену</h3>
+            <button type="button" class="classic-register-control classic-register-discord" data-bx-auth="discord" aria-haspopup="dialog">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
+              Войти через Discord
+            </button>
+            <p class="classic-register-divider">или по почте</p>
+            <div class="classic-register-email">
+              <a class="classic-register-control" href="account.html" data-bx-auth="login" aria-haspopup="dialog">Войти</a>
+              <a class="classic-register-control" href="account.html" data-bx-auth="register" aria-haspopup="dialog">Зарегистрироваться</a>
+            </div>
+          </section>
+        </div>
+      </section>
     </main>
 
     <nav class="mobile-dock" aria-label="Нижняя навигация">
@@ -186,9 +280,46 @@
       <a href="Расписание стримов.dc.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Стримы</a>
       <button type="button" data-auth><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg><span id="dock-account-label">Войти</span></button>
     </nav>
-    <footer class="footer">
-      <strong>BENDER <span>X</span> ARENA</strong>
-      <a href="О арене.dc.html">Об арене <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <footer class="classic-footer">
+      <div class="classic-footer-content">
+        <div class="classic-footer-brand">
+          <a class="classic-footer-logo" href="#hero">
+            <img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <strong>BENDER <span>X</span> ARENA</strong>
+          </a>
+          <p>Турниры и сообщество Mortal Kombat 1.</p>
+          <a class="classic-footer-discord" href="https://discord.com/invite/qqctMjCTeg" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>Discord
+          </a>
+        </div>
+        <nav class="classic-footer-links" aria-label="Разделы арены">
+          <div>
+            <h2>Игра</h2>
+            <ul>
+              <li><a href="Бойцы арены.dc.html">Бойцы</a></li>
+              <li><a href="Топ игроков.dc.html">Топ игроков</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Турнир</h2>
+            <ul>
+              <li><a href="Турнирная сетка.dc.html">Турниры и сетки</a></li>
+              <li><a href="Расписание стримов.dc.html">Расписание стримов</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Комьюнити</h2>
+            <ul>
+              <li><a href="Новости арены.dc.html">Новости</a></li>
+              <li><a href="О арене.dc.html">Об арене</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="classic-footer-legal">
+        <span>© 2026 BENDER X ARENA. Все права защищены.</span>
+        <span>Bender X Arena — независимый проект, не связанный с Mortal Kombat или NetherRealm Studios.</span>
+      </div>
     </footer>
   </div>
   <dialog id="arena-teaser" class="teaser-dialog" aria-labelledby="teaser-title">

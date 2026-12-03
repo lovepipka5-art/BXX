@@ -11,15 +11,19 @@
     title: 'Видеознакомство с BX Arena',
     text: 'Турниры, эфиры и спарринги в коротком тизере на главной.',
     date: '2026-11-18T00:00:00+03:00',
-    href: '#teaser-link',
-    cover: 'uploads/bx-arena-teaser.webp'
+    href: '#teaser-link'
   }, {
     id: 'home-bx-program-2026-11-18',
     title: 'Расписание на главной',
-    text: 'Ближайший турнир и трансляция под обложкой.',
+    text: 'Анонсы турниров, время начала и расписание трансляций.',
     date: '2026-11-18T00:00:00+03:00',
-    href: '#arena-program',
-    cover: 'uploads/bx-fightstick.webp'
+    href: '#schedule'
+  }, {
+    id: 'home-bx-catalog-2026-11-29',
+    title: 'Календарь турниров',
+    text: 'Поиск по событиям, фильтры по статусу и отдельная страница каждого турнира.',
+    date: '2026-11-29T00:00:00+03:00',
+    href: 'Турнирная сетка.dc.html'
   }];
 
   function make(tag, text, className) {
@@ -255,14 +259,16 @@
     timer.hidden = remaining <= 0;
     if (timer.hidden) return;
 
-    const minutes = Math.ceil(remaining / 60000);
-    const days = Math.floor(minutes / 1440);
-    const hours = Math.floor(minutes / 60) % 24;
-    const rest = minutes % 60;
+    const seconds = Math.ceil(remaining / 1000);
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor(seconds / 3600) % 24;
+    const minutes = Math.floor(seconds / 60) % 60;
+    const rest = seconds % 60;
     byId('count-days').textContent = String(days).padStart(2, '0');
     byId('count-hours').textContent = String(hours).padStart(2, '0');
-    byId('count-minutes').textContent = String(rest).padStart(2, '0');
-    timer.setAttribute('aria-label', 'До старта ' + days + ' дн. ' + hours + ' ч. ' + rest + ' мин.');
+    byId('count-minutes').textContent = String(minutes).padStart(2, '0');
+    byId('count-seconds').textContent = String(rest).padStart(2, '0');
+    timer.setAttribute('aria-label', 'До старта ' + days + ' дн. ' + hours + ' ч. ' + minutes + ' мин. ' + rest + ' сек.');
   }
 
   function external(link, url) {
@@ -330,6 +336,30 @@
     action.querySelector('span').textContent = url ? 'Смотреть эфир' : 'К расписанию';
   }
 
+  const extraStreams = byId('extra-streams');
+  let renderedStreams = '';
+
+  function renderStreamSchedule(streams, featured) {
+    const upcoming = streams.filter(stream => stream !== featured).slice(0, 5);
+    const fingerprint = JSON.stringify(upcoming);
+    if (renderedStreams === fingerprint) return;
+
+    const focusedId = extraStreams.contains(document.activeElement) ? document.activeElement.dataset.streamId : '';
+    const cards = upcoming.map(stream => {
+      const card = make('a', null, 'classic-stream-card');
+      card.dataset.streamId = stream.id;
+      external(card, stream.status === 'live' ? publicURL(stream.stream_url, STREAMS) : STREAMS);
+      const time = make('time');
+      showDate(time, stream.starts_at);
+      card.append(time, make('h3', stream.title));
+      if (stream.platform) card.append(make('p', stream.platform));
+      return card;
+    });
+    extraStreams.replaceChildren(...cards);
+    if (focusedId) (cards.find(card => card.dataset.streamId === focusedId) || byId('stream-action')).focus();
+    renderedStreams = fingerprint;
+  }
+
   const widget = byId('home-news');
   const newsStatus = byId('news-status');
   const newsRetry = byId('news-retry');
@@ -353,31 +383,17 @@
     return meta;
   }
 
-  function newsTile(item, index) {
+  function newsTile(item) {
     const article = make('article');
-    const lead = index === 0;
-    const link = make('a', null, lead ? 'news-tile news-tile-lead' : 'news-tile');
+    const link = make('a', null, 'news-tile');
     link.href = item.href;
     link.dataset.newsId = item.id;
 
-    const visual = make('span', null, 'news-visual');
-    visual.setAttribute('aria-hidden', 'true');
-    visual.append(icon('news'));
-    if (item.cover) {
-      const image = make('img');
-      image.alt = '';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.referrerPolicy = 'no-referrer';
-      image.addEventListener('error', () => image.remove(), { once: true });
-      image.src = item.cover;
-      visual.append(image);
-    }
-
     const copy = make('div', null, 'news-copy');
     copy.append(datedMeta('news-meta', item.category, Date.parse(item.date)), make('h3', item.title));
-    if (lead && item.excerpt) copy.append(make('p', item.excerpt));
-    link.append(visual, copy, icon('arrow'));
+    if (item.excerpt) copy.append(make('p', item.excerpt));
+    copy.append(make('span', 'Читать', 'news-read'));
+    link.append(copy);
     article.append(link);
     return article;
   }
@@ -389,7 +405,6 @@
       title: post.title,
       excerpt: post.excerpt,
       date: post.published_at,
-      cover: publicURL(post.cover_image_url),
       href: newsHref(post)
     })) : SITE_UPDATES.map(update => ({
       ...update, category: 'Обновление сайта', excerpt: update.text
@@ -528,7 +543,7 @@
           or: '(status.eq.live,and(status.eq.upcoming,starts_at.gt.' + now + '))', order: 'starts_at.asc', limit: '20'
         }),
         read('news_posts', {
-          select: 'id,title,category,excerpt,cover_image_url,published_at',
+          select: 'id,title,category,excerpt,published_at',
           is_published: 'eq.true', order: 'published_at.desc.nullslast', limit: '20'
         }),
         read('tournaments', {
@@ -558,6 +573,7 @@
       const stream = streams.find(item => item.status === 'live')
         || streams.find(item => item.status === 'scheduled' && Date.parse(item.starts_at) > currentTime);
       showStream(stream, requests[3].status === 'rejected');
+      renderStreamSchedule(streams, stream);
       renderNews(news, requests[1].status === 'rejected');
       rows = buildRows(active, completed);
       loaded = true;
@@ -596,7 +612,7 @@
       load();
     }
   });
-  setInterval(() => { if (!document.hidden) tick(); }, 15000);
+  setInterval(() => { if (!document.hidden && nextStart) tick(); }, 1000);
   setInterval(() => { if (!document.hidden) load(); }, 300000);
   renderNotifications();
   load();
