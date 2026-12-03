@@ -128,6 +128,52 @@
   guide.open = setting('bxx-hub-guide-open') !== '0';
   guide.addEventListener('toggle', () => setting('bxx-hub-guide-open', guide.open ? '1' : '0'));
 
+  const program = byId('arena-program');
+  const poster = byId('hero');
+  const ticker = byId('arena-ticker');
+  const motionButton = byId('poster-motion');
+  const reducesMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  let motionPaused = setting('bxx-arena-motion-paused') === '1';
+
+  function clearParallax() {
+    poster.style.removeProperty('--bx-x');
+    poster.style.removeProperty('--bx-y');
+  }
+
+  function updateMotion() {
+    const running = !motionPaused && !reducesMotion.matches && !document.hidden;
+    program.dataset.motion = running ? 'running' : 'paused';
+    motionButton.hidden = reducesMotion.matches;
+    motionButton.setAttribute('aria-pressed', String(motionPaused));
+    motionButton.title = motionPaused ? 'Возобновить анимацию' : 'Пауза анимации';
+    if (!running) clearParallax();
+  }
+
+  motionButton.addEventListener('click', () => {
+    motionPaused = !motionPaused;
+    setting('bxx-arena-motion-paused', motionPaused ? '1' : '0');
+    updateMotion();
+  });
+  reducesMotion.addEventListener('change', updateMotion);
+  finePointer.addEventListener('change', clearParallax);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting));
+    });
+    observer.observe(poster);
+    observer.observe(ticker);
+  }
+
+  poster.addEventListener('pointermove', event => {
+    if (!finePointer.matches || event.pointerType !== 'mouse' || program.dataset.motion !== 'running') return;
+    const rect = poster.getBoundingClientRect();
+    poster.style.setProperty('--bx-x', (24 * ((event.clientX - rect.left) / rect.width - .5)).toFixed(1) + 'px');
+    poster.style.setProperty('--bx-y', (18 * ((event.clientY - rect.top) / rect.height - .5)).toFixed(1) + 'px');
+  }, { passive: true });
+  poster.addEventListener('pointerleave', clearParallax);
+  updateMotion();
+
   const bell = byId('notification-toggle');
   const notifications = byId('notification-panel');
   let notificationItems = [...SITE_UPDATES];
@@ -544,6 +590,7 @@
   retry.addEventListener('click', load);
   newsRetry.addEventListener('click', load);
   document.addEventListener('visibilitychange', () => {
+    updateMotion();
     if (!document.hidden) {
       tick();
       load();
