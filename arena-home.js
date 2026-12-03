@@ -53,9 +53,22 @@
   }
 
   // Find a section without changing the shared menu or login.
+  const searchToggle = byId('search-toggle');
+  const searchPanel = byId('search-panel');
   const search = byId('section-search');
   const searchResults = byId('search-results');
   const sections = Array.from(document.querySelectorAll('#bx-navigation .nav a'));
+
+  function showSearch(open, restoreFocus = false) {
+    if (searchPanel.hidden === !open) return;
+    searchPanel.hidden = !open;
+    searchToggle.setAttribute('aria-expanded', String(open));
+    if (open) search.focus();
+    else if (restoreFocus) searchToggle.focus();
+  }
+
+  searchToggle.addEventListener('click', () => showSearch(searchPanel.hidden, true));
+
   search.addEventListener('input', () => {
     const query = search.value.trim().toLocaleLowerCase('ru');
     searchResults.replaceChildren();
@@ -182,17 +195,18 @@
     byId('notification-close').focus();
   });
   document.addEventListener('click', event => {
-    if (!event.target.closest('.search')) searchResults.hidden = true;
+    if (!event.target.closest('.search')) showSearch(false);
     if (!event.target.closest('.notifications')) showNotifications(false);
   });
   document.addEventListener('focusin', event => {
+    if (!event.target.closest('.search')) showSearch(false);
     if (!event.target.closest('.notifications')) showNotifications(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || byId('bx-auth-dialog')?.open) return;
-    if (!searchResults.hidden) {
-      searchResults.hidden = true;
-      search.focus();
+    if (!searchPanel.hidden) {
+      event.preventDefault();
+      showSearch(false, true);
     }
     if (!notifications.hidden) showNotifications(false, true);
   });
