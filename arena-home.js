@@ -7,11 +7,11 @@
   const NEWS = NEWS_PAGE + '#feed';
   const STREAMS = 'Расписание стримов.dc.html';
   const SITE_UPDATES = [{
-    id: 'home-bx-teaser-2026-11-18',
-    title: 'Видеознакомство с BX Arena',
-    text: 'Турниры, эфиры и спарринги в коротком тизере на главной.',
-    date: '2026-11-18T00:00:00+03:00',
-    href: '#teaser-link'
+    id: 'home-bx-hero-2026-12-03',
+    title: 'Красно-чёрная главная',
+    text: 'Фирменный BX на фоне и красная бегущая строка арены.',
+    date: '2026-12-03T00:00:00+03:00',
+    href: '#hero'
   }, {
     id: 'home-bx-program-2026-11-18',
     title: 'Расписание на главной',
@@ -93,41 +93,6 @@
   window.addEventListener('bx:auth', event => showPlayer(event.detail.session));
   showPlayer(window.BXArenaAuth?.session);
 
-  const teaserLink = byId('teaser-link');
-  const teaserDialog = byId('arena-teaser');
-  const teaser = byId('teaser-video');
-  const teaserError = byId('teaser-error');
-
-  teaserLink.addEventListener('click', event => {
-    if (typeof teaserDialog.showModal !== 'function' || event.defaultPrevented
-        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
-    if (teaserDialog.open) return;
-    teaserDialog.showModal();
-    document.documentElement.classList.add('bx-teaser-open');
-    teaserError.hidden = !teaser.error;
-    if (teaser.ended) teaser.currentTime = 0;
-    teaser.play().catch(error => {
-      if (teaserDialog.open && error.name === 'NotSupportedError') teaserError.hidden = false;
-    });
-  });
-  byId('teaser-close').addEventListener('click', () => teaserDialog.close());
-  teaserDialog.addEventListener('click', event => {
-    if (event.target !== teaserDialog) return;
-    const { top, right, bottom, left } = teaserDialog.getBoundingClientRect();
-    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-      teaserDialog.close();
-    }
-  });
-  teaserDialog.addEventListener('close', () => {
-    teaser.pause();
-    document.documentElement.classList.remove('bx-teaser-open');
-    teaserLink.focus({ preventScroll: true });
-  });
-  teaser.addEventListener('error', () => { teaserError.hidden = false; });
-  teaser.addEventListener('playing', () => { teaserError.hidden = true; });
-
   const guide = byId('arena-guide');
   guide.open = setting('bxx-hub-guide-open') !== '0';
   guide.addEventListener('toggle', () => setting('bxx-hub-guide-open', guide.open ? '1' : '0'));
@@ -135,10 +100,8 @@
   const program = byId('arena-program');
   const poster = byId('hero');
   const ticker = byId('arena-ticker');
-  const motionButton = byId('poster-motion');
   const reducesMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let motionPaused = setting('bxx-arena-motion-paused') === '1';
 
   function clearParallax() {
     poster.style.removeProperty('--bx-x');
@@ -146,19 +109,11 @@
   }
 
   function updateMotion() {
-    const running = !motionPaused && !reducesMotion.matches && !document.hidden;
+    const running = !reducesMotion.matches && !document.hidden;
     program.dataset.motion = running ? 'running' : 'paused';
-    motionButton.hidden = reducesMotion.matches;
-    motionButton.setAttribute('aria-pressed', String(motionPaused));
-    motionButton.title = motionPaused ? 'Возобновить анимацию' : 'Пауза анимации';
     if (!running) clearParallax();
   }
 
-  motionButton.addEventListener('click', () => {
-    motionPaused = !motionPaused;
-    setting('bxx-arena-motion-paused', motionPaused ? '1' : '0');
-    updateMotion();
-  });
   reducesMotion.addEventListener('change', updateMotion);
   finePointer.addEventListener('change', clearParallax);
   if ('IntersectionObserver' in window) {
@@ -234,7 +189,7 @@
     if (!event.target.closest('.notifications')) showNotifications(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || event.defaultPrevented || teaserDialog.open || byId('bx-auth-dialog')?.open) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || byId('bx-auth-dialog')?.open) return;
     if (!searchResults.hidden) {
       searchResults.hidden = true;
       search.focus();
