@@ -25,38 +25,65 @@ else if(e.target.closest('#bx-navigation a')&&opened)setOpen(false);});
 document.addEventListener('keydown',e=>{if(!opened)return;if(e.key==='Escape'){e.preventDefault();setOpen(false,true);return;}
 if(e.key==='Tab'){const controls=[...sidebar.querySelectorAll('a,button')].filter(el=>!el.hidden&&!el.disabled);const first=controls[0],last=controls.at(-1);
 if(!sidebar.contains(document.activeElement)){e.preventDefault();first.focus();}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-// Recognize a single rightward swipe close to the left edge without blocking scrolling.
+// Claim a right swipe only after a clear horizontal movement near the edge.
 let swipeStart = null;
-const edgeWidth = 36;
-const swipeDistance = 70;
+const swipeEdge = 64;
+const swipeActivation = 12;
+const swipeDistance = 48;
+
+function canSwipeOpen() {
+  return mobile.matches && !opened && !document.querySelector('dialog[open]');
+}
+
+function opensFromTouch(target) {
+  if (target.closest('input, textarea, select, [contenteditable]')) return false;
+  for (let element = target; element && element !== document.body; element = element.parentElement) {
+    if (element.scrollWidth > element.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(element).overflowX)) return false;
+  }
+  return true;
+}
 
 document.addEventListener('touchstart', event => {
   swipeStart = null;
-  if (!mobile.matches || opened || event.touches.length !== 1 || document.querySelector('dialog[open]')) return;
-  if (event.target.closest('input, textarea, select, [contenteditable], [role="region"][tabindex="0"]')) return;
+  if (!canSwipeOpen() || event.touches.length !== 1) return;
   const { identifier, clientX, clientY } = event.touches[0];
-  if (clientX <= edgeWidth) swipeStart = { identifier, clientX, clientY, time: event.timeStamp };
+  if (clientX <= swipeEdge && opensFromTouch(event.target)) swipeStart = { identifier, clientX, clientY };
 }, { passive: true });
+
+function trackSwipe(event, touch) {
+  const dx = touch.clientX - swipeStart.clientX;
+  const dy = Math.abs(touch.clientY - swipeStart.clientY);
+  if (dx <= -swipeActivation || (dy >= swipeActivation && dy > dx)) {
+    swipeStart = null;
+    return;
+  }
+
+  if (dx < swipeActivation || dx < dy * 1.5) return;
+  if (event.cancelable) event.preventDefault();
+  if (dx < swipeDistance) return;
+
+  swipeStart = null;
+  lastTrigger = triggers()[0];
+  setOpen(true);
+}
 
 document.addEventListener('touchmove', event => {
   if (!swipeStart) return;
   const touch = event.touches[0];
-  if (event.touches.length !== 1 || Math.abs(touch.clientY - swipeStart.clientY) > 40) swipeStart = null;
-}, { passive: true });
+  if (event.touches.length !== 1 || touch.identifier !== swipeStart.identifier || !canSwipeOpen()) {
+    swipeStart = null;
+    return;
+  }
+  trackSwipe(event, touch);
+}, { passive: false });
 
 document.addEventListener('touchend', event => {
-  const start = swipeStart;
+  if (swipeStart && !event.touches.length && canSwipeOpen()) {
+    const touch = Array.from(event.changedTouches).find(candidate => candidate.identifier === swipeStart.identifier);
+    if (touch) trackSwipe(event, touch);
+  }
   swipeStart = null;
-  if (!start || !mobile.matches || opened || event.touches.length || event.timeStamp - start.time > 900) return;
-  if (document.querySelector('dialog[open]')) return;
-  const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
-  if (!end) return;
-  const dx = end.clientX - start.clientX;
-  const dy = Math.abs(end.clientY - start.clientY);
-  if (dx < swipeDistance || dy > 40 || dx < dy * 1.5) return;
-  lastTrigger = triggers()[0];
-  setOpen(true);
-}, { passive: true });
+}, { passive: false });
 
 document.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
 mobile.addEventListener('change',()=>setOpen(false));window.addEventListener('pageshow',()=>setOpen(false));

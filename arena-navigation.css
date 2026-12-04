@@ -31,3 +31,6 @@
 .bx-menu-button{display:flex}.arena-page-topbar{justify-content:space-between!important;gap:12px}.arena-page-topbar .bx-menu-button:after{content:none}
 }
 @media(prefers-reduced-motion:reduce){#bx-navigation{transition:none!important}}
+
+/* Keep horizontal history gestures from taking over the mobile menu swipe. */
+@media (max-width: 760px) { html { overscroll-behavior-x: none; } }
