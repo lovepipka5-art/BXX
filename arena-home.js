@@ -379,17 +379,33 @@
     return meta;
   }
 
-  function newsTile(item) {
+  const newsCovers = ['uploads/bx-news-portrait.webp', 'uploads/bx-broadcast.webp', 'uploads/bx-fightstick.webp'];
+
+  function newsTile(item, index) {
     const article = make('article');
     const link = make('a', null, 'news-tile');
     link.href = item.href;
     link.dataset.newsId = item.id;
 
+    const poster = make('div', null, 'news-poster');
+    const cover = make('img', null, 'news-cover');
+    cover.alt = '';
+    cover.loading = 'lazy';
+    cover.decoding = 'async';
+    const fallback = newsCovers[index % newsCovers.length];
+    if (item.cover) {
+      cover.addEventListener('error', () => { cover.src = fallback; }, { once: true });
+    }
+    cover.src = item.cover || fallback;
+
     const copy = make('div', null, 'news-copy');
     copy.append(datedMeta('news-meta', item.category, Date.parse(item.date)), make('h3', item.title));
-    if (item.excerpt) copy.append(make('p', item.excerpt));
-    copy.append(make('span', 'Читать', 'news-read'));
-    link.append(copy);
+    const arrow = make('span', null, 'cover-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.append(icon('arrow'));
+    poster.append(cover, copy, arrow);
+    link.append(poster);
+    if (item.excerpt) link.append(make('p', item.excerpt, 'news-excerpt'));
     article.append(link);
     return article;
   }
@@ -401,7 +417,8 @@
       title: post.title,
       excerpt: post.excerpt,
       date: post.published_at,
-      href: newsHref(post)
+      href: newsHref(post),
+      cover: publicURL(post.cover_image_url)
     })) : SITE_UPDATES.map(update => ({
       ...update, category: 'Обновление сайта', excerpt: update.text
     }));
@@ -539,7 +556,7 @@
           or: '(status.eq.live,and(status.eq.upcoming,starts_at.gt.' + now + '))', order: 'starts_at.asc', limit: '20'
         }),
         read('news_posts', {
-          select: 'id,title,category,excerpt,published_at',
+          select: 'id,title,category,excerpt,cover_image_url,published_at',
           is_published: 'eq.true', order: 'published_at.desc.nullslast', limit: '20'
         }),
         read('tournaments', {

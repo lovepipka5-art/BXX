@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="arena-navigation.css?v=2">
   <link rel="stylesheet" href="arena-auth.css?v=2">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=18">
+  <link rel="stylesheet" href="arena-home.css?v=19">
   <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-home.js?v=13" defer></script>
+  <script src="arena-home.js?v=14" defer></script>
   <script src="arena-home-bracket.js?v=1" defer></script>
 </head>
 <body class="bx-home">
@@ -125,18 +125,20 @@
         </div>
       </div>
 
-        <section class="arena-news-widget" id="news" aria-labelledby="news-widget-title">
-          <header class="feed-heading">
-            <div><p class="classic-kicker">Сводка</p><h2 id="news-widget-title">Новости арены</h2></div>
-            <a href="Новости арены.dc.html#feed">Все новости <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </header>
-          <p id="news-status" class="feed-status" role="status">Загружаем новости…</p>
+      <section class="arena-news-widget" id="news" aria-labelledby="news-widget-title">
+        <header class="feed-heading">
+          <h2 id="news-widget-title">Новости арены</h2>
+          <a href="Новости арены.dc.html#feed">Все новости <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="news-collection">
           <div id="home-news" class="news-widget-list" aria-busy="true"></div>
-          <div class="feed-controls">
+          <div class="feed-controls news-feedback">
+            <p id="news-status" class="feed-status" role="status">Загружаем новости…</p>
             <button type="button" id="news-retry" hidden>Обновить новости</button>
           </div>
           <noscript><p>Открой <a href="Новости арены.dc.html#feed">все новости</a>, чтобы увидеть публикации.</p></noscript>
-        </section>
+        </div>
+      </section>
 
       <section id="schedule" class="classic-section" aria-labelledby="schedule-title">
         <header class="classic-heading">
@@ -159,18 +161,20 @@
 
       <nav class="classic-portals" aria-label="Бойцы и рейтинг">
         <a class="classic-portal" href="Бойцы арены.dc.html">
-          <span class="portal-glyph" aria-hidden="true">BX</span>
-          <p class="classic-kicker">Ростер</p>
-          <strong>Бойцы арены</strong>
-          <p>Профили, классы и особые приёмы бойцов BX.</p>
-          <span class="portal-action">Смотреть бойцов</span>
+          <img class="portal-cover" src="uploads/bx-roster-portrait.webp" alt="" loading="lazy" decoding="async">
+          <div class="portal-copy">
+            <strong>Бойцы арены</strong>
+            <p>Профили, классы и особые приёмы бойцов BX.</p>
+          </div>
+          <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
         </a>
         <a class="classic-portal portal-ranking" href="Топ игроков.dc.html">
-          <span class="portal-glyph" aria-hidden="true">01</span>
-          <p class="classic-kicker">Рейтинг</p>
-          <strong>Топ игроков</strong>
-          <p>Пьедестал и таблица игроков арены.</p>
-          <span class="portal-action">Открыть рейтинг</span>
+          <img class="portal-cover" src="uploads/bx-ranking-cup.webp" alt="" loading="lazy" decoding="async">
+          <div class="portal-copy">
+            <strong>Топ игроков</strong>
+            <p>Пьедестал и таблица игроков арены.</p>
+          </div>
+          <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
         </a>
       </nav>
 
