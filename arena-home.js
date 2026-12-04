@@ -392,32 +392,43 @@
 
   const newsCovers = ['uploads/bx-news-portrait.webp', 'uploads/bx-broadcast.webp', 'uploads/bx-fightstick.webp'];
 
-  // Measure the flat stage, so the pointer stays stable as the cover rotates.
-  function setNewsTilt(stage, x, y = 0) {
-    const clamp = value => Math.max(-1, Math.min(1, value)).toFixed(3);
-    stage.style.setProperty('--tilt-x', clamp(x));
-    stage.style.setProperty('--tilt-y', clamp(y));
+  // Follow the native rail between its snap points, including the shorter last step.
+  let turnFrame = 0;
+  let settleTimer = 0;
+  function settleNewsCovers() {
+    cancelAnimationFrame(turnFrame);
+    clearTimeout(settleTimer);
+    turnFrame = 0;
+    for (const card of widget.children) card.style.removeProperty('--news-turn');
   }
 
-  let newsScrollFrame = 0;
-  function updateNewsScroll() {
-    cancelAnimationFrame(newsScrollFrame);
-    newsScrollFrame = requestAnimationFrame(() => {
-      const rail = widget.getBoundingClientRect();
-      widget.querySelectorAll('.news-stage').forEach(stage => {
-        if (reducesMotion.matches || widget.scrollWidth <= widget.clientWidth) {
-          stage.style.removeProperty('--rail-tilt');
-          return;
-        }
-        const rect = stage.getBoundingClientRect();
-        const offset = (rect.left - rail.left) / rect.width;
-        stage.style.setProperty('--rail-tilt', Math.max(-1, Math.min(1, offset)).toFixed(3));
-      });
+  function turnNewsCovers() {
+    turnFrame = 0;
+    const cards = Array.from(widget.children);
+    const end = widget.scrollWidth - widget.clientWidth;
+    if (cards.length < 2 || end <= 0 || reducesMotion.matches) return;
+    const first = cards[0].offsetLeft;
+    const stops = cards.map(card => Math.min(card.offsetLeft - first, end));
+    const position = Math.max(0, Math.min(end, widget.scrollLeft));
+    const next = stops.findIndex(stop => stop > position);
+    // At either end both covers are front-facing. Peak rotation is mid-swipe.
+    const progress = next > 0 ? (position - stops[next - 1]) / (stops[next] - stops[next - 1]) : 0;
+    const angle = 20 * Math.sin(Math.PI * progress);
+    cards.forEach((card, index) => {
+      const turn = index === next ? angle : index === next - 1 ? -angle : 0;
+      card.style.setProperty('--news-turn', turn.toFixed(2) + 'deg');
     });
   }
-  widget.addEventListener('scroll', updateNewsScroll, { passive: true });
-  window.addEventListener('resize', updateNewsScroll);
-  reducesMotion.addEventListener('change', updateNewsScroll);
+
+  widget.addEventListener('scroll', () => {
+    if (reducesMotion.matches) return;
+    if (!turnFrame) turnFrame = requestAnimationFrame(turnNewsCovers);
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleNewsCovers, 140);
+  }, { passive: true });
+  widget.addEventListener('scrollend', settleNewsCovers);
+  reducesMotion.addEventListener('change', settleNewsCovers);
+  window.addEventListener('resize', settleNewsCovers);
 
   function newsTile(item, index) {
     const article = make('article');
@@ -441,19 +452,10 @@
     const arrow = make('span', null, 'cover-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.append(icon('arrow'));
-    const art = make('div', null, 'news-art');
-    art.append(cover);
-    poster.append(art, copy, arrow);
-    const stage = make('div', null, 'news-stage');
-    stage.append(poster);
-    stage.addEventListener('pointermove', event => {
-      if (reducesMotion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
-      const rect = stage.getBoundingClientRect();
-      setNewsTilt(stage, 2 * (event.clientX - rect.left) / rect.width - 1,
-        2 * (event.clientY - rect.top) / rect.height - 1);
-    }, { passive: true });
-    stage.addEventListener('pointerleave', () => setNewsTilt(stage, 0));
-    link.append(stage);
+    const photo = make('div', null, 'news-photo');
+    photo.append(cover);
+    poster.append(photo, copy, arrow);
+    link.append(poster);
     if (item.excerpt) link.append(make('p', item.excerpt, 'news-excerpt'));
     article.append(link);
     return article;
@@ -478,7 +480,6 @@
     if (renderedNews === fingerprint) return;
     const focusedId = widget.contains(document.activeElement) ? document.activeElement.dataset.newsId : '';
     widget.replaceChildren(...items.map(newsTile));
-    updateNewsScroll();
     if (focusedId) {
       const links = [...widget.querySelectorAll('[data-news-id]')];
       const nextFocus = links.find(link => link.dataset.newsId === focusedId) || links[0];

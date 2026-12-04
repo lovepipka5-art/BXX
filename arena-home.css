@@ -614,71 +614,15 @@ body.bx-home {
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .bx-home .news-cover { transition: transform 280ms ease-out; }
-  .bx-home .section-tile:hover .news-cover { transform: scale(1.035); }
+  .bx-home :is(.news-tile, .section-tile):hover .news-cover { transform: scale(1.035); }
 }
-
-/* The stable link contains a three-dimensional cover, spine and lower edge. */
-.bx-home .news-stage {
-  perspective: 900px;
-  perspective-origin: 78% 72%;
-  padding: 14px 14px 12px 6px;
-}
-.bx-home .news-stage .news-poster {
-  --depth: 28px;
-  isolation: auto;
-  overflow: visible;
-  transform-style: preserve-3d;
-  transform: rotateX(7deg) rotateY(-19deg);
-  background: #160e12;
-}
-.bx-home .news-stage .news-poster::before,
-.bx-home .news-stage .news-poster::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  z-index: auto;
-  backface-visibility: hidden;
-}
-.bx-home .news-stage .news-poster::before {
-  inset: 0 auto 0 100%;
-  width: var(--depth);
-  transform-origin: left center;
-  transform: rotateY(90deg);
-  background: linear-gradient(90deg, #ff6670 0 2px, #8b3544 2px 6px, #64343d 6px 84%, #ae3d50 84%);
-}
-.bx-home .news-stage .news-poster::after {
-  inset: 100% 0 auto;
-  height: var(--depth);
-  transform-origin: center top;
-  transform: rotateX(-90deg);
-  background: linear-gradient(#af454f 0 2px, #532d33 2px 84%, #7a3540 84%);
-}
-.bx-home .news-art {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  transform: translateZ(.1px);
-}
-.bx-home .news-art .news-cover { z-index: auto; transform: scale(1.07); }
-.bx-home .news-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid #ffffff36;
-  background: linear-gradient(0deg, #090809fa, #0c080bdd 19%, #0c080b52 48%, transparent 73%),
-    linear-gradient(120deg, #fff1, transparent 34%);
-}
-.bx-home .news-stage .news-copy { transform: translateZ(17px); }
-.bx-home .news-stage .cover-arrow { transform: translateZ(21px); }
-@media (prefers-reduced-motion: no-preference) {
-  .bx-home .news-stage .news-poster {
-    transform: rotateX(calc(7deg - var(--tilt-y, 0) * 7deg))
-      rotateY(calc(-19deg + var(--tilt-x, 0) * 12deg + var(--rail-tilt, 0) * 13deg));
-    transition: transform 160ms ease-out;
-  }
-  .bx-home .news-art .news-cover {
-    transform: scale(1.07) translate(calc(var(--tilt-x, 0) * -2%), calc(var(--tilt-y, 0) * -2%));
-    transition: transform 160ms ease-out;
+/* Only the photographic layer turns. The caption and link keep their layout. */
+.bx-home .news-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.bx-home .news-photo .news-cover { z-index: auto; }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .bx-home .news-photo {
+    transform: perspective(740px) rotateY(var(--news-turn, 0deg));
+    transition: transform 110ms ease-out;
   }
 }
 .bx-home .hub-post-link {
