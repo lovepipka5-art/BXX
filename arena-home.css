@@ -139,7 +139,7 @@ body.bx-home {
   border-radius: 22px;
   background: radial-gradient(ellipse at 92% 0, #40111f 0, transparent 55%), #130e14;
   box-shadow: 0 22px 56px #000b, 0 0 24px #a20d221c;
-  transform-origin: top right;
+  transform-origin: calc(100% - 22px) 0;
 }
 .bx-home .notification-heading {
   display: flex;
@@ -241,20 +241,53 @@ body.bx-home {
 .bx-home .topbar > .bx-auth-trigger:hover { background: var(--editorial-surface); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bx-home .notification-panel { animation: bx-notifications-in 215ms cubic-bezier(.2, .75, .3, 1) both; }
-  .bx-home #notification-list li:nth-child(-n + 3) { animation: bx-notification-card-in 230ms cubic-bezier(.2, .75, .3, 1) both; }
-  .bx-home #notification-list li:nth-child(2) { animation-delay: 35ms; }
-  .bx-home #notification-list li:nth-child(3) { animation-delay: 65ms; }
+  @supports (transition-behavior: allow-discrete) {
+    .bx-home .notification-panel {
+      opacity: 1;
+      transform: none;
+      transition: opacity 220ms ease-out, transform 300ms cubic-bezier(.16, 1, .3, 1),
+        display 300ms allow-discrete;
+    }
+    .bx-home .notification-panel[hidden] {
+      opacity: 0;
+      transform: translateY(-12px) scale(.94);
+      transition: opacity 140ms ease-in, transform 180ms ease-in, display 180ms allow-discrete;
+    }
+    @starting-style {
+      .bx-home .notification-panel:not([hidden]) {
+        opacity: 0;
+        transform: translateY(-14px) scale(.93);
+      }
+    }
+  }
+  @supports not (transition-behavior: allow-discrete) {
+    .bx-home .notification-panel { animation: bx-notifications-in 300ms cubic-bezier(.16, 1, .3, 1) both; }
+  }
+  .bx-home .notification-panel:not([hidden]) #notification-list li:nth-child(-n + 4) {
+    animation: bx-notification-card-in 270ms cubic-bezier(.16, 1, .3, 1) var(--notification-delay, 0ms) both;
+  }
+  .bx-home #notification-list li:nth-child(2) { --notification-delay: 42ms; }
+  .bx-home #notification-list li:nth-child(3) { --notification-delay: 76ms; }
+  .bx-home #notification-list li:nth-child(4) { --notification-delay: 104ms; }
+  .bx-home .notification-panel:not([hidden]) #notification-list li:first-child:not(:only-child)::before,
+  .bx-home .notification-panel:not([hidden]) #notification-list li:first-child:not(:only-child)::after {
+    animation: bx-notification-layer-in 300ms cubic-bezier(.16, 1, .3, 1) var(--layer-delay, 0ms) both;
+  }
+  .bx-home #notification-list li:first-child::after { --layer-delay: 36ms; }
   .bx-home .notification-button,
   .bx-home .topbar > .bx-auth-trigger,
   .bx-home .notification-item { transition: background-color 140ms ease, border-color 140ms ease; }
 }
 @keyframes bx-notifications-in {
-  from { opacity: 0; transform: translateY(-7px) scale(.98); }
+  from { opacity: 0; transform: translateY(-14px) scale(.93); }
   to { opacity: 1; transform: none; }
 }
 @keyframes bx-notification-card-in {
-  from { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 0; transform: translateY(-18px) scale(.965); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bx-notification-layer-in {
+  from { opacity: 0; transform: translateY(-12px) scale(.94); }
   to { opacity: 1; transform: none; }
 }
 
@@ -579,7 +612,7 @@ body.bx-home {
   .bx-home .search { position: static; margin-inline-start: auto; }
   .bx-home .search-panel { width: min(300px, 100%); }
   .bx-home .notifications { position: static; }
-  .bx-home .notification-panel { width: min(390px, 100%); }
+  .bx-home .notification-panel { width: min(390px, 100%); transform-origin: calc(100% - 86px) 0; }
   .bx-home .arena-poster { min-height: clamp(390px, calc(100svh - 200px), 490px); }
   .bx-home .hero-content { padding: 48px 8px; }
   .bx-home .hero h1 { font-size: clamp(2.8rem, 11vw, 5.25rem); }

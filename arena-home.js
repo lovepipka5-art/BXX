@@ -162,6 +162,7 @@
   } catch {}
 
   function showNotifications(open, restoreFocus = false) {
+    notifications.inert = !open;
     notifications.hidden = !open;
     bell.setAttribute('aria-expanded', String(open));
     if (open) byId('notification-close').focus();
