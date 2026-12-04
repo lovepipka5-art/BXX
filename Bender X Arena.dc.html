@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="arena-navigation.css?v=2">
   <link rel="stylesheet" href="arena-auth.css?v=2">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=14">
+  <link rel="stylesheet" href="arena-home.css?v=15">
   <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-home.js?v=11" defer></script>
+  <script src="arena-home.js?v=12" defer></script>
   <script src="arena-home-bracket.js?v=1" defer></script>
 </head>
 <body class="bx-home">
@@ -52,12 +52,20 @@
       <div class="notifications">
         <button type="button" class="notification-button" id="notification-toggle" aria-label="Уведомления" aria-expanded="false" aria-controls="notification-panel">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-          <span id="notification-dot" hidden></span>
+          <span id="notification-count" aria-hidden="true" hidden></span>
         </button>
         <section class="notification-panel" id="notification-panel" aria-labelledby="notification-title" hidden>
-          <div class="notification-heading"><h2 id="notification-title">Уведомления</h2><button type="button" id="notification-close" aria-label="Закрыть уведомления">×</button></div>
-          <div id="notification-list"></div>
-          <button type="button" id="notification-read">Отметить всё прочитанным</button>
+          <header class="notification-heading">
+            <div>
+              <h2 id="notification-title">Уведомления</h2>
+              <p id="notification-status" role="status">Все прочитаны</p>
+            </div>
+            <button type="button" id="notification-close" aria-label="Закрыть уведомления">×</button>
+          </header>
+          <ul id="notification-list"></ul>
+          <div class="notification-actions">
+            <button type="button" id="notification-read">Отметить всё прочитанным</button>
+          </div>
         </section>
       </div>
     </header>

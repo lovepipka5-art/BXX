@@ -148,6 +148,11 @@
 
   const bell = byId('notification-toggle');
   const notifications = byId('notification-panel');
+  const notificationTypes = {
+    tournament: { icon: 'trophy', label: 'Турнир' },
+    news: { icon: 'news', label: 'Новости' },
+    update: { icon: 'info', label: 'Обновление сайта' }
+  };
   let notificationItems = [...SITE_UPDATES];
   const notificationKey = 'bxx-notifications-read-v1';
   let readIds = new Set();
@@ -171,20 +176,41 @@
 
   function renderNotifications() {
     const list = byId('notification-list');
-    list.replaceChildren();
-    for (const item of notificationItems) {
+    const focusedId = list.contains(document.activeElement) ? document.activeElement.dataset.notificationId : '';
+    const rows = notificationItems.map(item => {
+      const unread = !readIds.has(item.id);
+      const type = notificationTypes[item.kind || 'update'];
       const link = make('a', null, 'notification-item');
       link.href = item.href;
-      link.classList.toggle('unread', !readIds.has(item.id));
-      link.append(make('strong', item.title), make('span', item.text));
+      link.dataset.notificationId = item.id;
+      link.classList.toggle('unread', unread);
+
+      const symbol = make('span', null, 'notification-symbol');
+      symbol.append(icon(type.icon));
+      const content = make('span', null, 'notification-copy');
+      const meta = datedMeta('notification-meta', type.label, Date.parse(item.date), 'span');
+      if (unread) meta.append(make('span', 'Новое', 'notification-new'));
+      content.append(meta, make('strong', item.title), make('span', item.text, 'notification-description'));
+      link.append(symbol, content);
       link.addEventListener('click', () => {
         markRead([item.id]);
         showNotifications(false, true);
       });
-      list.append(link);
+      const row = make('li');
+      row.append(link);
+      return row;
+    });
+    list.replaceChildren(...rows);
+    if (focusedId) {
+      const replacement = rows.find(row => row.firstElementChild.dataset.notificationId === focusedId)?.firstElementChild;
+      (replacement || byId('notification-close')).focus({ preventScroll: true });
     }
+
     const unread = notificationItems.filter(item => !readIds.has(item.id)).length;
-    byId('notification-dot').hidden = !unread;
+    const count = byId('notification-count');
+    count.textContent = unread;
+    count.hidden = !unread;
+    byId('notification-status').textContent = unread ? 'Непрочитанных: ' + unread : 'Все прочитаны';
     byId('notification-read').disabled = !unread;
     bell.setAttribute('aria-label', unread ? 'Уведомления. Непрочитанных: ' + unread : 'Уведомления');
   }
@@ -341,8 +367,8 @@
       : NEWS;
   }
 
-  function datedMeta(className, label, date) {
-    const meta = make('div', null, className);
+  function datedMeta(className, label, date, tag = 'div') {
+    const meta = make(tag, null, className);
     meta.append(make('b', label));
     if (Number.isFinite(date)) {
       const time = make('time', dayFormat.format(date));
@@ -551,10 +577,12 @@
 
       const nextItems = news.map(post => ({
         id: 'news-' + post.id + '-' + post.published_at,
+        kind: 'news', date: post.published_at,
         title: post.title, text: post.excerpt || 'Новая публикация арены', href: newsHref(post)
       }));
       if (featured) nextItems.unshift({
         id: 'tournament-' + featured.id + '-' + featured.starts_at + '-' + featured.status,
+        kind: 'tournament',
         title: featured.title, text: featured.status === 'live' ? 'Турнир идёт' : 'Опубликован анонс турнира',
         href: tournamentHref(featured.id)
       });
