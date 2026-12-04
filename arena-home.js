@@ -392,6 +392,33 @@
 
   const newsCovers = ['uploads/bx-news-portrait.webp', 'uploads/bx-broadcast.webp', 'uploads/bx-fightstick.webp'];
 
+  // Measure the flat stage, so the pointer stays stable as the cover rotates.
+  function setNewsTilt(stage, x, y = 0) {
+    const clamp = value => Math.max(-1, Math.min(1, value)).toFixed(3);
+    stage.style.setProperty('--tilt-x', clamp(x));
+    stage.style.setProperty('--tilt-y', clamp(y));
+  }
+
+  let newsScrollFrame = 0;
+  function updateNewsScroll() {
+    cancelAnimationFrame(newsScrollFrame);
+    newsScrollFrame = requestAnimationFrame(() => {
+      const rail = widget.getBoundingClientRect();
+      widget.querySelectorAll('.news-stage').forEach(stage => {
+        if (reducesMotion.matches || widget.scrollWidth <= widget.clientWidth) {
+          stage.style.removeProperty('--rail-tilt');
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const offset = (rect.left - rail.left) / rect.width;
+        stage.style.setProperty('--rail-tilt', Math.max(-1, Math.min(1, offset)).toFixed(3));
+      });
+    });
+  }
+  widget.addEventListener('scroll', updateNewsScroll, { passive: true });
+  window.addEventListener('resize', updateNewsScroll);
+  reducesMotion.addEventListener('change', updateNewsScroll);
+
   function newsTile(item, index) {
     const article = make('article');
     const link = make('a', null, 'news-tile');
@@ -414,8 +441,19 @@
     const arrow = make('span', null, 'cover-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.append(icon('arrow'));
-    poster.append(cover, copy, arrow);
-    link.append(poster);
+    const art = make('div', null, 'news-art');
+    art.append(cover);
+    poster.append(art, copy, arrow);
+    const stage = make('div', null, 'news-stage');
+    stage.append(poster);
+    stage.addEventListener('pointermove', event => {
+      if (reducesMotion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+      const rect = stage.getBoundingClientRect();
+      setNewsTilt(stage, 2 * (event.clientX - rect.left) / rect.width - 1,
+        2 * (event.clientY - rect.top) / rect.height - 1);
+    }, { passive: true });
+    stage.addEventListener('pointerleave', () => setNewsTilt(stage, 0));
+    link.append(stage);
     if (item.excerpt) link.append(make('p', item.excerpt, 'news-excerpt'));
     article.append(link);
     return article;
@@ -440,6 +478,7 @@
     if (renderedNews === fingerprint) return;
     const focusedId = widget.contains(document.activeElement) ? document.activeElement.dataset.newsId : '';
     widget.replaceChildren(...items.map(newsTile));
+    updateNewsScroll();
     if (focusedId) {
       const links = [...widget.querySelectorAll('[data-news-id]')];
       const nextFocus = links.find(link => link.dataset.newsId === focusedId) || links[0];
