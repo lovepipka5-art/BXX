@@ -318,8 +318,8 @@
   function showStream(stream, failed) {
     const live = stream?.status === 'live';
     byId('next-stream').dataset.eventState = live ? 'live' : stream ? 'upcoming' : failed ? 'error' : 'empty';
-    byId('stream-state').textContent = live ? 'В эфире' : 'Ближайший эфир';
-    byId('stream-title').textContent = stream?.title || 'Эфиры BX';
+    byId('stream-state').textContent = live ? 'В эфире' : stream ? 'Ближайший эфир' : 'Трансляции BX';
+    byId('stream-title').textContent = stream?.title || 'Расписание стримов';
     const note = byId('stream-note');
     const platform = typeof stream?.platform === 'string' ? stream.platform.trim() : '';
     note.hidden = !!stream && !platform;
@@ -347,11 +347,15 @@
       external(card, stream.status === 'live' ? publicURL(stream.stream_url, STREAMS) : STREAMS);
       const time = make('time');
       showDate(time, stream.starts_at);
-      card.append(time, make('h3', stream.title));
-      if (stream.platform) card.append(make('p', stream.platform));
+      const body = make('div');
+      if (stream.status === 'live') body.append(make('span', 'В эфире', 'lineup-live'));
+      body.append(time, make('h4', stream.title));
+      if (stream.platform) body.append(make('p', stream.platform));
+      card.append(body, icon('arrow'));
       return card;
     });
     extraStreams.replaceChildren(...cards);
+    byId('broadcast-lineup').hidden = !cards.length;
     if (focusedId) (cards.find(card => card.dataset.streamId === focusedId) || byId('stream-action')).focus();
     renderedStreams = fingerprint;
   }
