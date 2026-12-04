@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="arena-navigation.css?v=2">
   <link rel="stylesheet" href="arena-auth.css?v=2">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=20">
+  <link rel="stylesheet" href="arena-home.css?v=21">
   <script src="arena-auth.js?v=2" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-home.js?v=15" defer></script>
+  <script src="arena-home.js?v=16" defer></script>
   <script src="arena-home-bracket.js?v=1" defer></script>
 </head>
 <body class="bx-home">
@@ -140,45 +140,50 @@
         </div>
       </section>
 
-      <section id="schedule" class="classic-section" aria-labelledby="schedule-title">
-        <div id="home-streams" class="classic-stream-grid">
-          <article class="program-card stream-feature" id="next-stream" data-event-state="loading">
-            <img class="studio-cover" src="uploads/bx-studio.webp" alt="" loading="lazy" decoding="async">
-            <div class="program-content">
-              <p class="program-label"><span class="broadcast-light" aria-hidden="true"></span><span id="stream-state">Трансляции BX</span></p>
-              <h2 id="schedule-title"><span id="stream-title">Расписание стримов</span></h2>
-              <div class="broadcast-meta">
-                <time id="stream-date" hidden></time>
-                <p id="stream-note" class="program-note">Проверяем расписание…</p>
-              </div>
-              <a class="btn event-action" id="stream-action" href="Расписание стримов.dc.html"><span>К расписанию</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
+      <section id="arena-sections" class="section-showcase" aria-labelledby="sections-title">
+        <header class="feed-heading"><h2 id="sections-title">Разделы арены</h2></header>
+        <div class="section-collection">
+          <div class="section-cards classic-portals">
+            <article id="schedule">
+              <a class="section-tile" id="stream-action" href="Расписание стримов.dc.html">
+                <div class="news-poster" id="next-stream" data-event-state="loading">
+                  <img class="news-cover studio-cover" src="uploads/bx-studio.webp" alt="" loading="lazy" decoding="async">
+                  <div class="news-copy">
+                    <div class="news-meta"><b id="stream-state">Трансляции BX</b><time id="stream-date" hidden></time></div>
+                    <h3 id="schedule-title"><span id="stream-title">Расписание стримов</span></h3>
+                  </div>
+                  <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+                </div>
+                <p id="stream-note" class="news-excerpt">Проверяем расписание…</p>
+              </a>
+            </article>
+            <article>
+              <a class="section-tile classic-portal" href="Бойцы арены.dc.html">
+                <div class="news-poster">
+                  <img class="news-cover portal-cover" src="uploads/bx-roster-portrait.webp" alt="" loading="lazy" decoding="async">
+                  <div class="news-copy"><h3>Бойцы арены</h3></div>
+                  <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+                </div>
+                <p class="news-excerpt">Профили, классы и особые приёмы бойцов BX.</p>
+              </a>
+            </article>
+            <article>
+              <a class="section-tile classic-portal" href="Топ игроков.dc.html">
+                <div class="news-poster">
+                  <img class="news-cover portal-cover" src="uploads/bx-ranking-cup.webp" alt="" loading="lazy" decoding="async">
+                  <div class="news-copy"><h3>Топ игроков</h3></div>
+                  <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+                </div>
+                <p class="news-excerpt">Пьедестал и таблица игроков арены.</p>
+              </a>
+            </article>
+          </div>
           <div class="broadcast-lineup" id="broadcast-lineup" hidden>
             <h3>Ещё в расписании</h3>
-            <div id="extra-streams" class="classic-extra-streams"></div>
+            <div id="extra-streams"></div>
           </div>
         </div>
       </section>
-
-      <nav class="classic-portals" aria-label="Бойцы и рейтинг">
-        <a class="classic-portal" href="Бойцы арены.dc.html">
-          <img class="portal-cover" src="uploads/bx-roster-portrait.webp" alt="" loading="lazy" decoding="async">
-          <div class="portal-copy">
-            <strong>Бойцы арены</strong>
-            <p>Профили, классы и особые приёмы бойцов BX.</p>
-          </div>
-          <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="classic-portal portal-ranking" href="Топ игроков.dc.html">
-          <img class="portal-cover" src="uploads/bx-ranking-cup.webp" alt="" loading="lazy" decoding="async">
-          <div class="portal-copy">
-            <strong>Топ игроков</strong>
-            <p>Пьедестал и таблица игроков арены.</p>
-          </div>
-          <span class="cover-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
-        </a>
-      </nav>
 
       <section id="bracket" class="home-demo-bracket" aria-labelledby="demo-bracket-title" hidden>
         <div class="demo-bracket-header">

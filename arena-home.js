@@ -329,8 +329,15 @@
     const action = byId('stream-action');
     const url = live ? publicURL(stream.stream_url) : '';
     external(action, url || STREAMS);
-    action.querySelector('span').textContent = url ? 'Смотреть эфир' : 'К расписанию';
+    action.setAttribute('aria-label', url ? 'Смотреть эфир «' + stream.title + '»' : stream ? 'Расписание стримов. ' + stream.title : 'Расписание стримов');
   }
+
+  const sectionCards = document.querySelector('.section-cards');
+  sectionCards.addEventListener('focusin', event => {
+    if (sectionCards.scrollWidth > sectionCards.clientWidth && event.target.matches('.section-tile:focus-visible')) {
+      event.target.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  });
 
   const extraStreams = byId('extra-streams');
   let renderedStreams = '';
