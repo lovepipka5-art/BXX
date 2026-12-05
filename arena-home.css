@@ -608,9 +608,9 @@ body.bx-home {
   padding-block: 4px;
 }
 .bx-home .mode-key {
-  --key-base: #811322;
-  --key-face: #fa3542;
-  --key-ink: #190d10;
+  --key-base: #41121a;
+  --key-face: #120e10;
+  --key-ink: #fff3ef;
   --key-edge: clamp(4px, .55vw, 8px);
   position: relative;
   min-width: 0;
@@ -622,8 +622,6 @@ body.bx-home {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.bx-home .mode-fighters { --key-base: #958b80; --key-face: #f0e9dc; --key-ink: #19171a; }
-.bx-home .mode-ranking { --key-base: #503c42; --key-face: #242025; --key-ink: #fff7ec; }
 .bx-home .mode-face {
   position: relative;
   overflow: hidden;
@@ -631,7 +629,26 @@ body.bx-home {
   border-radius: 3px;
   background: var(--key-face);
 }
-.bx-home .mode-art { display: block; width: 100%; aspect-ratio: 510 / 622; object-fit: cover; }
+.bx-home .mode-art {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 510 / 622;
+  object-fit: cover;
+}
+.bx-home .mode-fighters .mode-art { object-position: 76% center; }
+.bx-home .mode-ranking .mode-art { object-position: center 32%; filter: brightness(.76) saturate(.8); }
+.bx-home .mode-face::before {
+  content: '';
+  grid-area: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--key-face), transparent 30%);
+}
+.bx-home .mode-stream .mode-face::before {
+  background: linear-gradient(0deg, var(--key-face), transparent 30%),
+    linear-gradient(120deg, rgb(192 13 40 / .38), transparent 58%);
+}
 .bx-home .mode-name {
   position: relative;
   display: flex;
@@ -639,7 +656,7 @@ body.bx-home {
   justify-content: space-between;
   gap: 4px;
   padding: clamp(8px, 1.1vw, 16px);
-  border-top: 1px solid currentColor;
+  border-top: 1px solid #402228;
   font: 700 clamp(1.05rem, 3vw, 2.8rem)/1.1 var(--editorial-display);
   text-transform: uppercase;
 }
@@ -648,6 +665,7 @@ body.bx-home {
   width: .32em;
   height: .32em;
   flex: none;
+  color: #ff5266;
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: rotate(45deg);
@@ -656,7 +674,8 @@ body.bx-home {
   position: absolute;
   content: '';
   inset: 3px;
-  border: 2px solid var(--key-ink);
+  z-index: 2;
+  border: 2px solid #ff5266;
   opacity: 0;
   pointer-events: none;
 }
