@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="arena-navigation.css?v=2">
   <link rel="stylesheet" href="arena-auth.css?v=3">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=26">
+  <link rel="stylesheet" href="arena-home.css?v=27">
   <script src="arena-auth.js?v=3" defer></script>
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-home.js?v=20" defer></script>
@@ -141,45 +141,32 @@
       </section>
 
       <section id="arena-sections" class="section-showcase" aria-labelledby="sections-title">
-        <header class="feed-heading"><h2 id="sections-title">Разделы арены</h2></header>
+        <header class="feed-heading"><h2 id="sections-title">Выбор режима</h2></header>
         <div class="section-collection">
-          <nav class="section-cards classic-portals" aria-label="Эфиры, бойцы и рейтинг">
-            <div id="schedule">
-              <a class="section-tile" id="stream-action" href="Расписание стримов.dc.html">
-                <img class="section-art studio-cover" src="uploads/bx-studio.webp" alt="" loading="lazy" decoding="async">
-                <svg class="icon section-symbol" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
-                <div class="section-label" id="next-stream" data-event-state="loading">
-                  <h3 id="schedule-title">Эфиры арены</h3>
-                  <div class="section-detail">
-                    <span id="stream-state" hidden></span><span id="stream-title" hidden></span><time id="stream-date" hidden></time><span id="stream-note">Проверяем расписание…</span>
-                  </div>
-                </div>
-                <svg class="icon section-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-            <div>
-              <a class="section-tile classic-portal" href="Бойцы арены.dc.html">
-                <img class="section-art portal-cover" src="uploads/bx-roster-portrait.webp" alt="" loading="lazy" decoding="async">
-                <svg class="icon section-symbol" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fight"/></svg>
-                <div class="section-label">
-                  <h3>Бойцы арены</h3>
-                  <p class="section-detail">Профили, классы и приёмы бойцов</p>
-                </div>
-                <svg class="icon section-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-            <div>
-              <a class="section-tile classic-portal" href="Топ игроков.dc.html">
-                <img class="section-art portal-cover" src="uploads/bx-ranking-cup.webp" alt="" loading="lazy" decoding="async">
-                <svg class="icon section-symbol" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg>
-                <div class="section-label">
-                  <h3>Рейтинг игроков</h3>
-                  <p class="section-detail">Таблица лидеров и места на пьедестале</p>
-                </div>
-                <svg class="icon section-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
+          <nav id="schedule" class="mode-keys classic-portals" aria-labelledby="sections-title">
+            <a class="mode-key mode-stream" id="stream-action" href="Расписание стримов.dc.html" aria-describedby="next-stream">
+              <span class="mode-face">
+                <img class="mode-art" src="uploads/bx-mode-stream.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-name" id="schedule-title">Эфиры</span>
+              </span>
+            </a>
+            <a class="mode-key mode-fighters classic-portal" href="Бойцы арены.dc.html" aria-label="Бойцы арены">
+              <span class="mode-face">
+                <img class="mode-art" src="uploads/bx-mode-fighters.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-name">Бойцы</span>
+              </span>
+            </a>
+            <a class="mode-key mode-ranking classic-portal" href="Топ игроков.dc.html" aria-label="Рейтинг игроков">
+              <span class="mode-face">
+                <img class="mode-art" src="uploads/bx-mode-ranking.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-name">Рейтинг</span>
+              </span>
+            </a>
           </nav>
+          <div class="mode-stream-info" id="next-stream" data-event-state="loading">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+            <span id="stream-state" hidden></span><span id="stream-title" hidden></span><time id="stream-date" hidden></time><span id="stream-note">Проверяем расписание…</span>
+          </div>
           <div class="broadcast-lineup" id="broadcast-lineup" hidden>
             <h3>Ещё в расписании</h3>
             <div id="extra-streams"></div>
