@@ -43,8 +43,30 @@
 .bx-auth-trigger.is-profile {
   width: 44px;
   padding: 0;
-  border-color: var(--bx-auth-control);
-  background: var(--bx-auth-surface);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.bx-profile-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #35171f;
+  color: #ffe3e5;
+}
+
+.bx-profile-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .bx-auth-trigger svg {

@@ -240,7 +240,7 @@ body.bx-home {
 }
 .bx-home #notification-read:hover:not(:disabled) { background: #ffffff10; }
 .bx-home :is(#notification-close, #notification-read):focus-visible { outline-offset: -2px; }
-.bx-home .topbar > .bx-auth-trigger { margin: 0; border: 0; border-radius: 12px; background: transparent; color: var(--editorial-text); }
+.bx-home .topbar > .bx-auth-trigger { margin: 0; border: 0; border-radius: 12px; background: transparent; color: var(--editorial-text); font: 600 .9375rem/1.2 var(--editorial-display); }
 .bx-home .topbar > .bx-auth-trigger:hover { background: var(--editorial-surface); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -794,7 +794,32 @@ body.bx-home {
   .bx-home .topbar { gap: 4px; }
   .bx-home .home-brand { font-size: 1rem; }
   .bx-home .home-brand img { width: 24px; }
-  .bx-home .topbar > .bx-auth-trigger { padding-inline: 10px; }
+
+}
+
+@media (max-width: 760px) {
+  .bx-home .topbar > .bx-auth-trigger { padding-inline: 4px; }
+  .bx-home .topbar > .menu-button { flex: none; }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .notification-panel { transform-origin: calc(100% - 155px) 0; }
+}
+@media (max-width: 450px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) { padding-inline: 1px; font-size: .8125rem; }
+  .bx-home .topbar { gap: 4px; }
+}
+@media (max-width: 405px) {
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .home-brand {
+    flex-direction: column;
+    gap: 0;
+    font-size: .75rem;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .home-brand img { width: 26px; height: 26px; }
+}
+
+/* Keep the full registration label reachable while fonts load or text is enlarged. */
+.bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) { flex-wrap: wrap; }
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile) { margin-inline-start: auto; }
+@media (max-width: 350px) {
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) { gap: 1px; margin-inline: -4px; }
 }
 
 /* The exhibition bracket shares the original poster's cut corners. */

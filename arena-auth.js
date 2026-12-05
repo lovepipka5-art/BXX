@@ -26,16 +26,50 @@ function sdk(){
  return sdkPromise;
 }
 function announce(text){$('bx-auth-message').textContent=text;}
+function avatarURL(user){
+ const meta=user.user_metadata||{};
+ const discord=user.identities?.find(identity=>identity.provider==='discord')?.identity_data;
+ for(const value of [meta.avatar_url,meta.picture,discord?.avatar_url,discord?.picture]){
+  if(typeof value!=='string')continue;
+  try{
+   const url=new URL(value);
+   if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;
+  }catch{}
+ }
+ return '';
+}
+function renderHeader(button,user){
+ button.classList.toggle('is-profile',!!user);
+ if(!user){
+  button.textContent='Зарегистрироваться';
+  button.removeAttribute('aria-label');
+  button.setAttribute('aria-haspopup','dialog');
+  button.removeAttribute('title');
+  return;
+ }
+ const meta=user.user_metadata||{};
+ const name=meta.bx_profile?.nickname||meta.display_name||meta.full_name||'Игрок';
+ button.setAttribute('aria-label','Открыть профиль: '+name);
+ button.removeAttribute('aria-haspopup');
+ button.title='Личный кабинет';
+ const avatar=document.createElement('span');
+ avatar.className='bx-profile-avatar';
+ avatar.setAttribute('aria-hidden','true');
+ avatar.innerHTML=profileIcon;
+ const src=avatarURL(user);
+ if(src){
+  const photo=document.createElement('img');
+  photo.alt='';
+  photo.referrerPolicy='no-referrer';
+  photo.addEventListener('error',()=>photo.remove(),{once:true});
+  photo.src=src;
+  avatar.append(photo);
+ }
+ button.replaceChildren(avatar);
+}
 function publish(next){
  session=next||null;
- const user=session?.user,button=$('bx-auth-trigger');
- button.classList.toggle('is-profile',!!user);
- button.replaceChildren();
- if(user){
-  const span=document.createElement('span');span.innerHTML=profileIcon;button.append(span);
-  const name=user.user_metadata?.display_name||user.user_metadata?.full_name||'Игрок';
-  button.setAttribute('aria-label','Открыть профиль: '+name);button.title='Личный кабинет';
- }else{button.textContent='Войти';button.setAttribute('aria-label','Войти или зарегистрироваться');button.title='Вход и регистрация';}
+ renderHeader($('bx-auth-trigger'),session?.user);
  window.dispatchEvent(new CustomEvent('bx:auth',{detail:{session}}));
 }
 function ready(){
@@ -89,7 +123,8 @@ function rememberPage(){try{sessionStorage.setItem('bx-auth-return',location.pat
 const redirect=()=>new URL('Bender X Arena.dc.html',base).href;
 function mount(){
  const topbar=document.querySelector('.topbar,.arena-page-topbar');
- const button=document.createElement('button');button.type='button';button.id='bx-auth-trigger';button.textContent='Войти';button.className='bx-auth-trigger';button.setAttribute('aria-label','Войти или зарегистрироваться');
+ const button=document.createElement('button');button.type='button';button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';
+ renderHeader(button,null);
  (topbar||document.body).append(button);
  const dialog=document.createElement('dialog');dialog.id='bx-auth-dialog';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');
  dialog.innerHTML=`<div class="bx-auth-layout">
