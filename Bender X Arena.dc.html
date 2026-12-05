@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="arena-navigation.css?v=2">
   <link rel="stylesheet" href="arena-auth.css?v=3">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=28">
+  <link rel="stylesheet" href="arena-home.css?v=29">
   <script src="arena-auth.js?v=3" defer></script>
   <script src="arena-content.js?v=1" defer></script>
-  <script src="arena-home.js?v=20" defer></script>
-  <script src="arena-home-bracket.js?v=1" defer></script>
+  <script src="arena-home.js?v=21" defer></script>
+  <script src="arena-home-bracket.js?v=2" defer></script>
 </head>
 <body class="bx-home">
   <script src="arena-navigation.js?v=4"></script>
@@ -37,7 +37,7 @@
         <a href="Бойцы арены.dc.html">Бойцы</a>
         <a href="#schedule">Стримы</a>
         <a href="Топ игроков.dc.html">Топ</a>
-        <a href="#bracket">Сетка</a>
+        <a href="#competition">Турниры</a>
         <a href="#news">Новости</a>
       </nav>
       <div class="search">
@@ -70,6 +70,8 @@
       </div>
     </header>
 
+  </div>
+
     <main id="main" tabindex="-1">
       <div class="arena-program" id="arena-program">
         <section id="hero" class="hero arena-poster" aria-labelledby="hero-title">
@@ -96,51 +98,17 @@
             </div>
           </div>
         </div>
-        <div class="classic-score">
-        <article class="next-tournament program-card" id="next-tournament" aria-labelledby="tournament-title" data-event-state="loading">
-          <div class="program-content">
-            <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span id="tournament-state">Ближайший турнир</span></p>
-            <h2 id="tournament-title">Турниры</h2>
-            <p id="tournament-note" class="program-note">Проверяем анонсы…</p>
-            <time id="tournament-date" hidden></time>
-            <details id="tournament-details" hidden>
-              <summary>О турнире</summary>
-              <p id="tournament-description"></p>
-            </details>
-            <div class="tournament-clock" id="countdown" role="timer" aria-label="До старта" hidden>
-              <small class="clock-caption" aria-hidden="true">До старта</small>
-              <span><b id="count-days">00</b><small>дней</small></span>
-              <span><b id="count-hours">00</b><small>часов</small></span>
-              <span><b id="count-minutes">00</b><small>минут</small></span>
-              <span><b id="count-seconds">00</b><small>секунд</small></span>
-            </div>
-            <a class="btn event-action" id="tournament-action" href="Турнирная сетка.dc.html"><span>Открыть каталог</span></a>
-          </div>
-        </article>
-          <nav class="classic-score-links" aria-label="Турнирные разделы">
-            <a href="Турнирная сетка.dc.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg>Турниры</a>
-            <a href="#bracket"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>Сетка</a>
-            <a href="#schedule"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Эфиры</a>
-          </nav>
-        </div>
       </div>
-
-      <section class="arena-news-widget" id="news" aria-labelledby="news-widget-title">
-        <header class="feed-heading">
-          <h2 id="news-widget-title">Новости арены</h2>
-          <a href="Новости арены.dc.html#feed">Все новости <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </header>
-        <div class="news-collection">
-          <div id="home-news" class="news-widget-list" aria-busy="true"></div>
-          <div class="feed-controls news-feedback">
-            <p id="news-status" class="feed-status" role="status">Загружаем новости…</p>
-            <button type="button" id="news-retry" hidden>Обновить новости</button>
-          </div>
-          <noscript><p>Открой <a href="Новости арены.dc.html#feed">все новости</a>, чтобы увидеть публикации.</p></noscript>
+      <aside class="live-strip home-band" id="live-strip" aria-label="Прямая трансляция" hidden>
+        <span class="live-label">В эфире</span>
+        <div class="live-program">
+          <strong id="live-title"></strong>
+          <p id="live-detail" hidden></p>
         </div>
-      </section>
+        <a id="live-action" class="btn" href="Расписание стримов.dc.html">Смотреть эфир</a>
+      </aside>
 
-      <section id="arena-sections" class="section-showcase" aria-labelledby="sections-title">
+      <section id="arena-sections" class="section-showcase home-band" aria-labelledby="sections-title">
         <header class="feed-heading"><h2 id="sections-title">Выбор режима</h2></header>
         <div class="section-collection">
           <nav id="schedule" class="mode-keys classic-portals" aria-labelledby="sections-title">
@@ -174,51 +142,37 @@
         </div>
       </section>
 
-      <section id="bracket" class="home-demo-bracket" aria-labelledby="demo-bracket-title" hidden>
-        <div class="demo-bracket-header">
-          <div>
-            <p class="demo-bracket-label">Демо-сетка · топ-8</p>
-            <h2 id="demo-bracket-title">Турнирная сетка</h2>
-            <p id="demo-bracket-help">Выбирай победителя в каждой паре, чтобы заполнить сетку до финала.</p>
-          </div>
-          <div class="demo-bracket-actions">
-            <button id="demo-bracket-reset" type="button">Сбросить сетку</button>
-            <a href="Турнирная сетка.dc.html">К турнирам</a>
-          </div>
-        </div>
-        <div class="demo-bracket-scroll" role="region" aria-label="Демонстрационная сетка плей-офф" aria-describedby="demo-bracket-help" tabindex="0">
-          <div class="demo-bracket-grid">
-            <section class="demo-bracket-round" aria-labelledby="demo-quarter-title">
-              <h3 id="demo-quarter-title">1/4 финала</h3>
-              <div class="demo-bracket-matches" data-demo-round="0"></div>
-            </section>
-            <section class="demo-bracket-round" aria-labelledby="demo-semi-title">
-              <h3 id="demo-semi-title">1/2 финала</h3>
-              <div class="demo-bracket-matches" data-demo-round="1"></div>
-            </section>
-            <section class="demo-bracket-round" aria-labelledby="demo-final-title">
-              <h3 id="demo-final-title">Финал</h3>
-              <div class="demo-bracket-matches" data-demo-round="2"></div>
-            </section>
-            <section class="demo-bracket-round demo-bracket-winner" aria-labelledby="demo-champion-title">
-              <h3 id="demo-champion-title">Чемпион</h3>
-              <div id="demo-champion" class="demo-bracket-champion">
-                <span id="demo-champion-glyph" aria-hidden="true">?</span>
-                <strong id="demo-champion-name">Титул свободен</strong>
-                <small id="demo-champion-tag" hidden></small>
+      <section id="competition" class="competition home-band" aria-label="Турнир и результаты">
+        <div class="competition-columns">
+          <article class="next-tournament program-card" id="next-tournament" aria-labelledby="tournament-title" data-event-state="loading">
+            <div class="program-content">
+              <p class="program-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span id="tournament-state">Ближайший турнир</span></p>
+              <h2 id="tournament-title">Турниры</h2>
+              <p id="tournament-note" class="program-note">Проверяем анонсы…</p>
+              <time id="tournament-date" hidden></time>
+              <details id="tournament-details" hidden>
+                <summary>О турнире</summary>
+                <p id="tournament-description"></p>
+              </details>
+              <div class="tournament-clock" id="countdown" role="timer" aria-label="До старта" hidden>
+                <small class="clock-caption" aria-hidden="true">До старта</small>
+                <span><b id="count-days">00</b><small>дней</small></span>
+                <span><b id="count-hours">00</b><small>часов</small></span>
+                <span><b id="count-minutes">00</b><small>минут</small></span>
+                <span><b id="count-seconds">00</b><small>секунд</small></span>
               </div>
-            </section>
-          </div>
-        </div>
-        <p id="demo-bracket-status" class="demo-bracket-status" role="status"></p>
-      </section>
-
+              <div class="tournament-actions">
+                <a class="btn event-action" id="tournament-action" href="Турнирная сетка.dc.html"><span>Открыть каталог</span></a>
+                <a id="official-bracket" hidden>Официальная сетка ↗</a>
+              </div>
+            </div>
+          </article>
           <section class="home-feed" id="home-feed" aria-labelledby="home-feed-title">
-            <h2 id="home-feed-title">Сейчас на арене</h2>
+            <h2 id="home-feed-title">Результаты</h2>
             <div class="hub-filters" role="group" aria-label="Турниры и результаты">
-              <button type="button" data-feed-filter="all" aria-pressed="true" aria-controls="home-activity">Всё</button>
+              <button type="button" data-feed-filter="all" aria-pressed="false" aria-controls="home-activity">Всё</button>
               <button type="button" data-feed-filter="tournaments" aria-pressed="false" aria-controls="home-activity">Турниры</button>
-              <button type="button" data-feed-filter="results" aria-pressed="false" aria-controls="home-activity">Результаты</button>
+              <button type="button" data-feed-filter="results" aria-pressed="true" aria-controls="home-activity">Результаты</button>
             </div>
             <p id="feed-status" class="feed-status" role="status">Загружаем события…</p>
             <div id="home-activity" class="hub-feed-list" aria-busy="true"></div>
@@ -227,9 +181,65 @@
               <button type="button" id="feed-retry" hidden>Повторить загрузку</button>
             </div>
           </section>
+        </div>
+        <details id="bracket" class="home-demo-bracket" hidden>
+          <summary>Попробовать сетку</summary>
+          <div class="demo-bracket-header">
+            <div>
+              <p class="demo-bracket-label">Демо-сетка · топ-8</p>
+              <h3 id="demo-bracket-title">Тренировочная сетка</h3>
+              <p id="demo-bracket-help">Выбирай победителя в каждой паре, чтобы заполнить сетку до финала.</p>
+            </div>
+            <div class="demo-bracket-actions">
+              <button id="demo-bracket-reset" type="button">Сбросить сетку</button>
+              <a href="Турнирная сетка.dc.html">К турнирам</a>
+            </div>
+          </div>
+          <div class="demo-bracket-scroll" role="region" aria-label="Демонстрационная сетка плей-офф" aria-describedby="demo-bracket-help" tabindex="0">
+            <div class="demo-bracket-grid">
+              <section class="demo-bracket-round" aria-labelledby="demo-quarter-title">
+                <h3 id="demo-quarter-title">1/4 финала</h3>
+                <div class="demo-bracket-matches" data-demo-round="0"></div>
+              </section>
+              <section class="demo-bracket-round" aria-labelledby="demo-semi-title">
+                <h3 id="demo-semi-title">1/2 финала</h3>
+                <div class="demo-bracket-matches" data-demo-round="1"></div>
+              </section>
+              <section class="demo-bracket-round" aria-labelledby="demo-final-title">
+                <h3 id="demo-final-title">Финал</h3>
+                <div class="demo-bracket-matches" data-demo-round="2"></div>
+              </section>
+              <section class="demo-bracket-round demo-bracket-winner" aria-labelledby="demo-champion-title">
+                <h3 id="demo-champion-title">Чемпион</h3>
+                <div id="demo-champion" class="demo-bracket-champion">
+                  <span id="demo-champion-glyph" aria-hidden="true">?</span>
+                  <strong id="demo-champion-name">Титул свободен</strong>
+                  <small id="demo-champion-tag" hidden></small>
+                </div>
+              </section>
+            </div>
+          </div>
+          <p id="demo-bracket-status" class="demo-bracket-status" role="status"></p>
+        </details>
+      </section>
 
-      <section class="classic-register" id="register" aria-labelledby="classic-register-title">
-        <img class="classic-register-mark" src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt="" width="480" height="480" loading="lazy" decoding="async">
+      <section class="arena-news-widget home-band" id="news" aria-labelledby="news-widget-title">
+        <header class="feed-heading">
+          <h2 id="news-widget-title">Новости арены</h2>
+          <a href="Новости арены.dc.html#feed">Все новости <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="news-collection">
+          <div id="home-news" class="news-widget-list" aria-busy="true"></div>
+          <div class="feed-controls news-feedback">
+            <p id="news-status" class="feed-status" role="status">Загружаем новости…</p>
+            <button type="button" id="news-retry" hidden>Обновить новости</button>
+          </div>
+          <noscript><p>Открой <a href="Новости арены.dc.html#feed">все новости</a>, чтобы увидеть публикации.</p></noscript>
+        </div>
+      </section>
+
+      <section class="classic-register home-band" id="register" aria-labelledby="classic-register-title">
+        <img class="register-cup" src="uploads/bx-ranking-cup.webp" alt="" width="510" height="1024" loading="lazy" decoding="async">
         <div class="classic-register-intro">
           <h2 id="classic-register-title">Вступай<br>в <span>битву</span></h2>
           <p>Создай профиль, найди турнир и проверь условия участия.</p>
@@ -263,6 +273,7 @@
       </section>
     </main>
 
+  <div class="workspace">
     <nav class="mobile-dock" aria-label="Нижняя навигация">
       <a href="#hero" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Главная</a>
       <a href="Турнирная сетка.dc.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg>Турниры</a>

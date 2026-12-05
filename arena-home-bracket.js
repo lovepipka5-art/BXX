@@ -110,4 +110,9 @@
 
   render();
   bracket.hidden = false;
+  function openLinkedBracket() {
+    if (location.hash === '#bracket') bracket.open = true;
+  }
+  openLinkedBracket();
+  window.addEventListener('hashchange', openLinkedBracket);
 })();

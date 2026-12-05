@@ -135,6 +135,16 @@
     });
     observer.observe(poster);
     observer.observe(ticker);
+
+    const entrance = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (!reducesMotion.matches) entry.target.classList.add('revealed');
+        entrance.unobserve(entry.target);
+      }
+    });
+    entrance.observe(byId('schedule'));
+    entrance.observe(byId('register'));
   }
 
   poster.addEventListener('pointermove', event => {
@@ -311,6 +321,11 @@
     const action = byId('tournament-action');
     external(action, tournamentHref(event?.id));
     action.querySelector('span').textContent = event ? 'Открыть турнир' : 'Открыть каталог';
+    const bracket = byId('official-bracket');
+    const bracketURL = publicURL(event?.bracket_url);
+    bracket.hidden = !bracketURL;
+    if (bracketURL) external(bracket, bracketURL);
+    else bracket.removeAttribute('href');
     nextStart = !live && Number.isFinite(start) ? start : 0;
     tick();
   }
@@ -330,6 +345,17 @@
 
     const action = byId('stream-action');
     const url = live ? publicURL(stream.stream_url) : '';
+    const strip = byId('live-strip');
+    strip.hidden = !live || failed;
+    if (!strip.hidden) {
+      byId('live-title').textContent = stream.title;
+      const detail = byId('live-detail');
+      detail.textContent = stream.description?.trim() || platform;
+      detail.hidden = !detail.textContent;
+      const watch = byId('live-action');
+      external(watch, url || STREAMS);
+      watch.textContent = url ? 'Смотреть эфир' : 'К расписанию';
+    }
     external(action, url || STREAMS);
     action.setAttribute('aria-label', url ? 'Эфиры арены. Смотреть «' + stream.title + '»' : 'Эфиры арены. Расписание трансляций');
   }
@@ -481,7 +507,7 @@
     tournaments: 'Новых анонсов пока нет.',
     results: 'Опубликованных результатов пока нет.'
   };
-  let chosenFilter = 'all';
+  let chosenFilter = filters.find(button => button.getAttribute('aria-pressed') === 'true').dataset.feedFilter;
   let limit = 5;
   let rows = [];
   let failureKinds = [];
@@ -598,7 +624,7 @@
           select: tournamentFields, is_published: 'eq.true', status: 'eq.completed', order: 'ends_at.desc.nullslast', limit: '20'
         }),
         read('stream_events', {
-          select: 'id,title,platform,stream_url,starts_at,status', is_published: 'eq.true',
+          select: 'id,title,description,platform,stream_url,starts_at,status', is_published: 'eq.true',
           or: '(status.eq.live,and(status.eq.scheduled,starts_at.gt.' + now + '))',
           order: 'starts_at.asc.nullslast', limit: '20'
         })
@@ -618,7 +644,8 @@
         : event.status === 'upcoming' && Date.parse(event.starts_at) > currentTime);
       const featured = active.find(event => event.status === 'live') || active[0];
       showTournament(featured, failureKinds.includes('tournaments'));
-      const stream = streams.find(item => item.status === 'live')
+      const stream = streams.find(item => item.status === 'live' && publicURL(item.stream_url))
+        || streams.find(item => item.status === 'live')
         || streams.find(item => item.status === 'scheduled' && Date.parse(item.starts_at) > currentTime);
       showStream(stream, requests[3].status === 'rejected');
       renderStreamSchedule(streams, stream);
