@@ -319,25 +319,20 @@
     const live = stream?.status === 'live';
     byId('next-stream').dataset.eventState = live ? 'live' : stream ? 'upcoming' : failed ? 'error' : 'empty';
     byId('stream-state').textContent = live ? 'В эфире' : stream ? 'Ближайший эфир' : 'Трансляции BX';
-    byId('stream-title').textContent = stream?.title || 'Расписание стримов';
+    byId('stream-state').hidden = !stream;
+    byId('stream-title').hidden = !stream;
+    byId('stream-title').textContent = stream?.title || '';
     const note = byId('stream-note');
     const platform = typeof stream?.platform === 'string' ? stream.platform.trim() : '';
     note.hidden = !!stream && !platform;
-    note.textContent = stream ? platform : failed ? 'Не удалось загрузить расписание.' : 'Новый эфир пока не объявлен.';
+    note.textContent = stream ? platform : failed ? 'Не удалось загрузить расписание.' : 'Расписание трансляций · ждём новый анонс';
     showDate(byId('stream-date'), stream?.starts_at);
 
     const action = byId('stream-action');
     const url = live ? publicURL(stream.stream_url) : '';
     external(action, url || STREAMS);
-    action.setAttribute('aria-label', url ? 'Смотреть эфир «' + stream.title + '»' : stream ? 'Расписание стримов. ' + stream.title : 'Расписание стримов');
+    action.setAttribute('aria-label', url ? 'Эфиры арены. Смотреть «' + stream.title + '»' : 'Эфиры арены. Расписание трансляций');
   }
-
-  const sectionCards = document.querySelector('.section-cards');
-  sectionCards.addEventListener('focusin', event => {
-    if (sectionCards.scrollWidth > sectionCards.clientWidth && event.target.matches('.section-tile:focus-visible')) {
-      event.target.scrollIntoView({ block: 'nearest', inline: 'start' });
-    }
-  });
 
   const extraStreams = byId('extra-streams');
   let renderedStreams = '';
