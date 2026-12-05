@@ -613,17 +613,18 @@ body.bx-home {
   background: var(--home-red);
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .bx-home .news-cover { transition: transform 280ms ease-out; }
-  .bx-home :is(.news-tile, .section-tile):hover .news-cover { transform: scale(1.035); }
+  .bx-home .section-tile .news-cover { transition: transform 280ms ease-out; }
+  .bx-home .section-tile:hover .news-cover { transform: scale(1.035); }
 }
-/* Only the photographic layer turns. The caption and link keep their layout. */
-.bx-home .news-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.bx-home .news-photo .news-cover { z-index: auto; }
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .bx-home .news-photo {
-    transform: perspective(740px) rotateY(var(--news-turn, 0deg));
-    transition: transform 110ms ease-out;
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .bx-home .news-tile { transition: transform 180ms ease-out; }
+  .bx-home .news-widget-list article:focus-within .news-tile { transform: perspective(640px) translateZ(18px); }
+  @media (hover: hover) {
+    .bx-home .news-widget-list article:hover .news-tile { transform: perspective(640px) translateZ(18px); }
   }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .bx-home .news-tile { transform: perspective(640px) translateZ(var(--news-depth, 0px)); }
 }
 .bx-home .hub-post-link {
   display: grid;
@@ -707,6 +708,22 @@ body.bx-home {
   }
   .bx-home :is(.news-widget-list, .section-cards) article { scroll-snap-align: start; }
   .bx-home :is(.news-tile, .section-tile):focus-visible { outline-offset: -3px; }
+  .bx-home .news-widget-list {
+    --card-width: min(78%, 280px);
+    --card-gap: 8px;
+    display: flex;
+    gap: var(--card-gap);
+  }
+  .bx-home .news-widget-list article {
+    flex: 0 0 var(--card-width);
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+  /* End spacers let the first and last cards reach the same central snap point. */
+  .bx-home .news-widget-list::before, .bx-home .news-widget-list::after {
+    content: '';
+    flex: 0 0 max(0px, calc((100% - var(--card-width)) / 2 - var(--card-gap)));
+  }
   .bx-home .mobile-dock {
     position: fixed;
     z-index: 125;

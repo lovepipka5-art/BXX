@@ -392,43 +392,33 @@
 
   const newsCovers = ['uploads/bx-news-portrait.webp', 'uploads/bx-broadcast.webp', 'uploads/bx-fightstick.webp'];
 
-  // Follow the native rail between its snap points, including the shorter last step.
-  let turnFrame = 0;
-  let settleTimer = 0;
-  function settleNewsCovers() {
-    cancelAnimationFrame(turnFrame);
-    clearTimeout(settleTimer);
-    turnFrame = 0;
-    for (const card of widget.children) card.style.removeProperty('--news-turn');
-  }
-
-  function turnNewsCovers() {
-    turnFrame = 0;
+  // The article is the fixed snap target. Only its linked contents move in depth.
+  let depthFrame = 0;
+  function updateNewsDepth() {
+    depthFrame = 0;
     const cards = Array.from(widget.children);
-    const end = widget.scrollWidth - widget.clientWidth;
-    if (cards.length < 2 || end <= 0 || reducesMotion.matches) return;
-    const first = cards[0].offsetLeft;
-    const stops = cards.map(card => Math.min(card.offsetLeft - first, end));
-    const position = Math.max(0, Math.min(end, widget.scrollLeft));
-    const next = stops.findIndex(stop => stop > position);
-    // At either end both covers are front-facing. Peak rotation is mid-swipe.
-    const progress = next > 0 ? (position - stops[next - 1]) / (stops[next] - stops[next - 1]) : 0;
-    const angle = 20 * Math.sin(Math.PI * progress);
+    if (reducesMotion.matches || widget.clientWidth >= widget.scrollWidth || cards.length < 2) {
+      cards.forEach(card => card.style.removeProperty('--news-depth'));
+      return;
+    }
+    const rail = widget.getBoundingClientRect();
+    const center = rail.left + widget.clientWidth / 2;
+    const distances = cards.map(card => {
+      const rect = card.getBoundingClientRect();
+      return Math.min(1, Math.abs(rect.left + rect.width / 2 - center) / rect.width);
+    });
     cards.forEach((card, index) => {
-      const turn = index === next ? angle : index === next - 1 ? -angle : 0;
-      card.style.setProperty('--news-turn', turn.toFixed(2) + 'deg');
+      const distance = distances[index];
+      const eased = distance * distance * (3 - 2 * distance);
+      card.style.setProperty('--news-depth', (-120 * eased).toFixed(2) + 'px');
     });
   }
-
-  widget.addEventListener('scroll', () => {
-    if (reducesMotion.matches) return;
-    if (!turnFrame) turnFrame = requestAnimationFrame(turnNewsCovers);
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settleNewsCovers, 140);
-  }, { passive: true });
-  widget.addEventListener('scrollend', settleNewsCovers);
-  reducesMotion.addEventListener('change', settleNewsCovers);
-  window.addEventListener('resize', settleNewsCovers);
+  function scheduleNewsDepth() {
+    if (!depthFrame) depthFrame = requestAnimationFrame(updateNewsDepth);
+  }
+  widget.addEventListener('scroll', scheduleNewsDepth, { passive: true });
+  window.addEventListener('resize', scheduleNewsDepth);
+  reducesMotion.addEventListener('change', scheduleNewsDepth);
 
   function newsTile(item, index) {
     const article = make('article');
@@ -452,9 +442,7 @@
     const arrow = make('span', null, 'cover-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.append(icon('arrow'));
-    const photo = make('div', null, 'news-photo');
-    photo.append(cover);
-    poster.append(photo, copy, arrow);
+    poster.append(cover, copy, arrow);
     link.append(poster);
     if (item.excerpt) link.append(make('p', item.excerpt, 'news-excerpt'));
     article.append(link);
@@ -480,6 +468,7 @@
     if (renderedNews === fingerprint) return;
     const focusedId = widget.contains(document.activeElement) ? document.activeElement.dataset.newsId : '';
     widget.replaceChildren(...items.map(newsTile));
+    scheduleNewsDepth();
     if (focusedId) {
       const links = [...widget.querySelectorAll('[data-news-id]')];
       const nextFocus = links.find(link => link.dataset.newsId === focusedId) || links[0];
