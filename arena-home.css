@@ -545,18 +545,17 @@ body.bx-home {
 /* News covers and page links share the arena's poster typography and arrow. */
 .bx-home :is(.arena-news-widget, .section-showcase) {
   display: grid;
-  grid-template-columns: minmax(0, .74fr) minmax(0, 3fr);
-  gap: clamp(20px, 3vw, 46px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 28px);
 }
 .bx-home .feed-heading {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(16px, 2.4vw, 36px);
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 .bx-home .feed-heading h2 {
-  max-width: 7ch;
   font-size: clamp(2.4rem, 4vw, 3.8rem);
 }
 .bx-home .feed-heading > a {
@@ -633,7 +632,8 @@ body.bx-home {
   border-bottom: 1px solid #50202b;
 }
 .bx-home .arena-news-widget {
-  background: #24252b;
+  background: #170b10;
+  border-top: 1px solid #40121c;
   padding-bottom: clamp(62px, 7vw, 108px);
 }
 .bx-home .mode-keys {
@@ -782,11 +782,6 @@ body.bx-home {
 .bx-home .feed-status:empty, .bx-home .feed-controls:empty { margin: 0; }
 .bx-home .mobile-dock { display: none; }
 
-@media (min-width: 761px) and (max-width: 960px) {
-  .bx-home :is(.arena-news-widget, .section-showcase) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .bx-home .feed-heading { flex-direction: row; align-items: end; justify-content: space-between; }
-  .bx-home .feed-heading h2 { max-width: none; }
-}
 @media (min-width: 761px) and (max-width: 880px) {
   .bx-home .topbar { gap: 8px; }
   .bx-home .home-navigation { gap: 9px; }
@@ -818,10 +813,8 @@ body.bx-home {
   .bx-home .live-label { grid-column: 1; }
   .bx-home .live-program { grid-column: 1; }
   .bx-home #live-action { grid-column: 2; grid-row: 1 / 3; }
-  .bx-home :is(.section-showcase, .arena-news-widget) { grid-template-columns: minmax(0, 1fr); }
   .bx-home :is(.arena-news-widget, .section-showcase) { gap: 14px; }
-  .bx-home .feed-heading { flex-direction: row; align-items: end; justify-content: space-between; gap: 12px; }
-  .bx-home .feed-heading h2 { font-size: clamp(2rem, 6vw, 2.75rem); max-width: none; }
+  .bx-home .feed-heading h2 { font-size: clamp(2rem, 6vw, 2.75rem); }
   .bx-home .feed-heading > a { flex-shrink: 0; }
   .bx-home .news-widget-list {
     grid-template-columns: none;
