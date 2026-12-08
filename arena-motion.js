@@ -3,13 +3,13 @@
  * ---------------------------------------------------------------------------
  * Стек: GSAP 3.15 + ScrollTrigger + SplitText, Lenis 1.3 (плавный скролл),
  *       Swiper 11 (свайп-деки), Typed.js 2.1 (живая строка в герое),
- *       Toastify 1.12 (плашки-уведомления).
+ *       Свои карточки уведомлений и достижений (без библиотек).
  *
  * Принцип: прогрессивное улучшение. Ничего не скрывается из CSS, каждая
  * библиотека проверяется на наличие, ошибки не выходят за пределы модуля.
  * Все декоративные эффекты отключаются при prefers-reduced-motion.
  *
- * Публичный API: window.BX.toast(text, {level}), window.BX.motion
+ * Публичный API: window.BX.toast(text, {level}) / BX.toast.success({title, description}), window.BX.motion
  * ---------------------------------------------------------------------------
  */
 (function () {
@@ -46,7 +46,8 @@
     lenis: false,
     swiper: !!SwiperCtor,
     typed: !!TypedCtor,
-    toastify: !!ToastifyCtor
+    toastify: !!ToastifyCtor,
+    notices: true
   };
 
   root.classList.add('bx-motion');
@@ -66,61 +67,246 @@
   /* =========================================================================
      1. Плашки-уведомления — единая точка для всего сайта
      ====================================================================== */
-  var fallbackRegion = null;
+  var noticeStack = null;
+  var NOTICE_LIMIT = 3;
+  var lastNotice = { key: '', at: 0 };
 
-  function fallbackToast(text) {
-    if (!fallbackRegion) {
-      fallbackRegion = document.createElement('div');
-      fallbackRegion.className = 'bx-toast-fallback';
-      fallbackRegion.setAttribute('role', 'status');
-      fallbackRegion.setAttribute('aria-live', 'polite');
-      body.appendChild(fallbackRegion);
-    }
-    fallbackRegion.textContent = text;
-    clearTimeout(fallbackToast.timer);
-    fallbackToast.timer = setTimeout(function () { fallbackRegion.textContent = ''; }, 4200);
+  var NOTICE_ICONS = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4h.01"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 9.5v4.2"/><path d="M12 16.8h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>',
+    achievement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4.2a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 5.6H4.4v1a3.1 3.1 0 0 0 3.1 3.1"/><path d="M16.5 5.6h3.1v1a3.1 3.1 0 0 1-3.1 3.1"/><path d="M12 12.7V17"/><path d="M9.4 20.5h5.2"/><path d="M10.2 17h3.6l.6 3.5h-4.8l.6-3.5Z"/></svg>'
+  };
+
+  function stackNode() {
+    if (noticeStack && noticeStack.isConnected) return noticeStack;
+    noticeStack = document.createElement('div');
+    noticeStack.className = 'bx-stack';
+    noticeStack.setAttribute('role', 'region');
+    noticeStack.setAttribute('aria-label', 'Уведомления');
+    body.appendChild(noticeStack);
+    return noticeStack;
   }
 
-  var lastToast = { text: '', at: 0 };
+  function dismissNotice(card) {
+    if (!card || card.dataset.bxOut === '1') return;
+    card.dataset.bxOut = '1';
+    if (card.bxTimer) { clearTimeout(card.bxTimer); card.bxTimer = 0; }
+    if (card.bxBar) { try { card.bxBar.kill(); } catch (error) { /* no-op */ } }
+    var remove = function () { if (card.parentNode) card.parentNode.removeChild(card); };
+    if (gsap && !reduced()) {
+      gsap.to(card, { opacity: 0, y: 10, scale: 0.97, duration: 0.24, ease: 'power2.in', onComplete: remove });
+    } else {
+      remove();
+    }
+  }
 
-  function toast(text, options) {
-    if (!text) return null;
-    var settings = options || {};
-    var level = settings.level || 'info';
+  /* Главная функция: собирает карточку уведомления или достижения.
+     payload: { title, description, level, duration, icon } */
+  function notify(payload) {
+    var data = payload || {};
+    var title = (data.title || '').trim();
+    var description = (data.description || '').trim();
+    if (!title && !description) return null;
+
+    var level = data.level || 'info';
+    if (!NOTICE_ICONS[level]) level = 'info';
+
+    var key = title + '|' + description;
     var now = Date.now();
-    if (text === lastToast.text && now - lastToast.at < 900) return null;
-    lastToast = { text: text, at: now };
+    if (key === lastNotice.key && now - lastNotice.at < 900) return null;
+    lastNotice = { key: key, at: now };
 
-    if (!ToastifyCtor) {
-      fallbackToast(text);
-      return null;
+    var host = stackNode();
+    var card = document.createElement('div');
+    card.className = 'bx-notice bx-notice--' + level;
+    card.setAttribute('role', level === 'error' ? 'alert' : 'status');
+    card.innerHTML =
+      '<span class="bx-notice__icon" aria-hidden="true">' + (NOTICE_ICONS[level] || NOTICE_ICONS.info) + '</span>' +
+      '<div class="bx-notice__text">' +
+        (title ? '<p class="bx-notice__title"></p>' : '') +
+        (description ? '<p class="bx-notice__desc"></p>' : '') +
+      '</div>' +
+      '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
+      '<span class="bx-notice__bar" aria-hidden="true"></span>';
+
+    // Текст только через textContent — данные никогда не становятся разметкой.
+    if (title) card.querySelector('.bx-notice__title').textContent = title;
+    if (description) card.querySelector('.bx-notice__desc').textContent = description;
+
+    var close = card.querySelector('.bx-notice__close');
+    close.addEventListener('click', function () { dismissNotice(card); });
+
+    var progress = card.querySelector('.bx-notice__bar');
+    var seconds = data.duration === 0 ? 0 : (data.duration || (level === 'error' ? 6500 : (level === 'achievement' ? 6000 : 4600))) / 1000;
+
+    host.appendChild(card);
+    while (host.children.length > NOTICE_LIMIT) {
+      dismissNotice(host.firstElementChild);
+      if (host.children.length > NOTICE_LIMIT && host.firstElementChild) {
+        host.removeChild(host.firstElementChild);
+      }
     }
 
-    var narrow = compactQuery.matches;
+    if (gsap && !reduced()) {
+      gsap.fromTo(card, { opacity: 0, y: 16, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' });
+    }
+
+    if (seconds > 0) {
+      if (gsap && !reduced()) {
+        var bar = gsap.fromTo(progress, { scaleX: 1 }, {
+          scaleX: 0,
+          duration: seconds,
+          ease: 'none',
+          onComplete: function () { dismissNotice(card); }
+        });
+        card.bxBar = bar;
+        card.addEventListener('pointerenter', function () { bar.pause(); });
+        card.addEventListener('pointerleave', function () { if (!card.dataset.bxOut) bar.resume(); });
+      } else {
+        card.bxTimer = setTimeout(function () { dismissNotice(card); }, seconds * 1000);
+      }
+    }
+
+    card.setAttribute('data-bx-level', level);
+    return card;
+  }
+
+  /* Старый вызов BX.toast('текст', {level}) продолжает работать,
+     новый — BX.toast.success({ title, description }). */
+  function toast(input, options) {
+    if (input && typeof input === 'object') return notify(input);
+    if (!input) return null;
+    var settings = options || {};
+    return notify({
+      title: settings.title || input,
+      description: settings.description || '',
+      level: settings.level || 'info',
+      duration: settings.duration
+    });
+  }
+
+  function levelToast(level) {
+    return function (payload) {
+      if (typeof payload === 'string') return notify({ title: payload, level: level });
+      var data = payload || {};
+      return notify({
+        title: data.title,
+        description: data.description,
+        level: data.level || level,
+        duration: data.duration
+      });
+    };
+  }
+
+  toast.success = levelToast('success');
+  toast.error = levelToast('error');
+  toast.warn = levelToast('warn');
+  toast.info = levelToast('info');
+  toast.demo = function () {
+    notify({ title: 'Успешно!', description: 'Ты сделал тост, и он прошёл.', level: 'success' });
+    window.setTimeout(function () {
+      notify({ title: 'Новое достижение', description: 'Стек карточек работает.', level: 'achievement' });
+    }, 520);
+  };
+
+  /* --- Достижения ------------------------------------------------------- */
+
+  var ACHIEVEMENTS = {
+    first_visit: { title: 'Первый вход', description: 'Добро пожаловать на арену BENDER X.' },
+    returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
+    all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
+    bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
+    registered: { title: 'В деле', description: 'Заявка на турнир отправлена.' },
+    auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
+  };
+
+  var ACH_KEY = 'bx-achievements';
+  var VISIT_KEY = 'bx-visits';
+
+  function readStore(key) {
     try {
-      return ToastifyCtor({
-        text: text,
-        duration: settings.duration === 0 ? 0 : (settings.duration || (level === 'error' ? 6000 : 4200)),
-        gravity: settings.gravity || (narrow ? 'top' : 'bottom'),
-        position: settings.position || (narrow ? 'center' : 'right'),
-        className: 'bx-toast bx-toast--' + level,
-        offset: settings.offset || { x: narrow ? 0 : 22, y: narrow ? 74 : 26 },
-        stopOnFocus: true,
-        close: false,
-        escapeMarkup: true,
-        ariaLive: level === 'error' ? 'assertive' : 'polite',
-        onClick: settings.onClick
-      }).showToast();
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
     } catch (error) {
-      fallbackToast(text);
       return null;
     }
+  }
+
+  function writeStore(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* no-op */ }
+  }
+
+  function unlockAchievement(id, delay) {
+    if (!ACHIEVEMENTS[id]) return false;
+    var state = readStore(ACH_KEY) || {};
+    if (state[id]) return false;
+    state[id] = Date.now();
+    writeStore(ACH_KEY, state);
+    var data = ACHIEVEMENTS[id];
+    window.setTimeout(function () {
+      notify({ title: data.title, description: data.description, level: 'achievement', duration: 6200 });
+    }, delay || 0);
+    return true;
+  }
+
+  function pageKey() {
+    var file = (window.location.pathname.split('/').pop() || 'index').replace(/%20/g, ' ');
+    try { file = decodeURIComponent(file); } catch (error) { /* no-op */ }
+    if (!file || file === 'index.html' || file.indexOf('Bender') === 0) return 'home';
+    if (file.indexOf('Бойцы') === 0) return 'fighters';
+    if (file.indexOf('Новости') === 0) return 'news';
+    if (file.indexOf('Расписание') === 0) return 'streams';
+    if (file.indexOf('Топ') === 0) return 'rank';
+    if (file.indexOf('Турнирная') === 0) return 'bracket';
+    if (file.indexOf('О арене') === 0) return 'about';
+    if (file.indexOf('account') === 0) return 'account';
+    return 'other';
+  }
+
+  var ALL_SECTIONS = ['fighters', 'news', 'streams', 'rank', 'bracket', 'about'];
+
+  function trackAchievements() {
+    var key = pageKey();
+    var visits = readStore(VISIT_KEY) || {};
+    var firstEver = !readStore(ACH_KEY);
+    var previousDay = visits.__day || '';
+    var today = new Date().toDateString();
+
+    visits[key] = Date.now();
+    visits.__day = today;
+    writeStore(VISIT_KEY, visits);
+
+    var allSeen = ALL_SECTIONS.every(function (section) { return !!visits[section]; });
+
+    window.setTimeout(function () {
+      if (firstEver) unlockAchievement('first_visit');
+      else if (previousDay && previousDay !== today) unlockAchievement('returned');
+      if (allSeen) unlockAchievement('all_sections', 700);
+      if (key === 'bracket') unlockAchievement('bracket');
+    }, 2600);
   }
 
   window.addEventListener('bx:toast', function (event) {
-    var detail = event.detail || {};
-    toast(detail.message || detail.text || '', detail);
+    var detail = event.detail;
+    if (typeof detail === 'string') { toast(detail); return; }
+    var data = detail || {};
+    if (data.title || data.description) { notify(data); return; }
+    toast(data.message || data.text || '', data);
   });
+
+  // Заявка на турнир: ловим отправку любой формы регистрации.
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || !form.closest) return;
+    if (form.closest('.classic-register-panel, [data-bx-register], #register-form, form[name="register"]')) {
+      unlockAchievement('registered', 400);
+    }
+  }, true);
+
+  try { trackAchievements(); } catch (error) { /* no-op */ }
 
   window.addEventListener('bx:auth-error', function (event) {
     var message = event.detail && event.detail.message;
@@ -148,6 +334,7 @@
     if (knownUserId === null) { knownUserId = id; return; }
     if (id === knownUserId) return;
     knownUserId = id;
+    if (session && session.user && id) unlockAchievement('auth');
     if (session && session.user) {
       var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
       toast(name ? 'Ты на арене, ' + name : 'Вход выполнен. Добро пожаловать на арену.', { level: 'success' });
@@ -1116,6 +1303,11 @@
   var api = window.BX || {};
   api.toast = toast;
   api.motion = motion;
+  api.achievements = {
+    unlock: unlockAchievement,
+    list: function () { return ACHIEVEMENTS; },
+    seen: function () { return readStore(ACH_KEY) || {}; }
+  };
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareReveals();
