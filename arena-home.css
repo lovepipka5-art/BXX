@@ -485,51 +485,71 @@ body.bx-home {
 }
 .bx-home .competition-columns > * { min-width: 0; }
 
-/* ── Визуальная заглушка «Календарь турниров» ──────────────────────────
-   Пока дата не объявлена (или афиша недоступна), левая колонка превращается
-   в афишу: красная пунктирная рамка, сетка арены и призрачный знак X.
-   Как только появится турнир, data-event-state сменится и всё это исчезнет. */
+/* ── Большая афиша вместо «Календаря турниров» ────────────────────────
+   Пока дата не объявлена (или афиша недоступна), блок занимает всю ширину
+   секции и превращается в афишу: арт бойцов, сетка арены, красный акцент.
+   Появится турнир — state станет upcoming/live, и вернётся обычная колонка. */
 .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) {
+  grid-column: 1 / -1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(16px, 2.6vw, 26px);
-  border: 1px dashed #ff1a1a4d;
+  display: grid;
+  align-content: end;
+  min-height: clamp(300px, 38vw, 440px);
+  padding: clamp(20px, 3.4vw, 44px);
+  border: 1px solid #ff1a1a33;
+  border-top: 2px solid var(--home-red, #e60000);
   background:
-    radial-gradient(120% 120% at 100% 0%, #ff1a1a14, transparent 62%),
-    linear-gradient(#ffffff07 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, #ffffff07 1px, transparent 1px) 0 0 / 44px 44px,
-    #0c0c10;
+    radial-gradient(90% 130% at 86% 4%, #ff1a1a24, transparent 62%),
+    linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 48px 48px,
+    #0b0b0f;
 }
 
-/* Призрачный знак X в правом нижнем углу */
-.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"])::after {
-  content: 'X';
+/* Арт бойцов справа: светлый контур, мягко раствоённый к краям */
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"])::before {
+  content: '';
   position: absolute;
   z-index: -1;
-  right: clamp(-6px, 0.5vw, 8px);
-  bottom: -0.14em;
-  font: 700 clamp(7rem, 15vw, 12rem)/.8 var(--editorial-display);
-  color: #ffffff0a;
-  -webkit-text-stroke: 1px #ffffff1a;
+  right: clamp(-48px, -3vw, 0px);
+  bottom: -4%;
+  width: min(66%, 820px);
+  aspect-ratio: 900 / 620;
+  background: url("uploads/arena-fighters-clean.svg") right bottom / contain no-repeat;
+  opacity: .62;
+  mask-image: radial-gradient(120% 100% at 78% 62%, #000 42%, transparent 82%);
+  -webkit-mask-image: radial-gradient(120% 100% at 78% 62%, #000 42%, transparent 82%);
   pointer-events: none;
-  user-select: none;
+}
+
+/* Контент поверх арта, тексту не даём растянуться под бойцов */
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-content {
+  position: relative;
+  max-width: min(100%, 560px);
+  gap: 10px;
 }
 
 .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-label {
   color: #ff8d96;
 }
 
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) h2 {
+  font: 700 clamp(2.1rem, 5.4vw, 4.1rem)/.98 var(--editorial-display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+
 .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-note {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-block: 2px 4px;
-  padding: 7px 12px;
+  gap: 9px;
+  margin-block: 2px 8px;
+  padding: 8px 14px;
   border: 1px solid #ff1a1a3d;
-  background: #ff1a1a0d;
+  background: #ff1a1a0f;
   color: #ffb7bd;
-  font: 600 .75rem/1.2 var(--editorial-mono);
+  font: 600 .8125rem/1.2 var(--editorial-mono);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -537,17 +557,44 @@ body.bx-home {
 .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-note::before {
   content: '';
   flex: none;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--home-red, #e60000);
   animation: bx-stub-pulse 2.8s ease-in-out infinite;
 }
 
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .tournament-actions {
+  margin-top: 4px;
+}
+
+/* Результаты под широкой афишей тоже занимают всю строку */
+.bx-home .competition-columns:has(.next-tournament:is([data-event-state="empty"], [data-event-state="error"])) > .home-feed {
+  grid-column: 1 / -1;
+}
+
 @keyframes bx-stub-pulse {
   0%, 62% { opacity: 1; }
-  80% { opacity: .3; }
+  80% { opacity: .35; }
   100% { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) {
+    min-height: clamp(280px, 74vw, 380px);
+    padding: 20px 18px;
+  }
+
+  .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"])::before {
+    width: 82%;
+    right: -14%;
+    bottom: -2%;
+    opacity: .45;
+  }
+
+  .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-content {
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
