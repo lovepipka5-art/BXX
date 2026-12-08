@@ -44,6 +44,7 @@
   var busy = false;
   var dotCount = 0;
   var slots = [];
+  var placed = false;
   var geom = { gap: 0, width: 0, view: 0 };
   var gesture = null;
   var suppressClick = 0;
@@ -55,9 +56,9 @@
   // Возвращает true, если ленту перерисовали целиком (новые данные с сервера).
   function collect() {
     busy = true;
-    slots = [];
     var detached = track.parentNode !== widget;
     var replaced = detached && track.children.length > 0;
+    if (replaced) slots = [];
     if (detached) {
       track.textContent = '';
       widget.appendChild(track);
@@ -112,6 +113,9 @@
     // экрана мгновенно — как в Jolly, без клонов и без «появления».
     // Сдвиг пальца тоже едет через карточки, а не через трек: один общий переход.
     var drag = shift || 0;
+    // Первая раскладка после загрузки данных: ставим карточки на места
+    // без перехода, иначе они «наезжают» друг на друга, пока едут из потока.
+    var fresh = !slots.length;
 
     for (var i = 0; i < total; i += 1) {
       var slot = ((i - index + total + half) % total) - half;
@@ -121,7 +125,7 @@
       card.style.setProperty('--nx-dx', (centre + (slot - i) * step + drag).toFixed(1) + 'px');
       // Карточка ушла на другую сторону кольца: переставляем без перехода,
       // иначе она проедет через весь экран.
-      if (slots[i] !== undefined && Math.abs(slot - slots[i]) > 1) {
+      if (fresh || (slots[i] !== undefined && Math.abs(slot - slots[i]) > 1)) {
         card.classList.add('nx-jump');
         jumps.push(card);
       }
@@ -196,6 +200,10 @@
     if (index > total - 1) index = total - 1;
     buildDots(total);
     render();
+    if (!placed) {
+      placed = true;
+      widget.classList.remove('bx-news-armed');
+    }
     schedule();
   }
 
@@ -387,6 +395,9 @@
   });
   observer.observe(widget, { childList: true });
 
+  // До первой раскладки блок скрыт: иначе на мгновение видна сырая лента,
+  // где карточки лежат друг на друге.
+  widget.classList.add('bx-news-armed');
   collect();
   sync();
 })();
