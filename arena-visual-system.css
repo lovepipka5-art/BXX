@@ -214,3 +214,74 @@
 @media (prefers-reduced-motion: reduce) {
   .bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control) { transition: none !important; }
 }
+
+/* BX ARENA topbar — tournament identity */
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+  position: relative;
+  min-height: 42px;
+  padding: 0 15px 0 17px;
+  overflow: hidden;
+  border: 1px solid #ed1024 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(110deg, #ed1024 0%, #d90b20 72%, #a90a1b 100%) !important;
+  color: #fff !important;
+  box-shadow: inset 0 -2px 0 #850914, 3px 3px 0 #0009 !important;
+  font: 600 .82rem/1 "Oswald", "Arial Narrow", sans-serif !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
+}
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile):hover {
+  border-color: #ff5260 !important;
+  background: linear-gradient(110deg, #ff293d 0%, #ed1024 72%, #bd0a1c 100%) !important;
+  color: #fff !important;
+  box-shadow: inset 0 -2px 0 #970817, 4px 4px 0 #000b !important;
+  transform: translate(-1px,-1px);
+}
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile):active {
+  transform: translate(1px,1px);
+  box-shadow: inset 0 -1px 0 #850914, 1px 1px 0 #0009 !important;
+}
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile):focus-visible {
+  outline: 2px solid #f5f2ee !important;
+  outline-offset: 4px;
+}
+.bx-home .home-navigation a {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: .085em;
+}
+.bx-home .home-navigation a:is(:hover, [aria-current]) {
+  color: #f5f2ee;
+}
+.bx-home .home-navigation a::after {
+  height: 3px;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+}
+@media (max-width: 760px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: .72rem !important;
+    letter-spacing: .075em !important;
+    box-shadow: inset 0 -2px 0 #850914, 2px 2px 0 #0009 !important;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+}
+@media (max-width: 390px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+    min-height: 36px;
+    padding-inline: 8px;
+    font-size: .66rem !important;
+  }
+}
+@media (max-width: 350px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+    padding-inline: 6px;
+    font-size: .61rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .topbar > .bx-auth-trigger { transition: none !important; }
+}
