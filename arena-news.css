@@ -1,0 +1,242 @@
+/* BX · панель новостей главной: карусель с глубиной.
+   Откат: удалить этот файл и строку подключения в «Bender X Arena.dc.html».
+   Работает только с классом .bx-news-panel, который ставит arena-news.js;
+   без JS остаётся прежняя сетка из arena-home.css. */
+
+.bx-home .news-collection.bx-news-panel {
+  --nx-card: clamp(252px, 27vw, 356px);
+  --nx-gap: clamp(14px, 1.8vw, 24px);
+  display: grid;
+  gap: clamp(10px, 1.6vw, 18px);
+  min-width: 0;
+}
+
+/* Вьюпорт: обрезает соседей и задаёт перспективу для translateZ. */
+.bx-home .bx-news-panel #home-news {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: clamp(16px, 2.2vw, 30px) 0;
+  perspective: 1200px;
+  scroll-snap-type: none;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bx-home .bx-news-panel #home-news.is-drag { cursor: grabbing; }
+/* Прежние распорки мобильной ленты больше не нужны. */
+.bx-home .bx-news-panel #home-news::before,
+.bx-home .bx-news-panel #home-news::after { content: none; }
+
+.bx-home .bx-news-panel .nx-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--nx-gap);
+  transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.16, 1, .3, 1);
+  will-change: transform;
+}
+.bx-home .bx-news-panel #home-news.is-drag .nx-track { transition: none; }
+
+/* Карточка: масштаб и глубина зависят от расстояния до активной. */
+.bx-home .bx-news-panel .nx-track > article {
+  flex: 0 0 var(--nx-card);
+  min-width: 0;
+  border: 1px solid #3b232a;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1d1418, #150f12);
+  box-shadow: 0 22px 44px -36px #000;
+  transform: translate3d(0, 0, var(--nx-z, 0px)) scale(var(--nx-s, 1));
+  opacity: var(--nx-o, 1);
+  transition: transform .62s cubic-bezier(.16, 1, .3, 1),
+    opacity .42s ease-out,
+    box-shadow .42s ease-out;
+  will-change: transform;
+}
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="0"] {
+  --nx-s: 1.08;
+  --nx-z: 44px;
+  --nx-o: 1;
+  box-shadow: 0 34px 62px -36px #000, inset 0 0 0 1px #6c2a35;
+}
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="1"] { --nx-s: .95; --nx-z: -32px; --nx-o: .78; }
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="2"] { --nx-s: .91; --nx-z: -66px; --nx-o: .55; }
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="3"] { --nx-s: .89; --nx-z: -88px; --nx-o: .34; }
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="4"] { --nx-s: .88; --nx-z: -96px; --nx-o: .2; }
+
+/* Глубину держит карточка, поэтому наклон плитки из arena-home.css снят. */
+#home-news .news-tile { transform: none; }
+.bx-home .bx-news-panel .nx-track .news-tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 10px 0;
+  border-radius: 16px;
+  color: #fff;
+}
+
+.bx-home .bx-news-panel .news-poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  aspect-ratio: 16 / 11;
+  padding: clamp(14px, 1.6vw, 18px);
+  border-radius: 10px;
+}
+.bx-home .bx-news-panel .news-poster::after {
+  background: linear-gradient(0deg, #120b0ef2, #120b0ec2 34%, #120b0e3d 68%, transparent 90%);
+}
+
+.bx-home .bx-news-panel .news-meta {
+  gap: 2px 8px;
+  margin-bottom: 0;
+  color: #d9c9cc;
+  font-size: .75rem;
+}
+.bx-home .bx-news-panel .news-meta b { color: var(--home-red); font-weight: 700; }
+.bx-home .bx-news-panel .news-meta time { color: #e8dfe1; }
+
+.bx-home .bx-news-panel .news-copy h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font: 700 clamp(1.1rem, 1.6vw, 1.5rem)/1.1 var(--editorial-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Круглая стрелка из arena-home.css превращается в кнопку «Читать». */
+.bx-home .bx-news-panel .cover-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  aspect-ratio: auto;
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--editorial-action);
+  font: 700 .8125rem/1 var(--editorial-body);
+}
+.bx-home .bx-news-panel .cover-arrow::before { content: 'Читать'; }
+.bx-home .bx-news-panel .cover-arrow .icon { width: 15px; height: 15px; stroke-width: 2.4; transform: rotate(-45deg); }
+.bx-home .bx-news-panel .news-tile:is(:hover, :focus-visible) .cover-arrow { background: var(--home-red); }
+
+.bx-home .bx-news-panel .news-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  min-height: 4.5em;
+  margin-top: 0;
+  padding: 12px 12px 14px;
+  color: var(--editorial-muted);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+/* Управление */
+.bx-home .bx-news-panel .nx-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bx-home .bx-news-panel .nx-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #43242c;
+  border-radius: 50%;
+  color: var(--editorial-text);
+  background: #1d1216;
+  transition: border-color .18s ease-out, background-color .18s ease-out, opacity .18s ease-out;
+}
+.bx-home .bx-news-panel .nx-arrow .icon { width: 18px; height: 18px; }
+.bx-home .bx-news-panel .nx-arrow[data-nx-dir="-1"] .icon { transform: rotate(180deg); }
+.bx-home .bx-news-panel .nx-arrow:is(:hover, :focus-visible) { border-color: var(--home-red); background: #2a1218; }
+.bx-home .bx-news-panel .nx-arrow:disabled { opacity: .38; cursor: default; }
+.bx-home .bx-news-panel .nx-arrow:disabled:is(:hover, :focus-visible) { border-color: #43242c; background: #1d1216; }
+
+.bx-home .bx-news-panel .nx-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.bx-home .bx-news-panel .nx-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.bx-home .bx-news-panel .nx-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #5d3b43;
+  transition: width .28s ease-out, background-color .28s ease-out;
+}
+.bx-home .bx-news-panel .nx-dot[aria-current="true"]::before { width: 22px; background: var(--home-red); }
+.bx-home .bx-news-panel .nx-dot:is(:hover, :focus-visible)::before { background: #b4565f; }
+.bx-home .bx-news-panel .nx-dot[aria-current="true"]:is(:hover, :focus-visible)::before { background: var(--home-red); }
+
+.bx-home .bx-news-panel .nx-count {
+  margin-left: 4px;
+  color: var(--editorial-muted);
+  font: 500 .75rem/1 var(--editorial-mono);
+  font-variant-numeric: tabular-nums;
+}
+.bx-home .bx-news-panel .nx-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .bx-home .news-collection.bx-news-panel {
+    --nx-card: min(76vw, 300px);
+    --nx-gap: 14px;
+    gap: 12px;
+  }
+  .bx-home .bx-news-panel #home-news { padding: 14px 0 6px; }
+  .bx-home .bx-news-panel .nx-track > article[data-nx-d="0"] { --nx-s: 1.04; --nx-z: 24px; }
+  .bx-home .bx-news-panel .news-excerpt { font-size: 1rem; }
+  .bx-home .bx-news-panel .nx-arrow { width: 40px; height: 40px; }
+  .bx-home .bx-news-panel .nx-status { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .bx-news-panel .nx-track,
+  .bx-home .bx-news-panel .nx-track > article { transition: none; }
+}
+
+@media print {
+  .bx-home .bx-news-panel .nx-controls { display: none; }
+  .bx-home .bx-news-panel #home-news { overflow: visible; padding: 0; }
+  .bx-home .bx-news-panel .nx-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    transform: none !important;
+  }
+  .bx-home .bx-news-panel .nx-track > article { transform: none; opacity: 1; }
+}
