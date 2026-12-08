@@ -465,8 +465,9 @@
     );
     var moving = chars.concat([xMark]).concat(support);
 
-    // Ставим стартовое состояние сразу, чтобы не было вспышки готового текста.
-    gsap.set(chars, { opacity: 0 });
+    // Стартовое состояние сразу, чтобы не было вспышки готового текста.
+    // Буквы не трогаем (нужны циклу), слова прячем маской — это дешевле блюра.
+    gsap.set(words, { clipPath: 'inset(0% 0% 100% 0%)' });
     gsap.set(xMark, { opacity: 0 });
     gsap.set(support, { opacity: 0 });
 
@@ -521,8 +522,8 @@
         .to(title, { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 1);
 
       if (content) {
-        tl.fromTo(content, { scale: compact ? 1.008 : 1.018 },
-          { scale: 1, duration: compact ? 0.5 : 0.85, ease: 'power2.out', immediateRender: false }, 0.72);
+        tl.fromTo(content, { y: compact ? 3 : 6 },
+          { y: 0, duration: compact ? 0.5 : 0.85, ease: 'power2.out', immediateRender: false }, 0.72);
       }
 
       if (!compact) {
@@ -571,7 +572,9 @@
       var tl = gsap.timeline({
         defaults: { overwrite: 'auto' },
         onComplete: function () {
-          gsap.set(moving, { clearProps: 'filter,will-change' });
+          gsap.set(words, { clearProps: 'clipPath' });
+          gsap.set([xMark].concat(chars), { clearProps: 'filter,will-change' });
+          gsap.set(xMark, { clearProps: 'transform' });
           gsap.set(title, { clearProps: 'transform' });
           if (content) gsap.set(content, { clearProps: 'transform' });
           startCycle();
@@ -579,61 +582,60 @@
       });
       intro = tl;
 
-      // Медленный «наезд камеры»: весь блок героя отходит от зума к норме.
-      if (content) {
-        tl.fromTo(content, { scale: compact ? 1.08 : 1.12 }, { scale: 1, duration: compact ? 1.7 : 3.5, ease: 'power2.out' }, 0);
-      }
+      /* «Афишный» вход: красный шов прочерчивает строку, слова поднимаются
+         из-под маски, X прилетает штампом сверху. Только transform и clip-path —
+         без блюра и без масштаба всего блока, поэтому кадры не плывут. */
+
+      // 1. красный шов слева направо — задаёт ритм
+      tl.fromTo(streak,
+        { opacity: 0, scaleX: 0 },
+        { opacity: compact ? 0.6 : 0.85, scaleX: 1, duration: compact ? 0.42 : 0.66, ease: 'power2.out' }, 0)
+        .to(streak, { opacity: 0, duration: 0.6, ease: 'power2.in' }, compact ? 0.55 : 0.9);
+
+      // 2. слова раскрываются снизу вверх, одно за другим
+      words.forEach(function (word, index) {
+        tl.fromTo(word,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: compact ? 0.6 : 1, ease: 'power4.out' },
+          (compact ? 0.06 : 0.12) + index * (compact ? 0.12 : 0.18));
+      });
+
+      // 3. X ставится печатью поверх строки
+      tl.fromTo(xMark,
+        { y: compact ? -14 : -30, scale: compact ? 1.5 : 1.9, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: compact ? 0.44 : 0.6, ease: 'back.out(2.6)' },
+        compact ? 0.8 : 1.3)
+        .fromTo(impact,
+          { opacity: 0, scale: 0.6 },
+          { opacity: compact ? 0.6 : 0.9, scale: 1.05, duration: 0.16, ease: 'power2.out' },
+          compact ? 0.86 : 1.38)
+        .to(impact, { opacity: 0, scale: 1.5, duration: compact ? 0.4 : 0.7, ease: 'power2.out' },
+          compact ? 1.02 : 1.54)
+        .to(title, { keyframes: [
+          { y: -3, duration: 0.05 },
+          { y: 2, duration: 0.06 },
+          { y: 0, duration: 0.1 }
+        ], ease: 'none' }, compact ? 0.86 : 1.38);
 
       if (!compact) {
-        tl.fromTo(chars,
-          { yPercent: 138, rotateX: -86, scale: 1.3, opacity: 0, filter: 'blur(20px)' },
-          { yPercent: 0, rotateX: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.55, ease: 'power4.out',
-            stagger: { each: 0.05, from: 'start' } }, 0)
-          // X вбивается раньше — как только волна букв добралась до середины
-          .fromTo(xMark,
-            { scale: 3.1, opacity: 0, rotate: -14 },
-            { scale: 1, opacity: 1, rotate: 0, duration: 0.72, ease: 'back.out(2.4)' }, 1.6)
-          .fromTo(impact,
-            { opacity: 0, scale: 0.45 },
-            { opacity: 0.95, scale: 1.1, duration: 0.18, ease: 'power2.out' }, 1.64)
-          .to(impact, { opacity: 0, scale: 1.6, duration: 0.9, ease: 'power2.out' }, 1.84)
-          .fromTo(streak,
-            { opacity: 0, scaleX: 0 },
-            { opacity: 0.9, scaleX: 1, duration: 0.24, ease: 'power3.out' }, 1.66)
-          .to(streak, { opacity: 0, duration: 0.55, ease: 'power2.in' }, 1.92)
-          .fromTo(xMark,
-            { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
-            { filter: 'drop-shadow(0 0 32px rgba(255,38,56,.9))', duration: 0.2, ease: 'power2.out',
-              yoyo: true, repeat: 1 }, 1.64)
-          .to(title, { keyframes: [
-            { x: -8, duration: 0.05 },
-            { x: 7, duration: 0.06 },
-            { x: -4, duration: 0.07 },
-            { x: 3, duration: 0.08 },
-            { x: 0, duration: 0.12 }
-          ], ease: 'none' }, 1.64)
-          // второй, мягкий отзвук удара
-          .fromTo(impact, { opacity: 0 }, { opacity: 0.45, duration: 0.16, ease: 'power2.out' }, 2.4)
-          .to(impact, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 2.56)
-          .to(xMark, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, 2.4)
-          .to(xMark, { scale: 1, duration: 0.32, ease: 'power2.inOut' }, 2.56);
-      } else {
-        tl.fromTo(chars,
-          { yPercent: 120, scale: 1.14, opacity: 0 },
-          { yPercent: 0, scale: 1, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.03 }, 0)
-          .fromTo(xMark,
-            { scale: 2, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.46, ease: 'back.out(2.2)' }, 0.95)
-          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 0.98)
-          .to(impact, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 1.14);
+        tl.fromTo(xMark,
+          { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
+          { filter: 'drop-shadow(0 0 26px rgba(255,38,56,.75))', duration: 0.22, ease: 'power2.out',
+            yoyo: true, repeat: 1 }, 1.3);
+      }
+
+      // 4. весь блок мягко поднимается на место (вместо зума камеры)
+      if (content) {
+        tl.fromTo(content, { y: compact ? 12 : 24 },
+          { y: 0, duration: compact ? 0.9 : 1.55, ease: 'power3.out' }, 0);
       }
 
       var context = '.bx-home .hero-context';
       var slogan = '.bx-home .hero-slogan';
       var actions = '.bx-home .hero-actions > *';
-      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, compact ? 0.7 : 1.35)
-        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, compact ? 1.0 : 1.95)
-        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, compact ? 1.2 : 2.3);
+      tl.fromTo(context, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, compact ? 0.85 : 1.5)
+        .fromTo(slogan, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, compact ? 1.1 : 1.95)
+        .fromTo(actions, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06 }, compact ? 1.3 : 2.35);
 
       return tl;
     }
@@ -672,10 +674,10 @@
       document.querySelectorAll('#hero-title .bx-char, #hero-title .hero-word, #hero-title .hero-x, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *')
         .forEach(function (node) {
           if (parseFloat(window.getComputedStyle(node).opacity) < 0.05) {
-            gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, scale: 1, y: 0, x: 0, filter: 'none' });
+            gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, scale: 1, y: 0, x: 0, filter: 'none', clipPath: 'none' });
           }
         });
-    }, 4100);
+    }, 3900);
 
     motion.heroTitle = {
       replay: function () {
@@ -684,7 +686,9 @@
         played = false;
         gsap.set(moving, { clearProps: 'opacity,transform,filter' });
         gsap.set([impact, streak], { opacity: 0 });
-        gsap.set(chars, { opacity: 0 });
+        gsap.set(title, { clearProps: 'transform' });
+        if (content) gsap.set(content, { clearProps: 'transform' });
+        gsap.set(words, { clipPath: 'inset(0% 0% 100% 0%)' });
         gsap.set(xMark, { opacity: 0 });
         gsap.set(support, { opacity: 0 });
         try { play(); } catch (error) { /* no-op */ }
@@ -716,7 +720,7 @@
           typeSpeed: 46,
           backSpeed: 24,
           backDelay: 2400,
-          startDelay: compactQuery.matches ? 1750 : 3400,
+          startDelay: compactQuery.matches ? 1800 : 3400,
           loop: true,
           smartBackspace: true,
           showCursor: true,
