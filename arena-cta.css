@@ -1,45 +1,43 @@
-/* BX · боевые CTA-кнопки арены: заливка, одно свечение, блик, ripple.
-   Чистая аркадная версия: без многослойных bevel-теней, мягкие углы 10–12px.
-   Компонент: .bx-cta, модификатор --hero; кнопка шапки — .bx-auth-trigger.bx-cta.
-   Ripple — arena-cta.js. Откат: убрать класс bx-cta у кнопок и файл. */
+/* BX · CTA-кнопки: чёрная пилюля + красный чип со стрелкой (герой, шапка),
+   вторичные действия — тонкая outline-пилюля.
+   Компонент: .bx-cta, модификаторы --hero и --ghost.
+   Откат: убрать классы bx-cta* у кнопок и этот файл. */
 
 .bx-home {
-  --bx-cta-ink: #fff;
-  --bx-cta-face: linear-gradient(180deg, #ff2f2f 0%, #e60000 55%, #b80000 100%);
-  --bx-cta-face-hover: linear-gradient(180deg, #ff4040 0%, #ff1414 55%, #cb0000 100%);
-  --bx-cta-face-active: linear-gradient(180deg, #dd0000 0%, #b00000 60%, #860000 100%);
+  --bx-cta-face: #171215;
+  --bx-cta-face-hover: #1e171b;
+  --bx-cta-red: #e60000;
+  --bx-cta-red-hi: #ff1a1a;
   --bx-cta-ease: cubic-bezier(.2, .7, .3, 1);
+  --bx-cta-ui: var(--editorial-body, Manrope, Arial, sans-serif);
 }
 
-/* ── База ─────────────────────────────────────────────────────────── */
+/* ── База: чёрная пилюля ──────────────────────────────────────────── */
 .bx-home .bx-cta {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  isolation: isolate;
-  overflow: hidden;
+  gap: 14px;
   min-width: 0;
   min-height: 44px;
-  padding: 0 22px;
+  padding: 8px 8px 8px 22px;
   border: 0;
-  border-radius: 11px;
-  background: var(--bx-cta-face);
-  color: var(--bx-cta-ink);
-  font-family: var(--editorial-display, Oswald, "Arial Narrow", sans-serif);
-  font-size: .8125rem;
+  border-radius: 999px;
+  background: var(--bx-cta-face, #171215);
+  color: #fff;
+  font-family: var(--bx-cta-ui);
+  font-size: .875rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px #4d000a80;
+  letter-spacing: .01em;
+  text-transform: none;
+  text-align: left;
+  white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
-    inset 0 1px 0 #ffffff4d,
-    0 6px 14px -8px #000000c9,
-    0 0 18px -6px #e6000099;
+    inset 0 0 0 1px #ffffff14,
+    0 10px 24px -14px #000;
   transition:
     transform .28s var(--bx-cta-ease),
     box-shadow .28s ease,
@@ -47,162 +45,175 @@
     color .2s ease;
 }
 
-/* Блик */
-.bx-home .bx-cta::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, #ffffff4d 49%, transparent 60%);
-  transform: translateX(-130%);
-  transition: transform .55s cubic-bezier(.4, 0, .2, 1);
+.bx-cta__chip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--bx-cta-red, #e60000);
+  color: #fff;
+  transition: transform .28s var(--bx-cta-ease), background .28s ease;
 }
 
-.bx-home .bx-cta:hover::after { transform: translateX(130%); }
+.bx-cta__chip svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-/* Hover: подъём + усиление свечения */
+/* Кнопки без чипа (outline) не должны получать лишний отступ справа */
+.bx-home .bx-cta--ghost { gap: 12px; }
+
+/* ── Hover: подъём и красный ореол ────────────────────────────────── */
 .bx-home .bx-cta:hover {
-  background: var(--bx-cta-face-hover);
+  background: var(--bx-cta-face-hover, #1e171b);
   transform: translateY(-2px);
   box-shadow:
-    inset 0 1px 0 #ffffff66,
-    0 12px 24px -10px #000000d9,
-    0 0 28px -4px #ff1a1ab3;
+    inset 0 0 0 1px #ff1a1a40,
+    0 16px 30px -16px #000,
+    0 0 22px -10px #ff1a1a99;
 }
 
-/* Active: сжатие + вспышка */
-.bx-home .bx-cta:active {
-  background: var(--bx-cta-face-active);
-  transform: translateY(0) scale(.97);
-  transition-duration: .12s;
-  box-shadow:
-    inset 0 2px 8px #4d0000b3,
-    0 0 22px -2px #ff1a1ac9;
+.bx-home .bx-cta:hover .bx-cta__chip {
+  background: var(--bx-cta-red-hi, #ff1a1a);
+  transform: rotate(45deg);
 }
 
-/* Focus */
+.bx-home .bx-cta:active { transform: scale(.97); }
+
 .bx-home .bx-cta:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-  box-shadow:
-    inset 0 1px 0 #ffffff4d,
-    0 0 0 5px #e6000059,
-    0 0 24px -4px #ff1a1a99;
 }
 
-/* Disabled */
 .bx-home .bx-cta[disabled],
 .bx-home .bx-cta[aria-disabled="true"] {
+  opacity: .45;
   cursor: not-allowed;
-  color: #a9a3a5;
-  background: linear-gradient(180deg, #2b2426 0%, #1a1416 100%);
-  text-shadow: none;
+  box-shadow: none;
   transform: none;
-  box-shadow:
-    inset 0 1px 0 #ffffff0f,
-    0 2px 8px -5px #000000cc;
-}
-
-.bx-home .bx-cta[disabled]::after,
-.bx-home .bx-cta[aria-disabled="true"]::after { display: none; }
-
-/* Ripple */
-.bx-cta__ripple {
-  position: absolute;
-  z-index: 1;
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0);
-  background: radial-gradient(circle, #ffffff8c 0%, #ffffff38 45%, transparent 70%);
-  animation: bx-cta-ripple .62s cubic-bezier(.2, .6, .3, 1) forwards;
-}
-
-@keyframes bx-cta-ripple {
-  to {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0;
-  }
 }
 
 /* ── Версия 1: главная кнопка героя ───────────────────────────────── */
 .bx-home .bx-cta--hero {
   width: auto;
-  min-height: 48px;
-  padding: 0 28px;
-  border-radius: 13px;
+  min-height: 50px;
+  padding: 9px 9px 9px 26px;
+  gap: 18px;
   font-size: .9375rem;
-  letter-spacing: .07em;
+}
+
+.bx-home .bx-cta--hero .bx-cta__chip {
+  width: 32px;
+  height: 32px;
+}
+
+.bx-home .bx-cta--hero .bx-cta__chip svg {
+  width: 15px;
+  height: 15px;
 }
 
 /* ── Версия 2: кнопка в шапке ─────────────────────────────────────── */
 .bx-home .topbar > .bx-cta.bx-auth-trigger {
   min-height: 36px;
   margin: 0 0 0 12px;
-  padding: 0 15px;
+  padding: 5px 5px 5px 15px;
+  gap: 10px;
   border: 0;
-  border-radius: 10px;
-  background: var(--bx-cta-face);
-  color: var(--bx-cta-ink);
-  font-family: var(--editorial-display, Oswald, "Arial Narrow", sans-serif);
-  font-size: .75rem;
+  border-radius: 999px;
+  background: var(--bx-cta-face, #171215);
+  color: #fff;
+  font-family: var(--bx-cta-ui);
+  font-size: .71875rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: .06em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px #4d000a80;
   box-shadow:
-    inset 0 1px 0 #ffffff40,
-    0 3px 8px -4px #000000c9;
+    inset 0 0 0 1px #ffffff14,
+    0 6px 16px -12px #000;
 }
 
-.bx-home .topbar > .bx-cta.bx-auth-trigger::after { display: none; }
+.bx-home .topbar > .bx-cta.bx-auth-trigger .bx-cta__chip {
+  width: 24px;
+  height: 24px;
+}
+
+.bx-home .topbar > .bx-cta.bx-auth-trigger .bx-cta__chip svg {
+  width: 11px;
+  height: 11px;
+}
 
 .bx-home .topbar > .bx-cta.bx-auth-trigger:hover {
   background: var(--bx-cta-face-hover);
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 #ffffff59,
-    0 6px 14px -6px #000000d9,
-    0 0 16px -6px #ff1a1a99;
+    inset 0 0 0 1px #ff1a1a40,
+    0 10px 20px -12px #000,
+    0 0 18px -10px #ff1a1a99;
 }
 
-.bx-home .topbar > .bx-cta.bx-auth-trigger:active {
-  background: var(--bx-cta-face-active);
-  transform: scale(.97);
+.bx-home .topbar > .bx-cta.bx-auth-trigger:active { transform: scale(.97); }
+
+/* ── Версия 3: тонкая outline-пилюля ──────────────────────────────── */
+.bx-home .bx-cta--ghost {
+  min-height: 42px;
+  padding: 12px 22px;
+  background: transparent;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px #ffffff33;
 }
+
+.bx-home .bx-cta--ghost:hover {
+  background: #ff1a1a12;
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px #ff1a1a99;
+}
+
+.bx-home .bx-cta--ghost:active { transform: scale(.98); }
 
 /* ── Узкие экраны ─────────────────────────────────────────────────── */
 @media (max-width: 520px) {
   .bx-home .bx-cta--hero {
-    min-height: 46px;
-    padding: 0 22px;
+    min-height: 48px;
+    padding: 8px 8px 8px 22px;
+    gap: 14px;
     font-size: .875rem;
   }
 
   .bx-home .topbar > .bx-cta.bx-auth-trigger {
     min-height: 34px;
     margin-left: 8px;
-    padding: 0 11px;
+    padding: 0 14px;
     font-size: .6875rem;
-    letter-spacing: .04em;
-    border-radius: 9px;
   }
+
+  .bx-home .topbar > .bx-cta.bx-auth-trigger .bx-cta__chip { display: none; }
 }
 
 @media (max-width: 360px) {
-  .bx-home .topbar > .bx-cta.bx-auth-trigger { padding: 0 8px; font-size: .625rem; }
+  .bx-home .topbar > .bx-cta.bx-auth-trigger { padding: 0 10px; font-size: .625rem; }
+  .bx-home .bx-cta--ghost { padding: 11px 16px; font-size: .6875rem; letter-spacing: .1em; }
 }
 
 /* ── Reduced motion ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .bx-home .bx-cta,
-  .bx-home .bx-cta::after,
   .bx-home .bx-cta:hover,
-  .bx-home .bx-cta:active {
+  .bx-home .bx-cta:active,
+  .bx-home .bx-cta:hover .bx-cta__chip {
     transition: none;
     transform: none;
   }
-
-  .bx-cta__ripple { display: none; }
 }
