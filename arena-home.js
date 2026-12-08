@@ -355,10 +355,11 @@
     byId('stream-state').hidden = !stream;
     byId('stream-title').hidden = !stream;
     byId('stream-title').textContent = stream?.title || '';
+    // Заглушку «ждём новый анонс» не показываем: без эфира строки нет вовсе.
     const note = byId('stream-note');
     const platform = typeof stream?.platform === 'string' ? stream.platform.trim() : '';
-    note.hidden = !!stream && !platform;
-    note.textContent = stream ? platform : 'Расписание трансляций · ждём новый анонс';
+    note.hidden = !platform;
+    note.textContent = platform;
     showDate(byId('stream-date'), stream?.starts_at);
 
     const action = byId('stream-action');
