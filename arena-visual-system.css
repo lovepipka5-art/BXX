@@ -1,196 +1,216 @@
-/* BX ARENA visual system 01 — editorial typography and flat action buttons */
+/* BX ARENA visual system 02 — tournament / fight-night direction */
 .bx-home {
-  --bx-ink: #111114;
-  --bx-paper: #f2efea;
-  --bx-muted: #b7b2b5;
-  --bx-red: #e10613;
-  --bx-red-hover: #f21b2a;
-  --bx-red-dark: #850914;
-  --bx-line: #493039;
-  --bx-font-display: Oswald, "Arial Narrow", Arial, sans-serif;
-  --bx-font-body: Manrope, Arial, sans-serif;
+  --bx-tournament-red: #ed1024;
+  --bx-tournament-red-hot: #ff2638;
+  --bx-tournament-deep: #790b17;
+  --bx-tournament-ink: #08090c;
+  --bx-tournament-paper: #f5f2ee;
+  --bx-tournament-muted: #c1b9b8;
+  --bx-tournament-line: #57232d;
 }
 
-/* Hero: one clear hierarchy, not three competing display faces. */
+/* Fight-card hierarchy: compact event label, commanding title, restrained slogan. */
 .bx-home .hero-context {
-  gap: 14px;
-  margin-bottom: clamp(16px, 2.2vw, 24px);
-  color: var(--bx-paper);
-  font: 500 .78rem/1.35 var(--bx-font-display);
-  letter-spacing: .19em;
-  text-transform: uppercase;
-}
-.bx-home .hero-context::before,
-.bx-home .hero-context::after {
-  width: clamp(18px, 3.2vw, 42px);
-  border-top: 2px solid var(--bx-red);
-}
-.bx-home .hero h1 {
-  color: var(--bx-paper);
-  font-family: var(--bx-font-display);
-  font-size: clamp(3.6rem, 9.4vw, 8.6rem);
-  font-weight: 700;
-  line-height: .96;
-  letter-spacing: -.025em;
-  text-transform: uppercase;
-  text-shadow: 0 5px 22px #000b;
-}
-.bx-home .hero h1 span { color: var(--bx-red); }
-.bx-home .hero-slogan {
-  max-width: 760px;
-  margin: clamp(14px, 1.8vw, 20px) auto 0;
-  color: var(--bx-paper);
-  font-family: var(--bx-font-body);
-  font-size: clamp(1.05rem, 2.1vw, 1.55rem);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -.035em;
-  text-shadow: 0 2px 12px #000b;
-}
-.bx-home .hero-actions {
-  justify-content: center;
-  margin-top: clamp(22px, 3vw, 32px);
-}
-
-/* Shared button grammar: flat surfaces, crisp edges, no fake 3D base. */
-.bx-home .btn {
   display: inline-flex;
   position: relative;
   align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 17px;
+  padding: 7px 13px 7px 16px;
+  border: 1px solid #6f1b28;
+  border-left: 3px solid var(--bx-tournament-red);
+  background: #100b0eD9;
+  color: var(--bx-tournament-paper);
+  font: 600 .78rem/1.2 "Oswald", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 #0008;
+}
+.bx-home .hero-context::before,
+.bx-home .hero-context::after {
+  content: none;
+}
+.bx-home .hero h1 {
+  color: var(--bx-tournament-paper);
+  font-family: "Russo One", "Oswald", sans-serif;
+  font-size: clamp(3.35rem, 9.1vw, 8.2rem);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 0 #4b0710, 0 9px 28px #000d;
+}
+.bx-home .hero h1 span {
+  color: var(--bx-tournament-red);
+  text-shadow: 0 3px 0 #650813, 0 0 24px #e1061338;
+}
+.bx-home .hero-slogan {
+  max-width: 700px;
+  margin: 16px auto 0;
+  color: var(--bx-tournament-paper);
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: .005em;
+  text-shadow: 0 3px 12px #000;
+}
+.bx-home .hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(23px, 3vw, 34px);
+}
+
+/* Tournament buttons: clipped corners, hard contrast, fight-card numbering language. */
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 46px;
-  padding: 0 17px;
-  border: 1px solid var(--bx-line);
-  border-radius: 3px;
-  background: #151216;
-  color: var(--bx-paper);
-  box-shadow: none;
-  font-family: var(--bx-font-display);
-  font-size: .9rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: .075em;
+  min-height: 48px;
+  padding: 0 18px 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--bx-tournament-line) !important;
+  border-radius: 0 !important;
+  background: #111116 !important;
+  color: var(--bx-tournament-paper) !important;
+  box-shadow: inset 3px 0 0 var(--bx-tournament-red), 4px 4px 0 #0009 !important;
+  font-family: "Oswald", "Arial Narrow", sans-serif !important;
+  font-size: .96rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: .105em !important;
   text-align: left;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease !important;
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
-.bx-home .btn::after {
-  content: "→";
-  color: var(--bx-red);
-  font-family: var(--bx-font-body);
-  font-size: 1.2em;
-  font-weight: 700;
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control)::after {
+  content: "↗";
+  display: inline-block;
+  flex: none;
+  color: currentColor;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
   line-height: 1;
-  transition: transform 160ms ease, color 160ms ease;
+  transition: transform 150ms ease;
 }
-.bx-home .btn:hover {
-  border-color: var(--bx-red);
-  background: #211116;
-  color: #fff;
-  box-shadow: none;
-  transform: translateY(-1px);
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):hover {
+  border-color: var(--bx-tournament-red-hot) !important;
+  background: #211017 !important;
+  color: #fff !important;
+  box-shadow: inset 4px 0 0 var(--bx-tournament-red-hot), 5px 5px 0 #000b !important;
+  transform: translate(-1px,-1px);
 }
-.bx-home .btn:hover::after { color: #fff; transform: translateX(3px); }
-.bx-home .btn:active { transform: translateY(0); }
-.bx-home .btn:focus-visible {
-  outline: 2px solid var(--bx-paper);
-  outline-offset: 3px;
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):hover::after {
+  transform: translate(3px,-2px);
+}
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):active {
+  transform: translate(1px,1px);
+  box-shadow: inset 3px 0 0 var(--bx-tournament-red), 1px 1px 0 #0009 !important;
+}
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 4px;
 }
 
-/* Primary action — BX red, solid and matte. */
-.bx-home .btn.hero-primary,
-.bx-home .btn.event-action {
-  min-height: 52px;
-  border-color: var(--bx-red);
-  background: var(--bx-red);
-  color: #fff;
-  box-shadow: none;
-  font-size: .96rem;
-  font-weight: 600;
-  letter-spacing: .095em;
+/* Primary = fight-night red plate, with an angular black corner detail. */
+.bx-home :is(.hero-primary, .event-action) {
+  min-height: 58px;
+  border-color: var(--bx-tournament-red) !important;
+  background: linear-gradient(110deg, #f0192d 0%, #d90b20 72%, #a90a1b 100%) !important;
+  color: #fff !important;
+  box-shadow: inset 0 -3px 0 #8e0717, 5px 5px 0 #000b !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .13em !important;
 }
-.bx-home .btn.hero-primary::after,
-.bx-home .btn.event-action::after { color: #fff; }
-.bx-home .btn.hero-primary:hover,
-.bx-home .btn.event-action:hover {
-  border-color: var(--bx-red-hover);
-  background: var(--bx-red-hover);
-  color: #fff;
-  box-shadow: none;
-  filter: none;
-  transform: translateY(-1px);
+.bx-home :is(.hero-primary, .event-action)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 42px;
+  width: 1px;
+  height: 100%;
+  background: #ffffff38;
+  transform: skewX(-18deg);
 }
-.bx-home .btn.hero-primary:hover::after,
-.bx-home .btn.event-action:hover::after { transform: translate(3px,-1px); }
+.bx-home :is(.hero-primary, .event-action)::after { color: #fff; }
+.bx-home :is(.hero-primary, .event-action):hover {
+  border-color: #ff5260 !important;
+  background: linear-gradient(110deg, #ff293d 0%, #ed1024 72%, #bd0a1c 100%) !important;
+  box-shadow: inset 0 -3px 0 #970817, 6px 6px 0 #000c !important;
+}
 .bx-home .hero-primary {
-  width: min(100%, 300px);
-  min-height: 54px;
-  padding-inline: 20px;
+  width: min(100%, 320px);
+  min-height: 60px;
+  padding-inline: 23px;
 }
 
-/* Secondary action — dark surface with a restrained red keyline. */
-.bx-home #live-action {
-  border-color: #71303a;
-  background: #151216;
-  color: var(--bx-paper);
-}
-.bx-home #live-action::after { color: var(--bx-red); }
-.bx-home #live-action:hover {
-  border-color: var(--bx-red);
-  background: #241116;
-  color: #fff;
+/* Secondary controls read like dark fight-card panels. */
+.bx-home #live-action,
+.bx-home :is(.btn-secondary, .secondary-action) {
+  border-color: #65303a !important;
+  background: #111116 !important;
+  color: var(--bx-tournament-paper) !important;
 }
 
-/* Text actions keep their own lighter hierarchy. */
-.bx-home .feed-heading > a,
-.bx-home .news-widget-heading > a,
-.bx-home .text-action {
-  color: var(--bx-paper);
-  font-family: var(--bx-font-display);
+/* Text links use the same angular competition language without a button plate. */
+.bx-home :is(.feed-heading > a, .news-widget-heading > a, .text-action) {
+  color: var(--bx-tournament-paper);
+  font-family: "Oswald", sans-serif;
   font-weight: 600;
-  letter-spacing: .07em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
-.bx-home .feed-heading > a:hover,
-.bx-home .news-widget-heading > a:hover,
-.bx-home .text-action:hover { color: var(--bx-red); }
+.bx-home :is(.feed-heading > a, .news-widget-heading > a, .text-action):hover {
+  color: var(--bx-tournament-red-hot);
+}
 
 @media (max-width: 760px) {
   .bx-home .hero-context {
-    gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
+    padding: 6px 10px 6px 12px;
     font-size: .68rem;
-    letter-spacing: .15em;
+    letter-spacing: .13em;
   }
-  .bx-home .hero-context::before,
-  .bx-home .hero-context::after { width: 18px; }
   .bx-home .hero h1 {
-    font-size: clamp(2.55rem, 10.4vw, 4.7rem);
-    letter-spacing: -.035em;
-    line-height: .99;
+    font-size: clamp(2.35rem, 9.5vw, 4.2rem);
+    letter-spacing: -.06em;
+    line-height: 1.04;
   }
   .bx-home .hero-slogan {
-    max-width: 34ch;
-    margin-top: 14px;
-    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
-    line-height: 1.38;
-    letter-spacing: -.025em;
+    max-width: 32ch;
+    margin-top: 13px;
+    font-size: clamp(1.12rem, 4.5vw, 1.42rem);
+    line-height: 1.3;
   }
   .bx-home .hero-actions { margin-top: 23px; }
-  .bx-home .btn.hero-primary {
+  .bx-home .hero-primary {
     width: min(100%, 340px);
-    min-height: 52px;
+    min-height: 56px;
     padding-inline: 18px;
   }
-  .bx-home .btn { min-height: 44px; padding-inline: 14px; }
+  .bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control) {
+    min-height: 46px;
+    padding-inline: 15px;
+    font-size: .9rem !important;
+  }
+  .bx-home :is(.hero-primary, .event-action) {
+    min-height: 56px;
+    font-size: 1rem !important;
+  }
 }
 @media (max-width: 380px) {
-  .bx-home .hero h1 { font-size: clamp(2.35rem, 10vw, 3.25rem); }
-  .bx-home .hero-context { font-size: .62rem; }
+  .bx-home .hero h1 { font-size: clamp(2.12rem, 9.3vw, 2.9rem); }
+  .bx-home .hero-context { font-size: .61rem; letter-spacing: .11em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bx-home .btn,
-  .bx-home .btn::after { transition: none; }
+  .bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control) { transition: none !important; }
 }
