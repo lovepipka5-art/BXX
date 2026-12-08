@@ -43,6 +43,7 @@
   var inView = true;
   var busy = false;
   var dotCount = 0;
+  var slots = [];
   var geom = { gap: 0, width: 0, view: 0 };
   var gesture = null;
   var suppressClick = 0;
@@ -54,6 +55,7 @@
   // Возвращает true, если ленту перерисовали целиком (новые данные с сервера).
   function collect() {
     busy = true;
+    slots = [];
     var detached = track.parentNode !== widget;
     var replaced = detached && track.children.length > 0;
     if (detached) {
@@ -100,13 +102,37 @@
     var measured = metrics();
     if (measured.width) geom = measured;
 
-    var offset = geom.view / 2 - geom.width / 2 - index * (geom.width + geom.gap) + (shift || 0);
-    track.style.transform = 'translate3d(' + offset.toFixed(1) + 'px, 0, 0)';
+    var total = list.length;
+    var half = Math.floor(total / 2);
+    var step = geom.width + geom.gap;
+    var centre = geom.view / 2 - geom.width / 2;
+    var jumps = [];
 
-    for (var i = 0; i < list.length; i += 1) {
-      var distance = Math.abs(i - index);
-      var mark = distance > 4 ? '4' : String(distance);
-      if (list[i].getAttribute('data-nx-d') !== mark) list[i].setAttribute('data-nx-d', mark);
+    // Заворот по кругу: лента бесконечная, карточки переставляются за краем
+    // экрана мгновенно — как в Jolly, без клонов и без «появления».
+    // Сдвиг пальца тоже едет через карточки, а не через трек: один общий переход.
+    var drag = shift || 0;
+
+    for (var i = 0; i < total; i += 1) {
+      var slot = ((i - index + total + half) % total) - half;
+      var card = list[i];
+      var mark = String(Math.min(4, Math.abs(slot)));
+      if (card.getAttribute('data-nx-d') !== mark) card.setAttribute('data-nx-d', mark);
+      card.style.setProperty('--nx-dx', (centre + (slot - i) * step + drag).toFixed(1) + 'px');
+      // Карточка ушла на другую сторону кольца: переставляем без перехода,
+      // иначе она проедет через весь экран.
+      if (slots[i] !== undefined && Math.abs(slot - slots[i]) > 1) {
+        card.classList.add('nx-jump');
+        jumps.push(card);
+      }
+      slots[i] = slot;
+    }
+
+    if (jumps.length) {
+      // Пересчёт уже применён, разрешаем переход на следующем кадре.
+      window.requestAnimationFrame(function () {
+        for (var k = 0; k < jumps.length; k += 1) jumps[k].classList.remove('nx-jump');
+      });
     }
 
     var all = dots.children;
@@ -118,8 +144,6 @@
       }
     }
 
-    prev.disabled = index <= 0;
-    next.disabled = index >= list.length - 1;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     count.textContent = pad(index + 1) + ' / ' + pad(list.length);
   }
@@ -140,8 +164,7 @@
     if (!canPlay()) return;
     timer = window.setTimeout(function () {
       timer = 0;
-      var total = cards().length;
-      index = index + 1 >= total ? 0 : index + 1;
+      index = (index + 1) % cards().length;
       render();
       schedule();
     }, AUTOPLAY);
@@ -150,7 +173,7 @@
   function go(target, announce) {
     var total = cards().length;
     if (!total) return;
-    index = Math.max(0, Math.min(total - 1, target));
+    index = ((target % total) + total) % total;
     render();
     if (announce) {
       var title = cards()[index].querySelector('h3');
