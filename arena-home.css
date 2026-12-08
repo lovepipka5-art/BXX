@@ -729,6 +729,8 @@ body.bx-home {
   font-size: .8125rem;
   overflow-wrap: anywhere;
 }
+/* Строка про эфир появляется только с реальным анонсом; иначе её нет совсем. */
+.bx-home .mode-stream-info:not([data-event-state="live"]):not([data-event-state="upcoming"]) { display: none; }
 .bx-home .mode-stream-info .icon { width: 16px; height: 16px; align-self: center; color: var(--home-red); }
 .bx-home #stream-state { color: #ff9a9f; font-weight: 700; }
 @media (hover: hover) {
