@@ -675,7 +675,6 @@
   }
 
   retry.addEventListener('click', load);
-  newsRetry.addEventListener('click', load);
   document.addEventListener('visibilitychange', () => {
     updateMotion();
     if (!document.hidden) {
