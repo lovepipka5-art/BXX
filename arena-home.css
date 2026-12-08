@@ -1299,8 +1299,8 @@ body.bx-home {
   border-radius: 4px;
   background: #E10613;
   color: #fff;
-  font: 800 .8125rem/1.1 var(--editorial-display, Oswald, sans-serif);
-  letter-spacing: .035em;
+  font: 700 .875rem/1 'Russo One', var(--editorial-display, sans-serif);
+  letter-spacing: .045em;
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: none;
@@ -1318,14 +1318,14 @@ body.bx-home {
   .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
     min-height: 38px;
     padding-inline: 9px;
-    font-size: .6875rem;
-    letter-spacing: .015em;
+    font-size: .75rem;
+    letter-spacing: .025em;
   }
 }
 @media (max-width: 390px) {
   .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
     min-height: 36px;
     padding-inline: 7px;
-    font-size: .625rem;
+    font-size: .6875rem;
   }
 }
