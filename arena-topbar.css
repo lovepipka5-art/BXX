@@ -260,3 +260,73 @@
   .bx-home .home-navigation a::after,
   .bx-home .topbar > .bx-auth-trigger { transition: none; }
 }
+
+/* BX ARENA wordmark — compact two-line brand lockup */
+.bx-home .home-brand {
+  gap: 0;
+  min-width: max-content;
+  align-items: center;
+  text-decoration: none;
+}
+.bx-home .home-brand-wordmark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 104px;
+  padding: 1px 0 5px;
+  line-height: .82;
+}
+.bx-home .home-brand-top {
+  color: #f2efea;
+  font: 600 12px/.95 Oswald, sans-serif;
+  letter-spacing: .19em;
+  white-space: nowrap;
+}
+.bx-home .home-brand-top b {
+  color: #e10613;
+  font-weight: 700;
+}
+.bx-home .home-brand-bottom {
+  position: relative;
+  margin-top: 3px;
+  color: #f2efea;
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+  white-space: nowrap;
+}
+.bx-home .home-brand-bottom::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 3px;
+  content: "";
+  background: #e10613;
+  clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%);
+}
+.bx-home .home-brand:hover { color: #fff; text-decoration: none; }
+.bx-home .home-brand:hover .home-brand-bottom::after { background: #ff3542; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .bx-home .home-brand-wordmark { min-width: 94px; }
+  .bx-home .home-brand-top { font-size: 10px; }
+  .bx-home .home-brand-bottom { font-size: 22px; }
+}
+@media (max-width: 760px) {
+  .bx-home .home-brand { flex: 0 0 auto; }
+  .bx-home .home-brand-wordmark { min-width: 82px; padding-bottom: 4px; }
+  .bx-home .home-brand-top { font-size: 9px; letter-spacing: .16em; }
+  .bx-home .home-brand-bottom { margin-top: 2px; font-size: 20px; letter-spacing: .065em; }
+  .bx-home .home-brand-bottom::after { bottom: -4px; height: 2px; }
+}
+@media (max-width: 390px) {
+  .bx-home .home-brand-wordmark { min-width: 76px; }
+  .bx-home .home-brand-top { font-size: 8px; }
+  .bx-home .home-brand-bottom { font-size: 18px; }
+}
+@media (max-width: 350px) {
+  .bx-home .home-brand-wordmark { min-width: 70px; }
+  .bx-home .home-brand-top { font-size: 7px; }
+  .bx-home .home-brand-bottom { font-size: 17px; }
+}
