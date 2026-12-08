@@ -33,6 +33,9 @@
 }
 .bx-home .bx-news-panel #home-news img { pointer-events: none; }
 
+/* Пока карточки не расставлены, лента не показывается — без «наездов». */
+.bx-home .bx-news-panel #home-news.bx-news-armed { visibility: hidden; }
+
 /* Прежние распорки мобильной ленты больше не нужны. */
 .bx-home .bx-news-panel #home-news::before,
 .bx-home .bx-news-panel #home-news::after { content: none; }
