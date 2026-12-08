@@ -26,13 +26,12 @@
   <script src="arena-news.js?v=20261208-news-gap" defer></script>
   <script src="arena-modes.js?v=20261208-modes" defer></script>
   <script src="arena-cta.js?v=20261208-pill2" defer></script>
-  <script src="arena-video.js?v=20261208-video" defer></script>
   <script src="arena-home-bracket.js?v=2" defer></script>
 <!-- BX motion layer: GSAP / Lenis / SplitText / Swiper / Typed / Toastify -->
 <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
 <link rel="stylesheet" href="arena-motion.css?v=20261208-calm">
   <link rel="stylesheet" href="arena-cta.css?v=20261208-sheen3">
-  <link rel="stylesheet" href="arena-video.css?v=20261208-video">
+  <link rel="stylesheet" href="arena-video.css?v=20261208-yt">
 </head>
 <body class="bx-home">
   <script src="arena-navigation.js?v=4"></script>
@@ -127,22 +126,22 @@
 
       <section class="bx-video home-band" id="video" aria-labelledby="video-title">
         <div class="bx-video__head">
-          <p class="bx-video__kicker">Видео арены</p>
-          <h2 class="bx-video__title" id="video-title">Как здесь дерутся</h2>
-          <p class="bx-video__lead">Свет, сетка, финальный удар — короткое превью атмосферы Bender X Arena.</p>
+          <p class="bx-video__kicker">С канала BX_Arena</p>
+          <h2 class="bx-video__title" id="video-title">Свежее видео</h2>
+          <p class="bx-video__lead">Записи турниров, разборы и лучшие моменты. Здесь всегда открывается последнее, что вышло на канале — обновлять ничего не нужно.</p>
         </div>
-        <figure class="bx-video__frame">
-          <video class="bx-video__media" id="arena-video" poster="uploads/bx-arena-teaser.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="Трейлер Bender X Arena">
-            <source src="uploads/bx-arena-teaser.mp4" type="video/mp4">
-          </video>
-          <span class="bx-video__badge">Трейлер</span>
-          <button class="bx-video__play" id="video-sound" type="button" aria-pressed="false">
-            <span class="bx-video__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.4h3.3L12 5.2v13.6l-4.7-4.2H4z"/><path class="bx-video__wave" d="M15.3 8.9a4.4 4.4 0 0 1 0 6.2"/><path class="bx-video__wave" d="M17.9 6.6a7.9 7.9 0 0 1 0 10.8"/></svg></span>
-            <span class="bx-video__play-label">Включить звук</span>
-          </button>
-        </figure>
+        <div class="bx-video__frame">
+          <iframe
+            class="bx-video__embed"
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=UUAD_d9dDqbNPQIYHV3RJAAw&amp;rel=0&amp;modestbranding=1&amp;color=white"
+            title="Свежее видео с канала BX_Arena на YouTube"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
         <div class="bx-video__actions">
-          <a class="bx-cta bx-cta--ghost" href="Расписание стримов.dc.html">Смотреть эфир</a>
+          <a class="bx-cta bx-cta--ghost" href="https://youtube.com/@bx_arena" target="_blank" rel="noopener">Смотреть на канале</a>
           <a class="bx-video__link" href="https://discord.com/invite/qqctMjCTeg" target="_blank" rel="noopener">Сообщество в Discord ↗</a>
         </div>
       </section>
