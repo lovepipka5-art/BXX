@@ -1,0 +1,171 @@
+/* BX homepage interaction polish — scoped overrides */
+.bx-home {
+  --bx-action: #e10613;
+  --bx-action-hover: #ff2635;
+  --bx-action-deep: #9f0712;
+  --bx-edge: #5a2029;
+  --bx-panel: #151115;
+}
+.bx-home :is(a, button, summary) { -webkit-tap-highlight-color: transparent; }
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control) {
+  position: relative;
+  isolation: isolate;
+  min-height: 48px;
+  border: 1px solid #a91625;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ed1828 0%, #b9081b 100%);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .015em;
+  box-shadow: 0 5px 0 #650812, 0 10px 24px #d20d241f;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):hover {
+  border-color: #ff6570;
+  background: linear-gradient(180deg, #ff2939 0%, #d20c21 100%);
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #650812, 0 14px 28px #d20d2433;
+}
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #650812, 0 5px 14px #d20d241f;
+}
+.bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.bx-home .hero-primary {
+  min-width: 190px;
+  min-height: 54px;
+  padding-inline: 28px;
+  font-size: .98rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.bx-home .home-navigation a {
+  position: relative;
+  transition: color 160ms ease;
+}
+.bx-home .home-navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--bx-action);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+.bx-home .home-navigation a:is(:hover, [aria-current]) {
+  color: #fff;
+  text-decoration: none;
+}
+.bx-home .home-navigation a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+.bx-home :is(.notification-button, .search-toggle, .menu-button) {
+  border: 1px solid #3c3037;
+  border-radius: 5px;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.bx-home :is(.notification-button, .search-toggle, .menu-button):hover {
+  color: #fff;
+  border-color: #a91625;
+  background: #35121a;
+}
+.bx-home .section-collection .mode-key {
+  border: 1px solid #4b252d;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #1d171c, #0d0b0e);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.bx-home .section-collection .mode-key:hover {
+  border-color: #e10613;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #0008, 0 0 0 1px #e106132b;
+}
+.bx-home .section-collection .mode-name {
+  text-shadow: 0 2px 12px #000;
+}
+.bx-home .hub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bx-home .hub-filters button,
+.bx-home #feed-more,
+.bx-home #feed-retry,
+.bx-home #news-retry,
+.bx-home #demo-bracket-reset {
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid #51313a;
+  border-radius: 4px;
+  background: #171217;
+  color: #e9dfe2;
+  font-weight: 750;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.bx-home .hub-filters button:hover,
+.bx-home :is(#feed-more, #feed-retry, #news-retry, #demo-bracket-reset):hover {
+  border-color: #e10613;
+  background: #2a1118;
+  color: #fff;
+}
+.bx-home .hub-filters button[aria-pressed="true"] {
+  border-color: #ed1b2c;
+  background: #b90b1e;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #ff5b67;
+}
+.bx-home :is(#feed-more, #feed-retry, #news-retry, #demo-bracket-reset):active,
+.bx-home .hub-filters button:active { transform: translateY(1px); }
+.bx-home :is(#feed-more, #feed-retry, #news-retry, #demo-bracket-reset):disabled { opacity: .5; cursor: wait; }
+.bx-home .classic-register-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  text-align: center;
+}
+.bx-home .classic-register-email { gap: 10px; }
+.bx-home .classic-register-discord {
+  border-color: #7164b7;
+  background: linear-gradient(180deg, #6253a5, #40366f);
+  box-shadow: 0 5px 0 #292246, 0 10px 24px #0004;
+}
+.bx-home .classic-register-discord:hover {
+  border-color: #b8adff;
+  background: linear-gradient(180deg, #7668c1, #51448d);
+}
+.bx-home .mobile-dock a,
+.bx-home .mobile-dock button {
+  transition: color 160ms ease, background 160ms ease;
+}
+.bx-home .mobile-dock :is(a, button):is(:hover, [aria-current]) { color: #ff4654; }
+.bx-home :is(.hub-post-link, .news-tile, .classic-stream-card) {
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.bx-home :is(.hub-post-link, .news-tile, .classic-stream-card):hover {
+  border-color: #a91625;
+}
+.bx-home :is(.hub-post-link, .news-tile):focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .bx-home .hero-content { padding-inline: 18px; }
+  .bx-home .hero h1 { font-size: clamp(2.6rem, 11vw, 5rem); }
+  .bx-home .hero-primary { width: min(100%, 340px); }
+  .bx-home .hub-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bx-home .hub-filters button { padding-inline: 7px; font-size: .82rem; }
+  .bx-home .classic-register-email { display: grid; grid-template-columns: 1fr 1fr; }
+  .bx-home .classic-register-email .classic-register-control { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-home :is(.btn, .hero-primary, .event-action, .classic-register-control, .home-navigation a, .mode-key, .hub-filters button, #feed-more, #feed-retry, #news-retry, #demo-bracket-reset) {
+    transition: none;
+  }
+}
