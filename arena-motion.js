@@ -425,7 +425,8 @@
   var REVEAL_SELECTORS = [
     // главная
     '.bx-home .live-strip',
-    '.bx-home .news-widget-list > *',
+    // Блок новостей не анимируем: его карточки двигает карусель (arena-news.js),
+    // появление-«подъезд» здесь только мешает.
     '.bx-home .broadcast-lineup',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .home-feed > .hub-filters',
@@ -449,6 +450,8 @@
     if (node.hasAttribute('data-bx-reveal')) return false;
     if (node.hasAttribute('data-reveal')) return false;
     if (node.closest('[data-bx-reveal], [data-reveal], [data-bx-seen], .swiper, [hidden], noscript, template, dialog')) return false;
+    // Карусель новостей живёт своей раскладкой — не трогаем её ничем.
+    if (node.closest('.arena-news-widget')) return false;
     if (node.classList.contains('mode-key') || node.classList.contains('register-cup')) return false;
     var style = window.getComputedStyle(node);
     var animation = style.animationName;
@@ -519,7 +522,6 @@
      ====================================================================== */
   var SPLIT_SELECTORS = [
     '.bx-home #sections-title',
-    '.bx-home #news-widget-title',
     '.bx-home #home-feed-title',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
