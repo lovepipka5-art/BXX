@@ -475,59 +475,67 @@
     var cycle = null;
     var heroVisible = true;
 
-    /* --- Цикличная волна раз в ~10 секунд -------------------------------
-       Мерцание X → исчезновение → возврат ударом → снова статичный текст. */
+    /* --- Цикличная волна раз в 6 секунд --------------------------------
+       X прокручивается в 3D, по заголовку пробегает световая полоса,
+       буквы ловят короткую волну, камера мягко подаётся вперёд. */
     function buildCycle() {
       var compact = compactQuery.matches;
       var tl = gsap.timeline({
-        delay: 10,          // первая волна — через 10 с после вступления
+        delay: 6,           // первая волна — через 6 с после вступления
         repeat: -1,
-        repeatDelay: 8.1,   // итоговый период ≈ 10 с
+        repeatDelay: 4.4,   // длительность волны ≈1.6 с + пауза ≈4.4 с → период ≈6 с
         defaults: { overwrite: 'auto' }
       });
 
-      tl.to(xMark, { opacity: 0.08, duration: 0.06, ease: 'none' }, 0)
-        .to(xMark, { opacity: 1, duration: 0.07, ease: 'none' }, 0.1)
-        .to(xMark, { opacity: 0.28, duration: 0.05, ease: 'none' }, 0.22)
-        .to(xMark, { opacity: 1, duration: 0.08, ease: 'none' }, 0.31)
-        // исчезновение: X «схлопывается» и пропадает
-        .to(xMark, { opacity: 0, scale: 0.3, duration: 0.18, ease: 'power2.in' }, 0.52)
-        // пауза без X (статичный кадр) и возврат ударом
-        .fromTo(xMark,
-          { scale: 2.2, opacity: 0, rotate: -9 },
-          { scale: 1, opacity: 1, rotate: 0, duration: compact ? 0.45 : 0.62, ease: 'back.out(2.8)',
-            immediateRender: false }, 0.98)
-        .fromTo(impact,
-          { opacity: 0, scale: 0.55 },
-          { opacity: compact ? 0.4 : 0.72, scale: 1.05, duration: 0.14, ease: 'power2.out',
-            immediateRender: false }, 1)
-        .to(impact, { opacity: 0, scale: 1.35, duration: compact ? 0.28 : 0.45, ease: 'power2.out' }, 1.14)
-        .fromTo(streak,
-          { opacity: 0, scaleX: 0.15 },
-          { opacity: compact ? 0.45 : 0.8, scaleX: 1, duration: 0.22, ease: 'power3.out',
-            immediateRender: false }, 1)
-        .to(streak, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.2)
-        // лёгкое «дыхание» всего заголовка
-        .to(title, { scale: 1.012, duration: 0.3, ease: 'power2.out' }, 1)
-        .to(title, { scale: 1, duration: 0.55, ease: 'power2.inOut' }, 1.3);
+      // X делает полный оборот вокруг вертикальной оси и «приземляется»
+      tl.fromTo(xMark,
+        { rotateY: 0, scale: 1, transformPerspective: compact ? 520 : 780 },
+        { rotateY: 360, duration: compact ? 0.55 : 0.74, ease: 'power2.inOut',
+          immediateRender: false }, 0)
+        .to(xMark, { scale: compact ? 1.06 : 1.12, duration: 0.18, ease: 'power2.out' }, 0)
+        .to(xMark, { scale: 1, duration: 0.4, ease: 'back.out(2.2)' }, 0.2);
 
-      // микро-зум камеры в момент возврата: кадр «дышит» вместе с ударом
+      // световая полоса пробегает по заголовку слева направо
+      tl.fromTo(streak,
+        { opacity: 0, scaleX: 0 },
+        { opacity: compact ? 0.5 : 0.85, scaleX: 1, duration: 0.3, ease: 'power3.inOut',
+          immediateRender: false }, 0.18)
+        .to(streak, { opacity: 0, duration: 0.45, ease: 'power2.in' }, 0.5);
+
+      // краснота вспыхивает на пике оборота
+      tl.fromTo(impact,
+        { opacity: 0, scale: 0.55 },
+        { opacity: compact ? 0.38 : 0.62, scale: 1, duration: 0.16, ease: 'power2.out',
+          immediateRender: false }, 0.32)
+        .to(impact, { opacity: 0, scale: 1.3, duration: compact ? 0.28 : 0.48, ease: 'power2.out' }, 0.48);
+
+      // короткая волна по буквам — заголовок «отзывается» на оборот
+      if (chars.length) {
+        tl.to(chars, { y: compact ? -4 : -9, duration: 0.14, ease: 'power2.out',
+          stagger: { each: compact ? 0.018 : 0.028, from: 'start' },
+          yoyo: true, repeat: 1 }, 0.32);
+      }
+
+      // мягкий толчок в момент приземления + микро-зум камеры
+      tl.to(title, { scale: 1.008, duration: 0.26, ease: 'power2.out' }, 0.74)
+        .to(title, { scale: 1, duration: 0.45, ease: 'power2.inOut' }, 1);
+
       if (content) {
-        tl.fromTo(content, { scale: compact ? 1.012 : 1.022 },
-          { scale: 1, duration: compact ? 0.55 : 0.95, ease: 'power2.out', immediateRender: false }, 1.05);
+        tl.fromTo(content, { scale: compact ? 1.008 : 1.018 },
+          { scale: 1, duration: compact ? 0.5 : 0.85, ease: 'power2.out', immediateRender: false }, 0.72);
       }
 
       if (!compact) {
         tl.fromTo(xMark,
           { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
-          { filter: 'drop-shadow(0 0 26px rgba(255,38,56,.85))', duration: 0.2, ease: 'power2.out',
-            yoyo: true, repeat: 1, immediateRender: false }, 0.98);
+          { filter: 'drop-shadow(0 0 24px rgba(255,38,56,.8))', duration: 0.22, ease: 'power2.out',
+            yoyo: true, repeat: 1, immediateRender: false }, 0);
       }
 
       // после каждого круга возвращаем чистую базовую геометрию
       tl.eventCallback('onRepeat', function () {
         gsap.set([xMark, title, impact, streak], { clearProps: 'filter,transform' });
-        gsap.set(xMark, { opacity: 1 });
+        if (chars.length) gsap.set(chars, { y: 0 });
       });
 
       return tl;
@@ -581,51 +589,51 @@
           { yPercent: 138, rotateX: -86, scale: 1.3, opacity: 0, filter: 'blur(20px)' },
           { yPercent: 0, rotateX: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.55, ease: 'power4.out',
             stagger: { each: 0.05, from: 'start' } }, 0)
-          // X вбивается позже, когда волна букв дошла до середины
+          // X вбивается раньше — как только волна букв добралась до середины
           .fromTo(xMark,
             { scale: 3.1, opacity: 0, rotate: -14 },
-            { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: 'back.out(2.4)' }, 2.12)
+            { scale: 1, opacity: 1, rotate: 0, duration: 0.72, ease: 'back.out(2.4)' }, 1.6)
           .fromTo(impact,
             { opacity: 0, scale: 0.45 },
-            { opacity: 0.95, scale: 1.1, duration: 0.18, ease: 'power2.out' }, 2.16)
-          .to(impact, { opacity: 0, scale: 1.6, duration: 0.9, ease: 'power2.out' }, 2.36)
+            { opacity: 0.95, scale: 1.1, duration: 0.18, ease: 'power2.out' }, 1.64)
+          .to(impact, { opacity: 0, scale: 1.6, duration: 0.9, ease: 'power2.out' }, 1.84)
           .fromTo(streak,
             { opacity: 0, scaleX: 0 },
-            { opacity: 0.9, scaleX: 1, duration: 0.24, ease: 'power3.out' }, 2.18)
-          .to(streak, { opacity: 0, duration: 0.55, ease: 'power2.in' }, 2.44)
+            { opacity: 0.9, scaleX: 1, duration: 0.24, ease: 'power3.out' }, 1.66)
+          .to(streak, { opacity: 0, duration: 0.55, ease: 'power2.in' }, 1.92)
           .fromTo(xMark,
             { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
             { filter: 'drop-shadow(0 0 32px rgba(255,38,56,.9))', duration: 0.2, ease: 'power2.out',
-              yoyo: true, repeat: 1 }, 2.16)
+              yoyo: true, repeat: 1 }, 1.64)
           .to(title, { keyframes: [
             { x: -8, duration: 0.05 },
             { x: 7, duration: 0.06 },
             { x: -4, duration: 0.07 },
             { x: 3, duration: 0.08 },
             { x: 0, duration: 0.12 }
-          ], ease: 'none' }, 2.16)
+          ], ease: 'none' }, 1.64)
           // второй, мягкий отзвук удара
-          .fromTo(impact, { opacity: 0 }, { opacity: 0.45, duration: 0.16, ease: 'power2.out' }, 2.95)
-          .to(impact, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 3.12)
-          .to(xMark, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, 2.95)
-          .to(xMark, { scale: 1, duration: 0.32, ease: 'power2.inOut' }, 3.12);
+          .fromTo(impact, { opacity: 0 }, { opacity: 0.45, duration: 0.16, ease: 'power2.out' }, 2.4)
+          .to(impact, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 2.56)
+          .to(xMark, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, 2.4)
+          .to(xMark, { scale: 1, duration: 0.32, ease: 'power2.inOut' }, 2.56);
       } else {
         tl.fromTo(chars,
           { yPercent: 120, scale: 1.14, opacity: 0 },
           { yPercent: 0, scale: 1, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.03 }, 0)
           .fromTo(xMark,
             { scale: 2, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' }, 1.25)
-          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 1.28)
-          .to(impact, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 1.46);
+            { scale: 1, opacity: 1, duration: 0.46, ease: 'back.out(2.2)' }, 0.95)
+          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 0.98)
+          .to(impact, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 1.14);
       }
 
       var context = '.bx-home .hero-context';
       var slogan = '.bx-home .hero-slogan';
       var actions = '.bx-home .hero-actions > *';
-      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, compact ? 0.9 : 1.75)
-        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, compact ? 1.25 : 2.4)
-        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, compact ? 1.5 : 2.8);
+      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, compact ? 0.7 : 1.35)
+        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, compact ? 1.0 : 1.95)
+        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, compact ? 1.2 : 2.3);
 
       return tl;
     }
@@ -667,7 +675,7 @@
             gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, scale: 1, y: 0, x: 0, filter: 'none' });
           }
         });
-    }, 4600);
+    }, 4100);
 
     motion.heroTitle = {
       replay: function () {
@@ -708,7 +716,7 @@
           typeSpeed: 46,
           backSpeed: 24,
           backDelay: 2400,
-          startDelay: compactQuery.matches ? 2000 : 3900,
+          startDelay: compactQuery.matches ? 1750 : 3400,
           loop: true,
           smartBackspace: true,
           showCursor: true,
