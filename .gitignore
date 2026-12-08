@@ -2,3 +2,6 @@
 .agents/
 .mcp.json
 skills-lock.json
+
+# Local tooling / npm cache (never part of the site)
+.cache/
