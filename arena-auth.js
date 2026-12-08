@@ -40,6 +40,7 @@ function avatarURL(user){
 }
 function renderHeader(button,user){
  button.classList.toggle('is-profile',!!user);
+ button.classList.toggle('bx-cta',!user);
  if(!user){
   button.textContent='РЕГИСТРАЦИЯ';
   button.removeAttribute('aria-label');

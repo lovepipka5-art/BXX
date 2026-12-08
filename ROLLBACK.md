@@ -48,15 +48,16 @@ Pages пересоберётся сам (около 40 секунд).
 - `Новости арены.dc.html` — страница раздела новостей;
 - `Bender X Arena.dc.html` — блок новостей на главной (`#home-news`, `news-collection`).
 
-### Кнопки «неон» (neumorphic, Uiverse)
+### Кнопки «боевые» (bx-cta)
 
-Стиль живёт в `arena-buttons.css` и включается классом `neu-btn`
-у обычных `.btn` на главной (К турнирам, Смотреть эфир, Открыть каталог).
-Исходник: Uiverse.io, TimTrayler, MIT — шапка файла.
+Компонент живёт в `arena-cta.css` + ripple в `arena-cta.js`.
+Классы: `.bx-cta` (база), `.bx-cta--hero` (главная кнопка героя),
+кнопка шапки получает `.bx-cta` из `arena-auth.js` (только для гостя).
 
-Откат: убрать класс `neu-btn` у кнопок в `Bender X Arena.dc.html`
-(вернётся красная кнопка из `arena-home-polish.css`) и удалить
-строку подключения `arena-buttons.css`, затем сам файл.
+Откат: убрать классы `bx-cta*` у кнопок в `Bender X Arena.dc.html`,
+удалить строки подключения `arena-cta.css` / `arena-cta.js`, удалить файлы
+и вернуть в `arena-auth.js` строку `button.classList.toggle('bx-cta',!user)`.
+Прежние стили кнопок лежат в `arena-home-polish.css` (классы `.btn`).
 
 ### Блок «Выбор режима» (плитки 01/02/03)
 
