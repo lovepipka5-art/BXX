@@ -29,8 +29,8 @@
   font-size: .875rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: .01em;
-  text-transform: none;
+  letter-spacing: .05em;
+  text-transform: uppercase;
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -141,7 +141,8 @@
   min-height: 50px;
   padding: 9px 9px 9px 26px;
   gap: 18px;
-  font-size: .9375rem;
+  font-size: .875rem;
+  letter-spacing: .06em;
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip {
@@ -223,7 +224,8 @@
     min-height: 48px;
     padding: 8px 8px 8px 22px;
     gap: 14px;
-    font-size: .875rem;
+    font-size: .8125rem;
+    letter-spacing: .05em;
   }
 
   .bx-home .topbar > .bx-cta.bx-auth-trigger {
