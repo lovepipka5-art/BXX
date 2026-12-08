@@ -237,120 +237,40 @@ html.lenis { scroll-behavior: auto !important; }
 .bx-motion [data-bx-reveal] { will-change: opacity, transform; }
 
 /* -----------------------------------------------------------------------------
-   7.1 Герой: световая сцена — конус света, блик, ударная волна, искры
-   Геометрия в CSS, анимация в arena-motion.js (GSAP). Плоской линии больше нет:
-   вместо неё мягкий градиентный блик и объёмные слои.
+   7.1 Герой: «табло арены» — механический split-flap
+   Каждая буква живёт в своём окошке (маска), внутри которого перелистывается.
+   Геометрия в CSS, анимация в arena-motion.js. После вступления окошки
+   открываются (is-open), чтобы тени текста не обрезались.
    -------------------------------------------------------------------------- */
-.bx-home #hero-title .bx-cone {
+.bx-home #hero-title .bx-slot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: baseline;
+  padding: .08em .03em .18em;
+  margin: -.08em -.03em -.18em;
+}
+
+.bx-home #hero-title .bx-slot.is-open { overflow: visible; }
+
+.bx-home #hero-title .bx-flash {
   position: absolute;
   left: 50%;
-  bottom: 2%;
-  z-index: -2;
-  width: 132%;
-  height: 210%;
-  pointer-events: none;
-  opacity: 0;
-  transform-origin: 50% 100%;
-  background:
-    conic-gradient(from 180deg at 50% 100%,
-      transparent 40%,
-      rgba(255, 38, 56, .22) 47%,
-      rgba(255, 90, 100, .34) 50%,
-      rgba(255, 38, 56, .22) 53%,
-      transparent 60%),
-    radial-gradient(46% 58% at 50% 100%,
-      rgba(255, 38, 56, .38) 0%,
-      rgba(255, 38, 56, .12) 46%,
-      transparent 74%);
-}
-
-.bx-home #hero-title .bx-impact {
-  position: absolute;
-  inset: -26% -10%;
+  top: 56%;
   z-index: -1;
-  border-radius: 50%;
+  width: 54%;
+  height: 118%;
   pointer-events: none;
   opacity: 0;
-  background:
-    radial-gradient(58% 64% at 50% 54%, #ff2638c4 0%, #ed10244a 46%, transparent 76%);
-  filter: blur(24px);
-}
-
-/* бывший «штрих»: теперь мягкий блик высотой с треть строки, а не линия в 2px */
-.bx-home #hero-title .bx-beam {
-  position: absolute;
-  top: 54%;
-  left: 50%;
-  z-index: -1;
-  width: 136%;
-  height: 34%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(255, 38, 56, 0) 14%,
-    rgba(255, 38, 56, .34) 34%,
-    rgba(255, 255, 255, .56) 50%,
-    rgba(255, 38, 56, .34) 66%,
-    rgba(255, 38, 56, 0) 86%,
-    transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 44%, #000 56%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 44%, #000 56%, transparent 100%);
-  transform-origin: 50% 50%;
-  mix-blend-mode: screen;
-}
-
-.bx-home #hero-title .bx-shock {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  z-index: -1;
-  width: 58%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  border: 2px solid rgba(255, 38, 56, .9);
-  box-shadow:
-    0 0 26px rgba(255, 38, 56, .5),
-    inset 0 0 26px rgba(255, 38, 56, .3);
-}
-
-.bx-home #hero-title .bx-sparks {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  z-index: -1;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-.bx-home #hero-title .bx-spark {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  opacity: 0;
-  background: #ff5563;
-  box-shadow: 0 0 10px rgba(255, 38, 56, .9);
-}
-
-/* хроматический сдвиг на 2 кадра в момент удара — только смена класса, не анимация */
-.bx-home #hero-title.bx-hit-glitch .hero-word,
-.bx-home #hero-title.bx-hit-glitch .hero-x {
-  text-shadow: 3px 0 rgba(255, 38, 56, .95), -3px 0 rgba(53, 212, 255, .85), 0 3px 0 #7c0913;
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(255, 38, 56, .85) 0%,
+    rgba(237, 16, 36, .34) 46%,
+    transparent 74%);
+  filter: blur(22px);
 }
 
 @media (max-width: 760px) {
-  .bx-home #hero-title .bx-impact { filter: blur(16px); inset: -18% -6%; }
-  .bx-home #hero-title .bx-cone { width: 150%; height: 180%; }
-  .bx-home #hero-title .bx-beam { height: 28%; width: 150%; }
-  .bx-home #hero-title .bx-shock { width: 74%; border-width: 1px; }
-  .bx-home #hero-title .bx-spark { width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+  .bx-home #hero-title .bx-flash { width: 68%; height: 110%; filter: blur(16px); }
+  .bx-home #hero-title .bx-slot { padding: .06em .02em .14em; margin: -.06em -.02em -.14em; }
 }
 
 /* -----------------------------------------------------------------------------
