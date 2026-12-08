@@ -373,7 +373,7 @@ body.bx-home {
   mix-blend-mode: screen;
   filter: drop-shadow(0 0 42px #ff262633);
   transform: translate(-50%, -50%);
-  animation: bx-arena-pulse 8s ease-in-out infinite paused, bx-arena-drift 34s ease-in-out infinite paused;
+  animation: bx-arena-pulse 12s ease-in-out infinite paused, bx-arena-drift 40s ease-in-out infinite paused;
 }
 @keyframes bx-arena-pulse {
   0%, 100% { opacity: .12; }
@@ -402,7 +402,7 @@ body.bx-home {
   display: flex;
   width: max-content;
   height: 100%;
-  animation: bx-arena-ticker 28s linear infinite paused;
+  animation: bx-arena-ticker 46s linear infinite paused;
 }
 .bx-home .ticker-group {
   display: flex;
