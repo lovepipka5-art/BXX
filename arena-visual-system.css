@@ -217,158 +217,78 @@
 
 
 
-/* BX ARENA hero — main tournament poster treatment */
-.bx-home #hero .hero-content {
-  width: min(100% - 36px, 980px);
-  margin-inline: auto;
-  padding: clamp(24px, 4vw, 42px) clamp(18px, 3vw, 34px);
-  position: relative;
-  isolation: isolate;
-}
+
+/* BX ARENA hero refinement — restore the clean original composition. */
 .bx-home #hero .hero-content::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-left: 2px solid #ed1024;
-  border-top: 1px solid #ffffff20;
-  background: linear-gradient(90deg, #09080bd9 0%, #09080b9c 68%, transparent 100%);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  content: none !important;
+  display: none !important;
 }
 .bx-home #hero .hero-context {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
-  padding: 8px 15px 8px 18px;
-  border: 1px solid #8e1726;
-  border-left: 4px solid #ed1024;
-  background: #100b0e;
+  margin: 0 auto 17px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   color: #f5f2ee;
   font: 600 .8rem/1.2 "Oswald", sans-serif;
-  letter-spacing: .18em;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  box-shadow: 4px 4px 0 #0009;
 }
 .bx-home #hero .hero-context::before,
-.bx-home #hero .hero-context::after { content: none; }
-.bx-home #hero h1 {
-  margin-inline: auto;
-  max-width: 100%;
-  color: #f5f2ee;
-  font-family: "Russo One", "Oswald", sans-serif;
-  font-size: clamp(3.5rem, 9.5vw, 8.5rem);
-  font-weight: 400;
-  line-height: .96;
-  letter-spacing: -.055em;
-  text-transform: uppercase;
-  text-shadow: 0 4px 0 #4b0710, 0 10px 32px #000e;
+.bx-home #hero .hero-context::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  flex: 0 0 30px;
+  background: #ed1024;
 }
-.bx-home #hero h1 span {
-  color: #ed1024;
-  text-shadow: 0 3px 0 #650813, 0 0 26px #e1061345;
+.bx-home #hero .hero-context::before { margin-right: 12px; }
+.bx-home #hero .hero-context::after { margin-left: 12px; }
+.bx-home #hero h1 .hero-word {
+  color: #f5f2ee !important;
+  text-shadow: inherit;
 }
-.bx-home #hero .hero-slogan {
-  max-width: 720px;
-  margin: 18px auto 0;
-  color: #f5f2ee;
-  font-family: "Oswald", sans-serif;
-  font-size: clamp(1.25rem, 2.5vw, 1.9rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: .015em;
-  text-shadow: 0 3px 14px #000;
+.bx-home #hero h1 .hero-x {
+  color: #ed1024 !important;
+  text-shadow: 0 3px 0 #650813 !important;
 }
-.bx-home #hero .hero-primary {
-  width: min(100%, 360px);
-  min-height: 62px;
-  padding-inline: 24px;
-  border: 1px solid #ff2638 !important;
-  border-radius: 0 !important;
-  background: linear-gradient(105deg, #f0192d 0%, #df0c22 70%, #a90a1b 100%) !important;
-  box-shadow: inset 0 -4px 0 #850914, 6px 6px 0 #000b !important;
-  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-  font-family: "Oswald", sans-serif !important;
-  font-size: 1.12rem !important;
-  font-weight: 700 !important;
-  letter-spacing: .16em !important;
+
+/* A quiet entrance: the wordmark fades in; the red X follows just after. */
+@keyframes bx-hero-title-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.bx-home #hero .hero-primary:hover {
-  background: linear-gradient(105deg, #ff293d 0%, #ed1024 70%, #bd0a1c 100%) !important;
-  box-shadow: inset 0 -4px 0 #970817, 7px 7px 0 #000c !important;
+.bx-home #hero h1 .hero-word {
+  display: inline-block;
+  animation: bx-hero-title-fade 280ms ease-out both;
+}
+.bx-home #hero h1 .hero-word-arena {
+  animation-delay: 40ms;
+}
+.bx-home #hero h1 .hero-x {
+  display: inline-block;
+  animation: bx-hero-title-fade 220ms ease-out 150ms both;
 }
 @media (max-width: 760px) {
-  .bx-home #hero .hero-content {
-    width: calc(100% - 28px);
-    padding: 22px 14px 25px;
-  }
-  .bx-home #hero .hero-content::before {
-    background: linear-gradient(90deg, #09080be8 0%, #09080bbd 76%, #09080b35 100%);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
-  }
   .bx-home #hero .hero-context {
     margin-bottom: 17px;
-    padding: 7px 10px 7px 12px;
     font-size: .68rem;
     letter-spacing: .13em;
   }
-  .bx-home #hero h1 {
-    font-size: clamp(2.4rem, 9.7vw, 4.25rem);
-    line-height: 1.02;
-    letter-spacing: -.06em;
+  .bx-home #hero .hero-context::before,
+  .bx-home #hero .hero-context::after {
+    width: 22px;
+    flex-basis: 22px;
   }
-  .bx-home #hero .hero-slogan {
-    max-width: 32ch;
-    margin-top: 14px;
-    font-size: clamp(1.12rem, 4.5vw, 1.42rem);
-    line-height: 1.3;
-  }
-  .bx-home #hero .hero-primary {
-    width: min(100%, 360px);
-    min-height: 56px;
-    padding-inline: 18px;
-    font-size: 1rem !important;
-  }
-}
-
-
-/* Hero title entrance — BENDER, X and ARENA animate as separate beats. */
-@keyframes bx-title-word-in {
-  0% { opacity: 0; transform: translate3d(0, 30px, 0); filter: blur(7px); clip-path: inset(0 0 100% 0); }
-  65% { opacity: 1; }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); clip-path: inset(0 0 0 0); }
-}
-@keyframes bx-title-x-impact {
-  0% { opacity: 0; transform: scale(.35) rotate(-18deg); filter: blur(8px); text-shadow: 0 0 0 transparent; }
-  55% { opacity: 1; transform: scale(1.16) rotate(5deg); filter: blur(0); }
-  78% { transform: scale(.94) rotate(-2deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0); text-shadow: 0 3px 0 #650813, 0 0 30px #ed102466; }
-}
-.bx-home #hero h1 .hero-word,
-.bx-home #hero h1 .hero-x {
-  display: inline-block;
-  opacity: 0;
-  animation-fill-mode: both;
-  will-change: transform, opacity, filter;
-}
-.bx-home #hero h1 .hero-word-bender {
-  animation: bx-title-word-in 650ms cubic-bezier(.18,.72,.2,1) 180ms both;
-}
-.bx-home #hero h1 .hero-x {
-  color: #ed1024;
-  animation: bx-title-x-impact 720ms cubic-bezier(.16,.84,.22,1) 690ms both;
-}
-.bx-home #hero h1 .hero-word-arena {
-  animation: bx-title-word-in 650ms cubic-bezier(.18,.72,.2,1) 1080ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-home #hero h1 .hero-word,
   .bx-home #hero h1 .hero-x {
     opacity: 1;
     animation: none;
-    filter: none;
-    transform: none;
-    clip-path: none;
-    will-change: auto;
   }
 }
