@@ -126,8 +126,8 @@ BX.motion.heroTitle.stopCycle();
 
 ## 5. Cache-busting
 
-Версия слоя в ссылках: `arena-motion.css?v=20261208-title-curtain` и
-`arena-motion.js?v=20261208-title-curtain`. При любом изменении этих файлов (или
+Версия слоя в ссылках: `arena-motion.css?v=20261208-title-curtain2` и
+`arena-motion.js?v=20261208-title-curtain2`. При любом изменении этих файлов (или
 обновлении библиотек в `vendor/`) поднимайте `v` на всех страницах:
 
 ```bash
