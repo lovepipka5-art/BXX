@@ -190,59 +190,64 @@
 
 
 
-/* BX ARENA wordmark — ARENA REVEAL + brief signature underline. */
+/* BX ARENA wordmark — sequential reveal with a non-layout signature line. */
 @keyframes bx-word-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
 }
 @keyframes bx-x-reveal {
-  0% { opacity: 0; color: #790b18; }
-  100% { opacity: 1; color: #ed1024; }
+  0% { opacity: 0; transform: scale(.88); }
+  100% { opacity: 1; transform: scale(1); }
 }
 @keyframes bx-signature-line {
-  0%, 62% { transform: scaleX(0); opacity: 0; }
-  72% { opacity: 1; }
-  90% { transform: scaleX(1); opacity: 1; }
+  0%, 12% { transform: scaleX(0); opacity: 0; }
+  30% { opacity: 1; }
+  78% { transform: scaleX(1); opacity: 1; }
   100% { transform: scaleX(1); opacity: 0; }
 }
 .bx-home #hero-title {
-  font-size: calc(1.05 * clamp(3.25rem, 9.2vw, 8.5rem));
   position: relative;
   isolation: isolate;
+  font-size: calc(1.05 * clamp(3.25rem, 9.2vw, 8.5rem));
 }
 .bx-home #hero-title .hero-word {
   display: inline-block;
   color: #f4f1ed !important;
   -webkit-text-fill-color: #f4f1ed !important;
   clip-path: inset(0 100% 0 0);
-  animation: bx-word-reveal 260ms cubic-bezier(.22,.72,.24,1) both;
+  animation: bx-word-reveal 420ms cubic-bezier(.16,.76,.24,1) both;
+  will-change: clip-path;
 }
 .bx-home #hero-title .hero-word-bender { animation-delay: 0ms; }
-.bx-home #hero-title .hero-word-arena { animation-delay: 350ms; }
+.bx-home #hero-title .hero-word-arena { animation-delay: 650ms; }
 .bx-home #hero-title .hero-x {
   display: inline-block;
   color: #ed1024 !important;
   -webkit-text-fill-color: #ed1024 !important;
   opacity: 0;
-  animation: bx-x-reveal 130ms ease-out 280ms both;
+  animation: bx-x-reveal 180ms ease-out 455ms both;
+  transform-origin: center;
 }
 .bx-home #hero-title::after {
   content: "";
-  display: block;
+  position: absolute;
+  left: 33%;
+  bottom: -13px;
   width: 34%;
   max-width: 230px;
   height: 2px;
-  margin: 12px auto 0;
   background: #ed1024;
   transform: scaleX(0);
   transform-origin: left center;
   opacity: 0;
-  animation: bx-signature-line 820ms ease-out 0ms both;
+  pointer-events: none;
+  animation: bx-signature-line 480ms ease-out 1120ms both;
 }
 @media (max-width: 760px) {
   .bx-home #hero-title {
     font-size: calc(1.05 * clamp(2.6rem, 11vw, 5rem));
   }
+  .bx-home #hero-title::after { left: 33%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-home #hero-title .hero-word,
@@ -252,5 +257,6 @@
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+    will-change: auto;
   }
 }
