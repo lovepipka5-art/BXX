@@ -1329,3 +1329,26 @@ body.bx-home {
     font-size: .6875rem;
   }
 }
+.bx-home .classic-footer-policy {
+  max-width: 1280px;
+  margin: 24px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #2c262c;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: .8125rem;
+}
+.bx-home .classic-footer-policy strong {
+  color: var(--editorial-text, #f4f2ef);
+  font: 600 .875rem var(--editorial-display, Oswald, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.bx-home .classic-footer-policy a { color: var(--editorial-muted, #b7b6ba); min-height: 36px; display: inline-flex; align-items: center; }
+@media (max-width: 760px) {
+  .bx-home .classic-footer-policy { gap: 6px 16px; }
+  .bx-home .classic-footer-policy strong { flex-basis: 100%; }
+  .bx-home .classic-footer-policy a { min-height: 42px; }
+}
