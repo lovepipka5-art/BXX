@@ -41,7 +41,7 @@ function avatarURL(user){
 function renderHeader(button,user){
  button.classList.toggle('is-profile',!!user);
  if(!user){
-  button.textContent='Зарегистрироваться';
+  button.textContent='РЕГИСТРАЦИЯ';
   button.removeAttribute('aria-label');
   button.setAttribute('aria-haspopup','dialog');
   button.removeAttribute('title');
