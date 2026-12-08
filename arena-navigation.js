@@ -25,14 +25,24 @@ else if(e.target.closest('#bx-navigation a')&&opened)setOpen(false);});
 document.addEventListener('keydown',e=>{if(!opened)return;if(e.key==='Escape'){e.preventDefault();setOpen(false,true);return;}
 if(e.key==='Tab'){const controls=[...sidebar.querySelectorAll('a,button')].filter(el=>!el.hidden&&!el.disabled);const first=controls[0],last=controls.at(-1);
 if(!sidebar.contains(document.activeElement)){e.preventDefault();first.focus();}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-// Claim a right swipe only after a clear horizontal movement near the edge.
+// Свайп от левого края открывает меню, свайп влево по открытому меню — закрывает.
 let swipeStart = null;
+let closeStart = null;
 const swipeEdge = 64;
 const swipeActivation = 12;
 const swipeDistance = 48;
+const closeDistance = 48;
 
 function canSwipeOpen() {
   return mobile.matches && !opened && !document.querySelector('dialog[open]');
+}
+
+function canSwipeClose() {
+  return mobile.matches && opened;
+}
+
+function insideMenu(target) {
+  return target === veil || sidebar.contains(target);
 }
 
 function opensFromTouch(target) {
@@ -45,9 +55,20 @@ function opensFromTouch(target) {
 
 document.addEventListener('touchstart', event => {
   swipeStart = null;
-  if (!canSwipeOpen() || event.touches.length !== 1) return;
+  closeStart = null;
+  if (event.touches.length !== 1) return;
   const { identifier, clientX, clientY } = event.touches[0];
-  if (clientX <= swipeEdge && opensFromTouch(event.target)) swipeStart = { identifier, clientX, clientY };
+
+  // Открытие: только от левой кромки экрана и не из горизонтальной карусели.
+  if (clientX <= swipeEdge && canSwipeOpen() && opensFromTouch(event.target)) {
+    swipeStart = { identifier, clientX, clientY };
+    return;
+  }
+
+  // Закрытие: палец опустили на само меню или на затемнение.
+  if (canSwipeClose() && insideMenu(event.target) && opensFromTouch(event.target)) {
+    closeStart = { identifier, clientX, clientY };
+  }
 }, { passive: true });
 
 function trackSwipe(event, touch) {
@@ -67,10 +88,36 @@ function trackSwipe(event, touch) {
   setOpen(true);
 }
 
+function trackCloseSwipe(event, touch) {
+  const dx = touch.clientX - closeStart.clientX;
+  const dy = Math.abs(touch.clientY - closeStart.clientY);
+  // Вправо или вертикально — это не закрытие (даём меню спокойно скроллиться).
+  if (dx >= swipeActivation || (dy >= swipeActivation && dy > Math.abs(dx))) {
+    closeStart = null;
+    return;
+  }
+
+  if (-dx < swipeActivation || -dx < dy * 1.5) return;
+  if (event.cancelable) event.preventDefault();
+  if (-dx < closeDistance) return;
+
+  closeStart = null;
+  setOpen(false, true);
+}
+
 document.addEventListener('touchmove', event => {
-  if (!swipeStart) return;
   const touch = event.touches[0];
-  if (event.touches.length !== 1 || touch.identifier !== swipeStart.identifier || !canSwipeOpen()) {
+
+  if (closeStart) {
+    if (event.touches.length !== 1 || !touch || touch.identifier !== closeStart.identifier || !canSwipeClose()) {
+      closeStart = null;
+    } else {
+      trackCloseSwipe(event, touch);
+    }
+  }
+
+  if (!swipeStart) return;
+  if (event.touches.length !== 1 || !touch || touch.identifier !== swipeStart.identifier || !canSwipeOpen()) {
     swipeStart = null;
     return;
   }
@@ -78,14 +125,19 @@ document.addEventListener('touchmove', event => {
 }, { passive: false });
 
 document.addEventListener('touchend', event => {
+  if (closeStart && !event.touches.length && canSwipeClose()) {
+    const touch = Array.from(event.changedTouches).find(candidate => candidate.identifier === closeStart.identifier);
+    if (touch) trackCloseSwipe(event, touch);
+  }
   if (swipeStart && !event.touches.length && canSwipeOpen()) {
     const touch = Array.from(event.changedTouches).find(candidate => candidate.identifier === swipeStart.identifier);
     if (touch) trackSwipe(event, touch);
   }
   swipeStart = null;
+  closeStart = null;
 }, { passive: false });
 
-document.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+document.addEventListener('touchcancel', () => { swipeStart = null; closeStart = null; }, { passive: true });
 mobile.addEventListener('change',()=>setOpen(false));window.addEventListener('pageshow',()=>setOpen(false));
 window.BXArenaNavigation={setOpen};
 setOpen(false);
