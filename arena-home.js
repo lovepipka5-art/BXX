@@ -24,6 +24,24 @@
     text: 'Поиск по событиям, фильтры по статусу и отдельная страница каждого турнира.',
     date: '2026-11-29T00:00:00+03:00',
     href: 'Турнирная сетка.dc.html'
+  }, {
+    id: 'home-bx-title-flap-2026-12-06',
+    title: 'Заголовок-табло',
+    text: 'Главный экран встречает механическим табло: строка перелистывается по буквам и раз в шесть секунд обновляется.',
+    date: '2026-12-06T00:00:00+03:00',
+    href: '#hero'
+  }, {
+    id: 'home-bx-notices-2026-12-08',
+    title: 'Уведомления и достижения',
+    text: 'Карточки-уведомления в стиле sonner и достижения за реальные действия на сайте.',
+    date: '2026-12-08T00:00:00+03:00',
+    href: 'Bender X Arena.dc.html#news'
+  }, {
+    id: 'home-bx-mobile-speed-2026-12-06',
+    title: 'Быстрее на телефонах',
+    text: 'Анимируются только трансформации: прокрутка на телефоне стала плавнее, без тяжёлого размытия.',
+    date: '2026-12-06T00:00:00+03:00',
+    href: '#news'
   }];
 
   function make(tag, text, className) {
@@ -469,7 +487,7 @@
   }
 
   function renderNews(posts, failed) {
-    const items = posts.length ? posts.slice(0, 3).map(post => ({
+    const items = posts.length ? posts.slice(0, 6).map(post => ({
       id: 'news-' + post.id,
       category: post.category || 'Новости',
       title: post.title,
