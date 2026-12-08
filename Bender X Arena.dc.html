@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="arena-home.css?v=35">
   <link rel="stylesheet" href="arena-home-polish.css?v=7">
   <link rel="stylesheet" href="arena-news.css?v=20261208-news-gap">
+  <link rel="stylesheet" href="arena-modes.css?v=20261208-modes">
   <link rel="stylesheet" href="arena-topbar.css?v=1">
 
 
@@ -23,6 +24,7 @@
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-home.js?v=24" defer></script>
   <script src="arena-news.js?v=20261208-news-gap" defer></script>
+  <script src="arena-modes.js?v=20261208-modes" defer></script>
   <script src="arena-home-bracket.js?v=2" defer></script>
 <!-- BX motion layer: GSAP / Lenis / SplitText / Swiper / Typed / Toastify -->
 <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
@@ -126,19 +128,29 @@
             <a class="mode-key mode-stream" id="stream-action" href="Расписание стримов.dc.html" aria-describedby="next-stream">
               <span class="mode-face">
                 <img class="mode-art" src="uploads/bx-broadcast.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-index" aria-hidden="true">01</span>
                 <span class="mode-name" id="schedule-title">Эфиры</span>
-              </span>
-            </a>
-            <a class="mode-key mode-fighters classic-portal" href="Бойцы арены.dc.html" aria-label="Бойцы арены">
-              <span class="mode-face">
-                <img class="mode-art" src="uploads/bx-studio.webp" loading="lazy" decoding="async" alt="">
-                <span class="mode-name">Бойцы</span>
+                <span class="mode-note">
+                  <span class="mode-dot" aria-hidden="true"></span><span data-mode-stream>Расписание</span>
+                </span>
               </span>
             </a>
             <a class="mode-key mode-ranking classic-portal" href="Топ игроков.dc.html" aria-label="Рейтинг игроков">
               <span class="mode-face">
                 <img class="mode-art" src="uploads/bx-ranking-cup.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-index" aria-hidden="true">02</span>
                 <span class="mode-name">Рейтинг</span>
+                <span class="mode-note">Таблица</span>
+              </span>
+            </a>
+            <a class="mode-key mode-community classic-portal" href="О арене.dc.html#community" aria-label="Общение и сообщество арены">
+              <span class="mode-face">
+                <img class="mode-art" src="uploads/bx-studio.webp" loading="lazy" decoding="async" alt="">
+                <span class="mode-index" aria-hidden="true">03</span>
+                <span class="mode-name">Общение</span>
+                <span class="mode-note">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>Discord
+                </span>
               </span>
             </a>
           </nav>
