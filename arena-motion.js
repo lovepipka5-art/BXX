@@ -677,6 +677,10 @@
             gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, scale: 1, y: 0, x: 0, filter: 'none', clipPath: 'none' });
           }
         });
+      // Маска слов не должна пережить вступление ни при каком сбое таймлайна.
+      try {
+        words.forEach(function (word) { word.style.removeProperty('clip-path'); });
+      } catch (error) { /* no-op */ }
     }, 3900);
 
     motion.heroTitle = {
