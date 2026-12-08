@@ -484,6 +484,77 @@ body.bx-home {
   gap: clamp(24px, 6vw, 96px);
 }
 .bx-home .competition-columns > * { min-width: 0; }
+
+/* ── Визуальная заглушка «Календарь турниров» ──────────────────────────
+   Пока дата не объявлена (или афиша недоступна), левая колонка превращается
+   в афишу: красная пунктирная рамка, сетка арены и призрачный знак X.
+   Как только появится турнир, data-event-state сменится и всё это исчезнет. */
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(16px, 2.6vw, 26px);
+  border: 1px dashed #ff1a1a4d;
+  background:
+    radial-gradient(120% 120% at 100% 0%, #ff1a1a14, transparent 62%),
+    linear-gradient(#ffffff07 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px) 0 0 / 44px 44px,
+    #0c0c10;
+}
+
+/* Призрачный знак X в правом нижнем углу */
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"])::after {
+  content: 'X';
+  position: absolute;
+  z-index: -1;
+  right: clamp(-6px, 0.5vw, 8px);
+  bottom: -0.14em;
+  font: 700 clamp(7rem, 15vw, 12rem)/.8 var(--editorial-display);
+  color: #ffffff0a;
+  -webkit-text-stroke: 1px #ffffff1a;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-label {
+  color: #ff8d96;
+}
+
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 2px 4px;
+  padding: 7px 12px;
+  border: 1px solid #ff1a1a3d;
+  background: #ff1a1a0d;
+  color: #ffb7bd;
+  font: 600 .75rem/1.2 var(--editorial-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-note::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--home-red, #e60000);
+  animation: bx-stub-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes bx-stub-pulse {
+  0%, 62% { opacity: 1; }
+  80% { opacity: .3; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .next-tournament:is([data-event-state="empty"], [data-event-state="error"]) .program-note::before {
+    animation: none;
+  }
+}
 .bx-home .tournament-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 .bx-home #official-bracket {
   display: inline-flex;
