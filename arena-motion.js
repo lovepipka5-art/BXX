@@ -452,13 +452,33 @@
     if (!chars.length) return;
     title.dataset.bxTitle = 'done';
 
+    var cone = document.createElement('span');
+    cone.className = 'bx-cone';
+    cone.setAttribute('aria-hidden', 'true');
     var impact = document.createElement('span');
     impact.className = 'bx-impact';
     impact.setAttribute('aria-hidden', 'true');
-    var streak = document.createElement('span');
-    streak.className = 'bx-impact-line';
-    streak.setAttribute('aria-hidden', 'true');
-    title.append(impact, streak);
+    var beam = document.createElement('span');
+    beam.className = 'bx-beam';
+    beam.setAttribute('aria-hidden', 'true');
+    var shock = document.createElement('span');
+    shock.className = 'bx-shock';
+    shock.setAttribute('aria-hidden', 'true');
+    var sparksWrap = document.createElement('span');
+    sparksWrap.className = 'bx-sparks';
+    sparksWrap.setAttribute('aria-hidden', 'true');
+    var sparks = [];
+    (function buildSparks() {
+      var count = compactQuery.matches ? 7 : 12;
+      for (var i = 0; i < count; i += 1) {
+        var spark = document.createElement('i');
+        spark.className = 'bx-spark';
+        sparksWrap.appendChild(spark);
+        sparks.push(spark);
+      }
+    })();
+    title.append(cone, impact, beam, shock, sparksWrap);
+    resetScene();
 
     var support = Array.prototype.slice.call(
       document.querySelectorAll('.bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *')
@@ -475,6 +495,50 @@
     var intro = null;
     var cycle = null;
     var heroVisible = true;
+    var glitchTimer = 0;
+
+    // Центровку слоёв держим в процентах GSAP: CSS-трансформ он бы перезаписал.
+    function resetScene() {
+      gsap.set(cone, { xPercent: -50, yPercent: 0, scaleX: 1, scaleY: 1, opacity: 0 });
+      gsap.set(beam, { xPercent: -50, yPercent: -50, scaleX: 0.12, opacity: 0 });
+      gsap.set(shock, { xPercent: -50, yPercent: -50, scale: 0.2, opacity: 0 });
+      if (sparks.length) gsap.set(sparks, { x: 0, y: 0, scale: 1, opacity: 0 });
+    }
+
+    // Хроматический сдвиг: один класс на ~130 мс, без покадровой анимации.
+    function flashGlitch() {
+      var compact = compactQuery.matches;
+      title.classList.add('bx-hit-glitch');
+      window.clearTimeout(glitchTimer);
+      glitchTimer = window.setTimeout(function () {
+        title.classList.remove('bx-hit-glitch');
+      }, compact ? 100 : 130);
+    }
+
+    // Разлёт искр из точки удара. Только transform и opacity.
+    function burstSparks(scale) {
+      if (!sparks.length) return null;
+      var power = scale || 1;
+      var compact = compactQuery.matches;
+      var reach = (compact ? 88 : 210) * power;
+      sparks.forEach(function (spark, index) {
+        var angle = (Math.PI * 2 * index) / sparks.length + (index % 2 ? 0.22 : -0.18);
+        var distance = reach * (0.55 + ((index * 37) % 100) / 140);
+        gsap.set(spark, { x: 0, y: 0, opacity: 0, scale: 1 });
+        gsap.fromTo(spark,
+          { x: 0, y: 0, opacity: 0.95, scale: 1 },
+          {
+            x: Math.cos(angle) * distance,
+            y: Math.sin(angle) * distance * 0.55,
+            opacity: 0,
+            scale: 0.35,
+            duration: 0.5 + ((index * 13) % 40) / 100,
+            ease: 'power2.out',
+            overwrite: true
+          });
+      });
+      return null;
+    }
 
     /* --- Цикличная волна раз в 6 секунд --------------------------------
        X прокручивается в 3D, по заголовку пробегает световая полоса,
@@ -496,12 +560,19 @@
         .to(xMark, { scale: compact ? 1.06 : 1.12, duration: 0.18, ease: 'power2.out' }, 0)
         .to(xMark, { scale: 1, duration: 0.4, ease: 'back.out(2.2)' }, 0.2);
 
-      // световая полоса пробегает по заголовку слева направо
-      tl.fromTo(streak,
-        { opacity: 0, scaleX: 0 },
-        { opacity: compact ? 0.5 : 0.85, scaleX: 1, duration: 0.3, ease: 'power3.inOut',
+      // блик пробегает по заголовку слева направо
+      tl.fromTo(beam,
+        { opacity: 0, scaleX: 0.12 },
+        { opacity: compact ? 0.55 : 0.9, scaleX: 1, duration: 0.36, ease: 'power3.inOut',
           immediateRender: false }, 0.18)
-        .to(streak, { opacity: 0, duration: 0.45, ease: 'power2.in' }, 0.5);
+        .to(beam, { opacity: 0, duration: 0.5, ease: 'power2.in' }, 0.56);
+
+      // маленькое кольцо и искры — заголовок «отзывается» на удар
+      tl.fromTo(shock,
+        { opacity: 0, scale: 0.25 },
+        { opacity: compact ? 0.45 : 0.7, scale: compact ? 0.62 : 0.78, duration: 0.42,
+          ease: 'power2.out', immediateRender: false }, 0.62)
+        .to(shock, { opacity: 0, scale: compact ? 0.8 : 1, duration: 0.4, ease: 'power2.out' }, 0.78);
 
       // краснота вспыхивает на пике оборота
       tl.fromTo(impact,
@@ -533,9 +604,16 @@
             yoyo: true, repeat: 1, immediateRender: false }, 0);
       }
 
+      // искры на каждом обороте (дёшево: только transform/opacity)
+      if (sparks.length) {
+        tl.call(function () { burstSparks(0.45); }, null, 0.66);
+      }
+
       // после каждого круга возвращаем чистую базовую геометрию
       tl.eventCallback('onRepeat', function () {
-        gsap.set([xMark, title, impact, streak], { clearProps: 'filter,transform' });
+        gsap.set([xMark, title, impact], { clearProps: 'filter,transform' });
+        gsap.set([beam, shock], { clearProps: 'filter' });
+        resetScene();
         if (chars.length) gsap.set(chars, { y: 0 });
       });
 
@@ -553,9 +631,11 @@
       if (!cycle) return;
       cycle.kill();
       cycle = null;
-      gsap.set([xMark, title, impact, streak], { clearProps: 'filter,transform' });
+      gsap.set([xMark, title, impact], { clearProps: 'filter,transform' });
       if (content) gsap.set(content, { clearProps: 'transform' });
       gsap.set(xMark, { opacity: 1 });
+      resetScene();
+      title.classList.remove('bx-hit-glitch');
     }
 
     // Не жжём батарею: волна идёт только когда герой на экране и вкладка активна.
@@ -577,22 +657,35 @@
           gsap.set(xMark, { clearProps: 'transform' });
           gsap.set(title, { clearProps: 'transform' });
           if (content) gsap.set(content, { clearProps: 'transform' });
+          title.classList.remove('bx-hit-glitch');
+          resetScene();
           startCycle();
         }
       });
       intro = tl;
 
-      /* «Афишный» вход: красный шов прочерчивает строку, слова поднимаются
-         из-под маски, X прилетает штампом сверху. Только transform и clip-path —
-         без блюра и без масштаба всего блока, поэтому кадры не плывут. */
+      /* «Сцена удара»: из-под заголовка поднимается красный конус света,
+         по строке проходит мягкий блик, слова раскрываются из-под маски,
+         X вбивается печатью — с ударной волной, искрами и хроматическим
+         сдвигом на два кадра. Анимируются только transform, opacity и
+         clip-path, поэтому кадры не плывут. */
 
-      // 1. красный шов слева направо — задаёт ритм
-      tl.fromTo(streak,
-        { opacity: 0, scaleX: 0 },
-        { opacity: compact ? 0.6 : 0.85, scaleX: 1, duration: compact ? 0.42 : 0.66, ease: 'power2.out' }, 0)
-        .to(streak, { opacity: 0, duration: 0.6, ease: 'power2.in' }, compact ? 0.55 : 0.9);
+      // 1. свет на сцене: конус света растёт из-под X
+      tl.fromTo(cone,
+        { opacity: 0, scaleY: 0.18, scaleX: 0.7 },
+        { opacity: compact ? 0.55 : 0.85, scaleY: 1, scaleX: 1, duration: compact ? 0.85 : 1.15,
+          ease: 'power2.out' }, 0)
+        .to(cone, { opacity: compact ? 0.18 : 0.32, duration: 0.9, ease: 'power2.inOut' },
+          compact ? 1.2 : 1.75)
+        .to(cone, { opacity: 0, duration: 0.8, ease: 'power2.in' }, compact ? 2.1 : 2.9);
 
-      // 2. слова раскрываются снизу вверх, одно за другим
+      // 2. мягкий блик вместо плоской линии
+      tl.fromTo(beam,
+        { opacity: 0, scaleX: 0.12 },
+        { opacity: compact ? 0.7 : 0.95, scaleX: 1, duration: compact ? 0.5 : 0.8, ease: 'power2.out' }, 0)
+        .to(beam, { opacity: 0, duration: 0.7, ease: 'power2.in' }, compact ? 0.65 : 1);
+
+      // 3. слова раскрываются снизу вверх, одно за другим
       words.forEach(function (word, index) {
         tl.fromTo(word,
           { clipPath: 'inset(0% 0% 100% 0%)' },
@@ -600,31 +693,46 @@
           (compact ? 0.06 : 0.12) + index * (compact ? 0.12 : 0.18));
       });
 
-      // 3. X ставится печатью поверх строки
+      // 4. X вбивается печатью: волна, искры, сдвиг изображения
       tl.fromTo(xMark,
         { y: compact ? -14 : -30, scale: compact ? 1.5 : 1.9, opacity: 0 },
         { y: 0, scale: 1, opacity: 1, duration: compact ? 0.44 : 0.6, ease: 'back.out(2.6)' },
         compact ? 0.8 : 1.3)
+        .call(flashGlitch, null, compact ? 0.8 : 1.3)
         .fromTo(impact,
           { opacity: 0, scale: 0.6 },
           { opacity: compact ? 0.6 : 0.9, scale: 1.05, duration: 0.16, ease: 'power2.out' },
           compact ? 0.86 : 1.38)
         .to(impact, { opacity: 0, scale: 1.5, duration: compact ? 0.4 : 0.7, ease: 'power2.out' },
           compact ? 1.02 : 1.54)
+        .fromTo(shock,
+          { opacity: 0, scale: 0.2 },
+          { opacity: compact ? 0.55 : 0.85, scale: 1, duration: compact ? 0.5 : 0.72,
+            ease: 'power2.out' }, compact ? 0.86 : 1.38)
+        .to(shock, { opacity: 0, scale: compact ? 1.35 : 1.6, duration: compact ? 0.4 : 0.6,
+          ease: 'power2.out' }, compact ? 1.06 : 1.62)
+        .call(burstSparks, [1], compact ? 0.86 : 1.38)
         .to(title, { keyframes: [
           { y: -3, duration: 0.05 },
           { y: 2, duration: 0.06 },
           { y: 0, duration: 0.1 }
         ], ease: 'none' }, compact ? 0.86 : 1.38);
 
+      // 5. волна «веса» по буквам — строку впечатали
+      if (chars.length) {
+        tl.to(chars, { scaleY: compact ? 1.03 : 1.05, duration: 0.1, ease: 'power2.out',
+          stagger: { each: compact ? 0.012 : 0.018, from: 'start' }, yoyo: true, repeat: 1 },
+          compact ? 0.95 : 1.5);
+      }
+
       if (!compact) {
         tl.fromTo(xMark,
           { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
-          { filter: 'drop-shadow(0 0 26px rgba(255,38,56,.75))', duration: 0.22, ease: 'power2.out',
+          { filter: 'drop-shadow(0 0 30px rgba(255,38,56,.85))', duration: 0.22, ease: 'power2.out',
             yoyo: true, repeat: 1 }, 1.3);
       }
 
-      // 4. весь блок мягко поднимается на место (вместо зума камеры)
+      // 6. весь блок мягко поднимается на место (вместо зума камеры)
       if (content) {
         tl.fromTo(content, { y: compact ? 12 : 24 },
           { y: 0, duration: compact ? 0.9 : 1.55, ease: 'power3.out' }, 0);
@@ -636,6 +744,13 @@
       tl.fromTo(context, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, compact ? 0.85 : 1.5)
         .fromTo(slogan, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, compact ? 1.1 : 1.95)
         .fromTo(actions, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06 }, compact ? 1.3 : 2.35);
+
+      // 7. финальный «выдох»: сцена гаснет, заголовок на миг подаётся вперёд
+      tl.to(title, { scale: compact ? 1.008 : 1.014, duration: 0.22, ease: 'power2.out' }, compact ? 2.3 : 3);
+      tl.to(title, { scale: 1, duration: 0.6, ease: 'power2.inOut' }, compact ? 2.52 : 3.22);
+      if (content) {
+        tl.to(content, { y: 0, duration: 0.01 }, compact ? 2.3 : 3);
+      }
 
       return tl;
     }
@@ -689,7 +804,9 @@
         if (intro) { try { intro.kill(); } catch (error) { /* no-op */ } intro = null; }
         played = false;
         gsap.set(moving, { clearProps: 'opacity,transform,filter' });
-        gsap.set([impact, streak], { opacity: 0 });
+        gsap.set(impact, { opacity: 0 });
+        resetScene();
+        title.classList.remove('bx-hit-glitch');
         gsap.set(title, { clearProps: 'transform' });
         if (content) gsap.set(content, { clearProps: 'transform' });
         gsap.set(words, { clipPath: 'inset(0% 0% 100% 0%)' });
@@ -1025,7 +1142,7 @@
       });
       if (motion.heroTitle && motion.heroTitle.stopCycle) motion.heroTitle.stopCycle();
       if (gsap) {
-        gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-impact, #hero-title .bx-impact-line, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *, .bx-home .hero-content',
+        gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-cone, #hero-title .bx-impact, #hero-title .bx-beam, #hero-title .bx-shock, #hero-title .bx-sparks, #hero-title .bx-spark, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *, .bx-home .hero-content',
           { clearProps: 'all' });
       }
     } else {
