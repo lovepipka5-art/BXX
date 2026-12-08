@@ -612,8 +612,7 @@
   /* =========================================================================
      5.1 Герой: «табло арены» — механический split-flap
      Буквы перелистываются ступенчато внутри своих окошек, X встаёт последним
-     с короткой вспышкой, затем по строке проходит волна. Раз в 6 секунд табло
-     «обновляется». Только transform и opacity — ни блюра на буквах, ни
+     с короткой вспышкой. Раз в 10 секунд табло плавно «обновляется». Только transform и opacity — ни блюра на буквах, ни
      масштаба всего блока, поэтому кадры не плывут.
      ====================================================================== */
   function buildHeroTitle() {
@@ -683,30 +682,30 @@
       slots.forEach(function (slot) { slot.classList.remove('is-open'); });
     }
 
-    /* --- Периодическое «обновление табло» раз в 6 секунд ----------------- */
+    /* --- Периодическое «обновление табло» раз в ~10 секунд --------------- */
     function buildCycle() {
       var compact = compactQuery.matches;
-      var step = compact ? 0.016 : 0.022;
+      var step = compact ? 0.021 : 0.028;
       var outAt = 0.16;
       var backAt = outAt + step * chars.length + 0.04;
       var tl = gsap.timeline({
-        delay: 6,
+        delay: 10,
         repeat: -1,
-        repeatDelay: compact ? 4.1 : 4.2,
+        repeatDelay: compact ? 8.4 : 8.6,
         defaults: { overwrite: 'auto' }
       });
 
       tl.call(closeSlots, null, 0)
-        .to(chars, { yPercent: 105, duration: 0.14, ease: 'steps(3)', stagger: { each: step } }, 0)
+        .to(chars, { yPercent: 105, duration: 0.22, ease: 'steps(3)', stagger: { each: step } }, 0)
         .set(chars, { yPercent: -105 }, backAt)
-        .to(chars, { yPercent: 0, duration: 0.2, ease: 'steps(4)', stagger: { each: step } }, backAt + 0.02)
-        .to(xMark, { yPercent: 105, duration: 0.12, ease: 'steps(2)' }, outAt)
+        .to(chars, { yPercent: 0, duration: 0.3, ease: 'steps(4)', stagger: { each: step } }, backAt + 0.02)
+        .to(xMark, { yPercent: 105, duration: 0.18, ease: 'steps(2)' }, outAt)
         .set(xMark, { yPercent: -105 }, outAt + 0.16)
-        .to(xMark, { yPercent: 0, duration: 0.22, ease: 'steps(3)' }, outAt + 0.18)
+        .to(xMark, { yPercent: 0, duration: 0.3, ease: 'steps(3)' }, outAt + 0.18)
         .fromTo(flash, { opacity: 0, scale: 0.8 },
-          { opacity: compact ? 0.3 : 0.45, scale: 1, duration: 0.12, ease: 'power2.out' }, outAt + 0.18)
-        .to(flash, { opacity: 0, scale: 1.2, duration: 0.36, ease: 'power2.out' }, outAt + 0.3)
-        .call(openSlots, null, outAt + 0.5);
+          { opacity: compact ? 0.2 : 0.3, scale: 1, duration: 0.18, ease: 'power2.out' }, outAt + 0.18)
+        .to(flash, { opacity: 0, scale: 1.2, duration: 0.5, ease: 'power2.out' }, outAt + 0.3)
+        .call(openSlots, null, outAt + 0.62);
 
       return tl;
     }
