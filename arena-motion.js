@@ -431,6 +431,8 @@
     if (!title || !gsap || !SplitTextPlugin) return;
     if (title.dataset.bxTitle === 'done' || reduced()) return;
 
+    var hero = byId('hero') || title;
+    var content = title.closest('.hero-content');
     var words = Array.prototype.slice.call(title.querySelectorAll('.hero-word'));
     var xMark = title.querySelector('.hero-x');
     if (words.length < 2 || !xMark) return;
@@ -469,6 +471,90 @@
     gsap.set(support, { opacity: 0 });
 
     var played = false;
+    var intro = null;
+    var cycle = null;
+    var heroVisible = true;
+
+    /* --- Цикличная волна раз в ~10 секунд -------------------------------
+       Мерцание X → исчезновение → возврат ударом → снова статичный текст. */
+    function buildCycle() {
+      var compact = compactQuery.matches;
+      var tl = gsap.timeline({
+        delay: 10,          // первая волна — через 10 с после вступления
+        repeat: -1,
+        repeatDelay: 8.1,   // итоговый период ≈ 10 с
+        defaults: { overwrite: 'auto' }
+      });
+
+      tl.to(xMark, { opacity: 0.08, duration: 0.06, ease: 'none' }, 0)
+        .to(xMark, { opacity: 1, duration: 0.07, ease: 'none' }, 0.1)
+        .to(xMark, { opacity: 0.28, duration: 0.05, ease: 'none' }, 0.22)
+        .to(xMark, { opacity: 1, duration: 0.08, ease: 'none' }, 0.31)
+        // исчезновение: X «схлопывается» и пропадает
+        .to(xMark, { opacity: 0, scale: 0.3, duration: 0.18, ease: 'power2.in' }, 0.52)
+        // пауза без X (статичный кадр) и возврат ударом
+        .fromTo(xMark,
+          { scale: 2.2, opacity: 0, rotate: -9 },
+          { scale: 1, opacity: 1, rotate: 0, duration: compact ? 0.45 : 0.62, ease: 'back.out(2.8)',
+            immediateRender: false }, 0.98)
+        .fromTo(impact,
+          { opacity: 0, scale: 0.55 },
+          { opacity: compact ? 0.4 : 0.72, scale: 1.05, duration: 0.14, ease: 'power2.out',
+            immediateRender: false }, 1)
+        .to(impact, { opacity: 0, scale: 1.35, duration: compact ? 0.28 : 0.45, ease: 'power2.out' }, 1.14)
+        .fromTo(streak,
+          { opacity: 0, scaleX: 0.15 },
+          { opacity: compact ? 0.45 : 0.8, scaleX: 1, duration: 0.22, ease: 'power3.out',
+            immediateRender: false }, 1)
+        .to(streak, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.2)
+        // лёгкое «дыхание» всего заголовка
+        .to(title, { scale: 1.012, duration: 0.3, ease: 'power2.out' }, 1)
+        .to(title, { scale: 1, duration: 0.55, ease: 'power2.inOut' }, 1.3);
+
+      // микро-зум камеры в момент возврата: кадр «дышит» вместе с ударом
+      if (content) {
+        tl.fromTo(content, { scale: compact ? 1.012 : 1.022 },
+          { scale: 1, duration: compact ? 0.55 : 0.95, ease: 'power2.out', immediateRender: false }, 1.05);
+      }
+
+      if (!compact) {
+        tl.fromTo(xMark,
+          { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
+          { filter: 'drop-shadow(0 0 26px rgba(255,38,56,.85))', duration: 0.2, ease: 'power2.out',
+            yoyo: true, repeat: 1, immediateRender: false }, 0.98);
+      }
+
+      // после каждого круга возвращаем чистую базовую геометрию
+      tl.eventCallback('onRepeat', function () {
+        gsap.set([xMark, title, impact, streak], { clearProps: 'filter,transform' });
+        gsap.set(xMark, { opacity: 1 });
+      });
+
+      return tl;
+    }
+
+    function startCycle() {
+      if (cycle || reduced()) return;
+      if (document.body.dataset.bxMotion === 'off') return;
+      cycle = buildCycle();
+      syncLoop();
+    }
+
+    function stopCycle() {
+      if (!cycle) return;
+      cycle.kill();
+      cycle = null;
+      gsap.set([xMark, title, impact, streak], { clearProps: 'filter,transform' });
+      if (content) gsap.set(content, { clearProps: 'transform' });
+      gsap.set(xMark, { opacity: 1 });
+    }
+
+    // Не жжём батарею: волна идёт только когда герой на экране и вкладка активна.
+    function syncLoop() {
+      if (!cycle) return;
+      if (heroVisible && !document.hidden && !reduced()) cycle.resume();
+      else cycle.pause();
+    }
 
     function play() {
       if (played) return;
@@ -479,53 +565,67 @@
         onComplete: function () {
           gsap.set(moving, { clearProps: 'filter,will-change' });
           gsap.set(title, { clearProps: 'transform' });
+          if (content) gsap.set(content, { clearProps: 'transform' });
+          startCycle();
         }
       });
+      intro = tl;
+
+      // Медленный «наезд камеры»: весь блок героя отходит от зума к норме.
+      if (content) {
+        tl.fromTo(content, { scale: compact ? 1.08 : 1.12 }, { scale: 1, duration: compact ? 1.7 : 3.5, ease: 'power2.out' }, 0);
+      }
 
       if (!compact) {
         tl.fromTo(chars,
-          { yPercent: 122, rotateX: -78, opacity: 0, filter: 'blur(16px)' },
-          { yPercent: 0, rotateX: 0, opacity: 1, filter: 'blur(0px)', duration: 0.92, ease: 'power4.out',
-            stagger: { each: 0.026, from: 'start' } }, 0)
+          { yPercent: 138, rotateX: -86, scale: 1.3, opacity: 0, filter: 'blur(20px)' },
+          { yPercent: 0, rotateX: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.55, ease: 'power4.out',
+            stagger: { each: 0.05, from: 'start' } }, 0)
+          // X вбивается позже, когда волна букв дошла до середины
           .fromTo(xMark,
-            { scale: 2.9, opacity: 0, rotate: -11 },
-            { scale: 1, opacity: 1, rotate: 0, duration: 0.54, ease: 'back.out(2.6)' }, 0.8)
+            { scale: 3.1, opacity: 0, rotate: -14 },
+            { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: 'back.out(2.4)' }, 2.12)
           .fromTo(impact,
-            { opacity: 0, scale: 0.5 },
-            { opacity: 0.92, scale: 1.12, duration: 0.16, ease: 'power2.out' }, 0.84)
-          .to(impact, { opacity: 0, scale: 1.55, duration: 0.58, ease: 'power2.out' }, 1)
+            { opacity: 0, scale: 0.45 },
+            { opacity: 0.95, scale: 1.1, duration: 0.18, ease: 'power2.out' }, 2.16)
+          .to(impact, { opacity: 0, scale: 1.6, duration: 0.9, ease: 'power2.out' }, 2.36)
           .fromTo(streak,
             { opacity: 0, scaleX: 0 },
-            { opacity: 0.9, scaleX: 1, duration: 0.2, ease: 'power3.out' }, 0.85)
-          .to(streak, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.06)
+            { opacity: 0.9, scaleX: 1, duration: 0.24, ease: 'power3.out' }, 2.18)
+          .to(streak, { opacity: 0, duration: 0.55, ease: 'power2.in' }, 2.44)
           .fromTo(xMark,
             { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
-            { filter: 'drop-shadow(0 0 30px rgba(255,38,56,.9))', duration: 0.18, ease: 'power2.out',
-              yoyo: true, repeat: 1 }, 0.84)
+            { filter: 'drop-shadow(0 0 32px rgba(255,38,56,.9))', duration: 0.2, ease: 'power2.out',
+              yoyo: true, repeat: 1 }, 2.16)
           .to(title, { keyframes: [
             { x: -8, duration: 0.05 },
             { x: 7, duration: 0.06 },
             { x: -4, duration: 0.07 },
             { x: 3, duration: 0.08 },
             { x: 0, duration: 0.12 }
-          ], ease: 'none' }, 0.84);
+          ], ease: 'none' }, 2.16)
+          // второй, мягкий отзвук удара
+          .fromTo(impact, { opacity: 0 }, { opacity: 0.45, duration: 0.16, ease: 'power2.out' }, 2.95)
+          .to(impact, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 3.12)
+          .to(xMark, { scale: 1.05, duration: 0.16, ease: 'power2.out' }, 2.95)
+          .to(xMark, { scale: 1, duration: 0.32, ease: 'power2.inOut' }, 3.12);
       } else {
         tl.fromTo(chars,
-          { yPercent: 112, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.52, ease: 'power3.out', stagger: 0.018 }, 0)
+          { yPercent: 120, scale: 1.14, opacity: 0 },
+          { yPercent: 0, scale: 1, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.03 }, 0)
           .fromTo(xMark,
-            { scale: 1.9, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(2.2)' }, 0.34)
-          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 0.36)
-          .to(impact, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0.54);
+            { scale: 2, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' }, 1.25)
+          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 1.28)
+          .to(impact, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 1.46);
       }
 
       var context = '.bx-home .hero-context';
       var slogan = '.bx-home .hero-slogan';
       var actions = '.bx-home .hero-actions > *';
-      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, compact ? 0.2 : 0.6)
-        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, compact ? 0.36 : 0.78)
-        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, compact ? 0.48 : 0.94);
+      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, compact ? 0.9 : 1.75)
+        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, compact ? 1.25 : 2.4)
+        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, compact ? 1.5 : 2.8);
 
       return tl;
     }
@@ -548,27 +648,44 @@
       kickoff();
     }
 
+    // Пауза волны вне экрана и в фоновой вкладке.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        heroVisible = !!(entries[0] && entries[0].isIntersecting);
+        syncLoop();
+      }, { threshold: 0 });
+      io.observe(hero);
+    }
+    document.addEventListener('visibilitychange', syncLoop);
+
     // Страховка: если таймлайн не запустился, текст обязан стать видимым.
     setTimeout(function () {
       if (!played) kickoff();
       document.querySelectorAll('#hero-title .bx-char, #hero-title .hero-word, #hero-title .hero-x, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *')
         .forEach(function (node) {
           if (parseFloat(window.getComputedStyle(node).opacity) < 0.05) {
-            gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, y: 0, x: 0, filter: 'none' });
+            gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, scale: 1, y: 0, x: 0, filter: 'none' });
           }
         });
-    }, 3200);
-
+    }, 4600);
 
     motion.heroTitle = {
       replay: function () {
+        stopCycle();
+        if (intro) { try { intro.kill(); } catch (error) { /* no-op */ } intro = null; }
         played = false;
         gsap.set(moving, { clearProps: 'opacity,transform,filter' });
+        gsap.set([impact, streak], { opacity: 0 });
         gsap.set(chars, { opacity: 0 });
         gsap.set(xMark, { opacity: 0 });
         gsap.set(support, { opacity: 0 });
         try { play(); } catch (error) { /* no-op */ }
       },
+      pulse: function () {
+        if (cycle) { try { cycle.restart(false); } catch (error) { /* no-op */ } }
+        else startCycle();
+      },
+      stopCycle: stopCycle,
       splits: splits
     };
   }
@@ -591,7 +708,7 @@
           typeSpeed: 46,
           backSpeed: 24,
           backDelay: 2400,
-          startDelay: 1450,
+          startDelay: compactQuery.matches ? 2000 : 3900,
           loop: true,
           smartBackspace: true,
           showCursor: true,
@@ -890,8 +1007,9 @@
         node.style.opacity = '';
         node.style.transform = '';
       });
+      if (motion.heroTitle && motion.heroTitle.stopCycle) motion.heroTitle.stopCycle();
       if (gsap) {
-        gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-impact, #hero-title .bx-impact-line, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *',
+        gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-impact, #hero-title .bx-impact-line, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *, .bx-home .hero-content',
           { clearProps: 'all' });
       }
     } else {
