@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BX · лаборатория кнопок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a080b; --panel:#120e11; --line:#2a2024; --ink:#f5f2f3; --muted:#a19aa0;
+    --red:#e60000; --red-hi:#ff1a1a;
+    --display:Oswald,"Arial Narrow",Arial,sans-serif;
+    --ui:Manrope,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 500px at 50% -10%, #2a0a11 0%, transparent 70%), var(--bg);
+    color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 18px 80px}
+  header.lab{padding:18px 0 26px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .kicker{font:500 11px/1 var(--mono);color:var(--red-hi);letter-spacing:.14em;text-transform:uppercase}
+  h1{font:700 clamp(1.7rem,6vw,2.6rem)/1.05 var(--display);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.01em}
+  h1 em{color:var(--red-hi);font-style:normal}
+  .lead{color:var(--muted);font-size:.95rem;line-height:1.5;max-width:56ch;margin:0}
+
+  .card{margin-top:26px;padding:20px 18px 22px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#151016,#0d0a0d)}
+  .card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .num{font:600 12px/1 var(--mono);color:var(--red-hi);border:1px solid #4a1a22;border-radius:6px;padding:4px 7px}
+  .card h2{font:600 1.05rem/1.2 var(--display);margin:0;text-transform:uppercase;letter-spacing:.04em}
+  .card p.note{margin:6px 0 18px;color:var(--muted);font-size:.82rem;line-height:1.5}
+  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .row + .row{margin-top:16px}
+  .state{font:500 10px/1 var(--mono);color:#7d757b;letter-spacing:.1em;text-transform:uppercase;min-width:74px}
+  .on-red{background:#1b0a0f;border:1px solid #39161d;border-radius:12px;padding:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* ───────── 1. Чёрная пилюля + красный чип ───────── */
+  .v1{
+    display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 22px;border:0;border-radius:999px;
+    background:#171215;color:#fff;font:700 .875rem/1 var(--ui);letter-spacing:.01em;cursor:pointer;
+    box-shadow:0 10px 24px -14px #000,inset 0 0 0 1px #ffffff14;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s ease,background .28s ease;
+  }
+  .v1 .chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;
+    background:var(--red);color:#fff;transition:transform .28s ease,background .28s ease}
+  .v1 .chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+  .v1:hover{transform:translateY(-2px);background:#1e171b;box-shadow:0 16px 30px -16px #000,0 0 22px -10px #ff1a1a99,inset 0 0 0 1px #ff1a1a40}
+  .v1:hover .chip{transform:rotate(45deg);background:var(--red-hi)}
+  .v1:active{transform:scale(.97)}
+  .v1[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+  /* ───────── 2. Белая пилюля ───────── */
+  .v2{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border:0;border-radius:999px;
+    background:#f6f2f0;color:#0b0809;font:800 .8125rem/1 var(--ui);letter-spacing:.02em;cursor:pointer;
+    transition:transform .26s ease,box-shadow .26s ease,background .26s ease;
+    box-shadow:0 10px 22px -16px #000;
+  }
+  .v2 svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .26s ease}
+  .v2:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 28px -18px #000,0 0 0 3px #ffffff1f}
+  .v2:hover svg{transform:translateX(3px)}
+  .v2:active{transform:scale(.97)}
+  .v2[disabled]{background:#2a2527;color:#7e767a;cursor:not-allowed;box-shadow:none;transform:none}
+
+  /* ───────── 3. Тонкий outline ───────── */
+  .v3{
+    display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:999px;
+    background:transparent;color:#fff;border:1px solid #ffffff33;
+    font:600 .75rem/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    transition:border-color .26s ease,background .26s ease,transform .26s ease;
+  }
+  .v3:hover{border-color:#ff1a1a99;background:#ff1a1a12;transform:translateY(-1px)}
+  .v3:active{transform:scale(.98)}
+  .v3[disabled]{border-color:#ffffff14;color:#6f686d;cursor:not-allowed;transform:none}
+
+  /* ───────── 4. Красная плоская ───────── */
+  .v4{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:7px;
+    background:var(--red);color:#fff;font:800 .8125rem/1 var(--ui);letter-spacing:.03em;cursor:pointer;
+    box-shadow:0 10px 22px -14px #e60000;
+    transition:background .22s ease,transform .22s ease,box-shadow .22s ease;
+  }
+  .v4:hover{background:var(--red-hi);transform:translateY(-1px);box-shadow:0 14px 26px -14px #ff1a1a}
+  .v4:active{transform:scale(.98)}
+  .v4[disabled]{background:#3a2226;color:#8d8185;box-shadow:none;cursor:not-allowed;transform:none}
+
+  /* ───────── 5. Тёмная с красной риской ───────── */
+  .v5{
+    display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:8px;
+    background:#161013;color:#fff;border:1px solid #33242a;border-left:3px solid var(--red);
+    font:700 .8125rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    transition:background .26s ease,border-color .26s ease,transform .26s ease;
+  }
+  .v5:hover{background:#1f1519;border-color:#55303a;border-left-color:var(--red-hi);transform:translateY(-1px)}
+  .v5:active{transform:translateY(0) scale(.98)}
+  .v5[disabled]{border-left-color:#4a3036;color:#7d7378;cursor:not-allowed;transform:none}
+
+  /* ───────── 6. Текущий (красный градиент) ───────── */
+  .v6{
+    display:inline-flex;align-items:center;justify-content:center;padding:0 28px;min-height:48px;border:0;border-radius:13px;
+    background:linear-gradient(180deg,#ff2f2f 0%,#e60000 55%,#b80000 100%);color:#fff;
+    font:700 .9375rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+    text-shadow:0 1px 2px #4d000a80;
+    box-shadow:inset 0 1px 0 #ffffff4d,0 6px 14px -8px #000000c9,0 0 18px -6px #e6000099;
+    transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+  }
+  .v6:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff66,0 12px 24px -10px #000,0 0 28px -4px #ff1a1ab3}
+  .v6:active{transform:scale(.97)}
+  .v6[disabled]{background:linear-gradient(180deg,#2b2426,#1a1416);color:#a9a3a5;text-shadow:none;box-shadow:none;transform:none;cursor:not-allowed}
+
+  footer{margin-top:34px;color:#6f686d;font-size:.8rem;line-height:1.6}
+  footer b{color:#c9c2c6;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="lab">
+    <span class="kicker">Bender X Arena · lab</span>
+    <h1>Шесть вариантов <em>кнопок</em></h1>
+    <p class="lead">Каждый вариант показан в трёх состояниях: обычное, при наведении (наведите курсор или тапните) и выключенное. Ниже — тот же вариант на красной подложке арены.</p>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><span class="num">01</span><h2>Чёрная пилюля + красный чип</h2></div>
+    <p class="note">Референс NEXORA. Спокойная тёмная кнопка, весь акцент — в красном кружке со стрелкой. Свечение появляется только при наведении.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v1" type="button">К турнирам <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span></button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v1 is-hover" type="button" style="transform:translateY(-2px);background:#1e171b;box-shadow:0 16px 30px -16px #000,0 0 22px -10px #ff1a1a99,inset 0 0 0 1px #ff1a1a40">К турнирам <span class="chip" style="transform:rotate(45deg);background:#ff1a1a"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span></button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v1" type="button" disabled>К турнирам <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">02</span><h2>Белая пилюля</h2></div>
+    <p class="note">Референс Metal Boy / NEXORA. Максимальный контраст на тёмном фоне, ничего лишнего. Работает как «дорогая» кнопка.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v2" type="button">К турнирам <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v2" type="button" style="background:#fff;transform:translateY(-2px);box-shadow:0 16px 28px -18px #000,0 0 0 3px #ffffff1f">К турнирам <svg viewBox="0 0 24 24" style="transform:translateX(3px)"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v2" type="button" disabled>К турнирам <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">03</span><h2>Тонкий outline</h2></div>
+    <p class="note">Референс Starbucks. Прозрачная кнопка с обводкой и мелким капсом. Самая «тихая» и премиальная.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v3" type="button">К турнирам <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v3" type="button" style="border-color:#ff1a1a99;background:#ff1a1a12;transform:translateY(-1px)">К турнирам <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v3" type="button" disabled>К турнирам <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">04</span><h2>Красная плоская</h2></div>
+    <p class="note">Строго бренд: один красный, белый текст, малый радиус. Без градиентов и свечения — только чистый цвет и мягкая тень.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v4" type="button">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v4" type="button" style="background:#ff1a1a;transform:translateY(-1px);box-shadow:0 14px 26px -14px #ff1a1a">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v4" type="button" disabled>К турнирам</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">05</span><h2>Тёмная с красной риской</h2></div>
+    <p class="note">Арена-стиль: почти чёрная кнопка, красная полоса слева, узкий Oswald. Строго и по-боевому, без неона.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v5" type="button">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v5" type="button" style="background:#1f1519;border-color:#55303a;border-left-color:#ff1a1a;transform:translateY(-1px)">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v5" type="button" disabled>К турнирам</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">06</span><h2>Текущий: красный градиент</h2></div>
+    <p class="note">То, что стоит на сайте сейчас — для сравнения.</p>
+    <div class="row"><span class="state">обычно</span>
+      <button class="v6" type="button">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">hover</span>
+      <button class="v6" type="button" style="transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff66,0 12px 24px -10px #000,0 0 28px -4px #ff1a1ab3">К турнирам</button>
+    </div>
+    <div class="row"><span class="state">off</span>
+      <button class="v6" type="button" disabled>К турнирам</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num">★</span><h2>На подложке арены</h2></div>
+    <p class="note">Как варианты 01–05 читаются на красной/тёмно-красной плашке.</p>
+    <div class="on-red">
+      <button class="v1" type="button">К турнирам <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span></button>
+      <button class="v2" type="button">К турнирам <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button class="v3" type="button">К турнирам</button>
+      <button class="v4" type="button">К турнирам</button>
+      <button class="v5" type="button">К турнирам</button>
+    </div>
+  </section>
+
+  <footer>
+    <b>Как выбрать:</b> откройте эту страницу на телефоне, тапните каждую кнопку и напишите номер — например «02 для героя, 03 для полосы эфира». Дальше соберу систему целиком: состояния, шапку, размеры под мобильные.
+  </footer>
+</div>
+</body>
+</html>
