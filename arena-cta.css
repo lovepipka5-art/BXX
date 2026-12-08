@@ -159,6 +159,8 @@
    Три слоя в одном такте: блик по пилюле, свечение чипа, толчок стрелки.
    Между вспышками — пауза, поэтому кнопка не мельтешит. */
 
+/* Блик живёт внутри пилюли: двигаем не элемент, а окно градиента,
+   поэтому свет не может выйти за скруглённые края. */
 .bx-home .bx-cta--hero::after {
   content: '';
   position: absolute;
@@ -166,15 +168,16 @@
   z-index: 1;
   border-radius: inherit;
   pointer-events: none;
-  clip-path: inset(0 round 999px);
-  background: linear-gradient(105deg, transparent 40%, #ffffff2b 49%, transparent 58%);
-  transform: translateX(-130%);
+  background-image: linear-gradient(105deg, transparent 47%, #ffffff30 50%, transparent 53%);
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  background-position: 100% 0;
   animation: bx-cta-sheen 5s cubic-bezier(.4, 0, .2, 1) infinite;
 }
 
 @keyframes bx-cta-sheen {
-  0%, 74% { transform: translateX(-130%); }
-  88%, 100% { transform: translateX(130%); }
+  0%, 74% { background-position: 100% 0; }
+  88%, 100% { background-position: 0% 0; }
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip {
