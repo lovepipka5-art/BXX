@@ -101,6 +101,40 @@
   transform: none;
 }
 
+/* ── Нажатие: кольцо + толчок чипа ────────────────────────────────── */
+.bx-home .bx-cta.is-firing::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--bx-cta-red-hi, #ff1a1a);
+  pointer-events: none;
+  animation: bx-cta-ring .55s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+@keyframes bx-cta-ring {
+  0% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+
+.bx-home .bx-cta.is-firing .bx-cta__chip {
+  animation: bx-cta-kick .52s cubic-bezier(.2, .8, .3, 1);
+}
+
+@keyframes bx-cta-kick {
+  0% { transform: rotate(0deg) scale(1); }
+  38% { transform: rotate(45deg) scale(1.2); }
+  100% { transform: rotate(45deg) scale(1); }
+}
+
+/* Лёгкая вспышка самой пилюли в момент нажатия */
+.bx-home .bx-cta.is-firing {
+  box-shadow:
+    inset 0 0 0 1px #ff1a1a59,
+    0 16px 30px -16px #000,
+    0 0 26px -8px #ff1a1ab3;
+}
+
 /* ── Версия 1: главная кнопка героя ───────────────────────────────── */
 .bx-home .bx-cta--hero {
   width: auto;
@@ -215,5 +249,10 @@
   .bx-home .bx-cta:hover .bx-cta__chip {
     transition: none;
     transform: none;
+  }
+
+  .bx-home .bx-cta.is-firing::before,
+  .bx-home .bx-cta.is-firing .bx-cta__chip {
+    animation: none;
   }
 }
