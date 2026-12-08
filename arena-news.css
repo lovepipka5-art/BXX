@@ -42,24 +42,43 @@
   align-items: stretch;
   gap: var(--nx-gap);
   transform-style: preserve-3d;
-  transition: transform .62s cubic-bezier(.16, 1, .3, 1);
   will-change: transform;
 }
-.bx-home .bx-news-panel #home-news.is-drag .nx-track { transition: none; }
+/* Пока тянем пальцем, карточки идут за пальцем без задержки. */
+.bx-home .bx-news-panel #home-news.is-drag .nx-track > article { transition: none; }
 
-/* Карточка: масштаб и глубина зависят от расстояния до активной. */
+/* Карточка: адрес задаёт JS (кольцевая лента), масштаб и глубина — по расстоянию. */
 .bx-home .bx-news-panel .nx-track > article {
+  position: relative;
   flex: 0 0 var(--nx-card);
   min-width: 0;
   border: 1px solid #3b232a;
   border-radius: 16px;
   background: linear-gradient(180deg, #1d1418, #150f12);
   box-shadow: 0 22px 44px -36px #000;
-  transform: translate3d(0, 0, var(--nx-z, 0px)) scale(var(--nx-s, 1));
+  transform: translate3d(var(--nx-dx, 0px), 0, var(--nx-z, 0px)) scale(var(--nx-s, 1));
   transition: transform .58s cubic-bezier(.16, 1, .3, 1),
     box-shadow .42s ease-out;
   will-change: transform;
 }
+/* Перестановка на другую сторону кольца — без проезда через экран. */
+.bx-home .bx-news-panel .nx-track > article.nx-jump { transition: none; }
+
+/* Мягкое притенение соседей, как зум в Jolly: карточка не исчезает, а уходит в глубину. */
+.bx-home .bx-news-panel .nx-track > article::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #09080c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease-out;
+}
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="1"]::after { opacity: .1; }
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="2"]::after { opacity: .22; }
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="3"]::after,
+.bx-home .bx-news-panel .nx-track > article[data-nx-d="4"]::after { opacity: .32; }
 /* Карточки не проявляются и не исчезают: только сдвиг и лёгкая глубина,
    поэтому при перелистывании ничего не «появляется из ниоткуда». */
 .bx-home .bx-news-panel .nx-track > article[data-nx-d="0"] {

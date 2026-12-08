@@ -48,6 +48,23 @@ Pages пересоберётся сам (около 40 секунд).
 - `Новости арены.dc.html` — страница раздела новостей;
 - `Bender X Arena.dc.html` — блок новостей на главной (`#home-news`, `news-collection`).
 
+### Точка отката перед эффектом Jolly (бесконечная лента + зум)
+
+**Коммит:** `e1b5a19e32e59e0ecdb7e01f96f052fda80b44cd`
+Состояние: карусель новостей листается до края (стрелки гаснут на концах),
+карточки без притенения, без заворота, без эффектов Jolly.
+
+Если эффект не понравится — вернуть оба файла и поднять версии:
+
+```bash
+git checkout e1b5a19e -- arena-news.css arena-news.js "Bender X Arena.dc.html"
+# затем поднять ?v= у arena-news.css / arena-news.js, например на ?v=20261208-news-calm
+git commit -am "Rollback news carousel to pre-Jolly state"
+git push origin <ветка>
+gh pr create --base homepage-mobile-refresh-2026-11-03 --head <ветка> ...
+gh pr merge <номер> --merge
+```
+
 ### Откат панели новостей (шаг «новости на главной»)
 
 ```bash
