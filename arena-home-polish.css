@@ -186,31 +186,31 @@
 }
 
 
-/* BX ARENA wordmark entrance — subtle, sequential, one-time. */
-@keyframes bx-wordmark-enter {
-  from { opacity: 0; transform: translate3d(0, 13px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes bx-wordmark-x-enter {
-  from { opacity: 0; transform: translate3d(0, 9px, 0) scale(.94); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+
+/* BX ARENA wordmark: restrained fade, with the X as the only red character. */
+@keyframes bx-wordmark-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .bx-home #hero-title .hero-word {
   display: inline-block;
-  animation: bx-wordmark-enter 420ms cubic-bezier(.2,.72,.25,1) both;
+  color: #f4f1ed !important;
+  -webkit-text-fill-color: #f4f1ed !important;
+  animation: bx-wordmark-fade 520ms ease-out both;
 }
 .bx-home #hero-title .hero-word-bender { animation-delay: 80ms; }
-.bx-home #hero-title .hero-word-arena { animation-delay: 360ms; }
+.bx-home #hero-title .hero-word-arena { animation-delay: 300ms; }
 .bx-home #hero-title .hero-x {
   display: inline-block;
-  color: var(--home-red);
-  animation: bx-wordmark-x-enter 360ms cubic-bezier(.2,.72,.25,1) 230ms both;
+  color: #ed1024 !important;
+  -webkit-text-fill-color: #ed1024 !important;
+  animation: bx-wordmark-fade 420ms ease-out 190ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-home #hero-title .hero-word,
   .bx-home #hero-title .hero-x {
     animation: none !important;
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
   }
 }
