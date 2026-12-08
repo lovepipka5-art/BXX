@@ -168,39 +168,44 @@
   z-index: 1;
   border-radius: inherit;
   pointer-events: none;
-  background-image: linear-gradient(105deg, transparent 47%, #ffffff30 50%, transparent 53%);
+  background-image: linear-gradient(105deg,
+    transparent 38%,
+    #ffffff10 45%,
+    #ffffff28 50%,
+    #ffffff10 55%,
+    transparent 62%);
   background-repeat: no-repeat;
   background-size: 300% 100%;
   background-position: 100% 0;
-  animation: bx-cta-sheen 5s cubic-bezier(.45, 0, .35, 1) infinite;
+  animation: bx-cta-sheen 6s linear infinite;
 }
 
-/* Проход длится ~1.4 с вместо 0.7 с — свет идёт медленно и плавно */
+/* Медленный ровный проход: 2.4 с на весь путь, без разгона в середине */
 @keyframes bx-cta-sheen {
-  0%, 66% { background-position: 100% 0; }
-  94%, 100% { background-position: 0% 0; }
+  0%, 55% { background-position: 100% 0; }
+  95%, 100% { background-position: 0% 0; }
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip {
-  animation: bx-cta-beacon 5s ease-in-out infinite;
+  animation: bx-cta-beacon 6s ease-in-out infinite;
 }
 
 @keyframes bx-cta-beacon {
-  0%, 72% { box-shadow: 0 0 0 0 #ff1a1a00; }
-  80% { box-shadow: 0 0 0 6px #ff1a1a2e; }
-  94%, 100% { box-shadow: 0 0 0 14px #ff1a1a00; }
+  0%, 62% { box-shadow: 0 0 0 0 #ff1a1a00; }
+  74% { box-shadow: 0 0 0 6px #ff1a1a2e; }
+  92%, 100% { box-shadow: 0 0 0 14px #ff1a1a00; }
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip svg {
-  animation: bx-cta-arrow 5s cubic-bezier(.3, .7, .3, 1) infinite;
+  animation: bx-cta-arrow 6s cubic-bezier(.3, .7, .3, 1) infinite;
 }
 
 @keyframes bx-cta-arrow {
-  0%, 70% { transform: translate(0, 0); }
-  77% { transform: translate(2px, -2px); }
-  84% { transform: translate(0, 0); }
-  90% { transform: translate(2px, -2px); }
-  96%, 100% { transform: translate(0, 0); }
+  0%, 66% { transform: translate(0, 0); }
+  73% { transform: translate(2px, -2px); }
+  80% { transform: translate(0, 0); }
+  87% { transform: translate(2px, -2px); }
+  94%, 100% { transform: translate(0, 0); }
 }
 
 /* ── Версия 2: кнопка в шапке ─────────────────────────────────────── */
