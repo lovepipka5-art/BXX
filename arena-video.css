@@ -66,50 +66,46 @@
 .bx-home .bx-video__socials {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-top: 12px;
 }
 
+/* Без подложки и рамки: только белая иконка.
+   Бокс 44×44 остаётся ради удобного нажатия пальцем. */
 .bx-home .bx-video__social {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 0;
-  background: #ffffff0a;
-  box-shadow: inset 0 0 0 1px #ffffff2b;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: #fff;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    background .22s ease,
-    box-shadow .22s ease,
-    transform .22s cubic-bezier(.2, .7, .3, 1);
+  transition: transform .22s cubic-bezier(.2, .7, .3, 1), opacity .22s ease;
 }
 
 .bx-home .bx-video__social svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   fill: currentColor;
 }
 
 .bx-home .bx-video__social:hover {
-  background: #ffffff14;
   transform: translateY(-2px);
-  box-shadow:
-    inset 0 0 0 1px #ff1a1a99,
-    0 0 22px -8px #ff1a1ab3;
+  opacity: .82;
 }
 
 .bx-home .bx-video__social:active {
-  transform: scale(.96);
+  transform: scale(.94);
 }
 
 .bx-home .bx-video__social:focus-visible {
   outline: 2px solid #fff;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* ── Узкие экраны ─────────────────────────────────────────────────── */
@@ -123,13 +119,18 @@
   }
 
   .bx-home .bx-video__socials {
-    gap: 8px;
-    margin-top: 14px;
+    gap: 12px;
+    margin-top: 10px;
   }
 
   .bx-home .bx-video__social {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .bx-home .bx-video__social svg {
+    width: 30px;
+    height: 30px;
   }
 }
 
