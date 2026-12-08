@@ -321,7 +321,7 @@ body.bx-home {
   border-top: 1px solid var(--home-red);
 }
 .bx-home .hero h1 {
-  font: 700 clamp(3.25rem, 9.2vw, 8.5rem)/.98 var(--editorial-display);
+  font: 700 clamp(3.7rem, 10.4vw, 9.4rem)/.98 var(--editorial-display);
   letter-spacing: -.035em;
   text-shadow: 0 6px 24px #000b;
 }
@@ -806,7 +806,7 @@ body.bx-home {
   .bx-home .notification-panel { max-width: 100%; transform-origin: calc(100% - 86px) 0; }
   .bx-home .arena-poster { min-height: clamp(390px, calc(100svh - 200px), 490px); }
   .bx-home .hero-content { padding: 48px 8px; }
-  .bx-home .hero h1 { font-size: clamp(2.8rem, 11vw, 5.25rem); }
+  .bx-home .hero h1 { font-size: clamp(3.05rem, 11.9vw, 5.9rem); }
   .bx-home .hero-context { margin-bottom: 12px; font-size: .8125rem; }
   .bx-home .hero-actions { gap: 8px 14px; margin-top: 18px; }
   .bx-home .hero-bx { top: 62%; width: min(165vw, 900px); }
