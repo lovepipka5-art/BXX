@@ -505,6 +505,98 @@
       if (sparks.length) gsap.set(sparks, { x: 0, y: 0, scale: 1, opacity: 0 });
     }
 
+    var scrollLayer = null;
+
+    /* Скролл-слой заголовка: буквы расходятся «веером» от X, сам X растёт и
+       подаётся вперёд. Приём в духе scroll-сайтов (Scrolltide / scroll-world):
+       один ход, привязанный к прокрутке, только transform — без layout. */
+    function buildScrollType() {
+      if (!gsap || !ScrollTrigger || reduced() || scrollLayer) return;
+      if (document.body.dataset.bxMotion === 'off') return;
+      var compact = compactQuery.matches;
+      var leftChars = words[0] ? Array.prototype.slice.call(words[0].querySelectorAll('.bx-char')) : [];
+      var rightChars = words[1] ? Array.prototype.slice.call(words[1].querySelectorAll('.bx-char')) : [];
+      if (!leftChars.length && !rightChars.length) return;
+
+      var step = compact ? 2.4 : 6.5;
+      var offset = function (index, total) { return (index - (total - 1) / 2) * step; };
+
+      scrollLayer = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.7,
+          invalidateOnRefresh: true
+        }
+      });
+
+      if (leftChars.length) {
+        scrollLayer.to(leftChars, {
+          x: function (index) { return offset(index, leftChars.length); },
+          duration: 1
+        }, 0);
+      }
+      if (rightChars.length) {
+        scrollLayer.to(rightChars, {
+          x: function (index) { return offset(index, rightChars.length); },
+          duration: 1
+        }, 0);
+      }
+      scrollLayer.to(xMark, {
+        scale: compact ? 1.12 : 1.24,
+        rotate: compact ? -4 : -9,
+        duration: 1
+      }, 0);
+    }
+
+    /* Магнитные буквы: под курсором строка «дышит» — буквы тянутся к мыши
+       на пару процентов. Только yPercent/scale, без пересчёта layout. */
+    function buildMagnet() {
+      if (!gsap || reduced() || !hoverQuery.matches) return;
+      if (title.dataset.bxMagnet === 'done' || !chars.length) return;
+      title.dataset.bxMagnet = 'done';
+
+      var radius = compactQuery.matches ? 110 : 160;
+      var lift = compactQuery.matches ? 4 : 7;
+      var setters = chars.map(function (char) {
+        return {
+          node: char,
+          move: gsap.quickTo(char, 'yPercent', { duration: 0.4, ease: 'power3.out' }),
+          grow: gsap.quickTo(char, 'scale', { duration: 0.4, ease: 'power3.out' })
+        };
+      });
+      var frame = 0;
+      var pointer = null;
+
+      function apply() {
+        frame = 0;
+        if (!pointer) return;
+        setters.forEach(function (setter) {
+          var box = setter.node.getBoundingClientRect();
+          var dx = pointer.x - (box.left + box.width / 2);
+          var dy = pointer.y - (box.top + box.height / 2);
+          var distance = Math.sqrt(dx * dx + dy * dy);
+          var pull = Math.max(0, 1 - distance / radius);
+          setter.move(-lift * pull);
+          setter.grow(1 + 0.035 * pull);
+        });
+      }
+
+      function release() {
+        pointer = null;
+        setters.forEach(function (setter) { setter.move(0); setter.grow(1); });
+      }
+
+      title.addEventListener('pointermove', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        pointer = { x: event.clientX, y: event.clientY };
+        if (!frame) frame = requestAnimationFrame(apply);
+      }, { passive: true });
+      title.addEventListener('pointerleave', release, { passive: true });
+    }
+
     // Хроматический сдвиг: один класс на ~130 мс, без покадровой анимации.
     function flashGlitch() {
       var compact = compactQuery.matches;
@@ -660,6 +752,8 @@
           title.classList.remove('bx-hit-glitch');
           resetScene();
           startCycle();
+          try { buildScrollType(); } catch (error) { /* no-op */ }
+          try { buildMagnet(); } catch (error) { /* no-op */ }
         }
       });
       intro = tl;
@@ -819,6 +913,7 @@
         else startCycle();
       },
       stopCycle: stopCycle,
+      scroll: function () { return scrollLayer; },
       splits: splits
     };
   }
@@ -1141,6 +1236,10 @@
         node.style.transform = '';
       });
       if (motion.heroTitle && motion.heroTitle.stopCycle) motion.heroTitle.stopCycle();
+      if (scrollLayer) {
+        try { if (scrollLayer.scrollTrigger) scrollLayer.scrollTrigger.kill(); scrollLayer.kill(); } catch (error) { /* no-op */ }
+        scrollLayer = null;
+      }
       if (gsap) {
         gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-cone, #hero-title .bx-impact, #hero-title .bx-beam, #hero-title .bx-shock, #hero-title .bx-sparks, #hero-title .bx-spark, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *, .bx-home .hero-content',
           { clearProps: 'all' });
