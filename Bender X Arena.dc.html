@@ -22,6 +22,10 @@
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-home.js?v=22" defer></script>
   <script src="arena-home-bracket.js?v=2" defer></script>
+<!-- BX motion layer: GSAP / Lenis / SplitText / Swiper / Typed / Toastify -->
+<link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
+<link rel="stylesheet" href="vendor/toastify/toastify.css">
+<link rel="stylesheet" href="arena-motion.css?v=20261208-motion">
 </head>
 <body class="bx-home">
   <script src="arena-navigation.js?v=4"></script>
@@ -87,7 +91,7 @@
             </div>
           </div>
           <div class="hero-content">
-            <p class="hero-context">Турниры по Mortal Kombat 1</p>
+            <p class="hero-context"><span class="bx-sr-only">Турниры по Mortal Kombat 1</span><span class="hero-context-typed" aria-hidden="true" data-bx-typed="Турниры по Mortal Kombat 1|Сетки и результаты|Эфиры каждый вечер">Турниры по Mortal Kombat 1</span></p>
             <h1 id="hero-title"><span class="hero-word hero-word-bender">BENDER</span> <span class="hero-x">X</span> <span class="hero-word hero-word-arena">ARENA</span></h1>
             <p class="hero-slogan">Арена, где рождаются чемпионы.</p>
             <div class="hero-actions">
@@ -143,7 +147,7 @@
           </div>
           <div class="broadcast-lineup" id="broadcast-lineup" hidden>
             <h3>Ещё в расписании</h3>
-            <div id="extra-streams"></div>
+            <div id="extra-streams" data-bx-deck></div>
           </div>
         </div>
       </section>
@@ -242,7 +246,7 @@
       
 
       <section class="classic-register home-band" id="register" aria-labelledby="classic-register-title">
-        <img class="register-cup" src="uploads/bx-ranking-cup.webp" alt="" width="510" height="1024" loading="lazy" decoding="async">
+        <img class="register-cup" data-bx-parallax="-7" src="uploads/bx-ranking-cup.webp" alt="" width="510" height="1024" loading="lazy" decoding="async">
         <div class="classic-register-intro">
           <h2 id="classic-register-title">Вступай<br>в <span>битву</span></h2>
           <p>Создай профиль, найди турнир и проверь условия участия.</p>
@@ -331,5 +335,14 @@
       </div>
     </footer>
   </div>
+<!-- /BX motion layer -->
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="vendor/gsap/SplitText.min.js" defer></script>
+<script src="vendor/lenis/lenis.min.js" defer></script>
+<script src="vendor/swiper/swiper-bundle.min.js" defer></script>
+<script src="vendor/typed/typed.umd.js" defer></script>
+<script src="vendor/toastify/toastify.js" defer></script>
+<script src="arena-motion.js?v=20261208-motion" defer></script>
 </body>
 </html>
