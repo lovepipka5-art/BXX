@@ -188,29 +188,69 @@
 
 
 
-/* BX ARENA wordmark: restrained fade, with the X as the only red character. */
-@keyframes bx-wordmark-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+
+
+/* BX ARENA wordmark — ARENA REVEAL + brief signature underline. */
+@keyframes bx-word-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes bx-x-reveal {
+  0% { opacity: 0; color: #790b18; }
+  100% { opacity: 1; color: #ed1024; }
+}
+@keyframes bx-signature-line {
+  0%, 62% { transform: scaleX(0); opacity: 0; }
+  72% { opacity: 1; }
+  90% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.bx-home #hero-title {
+  font-size: calc(1.05 * clamp(3.25rem, 9.2vw, 8.5rem));
+  position: relative;
+  isolation: isolate;
 }
 .bx-home #hero-title .hero-word {
   display: inline-block;
   color: #f4f1ed !important;
   -webkit-text-fill-color: #f4f1ed !important;
-  animation: bx-wordmark-fade 520ms ease-out both;
+  clip-path: inset(0 100% 0 0);
+  animation: bx-word-reveal 260ms cubic-bezier(.22,.72,.24,1) both;
 }
-.bx-home #hero-title .hero-word-bender { animation-delay: 80ms; }
-.bx-home #hero-title .hero-word-arena { animation-delay: 300ms; }
+.bx-home #hero-title .hero-word-bender { animation-delay: 0ms; }
+.bx-home #hero-title .hero-word-arena { animation-delay: 350ms; }
 .bx-home #hero-title .hero-x {
   display: inline-block;
   color: #ed1024 !important;
   -webkit-text-fill-color: #ed1024 !important;
-  animation: bx-wordmark-fade 420ms ease-out 190ms both;
+  opacity: 0;
+  animation: bx-x-reveal 130ms ease-out 280ms both;
+}
+.bx-home #hero-title::after {
+  content: "";
+  display: block;
+  width: 34%;
+  max-width: 230px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: #ed1024;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  animation: bx-signature-line 820ms ease-out 0ms both;
+}
+@media (max-width: 760px) {
+  .bx-home #hero-title {
+    font-size: calc(1.05 * clamp(2.6rem, 11vw, 5rem));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-home #hero-title .hero-word,
-  .bx-home #hero-title .hero-x {
+  .bx-home #hero-title .hero-x,
+  .bx-home #hero-title::after {
     animation: none !important;
+    clip-path: none !important;
     opacity: 1 !important;
+    transform: none !important;
   }
 }
