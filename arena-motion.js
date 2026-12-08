@@ -421,6 +421,159 @@
   }
 
   /* =========================================================================
+     5.1 Герой: «титульный удар»
+     Посимвольный подъём с rotateX и снятием блюра, затем X вбивается
+     масштабом на back.out с красной вспышкой, световым штрихом и микро-тряской.
+     На мобильных — облегчённая версия: без 3D, блюра и тряски.
+     ====================================================================== */
+  function buildHeroTitle() {
+    var title = byId('hero-title');
+    if (!title || !gsap || !SplitTextPlugin) return;
+    if (title.dataset.bxTitle === 'done' || reduced()) return;
+
+    var words = Array.prototype.slice.call(title.querySelectorAll('.hero-word'));
+    var xMark = title.querySelector('.hero-x');
+    if (words.length < 2 || !xMark) return;
+
+    var splits = [];
+    var chars = [];
+    words.forEach(function (word) {
+      try {
+        var split = new SplitTextPlugin(word, { type: 'chars', charsClass: 'bx-char', aria: 'auto' });
+        splits.push(split);
+        chars = chars.concat(split.chars);
+      } catch (error) {
+        // не смогли разрезать слово — подстрахуемся целым словом
+        chars.push(word);
+      }
+    });
+    if (!chars.length) return;
+    title.dataset.bxTitle = 'done';
+
+    var impact = document.createElement('span');
+    impact.className = 'bx-impact';
+    impact.setAttribute('aria-hidden', 'true');
+    var streak = document.createElement('span');
+    streak.className = 'bx-impact-line';
+    streak.setAttribute('aria-hidden', 'true');
+    title.append(impact, streak);
+
+    var support = Array.prototype.slice.call(
+      document.querySelectorAll('.bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *')
+    );
+    var moving = chars.concat([xMark]).concat(support);
+
+    // Ставим стартовое состояние сразу, чтобы не было вспышки готового текста.
+    gsap.set(chars, { opacity: 0 });
+    gsap.set(xMark, { opacity: 0 });
+    gsap.set(support, { opacity: 0 });
+
+    var played = false;
+
+    function play() {
+      if (played) return;
+      played = true;
+      var compact = compactQuery.matches;
+      var tl = gsap.timeline({
+        defaults: { overwrite: 'auto' },
+        onComplete: function () {
+          gsap.set(moving, { clearProps: 'filter,will-change' });
+          gsap.set(title, { clearProps: 'transform' });
+        }
+      });
+
+      if (!compact) {
+        tl.fromTo(chars,
+          { yPercent: 122, rotateX: -78, opacity: 0, filter: 'blur(16px)' },
+          { yPercent: 0, rotateX: 0, opacity: 1, filter: 'blur(0px)', duration: 0.92, ease: 'power4.out',
+            stagger: { each: 0.026, from: 'start' } }, 0)
+          .fromTo(xMark,
+            { scale: 2.9, opacity: 0, rotate: -11 },
+            { scale: 1, opacity: 1, rotate: 0, duration: 0.54, ease: 'back.out(2.6)' }, 0.8)
+          .fromTo(impact,
+            { opacity: 0, scale: 0.5 },
+            { opacity: 0.92, scale: 1.12, duration: 0.16, ease: 'power2.out' }, 0.84)
+          .to(impact, { opacity: 0, scale: 1.55, duration: 0.58, ease: 'power2.out' }, 1)
+          .fromTo(streak,
+            { opacity: 0, scaleX: 0 },
+            { opacity: 0.9, scaleX: 1, duration: 0.2, ease: 'power3.out' }, 0.85)
+          .to(streak, { opacity: 0, duration: 0.4, ease: 'power2.in' }, 1.06)
+          .fromTo(xMark,
+            { filter: 'drop-shadow(0 0 0px rgba(255,38,56,0))' },
+            { filter: 'drop-shadow(0 0 30px rgba(255,38,56,.9))', duration: 0.18, ease: 'power2.out',
+              yoyo: true, repeat: 1 }, 0.84)
+          .to(title, { keyframes: [
+            { x: -8, duration: 0.05 },
+            { x: 7, duration: 0.06 },
+            { x: -4, duration: 0.07 },
+            { x: 3, duration: 0.08 },
+            { x: 0, duration: 0.12 }
+          ], ease: 'none' }, 0.84);
+      } else {
+        tl.fromTo(chars,
+          { yPercent: 112, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.52, ease: 'power3.out', stagger: 0.018 }, 0)
+          .fromTo(xMark,
+            { scale: 1.9, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(2.2)' }, 0.34)
+          .fromTo(impact, { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: 'power2.out' }, 0.36)
+          .to(impact, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0.54);
+      }
+
+      var context = '.bx-home .hero-context';
+      var slogan = '.bx-home .hero-slogan';
+      var actions = '.bx-home .hero-actions > *';
+      tl.fromTo(context, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, compact ? 0.2 : 0.6)
+        .fromTo(slogan, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, compact ? 0.36 : 0.78)
+        .fromTo(actions, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07 }, compact ? 0.48 : 0.94);
+
+      return tl;
+    }
+
+    // Ждём шрифты, но не дольше 260 мс: «удар» не должен зависеть от сети.
+    var kickoff = function () {
+      try {
+        play();
+      } catch (error) {
+        gsap.set(moving, { clearProps: 'opacity,filter,transform' });
+      }
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise(function (resolve) { setTimeout(resolve, 260); })
+      ]).then(kickoff).catch(kickoff);
+    } else {
+      kickoff();
+    }
+
+    // Страховка: если таймлайн не запустился, текст обязан стать видимым.
+    setTimeout(function () {
+      if (!played) kickoff();
+      document.querySelectorAll('#hero-title .bx-char, #hero-title .hero-word, #hero-title .hero-x, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *')
+        .forEach(function (node) {
+          if (parseFloat(window.getComputedStyle(node).opacity) < 0.05) {
+            gsap.set(node, { opacity: 1, yPercent: 0, rotateX: 0, y: 0, x: 0, filter: 'none' });
+          }
+        });
+    }, 3200);
+
+
+    motion.heroTitle = {
+      replay: function () {
+        played = false;
+        gsap.set(moving, { clearProps: 'opacity,transform,filter' });
+        gsap.set(chars, { opacity: 0 });
+        gsap.set(xMark, { opacity: 0 });
+        gsap.set(support, { opacity: 0 });
+        try { play(); } catch (error) { /* no-op */ }
+      },
+      splits: splits
+    };
+  }
+
+  /* =========================================================================
      6. Typed.js — живая строка под логотипом героя
      ====================================================================== */
   function buildTyped() {
@@ -438,7 +591,7 @@
           typeSpeed: 46,
           backSpeed: 24,
           backDelay: 2400,
-          startDelay: 700,
+          startDelay: 1450,
           loop: true,
           smartBackspace: true,
           showCursor: true,
@@ -737,6 +890,10 @@
         node.style.opacity = '';
         node.style.transform = '';
       });
+      if (gsap) {
+        gsap.set('#hero-title, #hero-title .hero-word, #hero-title .bx-char, #hero-title .hero-x, #hero-title .bx-impact, #hero-title .bx-impact-line, .bx-home .hero-context, .bx-home .hero-slogan, .bx-home .hero-actions > *',
+          { clearProps: 'all' });
+      }
     } else {
       startLenis();
       prepareReveals();
@@ -748,6 +905,10 @@
     if (hoverQuery.matches) startLenis(); else stopLenis();
   });
   if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(syncDecks, 200));
+
+  // Заголовок готовим сразу: чем раньше спрячем символы, тем меньше шансов
+  // увидеть «готовый» текст до начала анимации.
+  try { buildHeroTitle(); } catch (error) { /* no-op */ }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, { once: true });

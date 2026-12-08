@@ -190,73 +190,42 @@
 
 
 
-/* BX ARENA wordmark — sequential reveal with a non-layout signature line. */
-@keyframes bx-word-reveal {
-  0% { clip-path: inset(0 100% 0 0); }
-  100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes bx-x-reveal {
-  0% { opacity: 0; transform: scale(.88); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bx-signature-line {
-  0%, 12% { transform: scaleX(0); opacity: 0; }
-  30% { opacity: 1; }
-  78% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
+/* BX ARENA wordmark — base styles only.
+   Вход заголовка целиком принадлежит arena-motion.js («титульный удар»):
+   посимвольный подъём с rotateX, вбивание X, вспышка и микро-тряска.
+   CSS-анимации здесь намеренно отсутствуют, чтобы не спорить с GSAP. */
 .bx-home #hero-title {
   position: relative;
   isolation: isolate;
   font-size: calc(1.05 * clamp(3.25rem, 9.2vw, 8.5rem));
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  word-spacing: .04em;
 }
 .bx-home #hero-title .hero-word {
   display: inline-block;
-  color: #f4f1ed !important;
-  -webkit-text-fill-color: #f4f1ed !important;
-  clip-path: inset(0 100% 0 0);
-  animation: bx-word-reveal 420ms cubic-bezier(.16,.76,.24,1) both;
-  will-change: clip-path;
+  color: #f6f3ef !important;
+  -webkit-text-fill-color: #f6f3ef !important;
+  text-shadow: 0 3px 0 #7c0913, 0 18px 40px #000d;
+  transform-style: preserve-3d;
 }
-.bx-home #hero-title .hero-word-bender { animation-delay: 0ms; }
-.bx-home #hero-title .hero-word-arena { animation-delay: 650ms; }
+.bx-home #hero-title .hero-word .bx-char {
+  display: inline-block;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
 .bx-home #hero-title .hero-x {
   display: inline-block;
   color: #ed1024 !important;
   -webkit-text-fill-color: #ed1024 !important;
-  opacity: 0;
-  animation: bx-x-reveal 180ms ease-out 455ms both;
-  transform-origin: center;
-}
-.bx-home #hero-title::after {
-  content: "";
-  position: absolute;
-  left: 33%;
-  bottom: -13px;
-  width: 34%;
-  max-width: 230px;
-  height: 2px;
-  background: #ed1024;
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0;
-  pointer-events: none;
-  animation: bx-signature-line 480ms ease-out 1120ms both;
+  text-shadow: 0 3px 0 #7c0913, 0 0 30px #ff263873;
+  transform-origin: 50% 62%;
+  transform-style: preserve-3d;
 }
 @media (max-width: 760px) {
   .bx-home #hero-title {
     font-size: calc(1.05 * clamp(2.6rem, 11vw, 5rem));
-  }
-  .bx-home #hero-title::after { left: 33%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bx-home #hero-title .hero-word,
-  .bx-home #hero-title .hero-x,
-  .bx-home #hero-title::after {
-    animation: none !important;
-    clip-path: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    will-change: auto;
   }
 }
