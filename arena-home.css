@@ -317,6 +317,9 @@ body.bx-home {
 }
 /* Полоски по бокам строки над заголовком убраны — остаётся только текст. */
 .bx-home .hero-context::before, .bx-home .hero-context::after { content: none; }
+/* Длинные шутки занимают до двух строк: держим высоту, чтобы герой не прыгал,
+   пока Typed.js набирает и стирает фразу. */
+.bx-home .hero-context { text-align: center; text-wrap: balance; }
 .bx-home .hero h1 {
   font: 700 clamp(3.7rem, 10.4vw, 9.4rem)/.98 var(--editorial-display);
   letter-spacing: -.035em;
@@ -804,7 +807,7 @@ body.bx-home {
   .bx-home .arena-poster { min-height: clamp(390px, calc(100svh - 200px), 490px); }
   .bx-home .hero-content { padding: 48px 8px; }
   .bx-home .hero h1 { font-size: clamp(3.05rem, 11.9vw, 5.9rem); }
-  .bx-home .hero-context { margin-bottom: 12px; font-size: .8125rem; }
+  .bx-home .hero-context { margin-bottom: 12px; font-size: .8125rem; min-height: 2.9em; }
   .bx-home .hero-actions { gap: 8px 14px; margin-top: 18px; }
   .bx-home .hero-bx { top: 62%; width: min(165vw, 900px); }
   .bx-home .poster-stage { background: radial-gradient(ellipse at 50% 54%, #580a14, #200a0e 45%, var(--home-black) 76%); }
