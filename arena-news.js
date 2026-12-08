@@ -72,14 +72,18 @@
   }
 
   function metrics() {
-    var first = track.firstElementChild;
-    var style = window.getComputedStyle(widget);
-    var gap = parseFloat(style.columnGap);
-    return {
-      gap: isFinite(gap) ? gap : 0,
-      width: first ? first.offsetWidth : 0,
-      view: widget.clientWidth
-    };
+    var list = track.children;
+    var first = list[0];
+    if (!first) return { gap: 0, width: 0, view: widget.clientWidth };
+    var width = first.offsetWidth;
+    // Промежуток берём из раскладки: у #home-news он «normal», а у трека
+    // приходит из переменной, которую не каждый браузер отдаёт в columnGap.
+    var gap = 0;
+    if (list.length > 1) {
+      gap = list[1].offsetLeft - first.offsetLeft - width;
+      if (!isFinite(gap) || gap < 0) gap = 0;
+    }
+    return { gap: gap, width: width, view: widget.clientWidth };
   }
 
   function buildDots(total) {
