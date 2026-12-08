@@ -1,0 +1,59 @@
+/* From Uiverse.io by TimTrayler - https://uiverse.io/TimTrayler/big-crab-49
+   MIT License, Copyright (c) TimTrayler (Tim Trayler) */
+
+/* BX · кнопки «неон» в neumorphic-стиле: тёмная плитка, объёмные тени,
+   при нажатии — красная вспышка. Базовая разметка — обычный <a>/<button>
+   с классом .btn.neu-btn (класс .btn держит размеры и типографику сайта).
+
+   Откат: удалить этот файл и строку подключения в «Bender X Arena.dc.html»,
+   у кнопок убрать класс neu-btn. */
+
+.bx-home .btn.neu-btn {
+  --neu-hover: 16px 16px 33px #121212, -16px -16px 33px #303030;
+  --neu-accent: #ff303f;
+  --neu-face: #212121;
+  border: none;
+  border-radius: 1.1em;
+  padding: 1em 2em;
+  background: var(--neu-face);
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: box-shadow .3s ease-in-out, background-color .1s ease-in-out,
+    letter-spacing .1s ease-in-out, transform .1s ease-in-out;
+  box-shadow: 13px 13px 10px #1c1c1c, -13px -13px 10px #262626;
+}
+
+.bx-home .btn.neu-btn:hover {
+  background: var(--neu-face);
+  box-shadow: var(--neu-hover);
+}
+
+.bx-home .btn.neu-btn:active {
+  background: var(--neu-accent);
+  box-shadow: var(--neu-hover), var(--neu-accent) 0 0 30px 5px;
+  transform: scale(.95);
+}
+
+.bx-home .btn.neu-btn:focus-visible {
+  outline: 2px solid var(--neu-accent);
+  outline-offset: 3px;
+}
+
+/* Узкие экраны: чуть плотнее, чтобы трекинг не выдавливал текст из полосы эфира */
+@media (max-width: 420px) {
+  .bx-home .btn.neu-btn {
+    padding: .9em 1.35em;
+    letter-spacing: .06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .btn.neu-btn,
+  .bx-home .btn.neu-btn:hover,
+  .bx-home .btn.neu-btn:active {
+    transition: none;
+    transform: none;
+  }
+}
