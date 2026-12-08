@@ -42,7 +42,9 @@ function renderHeader(button,user){
  button.classList.toggle('is-profile',!!user);
  button.classList.toggle('bx-cta',!user);
  if(!user){
-  button.textContent='РЕГИСТРАЦИЯ';
+  button.innerHTML=document.body.classList.contains('bx-home')
+   ?'<span class="bx-cta__label">РЕГИСТРАЦИЯ</span><span class="bx-cta__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span>'
+   :'РЕГИСТРАЦИЯ';
   button.removeAttribute('aria-label');
   button.setAttribute('aria-haspopup','dialog');
   button.removeAttribute('title');

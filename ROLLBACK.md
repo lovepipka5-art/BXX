@@ -48,16 +48,16 @@ Pages пересоберётся сам (около 40 секунд).
 - `Новости арены.dc.html` — страница раздела новостей;
 - `Bender X Arena.dc.html` — блок новостей на главной (`#home-news`, `news-collection`).
 
-### Кнопки «боевые» (bx-cta)
+### Кнопки CTA (bx-cta)
 
-Компонент живёт в `arena-cta.css` + ripple в `arena-cta.js`.
-Классы: `.bx-cta` (база), `.bx-cta--hero` (главная кнопка героя),
-кнопка шапки получает `.bx-cta` из `arena-auth.js` (только для гостя).
+Компонент в `arena-cta.css`: `.bx-cta` — чёрная пилюля, `.bx-cta__chip` — красный
+кружок со стрелкой, `.bx-cta--hero` — крупная версия, `.bx-cta--ghost` —
+тонкая outline-пилюля для вторичных действий. Кнопка шапки получает классы
+`bx-cta` и чип из `arena-auth.js` (только для гостя и только на главной).
 
-Откат: убрать классы `bx-cta*` у кнопок в `Bender X Arena.dc.html`,
-удалить строки подключения `arena-cta.css` / `arena-cta.js`, удалить файлы
-и вернуть в `arena-auth.js` строку `button.classList.toggle('bx-cta',!user)`.
-Прежние стили кнопок лежат в `arena-home-polish.css` (классы `.btn`).
+Откат: убрать классы `bx-cta*` у кнопок в `Bender X Arena.dc.html`, убрать
+чип из `renderHeader()` в `arena-auth.js`, удалить строку подключения
+`arena-cta.css` и сам файл. Прежние стили кнопок — в `arena-home-polish.css`.
 
 ### Блок «Выбор режима» (плитки 01/02/03)
 
