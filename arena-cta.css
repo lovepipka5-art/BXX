@@ -138,21 +138,65 @@
 /* ── Версия 1: главная кнопка героя ───────────────────────────────── */
 .bx-home .bx-cta--hero {
   width: auto;
-  min-height: 50px;
-  padding: 9px 9px 9px 26px;
-  gap: 18px;
-  font-size: .875rem;
+  min-height: 54px;
+  padding: 10px 10px 10px 30px;
+  gap: 20px;
+  font-size: .9375rem;
   letter-spacing: .06em;
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip {
-  width: 32px;
-  height: 32px;
+  width: 37px;
+  height: 37px;
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Маячок героя: раз в 5 секунд, мягко и циклично ──────────────────
+   Три слоя в одном такте: блик по пилюле, свечение чипа, толчок стрелки.
+   Между вспышками — пауза, поэтому кнопка не мельтешит. */
+
+.bx-home .bx-cta--hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  clip-path: inset(0 round 999px);
+  background: linear-gradient(105deg, transparent 40%, #ffffff2b 49%, transparent 58%);
+  transform: translateX(-130%);
+  animation: bx-cta-sheen 5s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes bx-cta-sheen {
+  0%, 74% { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+
+.bx-home .bx-cta--hero .bx-cta__chip {
+  animation: bx-cta-beacon 5s ease-in-out infinite;
+}
+
+@keyframes bx-cta-beacon {
+  0%, 72% { box-shadow: 0 0 0 0 #ff1a1a00; }
+  80% { box-shadow: 0 0 0 6px #ff1a1a2e; }
+  94%, 100% { box-shadow: 0 0 0 14px #ff1a1a00; }
+}
+
+.bx-home .bx-cta--hero .bx-cta__chip svg {
+  animation: bx-cta-arrow 5s cubic-bezier(.3, .7, .3, 1) infinite;
+}
+
+@keyframes bx-cta-arrow {
+  0%, 70% { transform: translate(0, 0); }
+  77% { transform: translate(2px, -2px); }
+  84% { transform: translate(0, 0); }
+  90% { transform: translate(2px, -2px); }
+  96%, 100% { transform: translate(0, 0); }
 }
 
 /* ── Версия 2: кнопка в шапке ─────────────────────────────────────── */
@@ -221,11 +265,16 @@
 /* ── Узкие экраны ─────────────────────────────────────────────────── */
 @media (max-width: 520px) {
   .bx-home .bx-cta--hero {
-    min-height: 48px;
-    padding: 8px 8px 8px 22px;
-    gap: 14px;
-    font-size: .8125rem;
+    min-height: 50px;
+    padding: 9px 9px 9px 24px;
+    gap: 16px;
+    font-size: .875rem;
     letter-spacing: .05em;
+  }
+
+  .bx-home .bx-cta--hero .bx-cta__chip {
+    width: 32px;
+    height: 32px;
   }
 
   .bx-home .topbar > .bx-cta.bx-auth-trigger {
@@ -254,7 +303,10 @@
   }
 
   .bx-home .bx-cta.is-firing::before,
-  .bx-home .bx-cta.is-firing .bx-cta__chip {
+  .bx-home .bx-cta.is-firing .bx-cta__chip,
+  .bx-home .bx-cta--hero::after,
+  .bx-home .bx-cta--hero .bx-cta__chip,
+  .bx-home .bx-cta--hero .bx-cta__chip svg {
     animation: none;
   }
 }
