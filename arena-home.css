@@ -1282,3 +1282,47 @@ body.bx-home {
   from { translate: 0 20px; filter: brightness(.36); }
   to { translate: 0 0; filter: brightness(.84); }
 }
+
+/* Primary registration action in the homepage masthead. */
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-inline-start: auto;
+  padding: 0 15px;
+  border: 1px solid #E10613;
+  border-radius: 4px;
+  background: #E10613;
+  color: #fff;
+  font: 800 .8125rem/1.1 var(--editorial-display, Oswald, sans-serif);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile):hover {
+  border-color: #B90B1B;
+  background: #B90B1B;
+  color: #fff;
+}
+.bx-home .topbar > .bx-auth-trigger:not(.is-profile):focus-visible {
+  outline: 2px solid #F2EFEA;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+    min-height: 38px;
+    padding-inline: 9px;
+    font-size: .6875rem;
+    letter-spacing: .015em;
+  }
+}
+@media (max-width: 390px) {
+  .bx-home .topbar > .bx-auth-trigger:not(.is-profile) {
+    min-height: 36px;
+    padding-inline: 7px;
+    font-size: .625rem;
+  }
+}
