@@ -48,6 +48,21 @@ Pages пересоберётся сам (около 40 секунд).
 - `Новости арены.dc.html` — страница раздела новостей;
 - `Bender X Arena.dc.html` — блок новостей на главной (`#home-news`, `news-collection`).
 
+### Блок «Выбор режима» (плитки 01/02/03)
+
+Новое оформление живёт в двух файлах: `arena-modes.css` и `arena-modes.js`,
+плюс разметка плиток в `Bender X Arena.dc.html` и якорь `#community`
+в `О арене.dc.html`.
+
+Откат к прежним трём плиткам (Эфиры · Бойцы · Рейтинг):
+
+```bash
+rm arena-modes.css arena-modes.js
+# в «Bender X Arena.dc.html» убрать строки подключения arena-modes.*,
+# вернуть разметку <nav id="schedule"> из предыдущей версии:
+git checkout dbd46609 -- "Bender X Arena.dc.html"
+```
+
 ### Точка отката перед эффектом Jolly (бесконечная лента + зум)
 
 **Коммит:** `e1b5a19e32e59e0ecdb7e01f96f052fda80b44cd`

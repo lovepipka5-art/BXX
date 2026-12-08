@@ -1,0 +1,76 @@
+/* BX · «Выбор режима» на главной: номера плиток, живая подпись, статус эфира.
+   Откат: удалить этот файл и строку подключения в «Bender X Arena.dc.html».
+   Базовые плитки остаются в arena-home.css — здесь только новое. */
+
+/* Строка с эфиром больше не показывается текстом под плитками:
+   она стала подписью внутри плитки «Эфиры», а сам блок остаётся
+   скрытым держателем данных (JS читает его состояние). */
+.bx-home .mode-stream-info { display: none; }
+
+.bx-home .mode-face { position: relative; }
+
+/* Номер режима: 01 / 02 / 03 */
+.bx-home .mode-index {
+  position: absolute;
+  z-index: 2;
+  top: clamp(7px, .95vw, 12px);
+  left: clamp(8px, 1.1vw, 14px);
+  color: #ff5266;
+  font: 600 clamp(1rem, 1.45vw, 1.4rem)/1 var(--editorial-display);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 14px #000000b8;
+  pointer-events: none;
+}
+
+/* Подпись под названием */
+.bx-home .mode-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -4px;
+  padding: 0 clamp(8px, 1.1vw, 16px) clamp(9px, 1.2vw, 15px);
+  color: var(--editorial-muted);
+  font: 500 clamp(.625rem, .85vw, .75rem)/1.35 var(--editorial-mono);
+  overflow-wrap: anywhere;
+}
+.bx-home .mode-note .icon { width: 13px; height: 13px; flex: none; color: #ff5266; }
+.bx-home .mode-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #6c6c72;
+}
+
+/* В эфире: точка пульсирует, подпись теплеет */
+.bx-home .mode-key[data-live="1"] .mode-dot {
+  background: var(--home-red);
+  animation: bx-mode-live 1.9s ease-out infinite;
+}
+.bx-home .mode-key[data-live="1"] .mode-note { color: #ffb6bc; }
+@keyframes bx-mode-live {
+  0% { box-shadow: 0 0 0 0 #ff526680; }
+  70% { box-shadow: 0 0 0 7px #ff526600; }
+  100% { box-shadow: 0 0 0 0 #ff526600; }
+}
+
+/* Общение: фото игрока в гарнитуре, кадрируем по лицу */
+.bx-home .mode-community .mode-art { object-position: 62% center; }
+.bx-home .mode-community .mode-face::before {
+  background: linear-gradient(0deg, var(--key-face), transparent 32%),
+    linear-gradient(200deg, rgb(192 13 40 / .3), transparent 56%);
+}
+
+@media (max-width: 760px) {
+  .bx-home .mode-note { font-size: .625rem; gap: 5px; }
+  .bx-home .mode-index { font-size: .9375rem; }
+}
+
+@media (max-width: 380px) {
+  .bx-home .mode-note { font-size: .5625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .mode-key[data-live="1"] .mode-dot { animation: none; }
+}
