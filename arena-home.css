@@ -615,7 +615,10 @@ body.bx-home {
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.bx-home .news-excerpt { margin-top: 9px; color: var(--editorial-muted); font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+.bx-home .news-excerpt { margin-top: 10px; color: var(--editorial-muted); font-size: .9375rem; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .bx-home .news-excerpt { font-size: 1.0625rem; line-height: 1.5; }
+}
 .bx-home .cover-arrow {
   display: grid;
   place-items: center;
