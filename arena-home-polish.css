@@ -169,3 +169,18 @@
     transition: none;
   }
 }
+
+
+/* Header utility icons: remove the permanent button outline. */
+.bx-home :is(.notification-button, .search-toggle) {
+  border: 0 !important;
+  box-shadow: none;
+}
+.bx-home :is(.notification-button, .search-toggle):hover,
+.bx-home :is(.notification-button, .search-toggle)[aria-expanded="true"] {
+  border-color: transparent !important;
+}
+.bx-home :is(.notification-button, .search-toggle):focus-visible {
+  outline: 2px solid var(--editorial-focus);
+  outline-offset: 3px;
+}
