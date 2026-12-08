@@ -90,8 +90,9 @@
   justify-content: flex-end;
   align-items: flex-start;
   gap: 10px;
+  flex: 0 0 auto;
   min-height: 0;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 4 / 3;
   padding: clamp(14px, 1.6vw, 18px);
   border-radius: 10px;
 }
@@ -142,6 +143,7 @@
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
+  flex: 0 0 auto;
   min-height: 4.5em;
   margin-top: 0;
   padding: 12px 12px 14px;
@@ -225,7 +227,8 @@
     --nx-gap: 14px;
     gap: 12px;
   }
-  .bx-home .bx-news-panel #home-news { padding: 14px 0 6px; }
+  .bx-home .bx-news-panel #home-news { padding: 16px 0 26px; }
+  .bx-home .bx-news-panel .news-poster { aspect-ratio: 1 / 1; }
   .bx-home .bx-news-panel .nx-track > article[data-nx-d="0"] { --nx-s: 1.04; --nx-z: 24px; }
   .bx-home .bx-news-panel .news-excerpt { font-size: 1rem; }
   .bx-home .bx-news-panel .nx-arrow { width: 40px; height: 40px; }
