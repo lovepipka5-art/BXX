@@ -26,6 +26,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 .bx-home .bx-news-panel #home-news.is-drag { cursor: grabbing; }
+/* Обложку нельзя утащить как картинку: иначе браузер отменяет жест. */
+.bx-home .bx-news-panel #home-news :is(img, a) {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.bx-home .bx-news-panel #home-news img { pointer-events: none; }
+
 /* Прежние распорки мобильной ленты больше не нужны. */
 .bx-home .bx-news-panel #home-news::before,
 .bx-home .bx-news-panel #home-news::after { content: none; }

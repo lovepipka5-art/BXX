@@ -44,7 +44,7 @@
   var busy = false;
   var dotCount = 0;
   var geom = { gap: 0, width: 0, view: 0 };
-  var drag = null;
+  var gesture = null;
   var suppressClick = 0;
 
   function cards() {
@@ -105,13 +105,17 @@
 
     for (var i = 0; i < list.length; i += 1) {
       var distance = Math.abs(i - index);
-      list[i].setAttribute('data-nx-d', distance > 4 ? '4' : String(distance));
+      var mark = distance > 4 ? '4' : String(distance);
+      if (list[i].getAttribute('data-nx-d') !== mark) list[i].setAttribute('data-nx-d', mark);
     }
 
     var all = dots.children;
     for (var j = 0; j < all.length; j += 1) {
-      all[j].setAttribute('aria-current', j === index ? 'true' : 'false');
-      all[j].tabIndex = j === index ? 0 : -1;
+      var current = j === index ? 'true' : 'false';
+      if (all[j].getAttribute('aria-current') !== current) {
+        all[j].setAttribute('aria-current', current);
+        all[j].tabIndex = j === index ? 0 : -1;
+      }
     }
 
     prev.disabled = index <= 0;
@@ -221,52 +225,108 @@
     schedule();
   });
 
-  widget.addEventListener('pointerdown', function (event) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, active: false };
+  // Жест: touch-события для пальца, указатель для мыши и пера.
+  // Тянем с любой точки карточки, на отпускании — перелистывание по броску.
+  function beginGesture(x, y, type) {
+    gesture = { x: x, y: y, dx: 0, dy: 0, type: type, active: false, bias: false, time: 0 };
     stop();
-  });
-
-  widget.addEventListener('pointermove', function (event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    var dx = event.clientX - drag.x;
-    var dy = event.clientY - drag.y;
-    if (!drag.active) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      if (Math.abs(dx) <= Math.abs(dy)) {
-        drag = null;
-        return;
-      }
-      drag.active = true;
-      widget.classList.add('is-drag');
-      if (widget.setPointerCapture) {
-        try { widget.setPointerCapture(event.pointerId); } catch (error) {}
-      }
-    }
-    drag.dx = dx;
-    suppressClick = Date.now();
-    render(dx);
-  });
-
-  function endDrag() {
-    if (!drag) return;
-    var dx = drag.dx;
-    var moved = drag.active;
-    drag = null;
-    widget.classList.remove('is-drag');
-    if (!moved) return;
-    suppressClick = Date.now();
-    var threshold = Math.max(40, geom.width * SWIPE);
-    if (Math.abs(dx) >= threshold) go(index + (dx < 0 ? 1 : -1), true);
-    else {
-      render();
-      schedule();
-    }
   }
 
-  widget.addEventListener('pointerup', endDrag);
-  widget.addEventListener('pointercancel', endDrag);
-  widget.addEventListener('lostpointercapture', endDrag);
+  function moveGesture(x, y) {
+    if (!gesture || gesture.bias) return false;
+    var dx = x - gesture.x;
+    var dy = y - gesture.y;
+    if (!gesture.active) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return false;
+      // Даём фору горизонтали: иначе вертикальная прокрутка страницы «съедает» жест.
+      if (Math.abs(dx) <= Math.abs(dy) * 1.15) {
+        gesture.bias = true;
+        return false;
+      }
+      gesture.active = true;
+      gesture.time = Date.now();
+      widget.classList.add('is-drag');
+    }
+    gesture.dx = dx;
+    suppressClick = Date.now();
+    render(dx);
+    return true;
+  }
+
+  function finishGesture() {
+    if (!gesture) return;
+    var dx = gesture.dx;
+    var moved = gesture.active;
+    var quick = gesture.time ? Date.now() - gesture.time < 320 : false;
+    gesture = null;
+    widget.classList.remove('is-drag');
+    if (moved) {
+      suppressClick = Date.now();
+      var threshold = Math.max(34, geom.width * SWIPE);
+      if (Math.abs(dx) >= threshold || (quick && Math.abs(dx) >= 44)) {
+        go(index + (dx < 0 ? 1 : -1), true);
+        return;
+      }
+      render();
+    }
+    schedule();
+  }
+
+  widget.addEventListener('touchstart', function (event) {
+    if (event.touches.length !== 1) {
+      gesture = null;
+      return;
+    }
+    beginGesture(event.touches[0].clientX, event.touches[0].clientY, 'touch');
+  }, { passive: true });
+
+  widget.addEventListener('touchmove', function (event) {
+    if (!gesture || gesture.type !== 'touch' || event.touches.length !== 1) return;
+    var touch = event.touches[0];
+    // preventDefault только когда жест уже наш, чтобы не ломать прокрутку страницы.
+    if (moveGesture(touch.clientX, touch.clientY) && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  widget.addEventListener('touchend', function () {
+    if (gesture && gesture.type === 'touch') finishGesture();
+  }, { passive: true });
+
+  widget.addEventListener('touchcancel', function () {
+    if (gesture && gesture.type === 'touch') finishGesture();
+  });
+
+  // Если touch-события почему-то не пришли, жест подхватят указатели.
+  widget.addEventListener('pointerdown', function (event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    beginGesture(event.clientX, event.clientY, 'pointer');
+  });
+
+  window.addEventListener('pointermove', function (event) {
+    if (!gesture || gesture.type !== 'pointer') return;
+    if (moveGesture(event.clientX, event.clientY) && event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('pointerup', function () {
+    if (gesture && gesture.type === 'pointer') finishGesture();
+  });
+
+  window.addEventListener('pointercancel', function () {
+    if (gesture && gesture.type === 'pointer') finishGesture();
+  });
+
+  // Горизонтальный жест трекпада (два пальца) — это wheel, не указатель.
+  var wheelLock = 0;
+  widget.addEventListener('wheel', function (event) {
+    if (!event.deltaX || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.2) return;
+    event.preventDefault();
+    var now = Date.now();
+    if (now < wheelLock) return;
+    wheelLock = now + 380;
+    go(index + (event.deltaX > 0 ? 1 : -1), false);
+  }, { passive: false });
+
+  // Мышиный drag картинки или ссылки отменял бы указатель — гасим его.
+  widget.addEventListener('dragstart', function (event) { event.preventDefault(); });
 
   widget.addEventListener('click', function (event) {
     if (suppressClick && Date.now() - suppressClick < 400) {
