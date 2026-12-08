@@ -172,12 +172,13 @@
   background-repeat: no-repeat;
   background-size: 300% 100%;
   background-position: 100% 0;
-  animation: bx-cta-sheen 5s cubic-bezier(.4, 0, .2, 1) infinite;
+  animation: bx-cta-sheen 5s cubic-bezier(.45, 0, .35, 1) infinite;
 }
 
+/* Проход длится ~1.4 с вместо 0.7 с — свет идёт медленно и плавно */
 @keyframes bx-cta-sheen {
-  0%, 74% { background-position: 100% 0; }
-  88%, 100% { background-position: 0% 0; }
+  0%, 66% { background-position: 100% 0; }
+  94%, 100% { background-position: 0% 0; }
 }
 
 .bx-home .bx-cta--hero .bx-cta__chip {
