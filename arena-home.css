@@ -315,11 +315,8 @@ body.bx-home {
   font: 500 .875rem/1.4 var(--editorial-mono);
   color: var(--editorial-text);
 }
-.bx-home .hero-context::before, .bx-home .hero-context::after {
-  content: '';
-  width: clamp(14px, 4vw, 44px);
-  border-top: 1px solid var(--home-red);
-}
+/* Полоски по бокам строки над заголовком убраны — остаётся только текст. */
+.bx-home .hero-context::before, .bx-home .hero-context::after { content: none; }
 .bx-home .hero h1 {
   font: 700 clamp(3.7rem, 10.4vw, 9.4rem)/.98 var(--editorial-display);
   letter-spacing: -.035em;
