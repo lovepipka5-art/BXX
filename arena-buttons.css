@@ -1,51 +1,75 @@
 /* From Uiverse.io by TimTrayler - https://uiverse.io/TimTrayler/big-crab-49
    MIT License, Copyright (c) TimTrayler (Tim Trayler) */
 
-/* BX · кнопки «неон» в neumorphic-стиле: тёмная плитка, объёмные тени,
-   при нажатии — красная вспышка. Базовая разметка — обычный <a>/<button>
-   с классом .btn.neu-btn (класс .btn держит размеры и типографику сайта).
+/* BX · кнопки «неон» в neumorphic-стиле: тёмная плитка с мягким объёмом,
+   красное свечение на hover, красная заливка при нажатии.
+   Базовая разметка — обычный <a>/<button> с классом .btn.neu-btn
+   (класс .btn держит размеры и типографику сайта).
 
    Откат: удалить этот файл и строку подключения в «Bender X Arena.dc.html»,
    у кнопок убрать класс neu-btn. */
 
 .bx-home .btn.neu-btn {
-  --neu-hover: 16px 16px 33px #121212, -16px -16px 33px #303030;
   --neu-accent: #ff303f;
-  --neu-face: #212121;
-  border: none;
-  border-radius: 1.1em;
-  padding: 1em 2em;
-  background: var(--neu-face);
-  color: #fff;
-  font-weight: bold;
-  letter-spacing: .1em;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 clamp(14px, 1.6vw, 20px);
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #2a2627 0%, #171416 100%);
+  color: #f4f2f3;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .035em;
   cursor: pointer;
-  transition: box-shadow .3s ease-in-out, background-color .1s ease-in-out,
-    letter-spacing .1s ease-in-out, transform .1s ease-in-out;
-  box-shadow: 13px 13px 10px #1c1c1c, -13px -13px 10px #262626;
+  box-shadow:
+    inset 0 1px 0 #ffffff1a,
+    inset 0 -1px 0 #00000080,
+    0 1px 0 #000000cc,
+    0 6px 14px -8px #000000d9;
+  transition: box-shadow .28s ease, background .28s ease, transform .16s ease,
+    color .16s ease;
 }
 
 .bx-home .btn.neu-btn:hover {
-  background: var(--neu-face);
-  box-shadow: var(--neu-hover);
+  color: #fff;
+  background: linear-gradient(180deg, #332b2d 0%, #1a1618 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff29,
+    inset 0 -1px 0 #00000080,
+    0 1px 0 #000000cc,
+    0 8px 18px -10px #000000d9,
+    0 0 16px -2px #ff303f80,
+    0 0 0 1px #ff303f4d;
 }
 
 .bx-home .btn.neu-btn:active {
+  color: #fff;
   background: var(--neu-accent);
-  box-shadow: var(--neu-hover), var(--neu-accent) 0 0 30px 5px;
-  transform: scale(.95);
+  transform: translateY(1px) scale(.99);
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    0 0 18px 0 #ff303fb3,
+    0 0 38px 2px #ff303f40;
 }
 
 .bx-home .btn.neu-btn:focus-visible {
-  outline: 2px solid var(--neu-accent);
-  outline-offset: 3px;
+  outline: 2px solid #ff6b78;
+  outline-offset: 2px;
 }
 
-/* Узкие экраны: чуть плотнее, чтобы трекинг не выдавливал текст из полосы эфира */
+/* Главная кнопка героя чуть крупнее остальных — один акцент на экран */
+.bx-home .hero-primary.neu-btn {
+  min-height: 46px;
+  padding: 0 clamp(18px, 2vw, 24px);
+  font-size: .875rem;
+}
+
+/* Узкие экраны: плотнее, чтобы текст не выдавливался из полосы эфира */
 @media (max-width: 420px) {
   .bx-home .btn.neu-btn {
-    padding: .9em 1.35em;
-    letter-spacing: .06em;
+    padding: 0 15px;
+    letter-spacing: .02em;
   }
 }
 
