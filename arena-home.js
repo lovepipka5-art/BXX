@@ -313,7 +313,7 @@
     byId('tournament-title').textContent = event?.title || 'Календарь турниров';
     const note = byId('tournament-note');
     note.hidden = !!event;
-    note.textContent = failed ? 'Не удалось загрузить анонсы.' : 'Следующая дата ещё не объявлена.';
+    note.textContent = 'Следующая дата ещё не объявлена.';
     byId('tournament-description').textContent = description;
     details.hidden = !description;
     const start = showDate(eventDate, event?.starts_at);
@@ -340,7 +340,7 @@
     const note = byId('stream-note');
     const platform = typeof stream?.platform === 'string' ? stream.platform.trim() : '';
     note.hidden = !!stream && !platform;
-    note.textContent = stream ? platform : failed ? 'Не удалось загрузить расписание.' : 'Расписание трансляций · ждём новый анонс';
+    note.textContent = stream ? platform : 'Расписание трансляций · ждём новый анонс';
     showDate(byId('stream-date'), stream?.starts_at);
 
     const action = byId('stream-action');
@@ -389,8 +389,6 @@
   }
 
   const widget = byId('home-news');
-  const newsStatus = byId('news-status');
-  const newsRetry = byId('news-retry');
   let renderedNews = '';
 
   function newsHref(post) {
@@ -483,8 +481,6 @@
       ...update, category: 'Обновление сайта', excerpt: update.text
     }));
 
-    newsStatus.textContent = failed ? 'Не удалось обновить новости.' : '';
-    newsRetry.hidden = !failed;
     const fingerprint = JSON.stringify(items);
     if (renderedNews === fingerprint) return;
     const focusedId = widget.contains(document.activeElement) ? document.activeElement.dataset.newsId : '';
@@ -537,7 +533,7 @@
     const current = visible.slice(0, limit);
     const failed = chosenFilter === 'all' ? failureKinds.length > 0 : failureKinds.includes(chosenFilter);
     const status = byId('feed-status');
-    status.textContent = !loaded ? 'Загружаем события…' : failed && current.length ? 'Часть событий не загрузилась.' : '';
+    status.textContent = '';
     if (!loaded) return;
 
     const fingerprint = JSON.stringify([chosenFilter, failed, current]);
@@ -547,7 +543,7 @@
         feed.replaceChildren(...current.map(postElement));
       } else {
         const empty = make('p', null, 'hub-empty');
-        empty.append(icon('info'), make('span', failed ? 'Не удалось загрузить события.' : emptyCopy[chosenFilter]));
+        empty.append(icon('info'), make('span', emptyCopy[chosenFilter]));
         feed.replaceChildren(empty);
       }
       if (focusedId) {
@@ -606,7 +602,6 @@
     if (loading) return;
     loading = true;
     retry.disabled = true;
-    newsRetry.disabled = true;
     feed.setAttribute('aria-busy', 'true');
     widget.setAttribute('aria-busy', 'true');
     const now = new Date().toISOString();
@@ -674,7 +669,6 @@
     } finally {
       loading = false;
       retry.disabled = false;
-      newsRetry.disabled = false;
       feed.setAttribute('aria-busy', 'false');
       widget.setAttribute('aria-busy', 'false');
     }
