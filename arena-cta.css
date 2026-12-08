@@ -1,0 +1,215 @@
+/* BX · боевые CTA-кнопки арены (Mortal Kombat / esports).
+   Компонент: .bx-cta + модификаторы --hero (герой) и --compact (шапка).
+   Ripple — arena-cta.js. Откат: убрать класс bx-cta у кнопок и файл. */
+
+.bx-home {
+  --bx-cta-red: #e60000;
+  --bx-cta-red-hi: #ff1a1a;
+  --bx-cta-ink: #fff;
+  --bx-cta-edge: #5c0000;
+  --bx-cta-face: linear-gradient(180deg, #ff2b2b 0%, #e60000 46%, #a80000 100%);
+  --bx-cta-face-hover: linear-gradient(180deg, #ff3d3d 0%, #ff1414 46%, #c00000 100%);
+  --bx-cta-face-active: linear-gradient(180deg, #d90000 0%, #b40000 60%, #8a0000 100%);
+  --bx-cta-ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* ── База ─────────────────────────────────────────────────────────── */
+.bx-home .bx-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--bx-cta-face);
+  color: var(--bx-cta-ink);
+  font: 700 .9375rem/1 var(--editorial-display, Oswald, "Arial Narrow", sans-serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #52000a99;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    inset 0 0 0 1px #ffffff1f,
+    inset 0 -2px 0 var(--bx-cta-edge),
+    0 6px 16px -6px #000000b3,
+    0 0 18px -2px #e6000099;
+  transition:
+    transform .3s var(--bx-cta-ease),
+    box-shadow .3s ease,
+    background .3s ease,
+    color .2s ease;
+}
+
+/* Световой блик, пробегающий по кнопке */
+.bx-home .bx-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 36%, #ffffff6b 48%, transparent 60%);
+  transform: translateX(-125%);
+  transition: transform .62s cubic-bezier(.4, 0, .2, 1);
+}
+
+.bx-home .bx-cta:hover::after { transform: translateX(125%); }
+
+/* ── Hover: подъём + сильное свечение + блик ──────────────────────── */
+.bx-home .bx-cta:hover {
+  background: var(--bx-cta-face-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 #ffffff80,
+    inset 0 0 0 1px #ffffff33,
+    inset 0 -2px 0 var(--bx-cta-edge),
+    0 12px 26px -8px #000000cc,
+    0 0 30px 0 #ff1a1ab3,
+    0 0 64px -8px #e6000080;
+}
+
+/* ── Active: сжатие + вспышка ─────────────────────────────────────── */
+.bx-home .bx-cta:active {
+  background: var(--bx-cta-face-active);
+  transform: translateY(0) scale(.965);
+  transition-duration: .12s;
+  box-shadow:
+    inset 0 2px 8px #4d0000cc,
+    inset 0 1px 0 #ffffff2e,
+    0 0 26px 2px #ff1a1acc,
+    0 0 72px 6px #e6000066;
+}
+
+/* ── Фокус ────────────────────────────────────────────────────────── */
+.bx-home .bx-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    inset 0 -2px 0 var(--bx-cta-edge),
+    0 0 0 6px #e6000059,
+    0 0 26px 0 #ff1a1a99;
+}
+
+/* ── Disabled ─────────────────────────────────────────────────────── */
+.bx-home .bx-cta[disabled],
+.bx-home .bx-cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: #a9a3a5;
+  background: linear-gradient(180deg, #2b2426 0%, #1a1416 100%);
+  text-shadow: none;
+  transform: none;
+  box-shadow:
+    inset 0 1px 0 #ffffff0f,
+    inset 0 0 0 1px #ffffff0d,
+    0 2px 8px -4px #000000cc;
+}
+
+.bx-home .bx-cta[disabled]::after,
+.bx-home .bx-cta[aria-disabled="true"]::after { display: none; }
+
+/* ── Ripple ───────────────────────────────────────────────────────── */
+.bx-cta__ripple {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, #ffffff8c 0%, #ffffff38 45%, transparent 70%);
+  animation: bx-cta-ripple .62s cubic-bezier(.2, .6, .3, 1) forwards;
+}
+
+@keyframes bx-cta-ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ── Версия 1: главная кнопка героя ───────────────────────────────── */
+.bx-home .bx-cta--hero {
+  width: auto;
+  min-height: 50px;
+  padding: 0 30px;
+  border-radius: 10px;
+  font-size: 1rem;
+  letter-spacing: .07em;
+}
+
+/* ── Версия 2: кнопка в шапке ─────────────────────────────────────── */
+.bx-home .topbar > .bx-cta.bx-auth-trigger {
+  min-height: 38px;
+  margin: 0 0 0 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--bx-cta-face);
+  color: var(--bx-cta-ink);
+  font: 700 .75rem/1 var(--editorial-display, Oswald, "Arial Narrow", sans-serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #52000a99;
+  box-shadow:
+    inset 0 1px 0 #ffffff59,
+    inset 0 0 0 1px #ffffff1a,
+    inset 0 -1px 0 var(--bx-cta-edge),
+    0 3px 10px -4px #000000b3,
+    0 0 14px -3px #e6000080;
+}
+
+.bx-home .topbar > .bx-cta.bx-auth-trigger:hover {
+  background: var(--bx-cta-face-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff73,
+    inset 0 0 0 1px #ffffff26,
+    inset 0 -1px 0 var(--bx-cta-edge),
+    0 6px 16px -6px #000000cc,
+    0 0 22px -2px #ff1a1ab3;
+}
+
+.bx-home .topbar > .bx-cta.bx-auth-trigger:active {
+  background: var(--bx-cta-face-active);
+  transform: scale(.96);
+}
+
+/* ── Узкие экраны ─────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .bx-home .bx-cta--hero {
+    min-height: 46px;
+    padding: 0 22px;
+    font-size: .9375rem;
+  }
+
+  .bx-home .topbar > .bx-cta.bx-auth-trigger {
+    min-height: 34px;
+    margin-left: 8px;
+    padding: 0 11px;
+    font-size: .6875rem;
+    letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 360px) {
+  .bx-home .topbar > .bx-cta.bx-auth-trigger { padding: 0 8px; font-size: .625rem; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .bx-cta,
+  .bx-home .bx-cta::after,
+  .bx-home .bx-cta:hover,
+  .bx-home .bx-cta:active {
+    transition: none;
+    transform: none;
+  }
+
+  .bx-cta__ripple { display: none; }
+}
