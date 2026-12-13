@@ -425,7 +425,6 @@
   var REVEAL_SELECTORS = [
     // Главная: крупные панели и визуальные блоки.
     '.bx-home .live-strip',
-    '.bx-home .bx-video__frame',
     '.bx-home .broadcast-lineup',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .home-feed > .hub-filters',
@@ -490,8 +489,7 @@
       gsap.set(node, {
         autoAlpha: 0,
         y: isPanel ? (compact ? 34 : 48) : (compact ? 24 : 32),
-        scale: isPanel ? 0.975 : 0.965,
-        filter: compact ? 'blur(5px)' : 'blur(8px)',
+        scale: 1,
         transformOrigin: '50% 50%'
       });
     });
@@ -512,10 +510,9 @@
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          filter: 'blur(0px)',
-          duration: compact ? 1.2 : 1.38,
+          duration: compact ? 0.82 : 0.96,
           ease: 'power3.out',
-          stagger: { each: compact ? 0.2 : 0.24 },
+          stagger: { each: compact ? 0.11 : 0.14 },
           overwrite: true,
           onComplete: function () {
             gsap.set(batch, { clearProps: 'transform,filter,opacity,visibility' });
@@ -540,8 +537,7 @@
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          filter: 'blur(0px)',
-          duration: 0.9,
+          duration: 0.72,
           ease: 'power3.out',
           overwrite: true,
           onComplete: function () { gsap.set(node, { clearProps: 'transform,filter,opacity,visibility' }); }
