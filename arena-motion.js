@@ -434,17 +434,29 @@
     // Главная: все самостоятельные секции и содержимое внутри них.
     '.bx-home .arena-ticker',
     '.bx-home #live-strip',
-    '.bx-home #video',
-    '.bx-home #arena-sections',
+    '.bx-home #video > .bx-video__head',
+    '.bx-home #video > .bx-video__frame',
+    '.bx-home #video > .bx-video__socials',
+    '.bx-home #arena-sections > .feed-heading',
+    '.bx-home .mode-keys > .mode-key',
     '.bx-home #next-stream',
     '.bx-home #broadcast-lineup',
-    '.bx-home .mode-keys > .mode-key',
+    '.bx-home #extra-streams > *',
     '.bx-home .competition-columns > .next-tournament',
-    '.bx-home .home-feed',
+    '.bx-home .home-feed > h2',
+    '.bx-home .home-feed > .hub-filters',
+    '.bx-home .home-feed > .feed-status',
     '.bx-home .hub-feed-list > *',
+    '.bx-home .feed-controls > *',
     '.bx-home #bracket',
-    '.bx-home #news',
-    '.bx-home #register',
+    '.bx-home .demo-bracket-header',
+    '.bx-home .demo-bracket-round',
+    '.bx-home .demo-bracket-status',
+    '.bx-home #news > .feed-heading',
+    '.bx-home #home-news > *',
+    '.bx-home .classic-register-intro',
+    '.bx-home .classic-register-panel',
+    '.bx-home .classic-register-panel > section > *',
     '.bx-home .bx-video__socials > *',
     '.bx-home .tournament-actions > *',
     '.bx-home .classic-footer-content > *',
@@ -542,7 +554,7 @@
   // Начальное состояние — до того, как объект попал в кадр.
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var lift = compact ? (fx.kind === 'panel' ? 24 : 16) : (fx.kind === 'panel' ? 30 : 18);
+    var lift = fx.kind === 'video-frame' ? 0 : (compact ? (fx.kind === 'panel' ? 24 : 16) : (fx.kind === 'panel' ? 30 : 18));
     var side = fx.kind === 'tile' ? (compact ? 12 : 18) * fx.direction : 0;
     gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
     if (fx.parts.length) {
@@ -565,7 +577,7 @@
       autoAlpha: 1,
       y: 0,
       x: 0,
-      duration: compact ? (panel ? 1.25 : (tile ? 1.05 : 1.12)) : (panel ? 1.4 : (tile ? 1.18 : 1.25))
+      duration: fx.kind === 'video-frame' ? (compact ? .9 : 1.05) : (compact ? (panel ? 1.25 : (tile ? 1.05 : 1.12)) : (panel ? 1.4 : (tile ? 1.18 : 1.25)))
     }, 0);
 
     if (fx.parts.length) {
@@ -606,7 +618,7 @@
     var kind = entranceVariant(node);
     var siblingIndex = node.parentElement ? Array.prototype.indexOf.call(node.parentElement.children, node) : 0;
     var fx = {
-      kind: kind,
+      kind: node.matches('#video > .bx-video__frame') ? 'video-frame' : kind,
       direction: siblingIndex % 2 === 0 ? -1 : 1,
       image: entranceImage(node),
       tweens: [],
