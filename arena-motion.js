@@ -976,6 +976,106 @@
     });
   }
 
+  /* =========================================================================
+     4.3 Пульс блоков: «живой» ритм, как у ленты новостей
+     -------------------------------------------------------------------------
+     Новости листаются сами каждые ~5,6 с, а остальные блоки раньше просто
+     проявлялись и замирали. Здесь тот же приём: раз в N секунд блок мягко
+     встаёт в фокус — чуть приподнимается, светлеет фон и по оболочке
+     пробегает световая линия. Ритм у блоков разный (сдвиг фазы), чтобы они
+     не дёргались хором; на экране одновременно пульсирует только один.
+
+     Пульс работает только на главной, только при точном указателе и только
+     когда блок реально виден. prefers-reduced-motion, data-bx-motion="off",
+     скрытая вкладка и телефон отключают его полностью.
+     ====================================================================== */
+  var PULSE_TARGETS = [
+    '.bx-home .bx-video__frame',
+    '.bx-home .competition-columns > .next-tournament',
+    '.bx-home .competition-columns > .home-feed',
+    '.bx-home .broadcast-lineup',
+    '.bx-home .classic-register-panel'
+  ];
+  var PULSE_EVERY = 5200;   // период между «вдохами», как у автопрокрутки новостей
+  var PULSE_STEP = 1400;    // сдвиг фазы между блоками
+
+  var pulseTimer = 0;
+  var pulseIndex = 0;
+  var pulseNodes = [];
+  var pulseObserver = null;
+
+  function pulseVisible(node) {
+    var box = node.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return box.top < vh * .92 && box.bottom > vh * .08;
+  }
+
+  function pulseOne(node) {
+    if (!node || !gsap || reduced() || document.hidden) return;
+    if (!pulseVisible(node)) return;
+    // data-bx-pulse уже стоит ('on' при инициализации) — он и рисует линию.
+    node.classList.add('is-pulsing');
+    var timeline = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      onComplete: function () { node.classList.remove('is-pulsing'); }
+    });
+    timeline.to(node, { y: -4, duration: .42 }, 0);
+    timeline.to(node, { y: 0, duration: .58, ease: 'power2.inOut' }, .46);
+    // Световая линия слева направо: только псевдоэлемент, DOM не трогаем.
+    timeline.fromTo(node,
+      { '--bx-pulse-x': '-30%' },
+      { '--bx-pulse-x': '130%', duration: .95, ease: 'power1.inOut' }, 0);
+    timeline.set(node, { clearProps: 'transform' }, 1.05);
+    // Линия видна ровно столько, сколько едет.
+    timeline.set(node, { '--bx-pulse-x': '-30%' }, 1.1);
+  }
+
+  function pulseTick() {
+    if (reduced() || document.hidden) return;
+    if (!pulseNodes.length) return;
+    var node = pulseNodes[pulseIndex % pulseNodes.length];
+    pulseIndex += 1;
+    pulseOne(node);
+  }
+
+  function preparePulse() {
+    if (!gsap || reduced() || !isHome) return;
+    if (document.body.dataset.bxMotion === 'off') return;
+    if (!hoverQuery.matches) return;
+    if (narrowSceneQuery.matches) return;
+
+    pulseNodes = [];
+    PULSE_TARGETS.forEach(function (selector) {
+      Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
+        if (node.dataset.bxPulse === 'on') return;
+        node.dataset.bxPulse = 'on';
+        pulseNodes.push(node);
+      });
+    });
+    if (!pulseNodes.length || pulseTimer) return;
+
+    // Запускаем не сразу: даём странице «устояться» после входа блоков.
+    var startDelay = window.setTimeout(function () {
+      pulseTick();
+      pulseTimer = window.setInterval(pulseTick, PULSE_EVERY + PULSE_STEP);
+    }, PULSE_STEP);
+    pulseTimer = startDelay;
+  }
+
+  function stopPulse() {
+    if (pulseTimer) {
+      clearInterval(pulseTimer);
+      clearTimeout(pulseTimer);
+      pulseTimer = 0;
+    }
+    pulseNodes.forEach(function (node) {
+      node.classList.remove('is-pulsing');
+      delete node.dataset.bxPulse;
+    });
+    pulseNodes = [];
+    pulseIndex = 0;
+  }
+
   function prepareScenes() {
     if (!gsap || !ScrollTrigger || reduced()) return;
     if (!isHome) return;
@@ -1679,6 +1779,7 @@
     try { prepareEntrance(); } catch (error) { /* no-op */ }
     try { splitHeadings(); } catch (error) { /* no-op */ }
     try { prepareScenes(); } catch (error) { /* no-op */ }
+    try { preparePulse(); } catch (error) { /* no-op */ }
     try { buildParallax(); } catch (error) { /* no-op */ }
     try { buildTyped(); } catch (error) { /* no-op */ }
     try { buildSpotlights(); } catch (error) { /* no-op */ }
@@ -1698,6 +1799,7 @@
     if (reduced()) {
       stopLenis();
       stopScenes();
+      stopPulse();
       document.querySelectorAll('[data-bx-enter]').forEach(resetEntrance);
       document.querySelectorAll('[data-bx-split="done"] .bx-split-line').forEach(function (line) {
         line.style.opacity = '';
@@ -1716,6 +1818,7 @@
       startLenis();
       prepareEntrance();
       prepareScenes();
+      preparePulse();
     }
   };
 
@@ -1772,6 +1875,11 @@
     stopScenes();
     prepareScenes();
     syncDecks();
+  };
+  api.motion.pulse = {
+    // Ручной «вдох» блока и полное выключение ритма.
+    breathe: pulseTick,
+    stop: stopPulse
   };
   api.motion.scenes = {
     // Пересобрать сцены (например, после смены раскладки) или выключить их.
