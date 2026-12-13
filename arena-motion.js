@@ -559,6 +559,7 @@
     if (!gsap) return;
     document.querySelectorAll('[data-bx-reveal]').forEach(function (node) {
       if (parseFloat(window.getComputedStyle(node).opacity) > 0.02) return;
+      if (gsap.isTweening(node)) return;
       var box = node.getBoundingClientRect();
       if (box.top < window.innerHeight && box.bottom > 0) {
         gsap.to(node, {
@@ -575,7 +576,7 @@
   }
 
   /* =========================================================================
-     4. Заголовки: SplitText (пословное появление)
+     4. Заголовки: SplitText (построчное появление)
      ====================================================================== */
   var SPLIT_SELECTORS = [
     '.bx-home #video-title',
@@ -584,8 +585,6 @@
     '.bx-home #home-feed-title',
     '.bx-home #news-widget-title',
     '.bx-home #classic-register-title',
-    '.bx-home #demo-bracket-title',
-    '.bx-home .demo-bracket-round h3',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
@@ -599,6 +598,7 @@
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (heading) {
         if (heading.dataset.bxSplit === 'done') return;
         if (heading.closest('[data-reveal], .swiper, [hidden]')) return;
+        if (heading.offsetParent === null) return;
         var text = (heading.textContent || '').trim();
         if (!text || text.length > 90) return;
         var animation = window.getComputedStyle(heading).animationName;
@@ -642,9 +642,12 @@
       var box = heading.getBoundingClientRect();
       if (box.top > window.innerHeight) return;
       var shifted = false;
+      var animating = false;
       Array.prototype.forEach.call(lines, function (line) {
+        if (gsap.isTweening(line)) animating = true;
         if (Math.abs(parseFloat(gsap.getProperty(line, 'yPercent')) || 0) > 3) shifted = true;
       });
+      if (animating) return;
       if (!shifted) return;
       gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
     });
@@ -1316,6 +1319,10 @@
         node.style.opacity = '';
         node.style.transform = '';
         node.style.clipPath = '';
+      });
+      document.querySelectorAll('[data-bx-split="done"] .bx-split-line').forEach(function (line) {
+        line.style.opacity = '';
+        line.style.transform = '';
       });
       if (motion.heroTitle && motion.heroTitle.stopCycle) motion.heroTitle.stopCycle();
       if (scrollLayer) {
