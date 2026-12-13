@@ -87,3 +87,75 @@
 @media (max-width: 760px) {
   #bx-navigation .sidebar-bottom { padding-top: 20px !important; }
 }
+
+
+/* Hard reset for the compact social icons: do not inherit sidebar-wide SVG sizing. */
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span strong,
+#bx-navigation .sidebar-bottom .sidebar-discord > span small {
+  display: block !important;
+  white-space: normal !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex: none !important;
+  color: #f2efea !important;
+  fill: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg.diagonal {
+  width: 15px !important;
+  height: 15px !important;
+  color: #e10613 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a {
+  display: grid !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  place-items: center !important;
+  padding: 0 !important;
+  color: #f2efea !important;
+  background: #100c0f !important;
+  border: 1px solid #39252b !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a > svg {
+  display: block !important;
+  width: 17px !important;
+  min-width: 17px !important;
+  max-width: 17px !important;
+  height: 17px !important;
+  min-height: 17px !important;
+  max-height: 17px !important;
+  flex: none !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
