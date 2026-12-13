@@ -830,6 +830,7 @@
   ];
 
   var sceneCtx = null;
+  var narrowSceneQuery = window.matchMedia('(max-width: 760px)');
 
   function sideDistance() {
     return Math.min(365, Math.round(window.innerWidth * 0.22));
@@ -883,30 +884,53 @@
     });
   }
 
-  // Липкие секции: блок держится на экране и уменьшается, пока следующая
-  // секция наезжает сверху. pinSpacing: false — иначе наезда не видно.
+  // Закреплённые секции: текущая держится на экране и слегка уменьшается,
+  // следующая наезжает сверху. Ключевые предосторожности:
+  //   · закрепляем только секцию, которая целиком влезает в экран — иначе
+  //     нижняя часть просто недоступна;
+  //   · у второй секции распорка остаётся, иначе карусель новостей заедет
+  //     под закреп и станет недоступной;
+  //   · отступ гасим только у первой секции, и только у следующей — чтобы
+  //     наезд было видно.
   function buildPinScenes() {
     SCENE_PIN_TARGETS.forEach(function (target) {
       document.querySelectorAll(target.selector).forEach(function (section) {
         if (section.dataset.bxScene === 'pin') return;
-        if (section.getBoundingClientRect().height < window.innerHeight * 0.6) return;
-        // Высокая секция на маленьком экране закрепилась бы «в середине
-        // страницы» и перекрыла бы контент — пропускаем такие.
-        if (section.getBoundingClientRect().height > window.innerHeight * 1.6) return;
+        var box = section.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        // Высокая секция на закрепе обрезала бы нижний край контента.
+        if (box.height > vh * 0.92) return;
+        if (box.height < 160) return;
         section.dataset.bxScene = 'pin';
-        gsap.to(section, {
+        var vars = {
           scale: 0.93,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '+=70%',
+            end: '+=65%',
             pin: true,
             pinSpacing: target.pinSpacing,
             scrub: 0.8,
             anticipatePin: 1
           }
-        });
+        };
+        gsap.to(section, vars);
+        // Следующая секция подтягивается под закреп — это и даёт наезд.
+        if (!target.pinSpacing && section.nextElementSibling) {
+          var next = section.nextElementSibling;
+          next.dataset.bxScenePin = 'next';
+          gsap.to(next, {
+            y: -Math.round(box.height * 0.07),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: '+=65%',
+              scrub: 0.8
+            }
+          });
+        }
       });
     });
   }
@@ -915,11 +939,23 @@
     if (!gsap || !ScrollTrigger || reduced()) return;
     if (!isHome) return;
     if (document.body.dataset.bxMotion === 'off') return;
+    // Проверяем ширину явно, а не только через matchMedia: если окно узкое,
+    // сцены (и особенно pin) не создаём вовсе — на телефоне они ломают
+    // прокрутку и перекрывают контент.
+    if (narrowSceneQuery.matches) return;
     if (sceneCtx) return;
 
+    // gsap.matchMedia есть с 3.11; на всякий случай не падаем без него.
+    if (typeof gsap.matchMedia !== 'function') {
+      try { buildSideScenes(); buildZoomScenes(); buildPinScenes(); ScrollTrigger.refresh(); } catch (error) { /* no-op */ }
+      return;
+    }
+
     sceneCtx = gsap.matchMedia();
-    // Сцены только там, где есть точный указатель и место для pin.
-    sceneCtx.add('(min-width: 992px) and (pointer: fine)', function () {
+    // Тот же диапазон, что у css-раскладки: на узком экране сцен нет.
+    // Проверка ширины идёт через matchMedia — так сцена корректно
+    // пересобирается при повороте экрана и возврате на десктоп.
+    sceneCtx.add('(min-width: 761px) and (pointer: fine)', function () {
       // Сцены сильнее одноразового появления: снимаем его с этих блоков,
       // иначе clearProps после фейда сбросит движение по скроллу.
       SCENE_SIDE_PAIRS.forEach(function (pair) {
@@ -940,6 +976,10 @@
         });
         document.querySelectorAll('[data-bx-scene="pin"]').forEach(function (node) {
           delete node.dataset.bxScene;
+          gsap.set(node, { clearProps: 'transform' });
+        });
+        document.querySelectorAll('[data-bx-scene-pin="next"]').forEach(function (node) {
+          delete node.dataset.bxScenePin;
           gsap.set(node, { clearProps: 'transform' });
         });
       };
