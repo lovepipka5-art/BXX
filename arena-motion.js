@@ -420,15 +420,15 @@
   }
 
   /* =========================================================================
-     2.1 «Афишный вход» объектов при скролле (по мотивам Xports-темы)
+     2.1 Появление объектов при скролле
      -------------------------------------------------------------------------
-     Один приём на три слоя: объект въезжает сбоку, по нему пробегает
-     световая протяжка, затем шторка уезжает вниз и открывает содержимое
-     сверху вниз, а подпись и тело приходят следом каскадом. Если у объекта
-     есть постер/обложка, он дополнительно «наплывает» из глубины (масштаб
-     + насыщенность) — как img-zoom в референсе. Срабатывает один раз при
-     входе в вьюпорт (в любую сторону скролла) и полностью отключён при
-     prefers-reduced-motion.
+     Классический приём, который используется в шаблонах вроде Xports: объект
+     при входе во вьюпорт мягко проявляется и поднимается на пару десятков
+     пикселей, элементы внутри приходят каскадом друг за другом. Ничего
+     лишнего: только opacity и translate. Объекты, которые видны сразу при
+     загрузке, тоже появляются — коротко и с нарастающей задержкой, чтобы
+     первый экран не выглядел статичным. При прокрутке каждый объект
+     проигрывает появление один раз, когда реально входит в кадр.
      ====================================================================== */
   var ENTRANCE_SELECTORS = [
     // Главная: афишные и ленточные блоки.
@@ -439,7 +439,6 @@
     '.bx-home .hub-feed-list > *',
     '.bx-home .live-strip',
     '.bx-home .bx-video__socials > *',
-    '.bx-home .mode-keys > .mode-key',
     '.bx-home .tournament-actions > *',
     '.bx-home .classic-register-intro',
     '.bx-home .classic-register-panel',
@@ -453,18 +452,7 @@
     '.arena-shell-page footer > div > *'
   ];
 
-  // Объекты, которые открываются шторкой (двери) поверх въезда.
-  var CURTAIN_SELECTOR = [
-    '.bx-video__frame', '.next-tournament', '.home-feed', '.broadcast-lineup',
-    '.classic-register-panel', '.mode-key', '.arena-news-card',
-    '.arena-stream-card', '.arena-rank-poster', '.arena-rank-table-panel',
-    '.arena-rank-aside', '.arena-fighter-card', '.arena-tournament-card',
-    '.arena-destination', '.account-panel', '.arena-media-empty',
-    '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
-    '.arena-news-controls'
-  ].join(',');
-
-  // Крупные панели едут дальше и медленнее, мелкие карточки — ближе и резче.
+  // Крупные панели поднимаются чуть выше, мелкие карточки — ближе.
   var PANEL_SELECTOR = [
     '.bx-video__frame', '.broadcast-lineup', '.next-tournament', '.home-feed',
     '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
@@ -472,283 +460,180 @@
     '.arena-media-empty', '.arena-news-controls'
   ].join(',');
 
-  // Шапка и тело объекта: шапка держит кадр, остальное подтягивается следом.
-  var HEAD_SELECTOR = [
-    '.feed-heading', '.arena-news-heading', '.program-label',
-    '.arena-news-meta', '.arena-rank-poster-top', '.arena-stream-date',
-    '.mode-index', '.arena-stream-head', '.arena-news-kicker'
+  // Элементы внутри объекта, которые приходят каскадом следом за ним.
+  var CONTENT_SELECTOR = [
+    '.program-label', '.program-content > h2', '.program-note', '.tournament-clock',
+    '.bx-video__social',
+    '.arena-news-meta', '.arena-news-copy > h2', '.arena-news-excerpt',
+    '.arena-rank-poster-top', '.arena-rank-poster-copy',
+    '.classic-register-intro > h2', '.classic-register-intro > p',
+    '.classic-register-guest > h3', '.classic-register-email > *',
+    '.arena-rank-table-head', '.hub-filters', '.feed-heading'
   ].join(',');
 
-  var BODY_SELECTOR = [
-    '.program-content > h2', '.program-note', '.tournament-clock',
-    '.mode-face', '.mode-stream-info', '.bx-video__social',
-    '.arena-news-copy > h2', '.arena-news-excerpt',
-    '.arena-rank-poster-copy', '.arena-rank-number',
-    '.classic-register-guest', '.classic-register-email > *',
-    '.arena-rank-table-head', '.arena-rank-table-row'
-  ].join(',');
-
-  var ENTRANCE_STEP = 0.085;
-  var entranceCtx = null;
+  var STAGGER = 0.075;
   var entranceTriggers = [];
 
-  function parseVars(node) {
-    var map = { 0: 'side' };
-    (node.dataset.bxVars || '').split(';').forEach(function (pair) {
-      var bits = pair.split(':');
-      if (bits.length === 2) map[bits[0].trim()] = bits[1].trim();
-    });
-    return map;
-  }
-
-  // Достраиваем сцену: подложка, блик, шторка. Всё ровно один раз.
-  function dressEntrance(node) {
-    if (node.dataset.bxDressed === '1') return;
-    var dir = parseVars(node)[0] || 'side';
-    node.dataset.bxDressed = '1';
-    node.setAttribute('data-bx-dir', dir);
-
-    // Один клип-контейнер на всю сцену: блик и шторка не выходят за края.
-    var shutter = document.createElement('i');
-    shutter.className = 'bx-obj__shutter';
-    shutter.setAttribute('aria-hidden', 'true');
-    node.appendChild(shutter);
-
-    if (node.matches(CURTAIN_SELECTOR)) {
-      var curtain = document.createElement('i');
-      curtain.className = 'bx-obj__curtain';
-      shutter.appendChild(curtain);
+  // Рядовые элементы лент (новости, результаты, турниры) проявляются
+  // каскадом как «плитки», а не как одна серая полоса.
+  function entranceVariant(node) {
+    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, footer > div > *')) {
+      return 'tile';
     }
-
-    var glow = document.createElement('i');
-    glow.className = 'bx-obj__glow';
-    shutter.appendChild(glow);
-  }
-
-  function entranceImage(node) {
-    return node.querySelector('img.arena-news-cover, img.arena-rank-poster, .mode-art, .hero-bx, .bx-video__poster, img[data-bx-zoom]');
+    return node.matches(PANEL_SELECTOR) ? 'panel' : 'card';
   }
 
   function entranceContext() {
-    if (!gsap || !ScrollTrigger) return null;
-    if (entranceCtx) return entranceCtx;
-    entranceCtx = gsap.matchMedia();
-    entranceCtx.add('(prefers-reduced-motion: no-preference)', function () {
-      entranceTriggers = [];
-      return function () {
-        entranceTriggers.forEach(function (trigger) {
-          try { trigger.kill(); } catch (error) { /* no-op */ }
-        });
-        entranceTriggers = [];
-        document.querySelectorAll('[data-bx-enter]').forEach(resetEntrance);
-      };
-    });
-    return entranceCtx;
+    return null;
   }
 
-  // «Сегодня вход уже был» — повторный заход в ту же сессию без перевъезда.
-  function sessionKey() {
-    var track = document.body && document.body.dataset.bxPage;
-    return 'bxEntrance:' + (track || (location.pathname + location.search));
-  }
-
-  function alreadySeen() {
-    try {
-      return window.sessionStorage && sessionStorage.getItem(sessionKey()) === '1';
-    } catch (error) {
-      return false;
-    }
-  }
-
-  function markSeen() {
-    try {
-      if (window.sessionStorage) sessionStorage.setItem(sessionKey(), '1');
-    } catch (error) { /* no-op */ }
-  }
-
-  // Возврат к «чистому» виду: ничего не остаётся в transform/visibility/filter.
+  // Снимаем всё, что мог поставить этот слой: остаются только реальные стили.
   function resetEntrance(node) {
     if (!node) return;
     var fx = node.__bxFx;
-    if (fx && fx.tweens.length) {
+    if (fx && fx.tweens && fx.tweens.length) {
       fx.tweens.forEach(function (tween) { try { tween.kill(); } catch (error) { /* no-op */ } });
+      fx.tweens = [];
     }
     try { if (node.__bxST) node.__bxST.kill(); } catch (error) { /* no-op */ }
     node.__bxST = null;
-    node.__bxArmed = false;
-    delete node.dataset.bxEnter;
-    delete node.dataset.bxEnterState;
-    delete node.dataset.bxDressed;
-    node.querySelectorAll('.bx-obj__shutter').forEach(function (shutter) {
-      if (shutter.parentNode) shutter.parentNode.removeChild(shutter);
-    });
     if (gsap) {
-      gsap.set(node, { clearProps: 'opacity,visibility,transform,filter' });
-      if (fx) {
-        if (fx.head) gsap.set(fx.head, { clearProps: 'all' });
-        if (fx.glow) gsap.set(fx.glow, { clearProps: 'opacity,visibility,transform' });
-        if (fx.curtain) gsap.set(fx.curtain, { clearProps: 'opacity,visibility,transform' });
-        if (fx.body) gsap.set(fx.body, { clearProps: 'opacity,visibility,transform' });
-        if (fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
-      }
+      gsap.set(node, { clearProps: 'opacity,visibility,transform,filter,clipPath' });
+      if (fx && fx.parts) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform,filter' });
+      if (fx && fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
     }
     if (fx && fx.parts) {
       fx.parts.forEach(function (part) {
         part.style.removeProperty('opacity');
-        part.style.removeProperty('transform');
         part.style.removeProperty('visibility');
+        part.style.removeProperty('transform');
+        part.style.removeProperty('filter');
       });
     }
+    node.__bxFx = null;
+    node.dataset.bxEnter = 'idle';
   }
 
-  function playEntrance(node) {
-    var fx = node.__bxFx;
-    if (!fx || node.dataset.bxEnterState === 'played') return;
-    node.dataset.bxEnterState = 'played';
-
+  // Начальное состояние — до того, как объект попал в кадр.
+  function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var dir = node.getAttribute('data-bx-dir') || 'side';
-    var distance = compact ? 26 : 46;
-    var panel = node.matches(PANEL_SELECTOR);
-    var timeline = gsap.timeline({
-      defaults: { ease: 'power3.out' },
-      onComplete: function () { markSeen(); }
-    });
+    var lift = compact ? 18 : (fx.kind === 'panel' ? 34 : 26);
+    gsap.set(node, { autoAlpha: 0, y: lift, x: 0, scale: 1 });
+    if (fx.parts.length) {
+      gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 10 : 14 });
+    }
+    node.dataset.bxEnter = 'waiting';
+  }
+
+  function playEntrance(node, fx, delay) {
+    if (!fx || node.dataset.bxEnter === 'shown') return;
+    node.dataset.bxEnter = 'shown';
+    var compact = compactQuery.matches;
+    var panel = fx.kind === 'panel';
+    var timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (delay) timeline.delay(delay);
     fx.tweens.push(timeline);
 
     timeline.to(node, {
       autoAlpha: 1,
-      x: 0,
       y: 0,
-      duration: compact ? .62 : (panel ? .86 : .74)
+      duration: compact ? .7 : (panel ? .95 : .8)
     }, 0);
 
-    if (fx.image) {
-      timeline.fromTo(fx.image,
-        { scale: 1.1, filter: 'brightness(.6) saturate(.65)' },
-        { scale: 1, filter: 'brightness(1) saturate(1)', duration: compact ? 1 : 1.2, ease: 'power2.out' },
-        0);
+    if (fx.parts.length) {
+      timeline.to(fx.parts, {
+        autoAlpha: 1,
+        y: 0,
+        duration: compact ? .55 : .65,
+        stagger: compact ? STAGGER * .7 : STAGGER
+      }, panel ? .18 : .12);
     }
 
-    if (fx.glow) {
-      // Световая протяжка проносится слева направо, пока объект встаёт.
-      timeline.set(fx.glow, { autoAlpha: .85, xPercent: -120 }, 0);
-      timeline.to(fx.glow, {
-        xPercent: 120,
-        duration: compact ? .62 : .78,
-        ease: 'power2.inOut'
-      }, .06);
-      timeline.to(fx.glow, { autoAlpha: 0, duration: .2, ease: 'power1.out' }, compact ? .62 : .78);
-    }
-
-    if (fx.curtain) {
-      // Шторка уезжает вниз из-под клипа — объект открывается сверху вниз.
-      timeline.to(fx.curtain, {
-        yPercent: 101,
-        duration: compact ? .56 : .68,
-        ease: 'power3.inOut'
-      }, .1);
-      timeline.set(fx.curtain, { autoAlpha: 0 }, compact ? .68 : .82);
-    }
-
-    if (fx.head) {
-      timeline.to(fx.head, { autoAlpha: 1, x: 0, duration: compact ? .42 : .54 }, .18);
-    }
-
-    if (fx.body && fx.body.length) {
-      fx.body.forEach(function (part, index) {
-        var shift = dir === 'left' ? -distance : distance;
-        timeline.set(part, { x: shift * .45, y: shift * .06, autoAlpha: 0 }, 0);
-        timeline.to(part, {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          duration: compact ? .44 : .56
-        }, (fx.curtain ? .3 : .12) + ENTRANCE_STEP * index);
-      });
-    }
+    // Сразу после проявления снимаем инлайновые стили: дальше элемент живёт
+    // обычной жизнью, hover/focus работают как раньше.
+    timeline.eventCallback('onComplete', function () {
+      if (!gsap) return;
+      gsap.set(node, { clearProps: 'opacity,visibility,transform' });
+      if (fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform' });
+      node.dataset.bxEnter = 'idle';
+    });
   }
 
-  function armEntrance(node) {
-    if (node.__bxArmed || node.dataset.bxEnterState === 'played') return;
+  function entranceImage(node) {
+    return node.querySelector('.mode-art, .arena-news-cover, img[data-bx-zoom]');
+  }
+
+  function armEntrance(node, introIndex) {
+    if (node.__bxArmed) return;
     node.__bxArmed = true;
 
-    var compact = compactQuery.matches;
-    var dir = node.getAttribute('data-bx-dir') || 'side';
-    var offset = compact ? 26 : 46;
-    var head = node.querySelector(HEAD_SELECTOR);
-    var body = Array.prototype.slice.call(node.querySelectorAll(BODY_SELECTOR))
-      .filter(function (part) { return part.offsetParent !== null; });
     var fx = {
-      tweens: [],
-      curtain: node.querySelector('.bx-obj__curtain'),
-      glow: node.querySelector('.bx-obj__glow'),
+      kind: entranceVariant(node),
       image: entranceImage(node),
-      head: head && head.offsetParent !== null ? head : null,
-      body: body.slice(0, compact ? 3 : 5),
-      parts: body.concat(head ? [head] : [])
+      tweens: [],
+      parts: Array.prototype.slice.call(node.querySelectorAll(CONTENT_SELECTOR))
+        .filter(function (part) { return part.offsetParent !== null; })
+        .slice(0, 4)
     };
-
-    gsap.set(node, { autoAlpha: 0, x: dir === 'left' ? -offset : offset, y: 0 });
-    if (fx.curtain) gsap.set(fx.curtain, { autoAlpha: 1, yPercent: 0, transformOrigin: '50% 0%' });
-    if (fx.glow) gsap.set(fx.glow, { autoAlpha: 0, xPercent: -120 });
-    if (fx.head) gsap.set(fx.head, { autoAlpha: 0, x: dir === 'left' ? -offset * .5 : offset * .5 });
-    if (fx.body.length) {
-      gsap.set(fx.body, {
-        autoAlpha: 0,
-        x: dir === 'left' ? -offset * .45 : offset * .45,
-        y: 0
-      });
-    }
-
     node.__bxFx = fx;
-    node.dataset.bxEnter = '';
-    node.dataset.bxEnterState = 'idle';
 
-    try {
-      var trigger = ScrollTrigger.create({
-        trigger: node,
-        start: 'top 90%',
-        once: true,
-        onEnter: function (self) {
-          if (self.direction < 0) return;
-          playEntrance(node);
-        }
-      });
-      node.__bxST = trigger;
-      entranceTriggers.push(trigger);
-    } catch (error) {
-      // Триггер не создался — объект обязан остаться видимым.
-      resetEntrance(node);
+    // Видимость считаем по реальной геометрии. Важный нюанс: элемент,
+    // который уже был на экране к моменту инициализации (первый экран,
+    // якорный переход, мгновенный переход по ссылке), не прячем вовсе —
+    // иначе пользователь видит «пустоту» и анимация выглядит как поломка.
+    var box = node.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (box.height === 0 && box.width === 0) {
+      node.dataset.bxEnter = 'idle';
+      return;
     }
+    if (box.top < vh * .92) {
+      // Объект уже в кадре при загрузке: короткое появление с каскадом,
+      // чтобы первый экран не выглядел статичным. Сам герой в список не
+      // входит — у него собственное вступление.
+      hideEntrance(node, fx);
+      var stagger = Math.min(introIndex || 0, 5) * 0.09;
+      playEntrance(node, fx, 0.18 + stagger);
+      return;
+    }
+
+    hideEntrance(node, fx);
+
+    var trigger = ScrollTrigger.create({
+      trigger: node,
+      start: 'top 92%',
+      once: true,
+      onEnter: function () { playEntrance(node, fx); }
+    });
+    node.__bxST = trigger;
+    entranceTriggers.push(trigger);
   }
 
   function prepareEntrance() {
     if (!gsap || !ScrollTrigger || reduced()) return;
     if (document.body.dataset.bxMotion === 'off') return;
-    if (alreadySeen()) return;
-    if (!entranceContext()) return;
 
     var found = [];
     ENTRANCE_SELECTORS.forEach(function (selector) {
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
         if (!isEntranceCandidate(node)) return;
-        dressEntrance(node);
-        // Метка ставится сразу: вложенные ряды не должны въезжать дважды
-        // (сначала как часть панели, потом как самостоятельные объекты).
-        node.dataset.bxEnter = '';
+        node.dataset.bxEnter = 'armed';
         found.push(node);
       });
     });
-    found.forEach(armEntrance);
+    var introIndex = 0;
+    found.forEach(function (node) {
+      var inView = node.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight) * .92;
+      armEntrance(node, inView ? introIndex++ : 0);
+    });
     if (found.length && ScrollTrigger.refresh) ScrollTrigger.refresh();
   }
 
   function isEntranceCandidate(node) {
     if (node.nodeType !== 1) return false;
-    if (node.dataset.bxDressed === '1' || node.hasAttribute('data-bx-enter')) return false;
-    if (node.closest('[data-bx-enter], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
-    // Карусель новостей, кубок и собственные «сцены» живут своей раскладкой.
+    if (node.__bxArmed) return false;
+    if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
+    // Карусель новостей и кубок живут своей раскладкой.
     if (node.closest('.arena-news-widget') || node.classList.contains('register-cup')) return false;
     if (node.closest('[data-scene], [data-bx-scene]')) return false;
     var style = window.getComputedStyle(node);
@@ -759,73 +644,13 @@
     return true;
   }
 
-  // Страховка: если триггер не сработал (например, объект вышел за пределы
-  // раскладки после загрузки шрифтов), показываем всё, что уже видно.
+  // Страховка: если триггер не сработал, объект в кадре не должен остаться
+  // невидимым.
   function entranceFailsafe() {
     if (!gsap || reduced()) return;
-    document.querySelectorAll('[data-bx-enter]').forEach(function (node) {
-      if (node.dataset.bxEnterState === 'played') return;
+    document.querySelectorAll('[data-bx-enter="waiting"]').forEach(function (node) {
       var box = node.getBoundingClientRect();
-      if (box.top < window.innerHeight * .96 && box.bottom > 0) playEntrance(node);
-    });
-  }
-
-  /* =========================================================================
-     3.2 Объекты страницы в статике: наезд объектов при въезде в вьюпорт
-     -------------------------------------------------------------------------
-     Полосы-разделители и ленты с подложкой въезжают как афиши: снизу и с
-     боковым наклоном, «догоняя» взгляд. Работает на всех страницах, в том
-     числе там, где исходный слой появления выключен (бойцы, сетка, стримы).
-     Статическая панель (без подложки/рамки/тени) не трогается, чтобы текст
-     не терял привязку к сетке. Один прогон на объект, только transform и
-     opacity, без filter — ничего не размывается.
-     ====================================================================== */
-  var BAND_SELECTOR = [
-    '.arena-shell-page section[id]',
-    '.arena-shell-page .arena-media-next',
-    '.bx-home .classic-footer',
-    '.bx-home .arena-news-widget'
-  ].join(',');
-
-  function isBand(node) {
-    if (node.nodeType !== 1) return false;
-    if (node.hasAttribute('data-bx-band') || node.hasAttribute('data-bx-enter')) return false;
-    if (node.closest('[data-bx-band], [data-bx-enter], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
-    if (node.classList.contains('register-cup')) return false;
-    if (node.id === 'hero') return false;
-    var style = window.getComputedStyle(node);
-    if (style.position === 'fixed' || style.position === 'sticky') return false;
-    if (node.offsetParent === null) return false;
-    var animation = style.animationName;
-    if (animation && animation !== 'none' && animation !== 'initial') return false;
-    var painted = style.backgroundImage !== 'none' || parseFloat(style.borderTopWidth) > 0 ||
-      parseFloat(style.borderBottomWidth) > 0 || (style.boxShadow && style.boxShadow !== 'none');
-    if (!painted) return false;
-    if (node.getBoundingClientRect().height < 120) return false;
-    return true;
-  }
-
-  function prepareBands() {
-    if (!gsap || !ScrollTrigger || reduced()) return;
-    if (document.body.dataset.bxMotion === 'off') return;
-    document.querySelectorAll(BAND_SELECTOR).forEach(function (node) {
-      if (!isBand(node)) return;
-      node.setAttribute('data-bx-band', '');
-      var compact = compactQuery.matches;
-      gsap.fromTo(node,
-        { y: compact ? 26 : 44, x: compact ? 0 : -18, opacity: 0 },
-        {
-          y: 0,
-          x: 0,
-          opacity: 1,
-          duration: compact ? .8 : .95,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: node,
-            start: 'top 88%',
-            once: true
-          }
-        });
+      if (box.top < window.innerHeight * .96 && box.bottom > 0) playEntrance(node, node.__bxFx);
     });
   }
 
@@ -1530,7 +1355,6 @@
     var refresh = debounce(function () {
       if (reduced()) return;
       prepareEntrance();
-      prepareBands();
       splitHeadings();
       buildSpotlights();
       registerDecks();
@@ -1551,7 +1375,6 @@
     try { startLenis(); } catch (error) { /* no-op */ }
     try { buildProgress(); } catch (error) { /* no-op */ }
     try { prepareEntrance(); } catch (error) { /* no-op */ }
-    try { prepareBands(); } catch (error) { /* no-op */ }
     try { splitHeadings(); } catch (error) { /* no-op */ }
     try { buildParallax(); } catch (error) { /* no-op */ }
     try { buildTyped(); } catch (error) { /* no-op */ }
@@ -1636,16 +1459,17 @@
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareEntrance();
-    prepareBands();
     syncDecks();
   };
   api.motion.entrance = {
-    // Снять отметку сессии и, если нужно, сразу переиграть вход на странице.
-    reset: function (replay) {
-      try { sessionStorage.removeItem(sessionKey()); } catch (error) { /* no-op */ }
-      entranceTriggers = [];
+    // Переиграть появление объектов на странице (например, после большой
+    // перерисовки DOM или для показа эффекта заново).
+    replay: function () {
       document.querySelectorAll('[data-bx-enter]').forEach(resetEntrance);
-      if (replay) prepareEntrance();
+      document.querySelectorAll('[data-bx-enter]').forEach(function (node) {
+        node.__bxArmed = false;
+      });
+      prepareEntrance();
     }
   };
   window.BX = api;
