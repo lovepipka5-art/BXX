@@ -34,3 +34,56 @@
 
 /* Keep horizontal history gestures from taking over the mobile menu swipe. */
 @media (max-width: 760px) { html { overscroll-behavior-x: none; } }
+
+
+/* Sidebar contact block and social links */
+#bx-navigation .sidebar-bottom { padding-top: 24px !important; }
+#bx-navigation .sidebar-contact-label {
+  margin: 0 0 12px !important;
+  color: #e10613 !important;
+  font: 700 10px/1.3 Oswald, Manrope, sans-serif !important;
+  letter-spacing: .14em !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px;
+  gap: 10px !important;
+  align-items: center !important;
+  padding: 11px 10px !important;
+  border: 1px solid #39252b !important;
+  background: #130e11 !important;
+}
+#bx-navigation .sidebar-discord > span { display: grid; gap: 2px; min-width: 0; }
+#bx-navigation .sidebar-discord strong { color: #f5f2ee; font: 700 12px/1.3 Manrope, sans-serif; }
+#bx-navigation .sidebar-discord small { color: #aaa1a5; font: 500 10px/1.35 Manrope, sans-serif; }
+#bx-navigation .sidebar-discord > .diagonal { width: 15px !important; height: 15px !important; color: #e10613; }
+#bx-navigation .sidebar-socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+#bx-navigation .sidebar-socials a {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid #39252b !important;
+  background: #100c0f !important;
+  color: #f2efea !important;
+  transition: color .18s ease, border-color .18s ease, background .18s ease !important;
+}
+#bx-navigation .sidebar-socials a:hover {
+  border-color: #e10613 !important;
+  background: #26090e !important;
+  color: #ff4654 !important;
+}
+#bx-navigation .sidebar-socials svg { width: 17px; height: 17px; fill: currentColor; }
+#bx-navigation .sidebar-bottom .sidebar-motto {
+  margin-top: 13px !important;
+  color: #8f858a !important;
+  font-size: 10px !important;
+}
+@media (max-width: 760px) {
+  #bx-navigation .sidebar-bottom { padding-top: 20px !important; }
+}
