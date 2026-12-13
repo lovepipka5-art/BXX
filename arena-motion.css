@@ -234,10 +234,6 @@ html.lenis { scroll-behavior: auto !important; }
   will-change: transform;
 }
 
-/* Крупные элементы с диагональным раскрытием используют только композитные свойства. */
-.bx-motion [data-bx-reveal-kind="diagonal"] {
-  will-change: clip-path, opacity, transform;
-}
 .bx-motion .hero-context-typed {
   display: inline-block;
   min-width: 16ch;
