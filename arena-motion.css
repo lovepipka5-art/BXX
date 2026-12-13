@@ -287,6 +287,38 @@ html.lenis { scroll-behavior: auto !important; }
   .bx-home [data-bx-surface] { background: none; box-shadow: none; }
 }
 
+/* Пульс блока: световая линия пробегает по верхней кромке оболочки.
+   Рисуется псевдоэлементом, поэтому DOM не меняется и подсветка под
+   курсором (.bx-spot-host::after) остаётся нетронутой. */
+.bx-home [data-bx-pulse] {
+  position: relative;
+}
+.bx-home [data-bx-pulse]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  width: 26%;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ff2638 45%, #ffe4e7 78%, transparent);
+  box-shadow: 0 0 14px #ff2638b8;
+  transform: translateX(var(--bx-pulse-x, -30%));
+}
+
+/* Линия живёт только в момент пульса: GSAP ведёт переменную, а прозрачность
+   включаем через класс. */
+.bx-home [data-bx-pulse].is-pulsing::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home [data-bx-pulse]::before { display: none; }
+}
+@media print {
+  .bx-home [data-bx-pulse]::before { display: none !important; }
+}
+
 /* Буквы заголовка под прокрутку: держим их в собственной строке, чтобы
    mask не резал выносные элементы шрифта. */
 .bx-home .bx-scrub-char {
