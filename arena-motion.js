@@ -493,6 +493,7 @@
   ].join(',');
 
   var STAGGER = 0.075;
+  // На телефоне ждём, пока блок заметно войдёт в экран, а не запускаем его у самой нижней кромки.
   var entranceTriggers = [];
 
   // Рядовые элементы лент входят поочерёдно, с небольшим чередованием направления.
@@ -554,8 +555,8 @@
   // Начальное состояние — до того, как объект попал в кадр.
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var lift = fx.kind === 'video-frame' ? 0 : (compact ? (fx.kind === 'panel' ? 24 : 16) : (fx.kind === 'panel' ? 30 : 18));
-    var side = fx.kind === 'tile' ? (compact ? 12 : 18) * fx.direction : 0;
+    var lift = fx.kind === 'video-frame' ? 0 : (compact ? (fx.kind === 'panel' ? 18 : 12) : (fx.kind === 'panel' ? 30 : 18));
+    var side = fx.kind === 'tile' ? (compact ? 8 : 18) * fx.direction : 0;
     gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
     if (fx.parts.length) {
       gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 10 : 14 });
@@ -568,7 +569,7 @@
     node.dataset.bxEnter = 'shown';
     var compact = compactQuery.matches;
     var panel = fx.kind === 'panel';
-    var timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    var timeline = gsap.timeline({ defaults: { ease: compact ? 'power2.out' : 'power3.out' } });
     if (delay) timeline.delay(delay);
     fx.tweens.push(timeline);
 
@@ -577,22 +578,22 @@
       autoAlpha: 1,
       y: 0,
       x: 0,
-      duration: fx.kind === 'video-frame' ? (compact ? .9 : 1.05) : (compact ? (panel ? 1.25 : (tile ? 1.05 : 1.12)) : (panel ? 1.4 : (tile ? 1.18 : 1.25)))
+      duration: fx.kind === 'video-frame' ? (compact ? 1.35 : 1.05) : (compact ? (panel ? 1.75 : (tile ? 1.5 : 1.58)) : (panel ? 1.4 : (tile ? 1.18 : 1.25)))
     }, 0);
 
     if (fx.parts.length) {
       timeline.to(fx.parts, {
         autoAlpha: 1,
         y: 0,
-        duration: compact ? .72 : .82,
-        stagger: compact ? .11 : .14
+        duration: compact ? 1.05 : .82,
+        stagger: compact ? .16 : .14
       }, panel ? .14 : .08);
     }
 
     if (fx.image) {
       timeline.fromTo(fx.image,
         { opacity: 0, y: compact ? 8 : 12, scale: 1.035 },
-        { opacity: 1, y: 0, scale: 1, duration: compact ? 1.05 : 1.2, ease: 'power2.out' },
+        { opacity: 1, y: 0, scale: 1, duration: compact ? 1.45 : 1.2, ease: 'power2.out' },
         .04);
     }
 
@@ -638,7 +639,8 @@
       node.dataset.bxEnter = 'idle';
       return;
     }
-    if (box.top < vh * .92) {
+    var enterViewportRatio = compactQuery.matches ? .80 : .92;
+    if (box.top < vh * enterViewportRatio) {
       // Объект уже в кадре при загрузке: короткое появление с каскадом,
       // чтобы первый экран не выглядел статичным. Сам герой в список не
       // входит — у него собственное вступление.
@@ -652,7 +654,7 @@
 
     var trigger = ScrollTrigger.create({
       trigger: node,
-      start: 'top 92%',
+      start: compactQuery.matches ? 'top 80%' : 'top 92%',
       once: true,
       onEnter: function () { playEntrance(node, fx); }
     });
@@ -674,7 +676,7 @@
     });
     var introIndex = 0;
     found.forEach(function (node) {
-      var inView = node.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight) * .92;
+      var inView = node.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight) * (compactQuery.matches ? .80 : .92);
       armEntrance(node, inView ? introIndex++ : 0);
     });
     if (found.length && ScrollTrigger.refresh) ScrollTrigger.refresh();
@@ -701,7 +703,9 @@
     if (!gsap || reduced()) return;
     document.querySelectorAll('[data-bx-enter="waiting"]').forEach(function (node) {
       var box = node.getBoundingClientRect();
-      if (box.top < window.innerHeight * .96 && box.bottom > 0) playEntrance(node, node.__bxFx);
+      var compact = compactQuery.matches;
+      var threshold = window.innerHeight * (compact ? .84 : .96);
+      if (box.top < threshold && box.bottom > 0) playEntrance(node, node.__bxFx);
     });
   }
 
@@ -760,8 +764,8 @@
         stagger: { each: .35, from: 'start' },
         scrollTrigger: {
           trigger: heading,
-          start: 'top 88%',
-          end: 'bottom 45%',
+          start: compactQuery.matches ? 'top 80%' : 'top 88%',
+          end: compactQuery.matches ? 'bottom 38%' : 'bottom 45%',
           scrub: .9
         }
       });
