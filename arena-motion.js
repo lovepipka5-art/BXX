@@ -670,18 +670,69 @@
     '.arena-shell-page .arena-media-next h2'
   ];
 
+  // Заголовок собирается по буквам, пока идёт прокрутка (как .tz-itm-anim в
+  // Xports): буквы стоят полупрозрачными, чуть сдвинутыми влево, и
+  // «включаются» по мере движения колеса. Уважает уже разрезанные заголовки.
+  function splitCharsScrub(heading) {
+    if (!CHAR_SCRUB_SELECTOR || !heading.matches(CHAR_SCRUB_SELECTOR)) return false;
+    if (heading.dataset.bxChars === 'done') return false;
+    if (heading.dataset.bxSplit === 'done') return false;
+    var text = (heading.textContent || '').trim();
+    if (!text || text.length > 64) return false;
+    if (heading.querySelector('br, img, svg, span[class]')) return false;
+    var animation = window.getComputedStyle(heading).animationName;
+    if (animation && animation !== 'none' && animation !== 'initial') return false;
+
+    var split;
+    try {
+      split = new SplitTextPlugin(heading, {
+        type: 'chars,words',
+        charsClass: 'bx-scrub-char',
+        mask: 'chars',
+        autoSplit: false,
+        aria: 'auto'
+      });
+    } catch (error) {
+      return false;
+    }
+    if (!split || !split.chars || !split.chars.length) return false;
+
+    heading.dataset.bxChars = 'done';
+    heading.dataset.bxSplit = 'skip';
+
+    gsap.fromTo(split.chars,
+      { opacity: .18, xPercent: -12 },
+      {
+        opacity: 1,
+        xPercent: 0,
+        ease: 'none',
+        stagger: { each: .35, from: 'start' },
+        scrollTrigger: {
+          trigger: heading,
+          start: 'top 88%',
+          end: 'bottom 45%',
+          scrub: .9
+        }
+      });
+    return true;
+  }
+
   function splitHeadings() {
     if (!gsap || !SplitTextPlugin || !ScrollTrigger || reduced()) return;
 
     SPLIT_SELECTORS.forEach(function (selector) {
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (heading) {
-        if (heading.dataset.bxSplit === 'done') return;
+        if (heading.dataset.bxSplit === 'done' || heading.dataset.bxChars === 'done') return;
         if (heading.closest('[data-reveal], .swiper, [hidden]')) return;
         if (heading.offsetParent === null) return;
         var text = (heading.textContent || '').trim();
         if (!text || text.length > 90) return;
         var animation = window.getComputedStyle(heading).animationName;
         if (animation && animation !== 'none' && animation !== 'initial') return;
+
+        // На широком экране заголовки собираются по буквам под прокрутку;
+        // на узком — прежнее построчное появление.
+        if (!compactQuery.matches && isHome && splitCharsScrub(heading)) return;
 
         var split;
         try {
@@ -730,6 +781,175 @@
       if (!shifted) return;
       gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.72, ease: 'power2.out', overwrite: true });
     });
+  }
+
+  /* =========================================================================
+     4.2 Сцены главной: приёмы из Xports-темы
+     -------------------------------------------------------------------------
+     Четыре приёма, все привязаны к прокрутке (scrub): пока колесо крутится,
+     объект двигается ровно настолько, насколько прокрутили, а при прокрутке
+     назад — возвращается обратно. Это главное отличие от одноразового
+     появления: анимацию «ведёт» пользователь.
+
+       1) выезд сбоку   — пара блоков съезжается из-за краёв (item_left/right);
+       2) наезд картинок — масштаб 1.35 → 1 и расцветка (img-zoom);
+       3) текст по буквам — заголовки собираются по буквам (t z-itm-anim);
+       4) липкие секции  — блок стопорится, следующая наезжает сверху.
+
+     Сцены живут только на главной и только на точных указателях с шириной
+     от 992 px: pin на мобильных ломает адресную строку и «дёргает» экран.
+     При prefers-reduced-motion, смене размера окна и
+     body[data-bx-motion="off"] весь слой выключается и возвращает раскладку.
+     ====================================================================== */
+  var SCENE_SIDE_PAIRS = [
+    // [левый, правый] — съезжаются к центру, как картинки в блоке About.
+    ['.bx-home .classic-register-intro', '.bx-home .classic-register-panel'],
+    ['.bx-home .competition-columns > .next-tournament', '.bx-home .competition-columns > .home-feed']
+  ];
+
+  // Картинки, которые «наплывают» на зрителя при подходе к центру экрана.
+  var SCENE_ZOOM_SELECTOR = '.bx-home .mode-art, .bx-home .register-cup';
+
+  // Заголовки, которые собираются по буквам под прокрутку.
+  var CHAR_SCRUB_SELECTOR = [
+    '.bx-home #video-title',
+    '.bx-home #sections-title',
+    '.bx-home #tournament-title',
+    '.bx-home #home-feed-title',
+    '.bx-home #classic-register-title',
+    '.bx-home .broadcast-lineup h3'
+  ].join(',');
+
+  // Секции, которые стопорятся и «наезжают» друг на друга. #arena-sections
+  // стопорим без отступа (следующая секция наезжает сверху), а у
+  // #competition отступ сохраняем: ниже идёт карусель новостей, и без
+  // распорки она бы заехала под закреплённую секцию.
+  var SCENE_PIN_TARGETS = [
+    { selector: '.bx-home #arena-sections', pinSpacing: false },
+    { selector: '.bx-home #competition', pinSpacing: true }
+  ];
+
+  var sceneCtx = null;
+
+  function sideDistance() {
+    return Math.min(365, Math.round(window.innerWidth * 0.22));
+  }
+
+  // Выезд сбоку: левый блок приходит слева, правый — справа, одновременно.
+  function buildSideScenes() {
+    SCENE_SIDE_PAIRS.forEach(function (pair) {
+      var left = document.querySelector(pair[0]);
+      var right = document.querySelector(pair[1]);
+      if (!left || !right) return;
+      var trigger = left.closest('.competition-columns, .classic-register') || left.parentNode;
+      var distance = sideDistance();
+      [left, right].forEach(function (node, index) {
+        if (!node || node.dataset.bxScene === 'side') return;
+        node.dataset.bxScene = 'side';
+        var from = index === 0 ? -distance : distance;
+        gsap.fromTo(node,
+          { x: from },
+          {
+            x: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: trigger,
+              start: 'top bottom',
+              end: 'top 35%',
+              scrub: 1.1
+            }
+          });
+      });
+    });
+  }
+
+  // Наезд картинки: крупный план, который садится в кадр по мере прокрутки.
+  function buildZoomScenes() {
+    document.querySelectorAll(SCENE_ZOOM_SELECTOR).forEach(function (image) {
+      if (image.dataset.bxScene === 'zoom') return;
+      image.dataset.bxScene = 'zoom';
+      gsap.fromTo(image,
+        { scale: 1.35 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: image.closest('.mode-key, .classic-register, section') || image,
+            start: 'top bottom',
+            end: 'center 60%',
+            scrub: true
+          }
+        });
+    });
+  }
+
+  // Липкие секции: блок держится на экране и уменьшается, пока следующая
+  // секция наезжает сверху. pinSpacing: false — иначе наезда не видно.
+  function buildPinScenes() {
+    SCENE_PIN_TARGETS.forEach(function (target) {
+      document.querySelectorAll(target.selector).forEach(function (section) {
+        if (section.dataset.bxScene === 'pin') return;
+        if (section.getBoundingClientRect().height < window.innerHeight * 0.6) return;
+        // Высокая секция на маленьком экране закрепилась бы «в середине
+        // страницы» и перекрыла бы контент — пропускаем такие.
+        if (section.getBoundingClientRect().height > window.innerHeight * 1.6) return;
+        section.dataset.bxScene = 'pin';
+        gsap.to(section, {
+          scale: 0.93,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: '+=70%',
+            pin: true,
+            pinSpacing: target.pinSpacing,
+            scrub: 0.8,
+            anticipatePin: 1
+          }
+        });
+      });
+    });
+  }
+
+  function prepareScenes() {
+    if (!gsap || !ScrollTrigger || reduced()) return;
+    if (!isHome) return;
+    if (document.body.dataset.bxMotion === 'off') return;
+    if (sceneCtx) return;
+
+    sceneCtx = gsap.matchMedia();
+    // Сцены только там, где есть точный указатель и место для pin.
+    sceneCtx.add('(min-width: 992px) and (pointer: fine)', function () {
+      // Сцены сильнее одноразового появления: снимаем его с этих блоков,
+      // иначе clearProps после фейда сбросит движение по скроллу.
+      SCENE_SIDE_PAIRS.forEach(function (pair) {
+        pair.forEach(function (selector) {
+          document.querySelectorAll(selector).forEach(resetEntrance);
+        });
+      });
+      try { buildSideScenes(); } catch (error) { /* no-op */ }
+      try { buildZoomScenes(); } catch (error) { /* no-op */ }
+      try { buildPinScenes(); } catch (error) { /* no-op */ }
+      ScrollTrigger.refresh();
+
+      return function () {
+        // Возврат раскладки: снимаем маркеры, чтобы появление снова работало.
+        document.querySelectorAll('[data-bx-scene="side"], [data-bx-scene="zoom"]').forEach(function (node) {
+          delete node.dataset.bxScene;
+          gsap.set(node, { clearProps: 'transform,filter' });
+        });
+        document.querySelectorAll('[data-bx-scene="pin"]').forEach(function (node) {
+          delete node.dataset.bxScene;
+          gsap.set(node, { clearProps: 'transform' });
+        });
+      };
+    });
+  }
+
+  function stopScenes() {
+    if (!sceneCtx) return;
+    try { sceneCtx.revert(); } catch (error) { /* no-op */ }
+    sceneCtx = null;
   }
 
   /* =========================================================================
@@ -1376,6 +1596,7 @@
     try { buildProgress(); } catch (error) { /* no-op */ }
     try { prepareEntrance(); } catch (error) { /* no-op */ }
     try { splitHeadings(); } catch (error) { /* no-op */ }
+    try { prepareScenes(); } catch (error) { /* no-op */ }
     try { buildParallax(); } catch (error) { /* no-op */ }
     try { buildTyped(); } catch (error) { /* no-op */ }
     try { buildSpotlights(); } catch (error) { /* no-op */ }
@@ -1394,6 +1615,7 @@
   var onMotionPreference = function () {
     if (reduced()) {
       stopLenis();
+      stopScenes();
       document.querySelectorAll('[data-bx-enter]').forEach(resetEntrance);
       document.querySelectorAll('[data-bx-split="done"] .bx-split-line').forEach(function (line) {
         line.style.opacity = '';
@@ -1411,6 +1633,7 @@
     } else {
       startLenis();
       prepareEntrance();
+      prepareScenes();
     }
   };
 
@@ -1418,7 +1641,12 @@
   if (hoverQuery.addEventListener) hoverQuery.addEventListener('change', function () {
     if (hoverQuery.matches) startLenis(); else stopLenis();
   });
-  if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(syncDecks, 200));
+  if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(function () {
+    syncDecks();
+    // Pin и дистанция выезда зависят от ширины: пересобираем сцены.
+    stopScenes();
+    prepareScenes();
+  }, 220));
 
   // Заголовок готовим сразу: чем раньше спрячем символы, тем меньше шансов
   // увидеть «готовый» текст до начала анимации.
@@ -1459,7 +1687,15 @@
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareEntrance();
+    stopScenes();
+    prepareScenes();
     syncDecks();
+  };
+  api.motion.scenes = {
+    // Пересобрать сцены (например, после смены раскладки) или выключить их.
+    refresh: function () { stopScenes(); prepareScenes(); },
+    stop: stopScenes,
+    active: function () { return !!sceneCtx; }
   };
   api.motion.entrance = {
     // Переиграть появление объектов на странице (например, после большой

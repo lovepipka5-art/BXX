@@ -247,6 +247,33 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* -----------------------------------------------------------------------------
+   4.2 Сцены главной: щепотка стилей под приёмы Xports
+   Сами движения считает GSAP, здесь только то, что нельзя сделать инлайном:
+   запас под закреплённые секции и «маска» для буквенных заголовков.
+   -------------------------------------------------------------------------- */
+/* Буквы заголовка под прокрутку: держим их в собственной строке, чтобы
+   mask не резал выносные элементы шрифта. */
+.bx-home .bx-scrub-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Картинки, которые «наплывают» на зрителя, рендерим без лишних пересчётов. */
+.bx-home [data-bx-scene="zoom"] {
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .bx-scrub-char { will-change: auto; }
+  .bx-home [data-bx-scene="zoom"] { will-change: auto; }
+}
+
+@media print {
+  .bx-home .pin-spacer { display: contents !important; }
+}
+
+/* -----------------------------------------------------------------------------
    5. Заголовки, разрезанные SplitText, + Typed.js
    -------------------------------------------------------------------------- */
 .bx-motion .bx-split-line {
