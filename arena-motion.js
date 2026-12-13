@@ -503,8 +503,8 @@
     ScrollTrigger.batch(found, {
       start: 'top 94%',
       once: true,
-      interval: 0.12,
-      batchMax: 6,
+      interval: 0.2,
+      batchMax: 4,
       onEnter: function (batch) {
         // Помечаем раздел как «уже показанный»: повторный рендер не вызывает мигания.
         batch.forEach(function (node) {
@@ -524,9 +524,9 @@
             opacity: 1,
             y: 0,
             clipPath: REVEAL_DIAGONAL_END,
-            duration: compact ? 0.78 : 0.92,
+            duration: compact ? 1.3 : 1.45,
             ease: 'power3.out',
-            stagger: { each: compact ? 0.09 : 0.12 },
+            stagger: { each: compact ? 0.2 : 0.24 },
             overwrite: true,
             onComplete: function () {
               gsap.set(diagonalBatch, { clearProps: 'transform,clipPath' });
@@ -538,9 +538,9 @@
           gsap.to(riseBatch, {
             opacity: 1,
             y: 0,
-            duration: compact ? 0.62 : 0.76,
+            duration: compact ? 0.98 : 1.12,
             ease: 'power3.out',
-            stagger: { each: compact ? 0.055 : 0.075 },
+            stagger: { each: compact ? 0.13 : 0.16 },
             overwrite: true,
             onComplete: function () {
               gsap.set(riseBatch, { clearProps: 'transform' });
@@ -566,7 +566,7 @@
           opacity: 1,
           y: 0,
           clipPath: REVEAL_DIAGONAL_END,
-          duration: 0.42,
+          duration: 0.72,
           ease: 'power2.out',
           overwrite: true,
           onComplete: function () { gsap.set(node, { clearProps: 'transform,clipPath' }); }
@@ -623,9 +623,9 @@
         gsap.from(split.lines, {
           yPercent: 112,
           opacity: 0,
-          duration: compactQuery.matches ? 0.72 : 0.86,
-          ease: 'power4.out',
-          stagger: compactQuery.matches ? 0.075 : 0.06,
+          duration: compactQuery.matches ? 1.12 : 1.25,
+          ease: 'power3.out',
+          stagger: compactQuery.matches ? 0.16 : 0.14,
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
         });
       });
@@ -649,7 +649,7 @@
       });
       if (animating) return;
       if (!shifted) return;
-      gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
+      gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.72, ease: 'power2.out', overwrite: true });
     });
   }
 
