@@ -432,8 +432,8 @@
      ====================================================================== */
   var ENTRANCE_SELECTORS = [
     // Главная: афишные и ленточные блоки.
-    '.bx-home .bx-video__frame',
     '.bx-home .broadcast-lineup',
+    '.bx-home .mode-keys > .mode-key',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .home-feed',
     '.bx-home .hub-feed-list > *',
@@ -452,9 +452,9 @@
     '.arena-shell-page footer > div > *'
   ];
 
-  // Крупные панели поднимаются чуть выше, мелкие карточки — ближе.
+  // Панели поднимаются вертикально, карточки входят коротким боковым движением.
   var PANEL_SELECTOR = [
-    '.bx-video__frame', '.broadcast-lineup', '.next-tournament', '.home-feed',
+    '.broadcast-lineup', '.next-tournament', '.home-feed',
     '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
@@ -477,10 +477,9 @@
   var STAGGER = 0.075;
   var entranceTriggers = [];
 
-  // Рядовые элементы лент (новости, результаты, турниры) проявляются
-  // каскадом как «плитки», а не как одна серая полоса.
+  // Рядовые элементы лент входят поочерёдно, с небольшим чередованием направления.
   function entranceVariant(node) {
-    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, footer > div > *')) {
+    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .mode-keys > *, footer > div > *')) {
       return 'tile';
     }
     return node.matches(PANEL_SELECTOR) ? 'panel' : 'card';
@@ -537,8 +536,9 @@
   // Начальное состояние — до того, как объект попал в кадр.
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var lift = compact ? 18 : (fx.kind === 'panel' ? 34 : 26);
-    gsap.set(node, { autoAlpha: 0, y: lift, x: 0, scale: 1 });
+    var lift = compact ? (fx.kind === 'panel' ? 24 : 16) : (fx.kind === 'panel' ? 30 : 18);
+    var side = fx.kind === 'tile' ? (compact ? 12 : 18) * fx.direction : 0;
+    gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
     if (fx.parts.length) {
       gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 10 : 14 });
     }
@@ -554,19 +554,28 @@
     if (delay) timeline.delay(delay);
     fx.tweens.push(timeline);
 
+    var tile = fx.kind === 'tile';
     timeline.to(node, {
       autoAlpha: 1,
       y: 0,
-      duration: compact ? .7 : (panel ? .95 : .8)
+      x: 0,
+      duration: compact ? (panel ? .78 : .62) : (panel ? .9 : (tile ? .66 : .72))
     }, 0);
 
     if (fx.parts.length) {
       timeline.to(fx.parts, {
         autoAlpha: 1,
         y: 0,
-        duration: compact ? .55 : .65,
-        stagger: compact ? STAGGER * .7 : STAGGER
-      }, panel ? .18 : .12);
+        duration: compact ? .48 : .56,
+        stagger: compact ? .055 : .07
+      }, panel ? .14 : .08);
+    }
+
+    if (fx.image) {
+      timeline.fromTo(fx.image,
+        { opacity: 0, y: compact ? 8 : 12, scale: 1.035 },
+        { opacity: 1, y: 0, scale: 1, duration: compact ? .68 : .82, ease: 'power2.out' },
+        .04);
     }
 
     // Сразу после проявления снимаем инлайновые стили: дальше элемент живёт
@@ -575,6 +584,7 @@
       if (!gsap) return;
       gsap.set(node, { clearProps: 'opacity,visibility,transform' });
       if (fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform' });
+      if (fx.image) gsap.set(fx.image, { clearProps: 'opacity,transform' });
       node.dataset.bxEnter = 'idle';
     });
   }
@@ -587,8 +597,11 @@
     if (node.__bxArmed) return;
     node.__bxArmed = true;
 
+    var kind = entranceVariant(node);
+    var siblingIndex = node.parentElement ? Array.prototype.indexOf.call(node.parentElement.children, node) : 0;
     var fx = {
-      kind: entranceVariant(node),
+      kind: kind,
+      direction: siblingIndex % 2 === 0 ? -1 : 1,
       image: entranceImage(node),
       tweens: [],
       parts: Array.prototype.slice.call(node.querySelectorAll(CONTENT_SELECTOR))
@@ -750,9 +763,8 @@
         var animation = window.getComputedStyle(heading).animationName;
         if (animation && animation !== 'none' && animation !== 'initial') return;
 
-        // На широком экране заголовки собираются по буквам под прокрутку;
-        // на узком — прежнее построчное появление.
-        if (!compactQuery.matches && isHome && splitCharsScrub(heading)) return;
+        // Заголовки появляются цельными строками, один раз при входе в кадр.
+        // Посимвольный scrub на desktop создавал лишние вычисления при каждом scroll.
 
         var split;
         try {
@@ -964,7 +976,6 @@
     { selector: '.bx-home .competition-columns > .home-feed', kind: 'card' },
     { selector: '.bx-home .broadcast-lineup', kind: 'card' },
     { selector: '.bx-home .classic-register-panel', kind: 'plain' },
-    { selector: '.bx-home .bx-video__frame', kind: 'plain' }
   ];
 
   function dressSurfaces() {
@@ -990,7 +1001,6 @@
      скрытая вкладка и телефон отключают его полностью.
      ====================================================================== */
   var PULSE_TARGETS = [
-    '.bx-home .bx-video__frame',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .competition-columns > .home-feed',
     '.bx-home .broadcast-lineup',
@@ -1817,8 +1827,6 @@
     } else {
       startLenis();
       prepareEntrance();
-      prepareScenes();
-      preparePulse();
     }
   };
 
@@ -1829,8 +1837,6 @@
   if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(function () {
     syncDecks();
     // Pin и дистанция выезда зависят от ширины: пересобираем сцены.
-    stopScenes();
-    prepareScenes();
   }, 220));
 
   // Заголовок готовим сразу: чем раньше спрячем символы, тем меньше шансов
