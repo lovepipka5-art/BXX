@@ -159,3 +159,79 @@
   fill: currentColor !important;
   color: inherit !important;
 }
+
+
+/* Reference-inspired open contact list: no framed cards or boxed social buttons. */
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px !important;
+  gap: 12px !important;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg {
+  width: 21px !important;
+  height: 21px !important;
+  max-width: 21px !important;
+  max-height: 21px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-email {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 15px !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f2efea !important;
+  font: 500 13px/1.5 Manrope, sans-serif !important;
+  text-decoration: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-email > svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+  fill: none !important;
+  stroke: #e10613 !important;
+  stroke-width: 1.7 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials {
+  gap: 28px !important;
+  margin-top: 22px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 25px !important;
+  min-width: 25px !important;
+  max-width: 25px !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  max-height: 25px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f2efea !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a > svg {
+  width: 21px !important;
+  min-width: 21px !important;
+  max-width: 21px !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  max-height: 21px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a:hover {
+  border: 0 !important;
+  background: transparent !important;
+  color: #e10613 !important;
+}
