@@ -479,7 +479,7 @@
 
   // Рядовые элементы лент входят поочерёдно, с небольшим чередованием направления.
   function entranceVariant(node) {
-    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .mode-keys > *, footer > div > *')) {
+    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *')) {
       return 'tile';
     }
     return node.matches(PANEL_SELECTOR) ? 'panel' : 'card';
@@ -625,8 +625,8 @@
       // чтобы первый экран не выглядел статичным. Сам герой в список не
       // входит — у него собственное вступление.
       hideEntrance(node, fx);
-      var stagger = Math.min(introIndex || 0, 5) * 0.09;
-      playEntrance(node, fx, 0.18 + stagger);
+      var stagger = Math.min(introIndex || 0, 3) * 0.055;
+      playEntrance(node, fx, 0.08 + stagger);
       return;
     }
 
@@ -785,9 +785,9 @@
         gsap.from(split.lines, {
           yPercent: 112,
           opacity: 0,
-          duration: compactQuery.matches ? 1.12 : 1.25,
+          duration: compactQuery.matches ? .78 : .88,
           ease: 'power3.out',
-          stagger: compactQuery.matches ? 0.16 : 0.14,
+          stagger: compactQuery.matches ? .11 : .12,
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
         });
       });
