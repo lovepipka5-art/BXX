@@ -461,14 +461,17 @@
   ].join(',');
 
   // Элементы внутри объекта, которые приходят каскадом следом за ним.
+  // Внутри блока двигаются только мелкие служебные элементы. Заголовки
+  // (h2/h3) и текстовые абзацы сюда НЕ входят: раньше блок стоял на месте,
+  // а заметно ехали одни заголовки — отсюда ощущение «анимируется только
+  // текст». Теперь объект двигается целиком, а внутри — лишь акценты.
   var CONTENT_SELECTOR = [
-    '.program-label', '.program-content > h2', '.program-note', '.tournament-clock',
+    '.program-label', '.tournament-clock',
     '.bx-video__social',
-    '.arena-news-meta', '.arena-news-copy > h2', '.arena-news-excerpt',
-    '.arena-rank-poster-top', '.arena-rank-poster-copy',
-    '.classic-register-intro > h2', '.classic-register-intro > p',
-    '.classic-register-guest > h3', '.classic-register-email > *',
-    '.arena-rank-table-head', '.hub-filters', '.feed-heading'
+    '.arena-news-meta',
+    '.arena-rank-poster-top',
+    '.classic-register-email > *',
+    '.arena-rank-table-head', '.hub-filters'
   ].join(',');
 
   var STAGGER = 0.075;
@@ -497,11 +500,28 @@
     }
     try { if (node.__bxST) node.__bxST.kill(); } catch (error) { /* no-op */ }
     node.__bxST = null;
+    // Подстраховка: снимаем инлайновые стили со всех потомков, которые мог
+    // тронуть слой, даже если они не попали в fx.parts. Иначе часть блока
+    // (например, заголовок) остаётся бледной, пока остальное уже проявилось.
+    var touched = node.querySelectorAll(
+      '.program-label, .tournament-clock, .program-note, .program-content > h2, ' +
+      '.bx-video__social, .arena-news-meta, .arena-news-copy > h2, .arena-news-excerpt, ' +
+      '.arena-rank-poster-top, .arena-rank-poster-copy, .classic-register-intro > h2, ' +
+      '.classic-register-intro > p, .classic-register-guest > h3, .classic-register-email > *, ' +
+      '.arena-rank-table-head, .hub-filters, .feed-heading'
+    );
     if (gsap) {
       gsap.set(node, { clearProps: 'opacity,visibility,transform,filter,clipPath' });
       if (fx && fx.parts) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform,filter' });
       if (fx && fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
+      if (touched.length) gsap.set(touched, { clearProps: 'opacity,visibility,transform,filter' });
     }
+    touched.forEach(function (part) {
+      part.style.removeProperty('opacity');
+      part.style.removeProperty('visibility');
+      part.style.removeProperty('transform');
+      part.style.removeProperty('filter');
+    });
     if (fx && fx.parts) {
       fx.parts.forEach(function (part) {
         part.style.removeProperty('opacity');
@@ -935,6 +955,27 @@
     });
   }
 
+  // У карточки турнира и ленты результатов нет собственного фона: при
+  // анимации двигался только текст. Даём им видимую «поверхность» — тогда
+  // едет вся карточка целиком. У панели входа рамка своя (не дублируем),
+  // у видео-блока своя (тоже «plain»).
+  var SURFACE_TARGETS = [
+    { selector: '.bx-home .competition-columns > .next-tournament', kind: 'card' },
+    { selector: '.bx-home .competition-columns > .home-feed', kind: 'card' },
+    { selector: '.bx-home .broadcast-lineup', kind: 'card' },
+    { selector: '.bx-home .classic-register-panel', kind: 'plain' },
+    { selector: '.bx-home .bx-video__frame', kind: 'plain' }
+  ];
+
+  function dressSurfaces() {
+    SURFACE_TARGETS.forEach(function (target) {
+      document.querySelectorAll(target.selector).forEach(function (node) {
+        if (node.dataset.bxSurface) return;
+        node.dataset.bxSurface = target.kind;
+      });
+    });
+  }
+
   function prepareScenes() {
     if (!gsap || !ScrollTrigger || reduced()) return;
     if (!isHome) return;
@@ -944,6 +985,7 @@
     // прокрутку и перекрывают контент.
     if (narrowSceneQuery.matches) return;
     if (sceneCtx) return;
+    try { dressSurfaces(); } catch (error) { /* no-op */ }
 
     // gsap.matchMedia есть с 3.11; на всякий случай не падаем без него.
     if (typeof gsap.matchMedia !== 'function') {
