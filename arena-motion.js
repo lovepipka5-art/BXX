@@ -448,12 +448,6 @@
     '.arena-shell-page footer > div > *'
   ];
 
-  var REVEAL_DIAGONAL_START = 'polygon(0 0, 100% 0, 100% 0, 0 100%)';
-  var REVEAL_DIAGONAL_END = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
-
-  function isDiagonalReveal(node) {
-    return node.matches('.bx-video__frame, .mode-key, .next-tournament, .classic-register-panel');
-  }
 
   var revealsPrepared = 0;
 
@@ -493,17 +487,21 @@
 
     var compact = compactQuery.matches;
     found.forEach(function (node) {
-      if (node.dataset.bxRevealKind === 'diagonal') {
-        gsap.set(node, { opacity: 0, y: compact ? 16 : 22, clipPath: REVEAL_DIAGONAL_START });
-      } else {
-        gsap.set(node, { opacity: 0, y: compact ? 18 : 26 });
-      }
+      var isPanel = node.matches('.bx-video__frame, .broadcast-lineup, .next-tournament, .classic-register-panel');
+      node.dataset.bxRevealKind = isPanel ? 'panel' : 'item';
+      gsap.set(node, {
+        autoAlpha: 0,
+        y: isPanel ? (compact ? 34 : 48) : (compact ? 24 : 32),
+        scale: isPanel ? 0.975 : 0.965,
+        filter: compact ? 'blur(5px)' : 'blur(8px)',
+        transformOrigin: '50% 50%'
+      });
     });
 
     ScrollTrigger.batch(found, {
-      start: 'top 94%',
+      start: 'top 92%',
       once: true,
-      interval: 0.2,
+      interval: 0.24,
       batchMax: 4,
       onEnter: function (batch) {
         // Помечаем раздел как «уже показанный»: повторный рендер не вызывает мигания.
@@ -512,41 +510,19 @@
           if (section) section.setAttribute('data-bx-seen', '1');
         });
 
-        var diagonalBatch = batch.filter(function (node) {
-          return node.dataset.bxRevealKind === 'diagonal';
+        gsap.to(batch, {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: compact ? 1.2 : 1.38,
+          ease: 'power3.out',
+          stagger: { each: compact ? 0.2 : 0.24 },
+          overwrite: true,
+          onComplete: function () {
+            gsap.set(batch, { clearProps: 'transform,filter,opacity,visibility' });
+          }
         });
-        var riseBatch = batch.filter(function (node) {
-          return node.dataset.bxRevealKind !== 'diagonal';
-        });
-
-        if (diagonalBatch.length) {
-          gsap.to(diagonalBatch, {
-            opacity: 1,
-            y: 0,
-            clipPath: REVEAL_DIAGONAL_END,
-            duration: compact ? 1.3 : 1.45,
-            ease: 'power3.out',
-            stagger: { each: compact ? 0.2 : 0.24 },
-            overwrite: true,
-            onComplete: function () {
-              gsap.set(diagonalBatch, { clearProps: 'transform,clipPath' });
-            }
-          });
-        }
-
-        if (riseBatch.length) {
-          gsap.to(riseBatch, {
-            opacity: 1,
-            y: 0,
-            duration: compact ? 0.98 : 1.12,
-            ease: 'power3.out',
-            stagger: { each: compact ? 0.13 : 0.16 },
-            overwrite: true,
-            onComplete: function () {
-              gsap.set(riseBatch, { clearProps: 'transform' });
-            }
-          });
-        }
       }
     });
 
@@ -563,13 +539,14 @@
       var box = node.getBoundingClientRect();
       if (box.top < window.innerHeight && box.bottom > 0) {
         gsap.to(node, {
-          opacity: 1,
+          autoAlpha: 1,
           y: 0,
-          clipPath: REVEAL_DIAGONAL_END,
-          duration: 0.72,
-          ease: 'power2.out',
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 0.9,
+          ease: 'power3.out',
           overwrite: true,
-          onComplete: function () { gsap.set(node, { clearProps: 'transform,clipPath' }); }
+          onComplete: function () { gsap.set(node, { clearProps: 'transform,filter,opacity,visibility' }); }
         });
       }
     });
@@ -1319,6 +1296,8 @@
         node.style.opacity = '';
         node.style.transform = '';
         node.style.clipPath = '';
+        node.style.filter = '';
+        node.style.visibility = '';
       });
       document.querySelectorAll('[data-bx-split="done"] .bx-split-line').forEach(function (line) {
         line.style.opacity = '';
