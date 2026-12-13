@@ -202,6 +202,74 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* -----------------------------------------------------------------------------
+   3.1 «Афишный вход» объектов (по мотивам Xports-темы)
+   Начальные состояния ставит JS (autoAlpha + сдвиг), поэтому CSS только
+   оформляет сцену: клип-контейнер, блик-протяжку и шторку. Никаких
+   filter/blur на тексте и никакого display:none — контент остаётся в
+   разметке и читается скринридером.
+   -------------------------------------------------------------------------- */
+.bx-obj {
+  position: relative;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+/* Клип-контейнер сцены: держит блик и шторку внутри скруглений объекта. */
+.bx-obj__shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  contain: paint;
+}
+
+/* Шторка: закрывает объект, пока он не вошёл, и уезжает вниз при открытии. */
+.bx-obj__curtain {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    linear-gradient(180deg, #170d11, #0b090c 68%),
+    repeating-linear-gradient(118deg, #ffffff06 0 2px, transparent 2px 96px);
+  box-shadow: 0 10px 24px -8px #000000a8;
+  will-change: transform;
+}
+
+/* Блик: узкая полоса света пробегает по объекту вместе с приездом. */
+.bx-obj__glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(
+    104deg,
+    transparent 34%,
+    #ffd9de 44%,
+    #ffffff 50%,
+    #ffd9de 56%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-obj__shutter { display: none; }
+}
+
+@media print {
+  .bx-obj__shutter { display: none !important; }
+}
+
+/* -----------------------------------------------------------------------------
    4. Карточки-«плашки» с подсветкой под курсором (spotlight)
    -------------------------------------------------------------------------- */
 .bx-spot-host {
