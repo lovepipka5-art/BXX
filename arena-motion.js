@@ -423,25 +423,37 @@
      3. Появление блоков при скролле (ScrollTrigger.batch)
      ====================================================================== */
   var REVEAL_SELECTORS = [
-    // главная
+    // Главная: крупные панели и визуальные блоки.
     '.bx-home .live-strip',
-    // Блок новостей не анимируем: его карточки двигает карусель (arena-news.js),
-    // появление-«подъезд» здесь только мешает.
+    '.bx-home .bx-video__frame',
     '.bx-home .broadcast-lineup',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .home-feed > .hub-filters',
-    '.bx-home .home-feed-list > *',
+    // Лента результатов заполняется асинхронно.
+    '.bx-home .hub-feed-list > *',
+    // Режимы и элементы действий появляются последовательными каскадами.
+    '.bx-home .mode-keys > .mode-key',
+    '.bx-home .tournament-actions > *',
+    '.bx-home .bx-video__socials > *',
     '.bx-home .classic-register-intro',
     '.bx-home .classic-register-panel',
+    '.bx-home .classic-register-email > *',
     '.bx-home .classic-footer-content > *',
     '.bx-home .classic-footer-policy',
     '.bx-home .classic-footer-legal',
-    // разделы
+    // Разделы сайта — сохраняем существующую систему появления.
     '.arena-shell-page header + section .arena-news-controls',
     '.arena-shell-page :is(.arena-news-card, .arena-stream-card, .arena-rank-poster, .arena-rank-table-row, .arena-rank-table-panel, .arena-rank-aside, .arena-media-empty, .arena-media-next > div, .arena-fighter-card, .arena-tournament-card, .arena-destination, .account-panel, .account-guest, .profile-preview, .guest-emblem)',
     '.arena-shell-page :is(.arena-tournament-viewbar, .bx-tourney-results, .arena-manifesto, .arena-faq, .arena-community-panel, .arena-about-strip, .arena-about-caption)',
     '.arena-shell-page footer > div > *'
   ];
+
+  var REVEAL_DIAGONAL_START = 'polygon(0 0, 100% 0, 100% 0, 0 100%)';
+  var REVEAL_DIAGONAL_END = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+
+  function isDiagonalReveal(node) {
+    return node.matches('.bx-video__frame, .mode-key, .next-tournament, .classic-register-panel');
+  }
 
   var revealsPrepared = 0;
 
@@ -452,7 +464,7 @@
     if (node.closest('[data-bx-reveal], [data-reveal], [data-bx-seen], .swiper, [hidden], noscript, template, dialog')) return false;
     // Карусель новостей живёт своей раскладкой — не трогаем её ничем.
     if (node.closest('.arena-news-widget')) return false;
-    if (node.classList.contains('mode-key') || node.classList.contains('register-cup')) return false;
+    if (node.classList.contains('register-cup')) return false;
     var style = window.getComputedStyle(node);
     var animation = style.animationName;
     if (animation && animation !== 'none' && animation !== 'initial') return false;
@@ -469,7 +481,9 @@
     REVEAL_SELECTORS.forEach(function (selector) {
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
         if (!isRevealCandidate(node)) return;
+        var diagonal = isDiagonalReveal(node);
         node.setAttribute('data-bx-reveal', '');
+        node.setAttribute('data-bx-reveal-kind', diagonal ? 'diagonal' : 'rise');
         found.push(node);
       });
     });
@@ -477,27 +491,62 @@
     if (!found.length) return;
     revealsPrepared += found.length;
 
-    gsap.set(found, { opacity: 0, y: 26 });
+    var compact = compactQuery.matches;
+    found.forEach(function (node) {
+      if (node.dataset.bxRevealKind === 'diagonal') {
+        gsap.set(node, { opacity: 0, y: compact ? 16 : 22, clipPath: REVEAL_DIAGONAL_START });
+      } else {
+        gsap.set(node, { opacity: 0, y: compact ? 18 : 26 });
+      }
+    });
+
     ScrollTrigger.batch(found, {
       start: 'top 94%',
       once: true,
       interval: 0.12,
       batchMax: 6,
       onEnter: function (batch) {
-        // Помечаем раздел как «уже показанный»: контент, который перерисуют
-        // фильтры/поиск, дальше появляется без повторной анимации и мигания.
+        // Помечаем раздел как «уже показанный»: повторный рендер не вызывает мигания.
         batch.forEach(function (node) {
           var section = node.closest('section');
           if (section) section.setAttribute('data-bx-seen', '1');
         });
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          stagger: 0.055,
-          overwrite: true
+
+        var diagonalBatch = batch.filter(function (node) {
+          return node.dataset.bxRevealKind === 'diagonal';
         });
+        var riseBatch = batch.filter(function (node) {
+          return node.dataset.bxRevealKind !== 'diagonal';
+        });
+
+        if (diagonalBatch.length) {
+          gsap.to(diagonalBatch, {
+            opacity: 1,
+            y: 0,
+            clipPath: REVEAL_DIAGONAL_END,
+            duration: compact ? 0.78 : 0.92,
+            ease: 'power3.out',
+            stagger: { each: compact ? 0.09 : 0.12 },
+            overwrite: true,
+            onComplete: function () {
+              gsap.set(diagonalBatch, { clearProps: 'transform,clipPath' });
+            }
+          });
+        }
+
+        if (riseBatch.length) {
+          gsap.to(riseBatch, {
+            opacity: 1,
+            y: 0,
+            duration: compact ? 0.62 : 0.76,
+            ease: 'power3.out',
+            stagger: { each: compact ? 0.055 : 0.075 },
+            overwrite: true,
+            onComplete: function () {
+              gsap.set(riseBatch, { clearProps: 'transform' });
+            }
+          });
+        }
       }
     });
 
@@ -512,7 +561,15 @@
       if (parseFloat(window.getComputedStyle(node).opacity) > 0.02) return;
       var box = node.getBoundingClientRect();
       if (box.top < window.innerHeight && box.bottom > 0) {
-        gsap.to(node, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', overwrite: true });
+        gsap.to(node, {
+          opacity: 1,
+          y: 0,
+          clipPath: REVEAL_DIAGONAL_END,
+          duration: 0.42,
+          ease: 'power2.out',
+          overwrite: true,
+          onComplete: function () { gsap.set(node, { clearProps: 'transform,clipPath' }); }
+        });
       }
     });
   }
@@ -521,8 +578,14 @@
      4. Заголовки: SplitText (пословное появление)
      ====================================================================== */
   var SPLIT_SELECTORS = [
+    '.bx-home #video-title',
     '.bx-home #sections-title',
+    '.bx-home #tournament-title',
     '.bx-home #home-feed-title',
+    '.bx-home #news-widget-title',
+    '.bx-home #classic-register-title',
+    '.bx-home #demo-bracket-title',
+    '.bx-home .demo-bracket-round h3',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
@@ -544,25 +607,25 @@
         var split;
         try {
           split = new SplitTextPlugin(heading, {
-            type: 'words',
-            wordsClass: 'bx-split-word',
-            mask: 'words',
+            type: 'lines',
+            linesClass: 'bx-split-line',
+            mask: 'lines',
             autoSplit: false,
             aria: 'auto'
           });
         } catch (error) {
           return;
         }
-        if (!split || !split.words || !split.words.length) return;
+        if (!split || !split.lines || !split.lines.length) return;
 
         heading.dataset.bxSplit = 'done';
         gsap.set(heading, { opacity: 1 });
-        gsap.from(split.words, {
-          yPercent: 108,
+        gsap.from(split.lines, {
+          yPercent: 112,
           opacity: 0,
-          duration: 0.85,
+          duration: compactQuery.matches ? 0.72 : 0.86,
           ease: 'power4.out',
-          stagger: 0.045,
+          stagger: compactQuery.matches ? 0.075 : 0.06,
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
         });
       });
@@ -574,16 +637,16 @@
   function splitFailsafe() {
     if (!gsap) return;
     document.querySelectorAll('[data-bx-split="done"]').forEach(function (heading) {
-      var words = heading.querySelectorAll('.bx-split-word');
-      if (!words.length) return;
+      var lines = heading.querySelectorAll('.bx-split-line');
+      if (!lines.length) return;
       var box = heading.getBoundingClientRect();
       if (box.top > window.innerHeight) return;
       var shifted = false;
-      Array.prototype.forEach.call(words, function (word) {
-        if (Math.abs(parseFloat(gsap.getProperty(word, 'yPercent')) || 0) > 3) shifted = true;
+      Array.prototype.forEach.call(lines, function (line) {
+        if (Math.abs(parseFloat(gsap.getProperty(line, 'yPercent')) || 0) > 3) shifted = true;
       });
       if (!shifted) return;
-      gsap.to(words, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
+      gsap.to(lines, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
     });
   }
 
@@ -1252,6 +1315,7 @@
       document.querySelectorAll('[data-bx-reveal]').forEach(function (node) {
         node.style.opacity = '';
         node.style.transform = '';
+        node.style.clipPath = '';
       });
       if (motion.heroTitle && motion.heroTitle.stopCycle) motion.heroTitle.stopCycle();
       if (scrollLayer) {
