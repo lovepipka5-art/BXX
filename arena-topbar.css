@@ -330,3 +330,9 @@
   .bx-home .home-brand-top { font-size: 7px; }
   .bx-home .home-brand-bottom { font-size: 17px; }
 }
+
+
+/* The homepage menu is a mobile-only drawer; desktop has full navigation links. */
+@media (min-width: 761px) {
+  .bx-home .topbar > #menu-toggle { display: none !important; }
+}
