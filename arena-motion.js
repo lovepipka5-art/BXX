@@ -818,8 +818,8 @@
       var compact = compactQuery.matches;
       // Мобильная версия сохраняет характер табло. На ПК — плавное
       // непрерывное раскрытие букв без ступенчатого steps()-движения.
-      var step = compact ? 0.028 : 0.022;
-      var flip = compact ? 0.34 : 0.66;
+      var step = compact ? 0.018 : 0.022;
+      var flip = compact ? 0.62 : 0.66;
 
       var tl = gsap.timeline({
         defaults: { overwrite: 'auto' },
@@ -832,31 +832,26 @@
           if (content) gsap.set(content, { clearProps: 'transform' });
           // На ПК заголовок проигрывается один раз: без повторного «перелистывания»,
           // веера при прокрутке и магнитного дёрганья от курсора.
-          if (compactQuery.matches) {
-            startCycle();
-            try { buildScrollType(); } catch (error) { /* no-op */ }
-          }
+          // Заголовок остаётся неподвижным после единственного плавного появления.
+          // Повторные перелистывания и scroll-раздвижение отключены на всех экранах.
         }
       });
       intro = tl;
 
       // 1. буквы перелистываются слева направо ступенями
-      tl.to(chars, { opacity: 1, duration: compact ? 0.1 : 0.22, ease: 'none', stagger: { each: step, from: 'start' } }, 0)
-        .to(chars, { yPercent: 0, duration: flip, ease: compact ? 'steps(5)' : 'power3.out', stagger: { each: step, from: 'start' } }, 0);
+      tl.to(chars, { opacity: 1, duration: compact ? 0.18 : 0.22, ease: 'none', stagger: { each: step, from: 'start' } }, 0)
+        .to(chars, { yPercent: 0, duration: flip, ease: 'power3.out', stagger: { each: step, from: 'start' } }, 0);
 
       // 2. X встаёт последним и бьёт вспышкой
-      var xAt = (compact ? 0.14 : 0.18) + step * chars.length;
-      tl.to(xMark, { opacity: 1, duration: compact ? 0.1 : 0.2, ease: 'none' }, xAt)
-        .to(xMark, { yPercent: 0, duration: compact ? 0.34 : 0.62, ease: compact ? 'steps(6)' : 'power3.out' }, xAt)
+      var xAt = (compact ? 0.2 : 0.18) + step * chars.length;
+      tl.to(xMark, { opacity: 1, duration: compact ? 0.18 : 0.2, ease: 'none' }, xAt)
+        .to(xMark, { yPercent: 0, duration: 0.62, ease: 'power3.out' }, xAt)
         .fromTo(flash, { opacity: 0, scale: 0.7 },
           { opacity: compact ? 0.5 : 0.24, scale: 1, duration: compact ? 0.16 : 0.24, ease: 'power2.out' }, xAt + (compact ? 0.3 : 0.38))
         .to(flash, { opacity: 0, scale: 1.18, duration: compact ? 0.4 : 0.5, ease: 'power2.out' }, xAt + (compact ? 0.46 : 0.48));
 
-      // Микро-волна оставлена только на мобильном, на ПК она давала дрожание строки.
-      if (compact) {
-        tl.to(chars, { yPercent: -5, duration: 0.12, ease: 'power2.out',
-          stagger: { each: 0.016 }, yoyo: true, repeat: 1 }, xAt + 0.3);
-      }
+      // Дополнительная волна убрана: она создавала ощущение дрожания,
+      // особенно заметное на мобильных экранах.
 
       if (content) {
         tl.fromTo(content, { y: compact ? 10 : 20 },
