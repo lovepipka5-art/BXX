@@ -535,7 +535,10 @@
     }
     if (fx && fx.videoFrame) {
       var iframe = fx.videoFrame.querySelector('iframe');
-      if (iframe) iframe.style.removeProperty('opacity');
+      if (iframe) {
+        iframe.style.removeProperty('opacity');
+        iframe.removeAttribute('data-bx-reveal-done');
+      }
     }
     node.__bxFx = null;
     node.__bxArmed = false;
@@ -554,10 +557,13 @@
     var iframe = frame && frame.querySelector('iframe');
     if (!iframe) return;
     gsap.set(iframe, { opacity: 0 });
-    iframe.addEventListener('load', function () {
-      iframe.dataset.bxLoaded = '1';
-      revealVideoFrame(section);
-    }, { once: true });
+    if (iframe.dataset.bxLoadBound !== '1') {
+      iframe.dataset.bxLoadBound = '1';
+      iframe.addEventListener('load', function () {
+        iframe.dataset.bxLoaded = '1';
+        revealVideoFrame(section);
+      });
+    }
   }
 
   function hideEntrance(node, fx) {
@@ -607,7 +613,7 @@
       node.dataset.bxEnter = 'idle';
       if (fx.videoFrame) revealVideoFrame(node);
       // После появления секции подключаем её внутренние карточки и каскадные элементы.
-      window.requestAnimationFrame(prepareEntrance);
+      if (fx.hasNested) window.requestAnimationFrame(prepareEntrance);
     });
   }
 
@@ -633,6 +639,7 @@
       image: entranceImage(node),
       parts: parts,
       videoFrame: videoFrame,
+      hasNested: !!SECTION_PARTS[node.id || (node.classList.contains('classic-register-panel') ? 'classic-register-panel' : '')],
       tweens: []
     };
     node.__bxFx = fx;
