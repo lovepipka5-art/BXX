@@ -488,7 +488,7 @@
       node.dataset.bxRevealKind = isPanel ? 'panel' : 'item';
       gsap.set(node, {
         autoAlpha: 0,
-        y: isPanel ? (compact ? 34 : 48) : (compact ? 24 : 32),
+        y: isPanel ? (compact ? 18 : 24) : (compact ? 14 : 18),
         scale: 1,
         transformOrigin: '50% 50%'
       });
