@@ -475,9 +475,7 @@
     REVEAL_SELECTORS.forEach(function (selector) {
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
         if (!isRevealCandidate(node)) return;
-        var diagonal = isDiagonalReveal(node);
         node.setAttribute('data-bx-reveal', '');
-        node.setAttribute('data-bx-reveal-kind', diagonal ? 'diagonal' : 'rise');
         found.push(node);
       });
     });
