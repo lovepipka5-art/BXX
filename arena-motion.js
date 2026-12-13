@@ -431,17 +431,22 @@
      проигрывает появление один раз, когда реально входит в кадр.
      ====================================================================== */
   var ENTRANCE_SELECTORS = [
-    // Главная: афишные и ленточные блоки.
-    '.bx-home .broadcast-lineup',
+    // Главная: все самостоятельные секции и содержимое внутри них.
+    '.bx-home .arena-ticker',
+    '.bx-home #live-strip',
+    '.bx-home #video',
+    '.bx-home #arena-sections',
+    '.bx-home #next-stream',
+    '.bx-home #broadcast-lineup',
     '.bx-home .mode-keys > .mode-key',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .home-feed',
     '.bx-home .hub-feed-list > *',
-    '.bx-home .live-strip',
+    '.bx-home #bracket',
+    '.bx-home #news',
+    '.bx-home #register',
     '.bx-home .bx-video__socials > *',
     '.bx-home .tournament-actions > *',
-    '.bx-home .classic-register-intro',
-    '.bx-home .classic-register-panel',
     '.bx-home .classic-footer-content > *',
     '.bx-home .classic-footer-policy',
     '.bx-home .classic-footer-legal',
@@ -455,6 +460,7 @@
   // Панели поднимаются вертикально, карточки входят коротким боковым движением.
   var PANEL_SELECTOR = [
     '.broadcast-lineup', '.next-tournament', '.home-feed',
+    '#video', '#arena-sections', '#news', '#register', '#bracket', '#live-strip', '#next-stream',
     '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
@@ -667,7 +673,7 @@
     if (node.__bxArmed) return false;
     if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
     // Карусель новостей и кубок живут своей раскладкой.
-    if (node.closest('.arena-news-widget') || node.classList.contains('register-cup')) return false;
+    if (node.classList.contains('register-cup')) return false;
     if (node.closest('[data-scene], [data-bx-scene]')) return false;
     var style = window.getComputedStyle(node);
     var animation = style.animationName;
