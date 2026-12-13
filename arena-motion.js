@@ -559,22 +559,22 @@
       autoAlpha: 1,
       y: 0,
       x: 0,
-      duration: compact ? (panel ? .78 : .62) : (panel ? .9 : (tile ? .66 : .72))
+      duration: compact ? (panel ? 1.25 : (tile ? 1.05 : 1.12)) : (panel ? 1.4 : (tile ? 1.18 : 1.25))
     }, 0);
 
     if (fx.parts.length) {
       timeline.to(fx.parts, {
         autoAlpha: 1,
         y: 0,
-        duration: compact ? .48 : .56,
-        stagger: compact ? .055 : .07
+        duration: compact ? .72 : .82,
+        stagger: compact ? .11 : .14
       }, panel ? .14 : .08);
     }
 
     if (fx.image) {
       timeline.fromTo(fx.image,
         { opacity: 0, y: compact ? 8 : 12, scale: 1.035 },
-        { opacity: 1, y: 0, scale: 1, duration: compact ? .68 : .82, ease: 'power2.out' },
+        { opacity: 1, y: 0, scale: 1, duration: compact ? 1.05 : 1.2, ease: 'power2.out' },
         .04);
     }
 
@@ -625,8 +625,8 @@
       // чтобы первый экран не выглядел статичным. Сам герой в список не
       // входит — у него собственное вступление.
       hideEntrance(node, fx);
-      var stagger = Math.min(introIndex || 0, 3) * 0.055;
-      playEntrance(node, fx, 0.08 + stagger);
+      var stagger = Math.min(introIndex || 0, 4) * 0.12;
+      playEntrance(node, fx, 0.12 + stagger);
       return;
     }
 
@@ -785,9 +785,9 @@
         gsap.from(split.lines, {
           yPercent: 112,
           opacity: 0,
-          duration: compactQuery.matches ? .78 : .88,
+          duration: compactQuery.matches ? 1.15 : 1.3,
           ease: 'power3.out',
-          stagger: compactQuery.matches ? .11 : .12,
+          stagger: compactQuery.matches ? .18 : .2,
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
         });
       });
