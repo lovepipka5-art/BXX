@@ -1788,8 +1788,6 @@
     try { buildProgress(); } catch (error) { /* no-op */ }
     try { prepareEntrance(); } catch (error) { /* no-op */ }
     try { splitHeadings(); } catch (error) { /* no-op */ }
-    try { prepareScenes(); } catch (error) { /* no-op */ }
-    try { preparePulse(); } catch (error) { /* no-op */ }
     try { buildParallax(); } catch (error) { /* no-op */ }
     try { buildTyped(); } catch (error) { /* no-op */ }
     try { buildSpotlights(); } catch (error) { /* no-op */ }
@@ -1836,7 +1834,6 @@
   });
   if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(function () {
     syncDecks();
-    // Pin и дистанция выезда зависят от ширины: пересобираем сцены.
   }, 220));
 
   // Заголовок готовим сразу: чем раньше спрячем символы, тем меньше шансов
@@ -1878,20 +1875,12 @@
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareEntrance();
-    stopScenes();
-    prepareScenes();
     syncDecks();
   };
   api.motion.pulse = {
     // Ручной «вдох» блока и полное выключение ритма.
     breathe: pulseTick,
     stop: stopPulse
-  };
-  api.motion.scenes = {
-    // Пересобрать сцены (например, после смены раскладки) или выключить их.
-    refresh: function () { stopScenes(); prepareScenes(); },
-    stop: stopScenes,
-    active: function () { return !!sceneCtx; }
   };
   api.motion.entrance = {
     // Переиграть появление объектов на странице (например, после большой
