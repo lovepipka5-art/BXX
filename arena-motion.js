@@ -401,7 +401,9 @@
     if (drivesWithTicker) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (time) { if (lenis) lenis.raf(time * 1000); });
-      gsap.ticker.lagSmoothing(0);
+      // Keep GSAP's default lag smoothing: disabling it makes scroll-linked
+      // tweens visibly jump on slower mobile devices.
+      gsap.ticker.lagSmoothing(500, 33);
     }
 
     document.querySelectorAll('.demo-bracket-scroll, .arena-rank-table-scroll, .swiper')
@@ -568,10 +570,10 @@
 
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var lift = compact ? (fx.kind === 'panel' ? 16 : 10) : (fx.kind === 'panel' ? 26 : 16);
-    var side = fx.kind === 'tile' ? (compact ? 7 : 14) * fx.direction : 0;
+    var lift = compact ? (fx.kind === 'panel' ? 9 : 6) : (fx.kind === 'panel' ? 15 : 9);
+    var side = fx.kind === 'tile' ? (compact ? 3 : 6) * fx.direction : 0;
     gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
-    if (fx.parts.length) gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 8 : 12 });
+    if (fx.parts.length) gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 4 : 6 });
     node.dataset.bxEnter = 'waiting';
   }
 
@@ -587,21 +589,21 @@
 
     timeline.to(node, {
       autoAlpha: 1, y: 0, x: 0,
-      duration: compact ? (panel ? 1.55 : (tile ? 1.38 : 1.42)) : (panel ? 1.35 : (tile ? 1.15 : 1.22))
+      duration: compact ? (panel ? 1.02 : (tile ? .82 : .9)) : (panel ? 1.08 : (tile ? .88 : .94))
     }, 0);
 
     if (fx.parts.length) {
       timeline.to(fx.parts, {
         autoAlpha: 1, y: 0,
-        duration: compact ? 1.08 : .88,
-        stagger: compact ? .17 : .14
+        duration: compact ? .68 : .62,
+        stagger: compact ? .07 : .06
       }, .12);
     }
 
     if (fx.image) {
       timeline.fromTo(fx.image,
-        { opacity: 0, y: compact ? 6 : 10, scale: 1.025 },
-        { opacity: 1, y: 0, scale: 1, duration: compact ? 1.3 : 1.15, ease: 'power2.out' },
+        { opacity: 0, y: compact ? 3 : 5 },
+        { opacity: 1, y: 0, duration: compact ? .78 : .72, ease: 'power2.out' },
         .08);
     }
 
@@ -686,13 +688,16 @@
       });
     });
     var introIndex = 0;
+    var newTriggers = 0;
     found.forEach(function (node) {
       var box = node.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
       var initiallyVisible = box.bottom > 0 && box.top < vh * (compactQuery.matches ? .70 : .78);
       armEntrance(node, initiallyVisible ? introIndex++ : 0);
+      if (node.__bxST) newTriggers += 1;
     });
-    if (found.length && ScrollTrigger.refresh) ScrollTrigger.refresh();
+    // Refresh only when this pass actually added ScrollTriggers.
+    if (newTriggers && ScrollTrigger.refresh) ScrollTrigger.refresh();
   }
 
   function isEntranceCandidate(node) {
