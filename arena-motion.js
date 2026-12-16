@@ -487,9 +487,21 @@
   var entranceTriggers = [];
   // Вложенные секции могут подключаться каскадом; объединяем их refresh,
   // чтобы ScrollTrigger не пересчитывал всю страницу после каждого блока.
-  var scheduleEntranceRefresh = debounce(function () {
+  // Пересчёт ScrollTrigger двигает страницу под курсором — во время прокрутки
+  // это ощущается как рывок. Поэтому обновляем только когда пользователь
+  // остановился, и не чаще одного раза в полсекунды.
+  var lastEntranceRefresh = 0;
+  var refreshSoon = debounce(function () {
     if (ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
-  }, 180);
+    lastEntranceRefresh = Date.now();
+  }, 240);
+  var scheduleEntranceRefresh = function () {
+    if (ScrollTrigger && typeof ScrollTrigger.isScrolling === 'function' && ScrollTrigger.isScrolling()) {
+      window.setTimeout(scheduleEntranceRefresh, 260);
+      return;
+    }
+    refreshSoon();
+  };
 
   function entranceVariant(node) {
     if (node.matches('.hub-feed-list > *, #home-news > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *')) {
@@ -523,8 +535,15 @@
     try { if (node.__bxST) node.__bxST.kill(); } catch (error) { /* no-op */ }
     node.__bxST = null;
     if (gsap) {
-      gsap.set(node, { clearProps: 'opacity,visibility,transform,filter,clipPath' });
+      // У элементов со своим transform снимаем только то, что ставили сами,
+      // иначе сброс стирает CSS-смещение и блок прыгает на место.
+      gsap.set(node, {
+        clearProps: fx && fx.opacityOnly ? 'opacity,visibility,filter,clipPath' : 'opacity,visibility,transform,filter,clipPath'
+      });
       if (fx && fx.parts && fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform,filter' });
+      if (fx && fx.partsOpacityOnly && fx.partsOpacityOnly.length) {
+        gsap.set(fx.partsOpacityOnly, { clearProps: 'opacity,visibility,filter' });
+      }
       if (fx && fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
     }
     if (fx && fx.videoFrame) {
@@ -560,12 +579,34 @@
     }
   }
 
+  // Элемент уже стоит на своём месте через CSS transform (карусель новостей,
+  // ленты с раскладкой по переменным). Двигать его нельзя: inline-стили GSAP
+  // перебивают transform из CSS, блок схлопывается к нулю и потом прыгает
+  // обратно — это и читается как дёрганье. Таким элементам оставляем только
+  // прозрачность.
+  function transformOwned(node) {
+    if (!node || !window.getComputedStyle) return false;
+    var value = window.getComputedStyle(node).transform;
+    return !!value && value !== 'none';
+  }
+
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
     var lift = compact ? (fx.kind === 'panel' ? 9 : 6) : (fx.kind === 'panel' ? 15 : 9);
     var side = fx.kind === 'tile' ? (compact ? 3 : 6) * fx.direction : 0;
-    gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
-    if (fx.parts.length) gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 4 : 6 });
+    fx.opacityOnly = transformOwned(node);
+    if (fx.opacityOnly) {
+      gsap.set(node, { autoAlpha: 0 });
+    } else {
+      gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
+    }
+    if (fx.parts.length) {
+      // Внутри тоже бывают элементы со своим сдвигом (например, ряд фильтров).
+      fx.partsOpacityOnly = fx.parts.filter(transformOwned);
+      fx.partsMovable = fx.parts.filter(function (part) { return fx.partsOpacityOnly.indexOf(part) === -1; });
+      if (fx.partsOpacityOnly.length) gsap.set(fx.partsOpacityOnly, { autoAlpha: 0 });
+      if (fx.partsMovable.length) gsap.set(fx.partsMovable, { autoAlpha: 0, y: compact ? 4 : 6 });
+    }
     node.dataset.bxEnter = 'waiting';
   }
 
@@ -579,15 +620,26 @@
     if (delay) timeline.delay(delay);
     fx.tweens.push(timeline);
 
-    timeline.to(node, {
+    timeline.to(node, fx.opacityOnly ? {
+      autoAlpha: 1,
+      duration: compact ? .62 : .72
+    } : {
       autoAlpha: 1, y: 0, x: 0,
       duration: compact ? (panel ? 1.02 : (tile ? .82 : .9)) : (panel ? 1.08 : (tile ? .88 : .94))
     }, 0);
 
-    if (fx.parts.length) {
-      timeline.to(fx.parts, {
+    if (fx.partsMovable && fx.partsMovable.length) {
+      timeline.to(fx.partsMovable, {
         autoAlpha: 1, y: 0,
         duration: compact ? .68 : .62,
+        stagger: compact ? .07 : .06
+      }, .12);
+    }
+    if (fx.partsOpacityOnly && fx.partsOpacityOnly.length) {
+      // Только прозрачность: свой transform у этих элементов не трогаем.
+      timeline.to(fx.partsOpacityOnly, {
+        autoAlpha: 1,
+        duration: compact ? .6 : .66,
         stagger: compact ? .07 : .06
       }, .12);
     }
@@ -601,8 +653,10 @@
 
     timeline.eventCallback('onComplete', function () {
       if (!gsap) return;
-      gsap.set(node, { clearProps: 'opacity,visibility,transform' });
-      if (fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform' });
+      // transform снимаем только у тех, кому мы его сами и ставили.
+      gsap.set(node, { clearProps: fx.opacityOnly ? 'opacity,visibility' : 'opacity,visibility,transform' });
+      if (fx.partsMovable && fx.partsMovable.length) gsap.set(fx.partsMovable, { clearProps: 'opacity,visibility,transform' });
+      if (fx.partsOpacityOnly && fx.partsOpacityOnly.length) gsap.set(fx.partsOpacityOnly, { clearProps: 'opacity,visibility' });
       if (fx.image) gsap.set(fx.image, { clearProps: 'opacity,transform' });
       node.dataset.bxEnter = 'idle';
       if (fx.videoFrame) revealVideoFrame(node);
@@ -694,7 +748,7 @@
 
   function isEntranceCandidate(node) {
     if (!node || node.nodeType !== 1 || node.__bxArmed) return false;
-    if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
+    if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, .nx-track, .bx-news-panel, [hidden], noscript, template, dialog')) return false;
     if (node.classList.contains('register-cup')) return false;
     if (node.closest('[data-scene], [data-bx-scene]')) return false;
     var style = window.getComputedStyle(node);

@@ -287,9 +287,10 @@ html.lenis { scroll-behavior: auto !important; }
   .bx-home [data-bx-surface] { background: none; box-shadow: none; }
 }
 
-/* Пульс блока: световая линия пробегает по верхней кромке оболочки.
-   Рисуется псевдоэлементом, поэтому DOM не меняется и подсветка под
-   курсором (.bx-spot-host::after) остаётся нетронутой. */
+/* Пульс блока: по верхней кромке оболочки пробегает световая линия.
+   Сам блок не сдвигается и не масштабируется — его позицию держит прокрутка,
+   а любое вмешательство в transform давало рывок. Меняется только положение
+   и прозрачность псевдоэлемента, поэтому раскладка не пересчитывается. */
 .bx-home [data-bx-pulse] {
   position: relative;
 }
@@ -298,19 +299,16 @@ html.lenis { scroll-behavior: auto !important; }
   position: absolute;
   inset: 0 auto auto 0;
   z-index: 5;
-  width: 26%;
-  height: 2px;
-  border-radius: 2px;
+  width: 22%;
+  height: 1px;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(90deg, transparent, #ff2638 45%, #ffe4e7 78%, transparent);
-  box-shadow: 0 0 14px #ff2638b8;
-  transform: translateX(var(--bx-pulse-x, -30%));
+  transition: opacity .45s ease;
+  background: linear-gradient(90deg, transparent, #ff2638 48%, #ffd9dd 74%, transparent);
+  box-shadow: 0 0 8px #ff263880;
+  transform: translateX(var(--bx-pulse-x, -34%));
 }
-
-/* Линия живёт только в момент пульса: GSAP ведёт переменную, а прозрачность
-   включаем через класс. */
-.bx-home [data-bx-pulse].is-pulsing::before { opacity: 1; }
+.bx-home [data-bx-pulse].is-pulsing::before { opacity: .85; }
 
 @media (prefers-reduced-motion: reduce) {
   .bx-home [data-bx-pulse]::before { display: none; }
@@ -327,6 +325,20 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* Картинки, которые «наплывают» на зрителя, рендерим без лишних пересчётов. */
+/* Сцены держим на собственном слое: масштаб большой секции и съезд блока
+   без этого пересобирают слой на каждом кадре — отсюда рывки прокрутки. */
+.bx-home [data-bx-scene="pin"],
+.bx-home [data-bx-scene="side"],
+.bx-home [data-bx-scene-pin="next"] {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@media print {
+  .bx-home [data-bx-scene="pin"],
+  .bx-home [data-bx-scene="side"],
+  .bx-home [data-bx-scene-pin="next"] { will-change: auto; }
+}
+
 .bx-home [data-bx-scene="zoom"] {
   backface-visibility: hidden;
   transform-origin: 50% 50%;
