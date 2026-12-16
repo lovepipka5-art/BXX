@@ -2415,7 +2415,7 @@ class Component extends DCLogic {
 
   getAuthClient(){
     if(!window.supabase||typeof window.supabase.createClient!=='function') throw new Error('Модуль авторизации не загрузился. Обнови страницу.');
-    if(!this._authClient) this._authClient=window.supabase.createClient('https://rospclqxeijwvvrixdza.supabase.co','sb_publishable_V_gUdsAQ8zaiVW7zcwM7pg_3eSFbGoP',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    if(!this._authClient) this._authClient=window.supabase.createClient('https://fewfpimbfgxlzghfqkmc.supabase.co','sb_publishable_5Pgf3aTIsP_HwmrO5RakEA_H4DF7Mny',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     return this._authClient;
   }
   async startDiscordLogin(){
