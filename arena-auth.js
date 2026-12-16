@@ -183,13 +183,9 @@ function mount(){
   <span class="bx-auth-live"><i></i> СЕЗОН ОТКРЫТ</span>
  </div>
  <div class="bx-auth-scene" aria-hidden="true">
-  <div class="bx-auth-scene-glow"></div>
-  <div class="bx-auth-scene-halo"></div>
-  <div class="bx-auth-scene-beams"><i></i><i></i><i></i></div>
-  <div class="bx-auth-scene-floor"></div>
-  <div class="bx-auth-scene-mark">ARENA</div>
-  <div class="bx-auth-scene-scan"></div>
-  <div class="bx-auth-scene-frame"></div>
+  <img class="bx-auth-scene-photo" src="uploads/bx-arena-hero.webp" alt="" width="1200" height="877" decoding="async" fetchpriority="high">
+  <div class="bx-auth-scene-shade"></div>
+  <div class="bx-auth-scene-grain"></div>
   <div class="bx-auth-scene-caption"><span>АРЕНА / 01</span><span>ВЫХОД НА БОЙ</span></div>
  </div>
  <div class="bx-auth-art-index"><span>16 бойцов</span><span>4 режима</span><span>сезон 01</span></div>
