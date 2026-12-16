@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 if(window.BXArenaAuth)return;
+if(new URLSearchParams(location.search).get('demo')==='1')return;
 const $=id=>document.getElementById(id);
 const base=new URL('.',location.href),accountURL=new URL('account.html',base).href;
 let client=null,initializing=null,sdkPromise=null,session=null,busy=false,mode='login',trigger=null;
