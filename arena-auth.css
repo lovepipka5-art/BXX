@@ -294,6 +294,25 @@
   background: var(--bx-auth-surface);
 }
 
+#bx-auth-resend {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--bx-auth-divider);
+  border-radius: 2px;
+  background: var(--bx-auth-canvas);
+  color: var(--bx-auth-text);
+}
+#bx-auth-resend:hover:not(:disabled) {
+  border-color: var(--bx-auth-red);
+}
+#bx-auth-resend:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 #bx-auth-submit {
   margin-top: 20px;
   border-color: var(--bx-auth-primary);
