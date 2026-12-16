@@ -436,7 +436,6 @@
     // Сначала появляются самостоятельные секции главной.
     '.bx-home #video',
     '.bx-home #arena-sections',
-    '.bx-home #competition',
     '.bx-home #news',
     '.bx-home #register',
     '.bx-home .arena-ticker',
@@ -470,9 +469,9 @@
 
   // Крупные секции входят цельно; их внутренние части раскрываются каскадом.
   var PANEL_SELECTOR = [
-    '#video', '#arena-sections', '#competition', '#news', '#register',
+    '#video', '#arena-sections', '#news', '#register',
     '.arena-ticker', '#live-strip', '#next-stream', '#broadcast-lineup',
-    '.competition-columns', '.next-tournament', '#home-feed', '#bracket',
+    '.next-tournament', '#home-feed', '#bracket',
     '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
@@ -481,8 +480,6 @@
   var SECTION_PARTS = {
     video: '.bx-video__head, .bx-video__frame, .bx-video__socials',
     'arena-sections': '.feed-heading, .section-collection',
-    competition: '.competition-columns, #bracket',
-    'competition-columns': '.next-tournament, #home-feed',
     'home-feed': ':scope > h2, :scope > .hub-filters, :scope > .feed-status, :scope > .hub-feed-list, :scope > .feed-controls',
     news: '.feed-heading, .news-collection',
     register: '.classic-register-intro, .classic-register-panel',
@@ -498,6 +495,11 @@
   ].join(',');
 
   var entranceTriggers = [];
+  // Вложенные секции могут подключаться каскадом; объединяем их refresh,
+  // чтобы ScrollTrigger не пересчитывал всю страницу после каждого блока.
+  var scheduleEntranceRefresh = debounce(function () {
+    if (ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
+  }, 180);
 
   function entranceVariant(node) {
     if (node.matches('.hub-feed-list > *, #home-news > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *')) {
@@ -696,8 +698,8 @@
       armEntrance(node, initiallyVisible ? introIndex++ : 0);
       if (node.__bxST) newTriggers += 1;
     });
-    // Refresh only when this pass actually added ScrollTriggers.
-    if (newTriggers && ScrollTrigger.refresh) ScrollTrigger.refresh();
+    // Refresh once after a burst of nested sections, not once per section.
+    if (newTriggers) scheduleEntranceRefresh();
   }
 
   function isEntranceCandidate(node) {
@@ -1802,7 +1804,8 @@
       splitHeadings();
       buildSpotlights();
       registerDecks();
-      if (ScrollTrigger) ScrollTrigger.refresh();
+      // Also refresh once after dynamic headings/cards have been registered.
+      scheduleEntranceRefresh();
     }, 260);
 
     contentObserver = new MutationObserver(function (records) {
