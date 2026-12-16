@@ -57,6 +57,7 @@ function avatarURL(user){
  return '';
 }
 function renderHeader(button,user){
+ if(!button)return;
  button.classList.toggle('is-profile',!!user);
  button.classList.toggle('bx-cta',!user);
  if(!user){
@@ -123,6 +124,7 @@ function setMode(next){
  $('bx-auth-resend').hidden=true;
 }
 function open(next='login'){
+ if(!document.body.classList.contains('bx-auth-page')){location.href=new URL('auth.html?mode='+encodeURIComponent(next),base).href;return;}
  trigger=document.activeElement;setMode(next);
  if(!$('bx-auth-dialog').open)$('bx-auth-dialog').showModal();
  document.documentElement.classList.add('bx-auth-open');
@@ -144,13 +146,16 @@ async function action(fn){
 function rememberPage(){try{sessionStorage.setItem('bx-auth-return',location.pathname);}catch{}}
 const redirect=()=>new URL('Bender X Arena.dc.html',base).href;
 function mount(){
- const topbar=document.querySelector('.topbar,.arena-page-topbar');
- const button=document.createElement('button');button.type='button';button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';
- renderHeader(button,null);
- (topbar||document.body).append(button);
+ const authPage=document.body.classList.contains('bx-auth-page');
+ if(!authPage){
+  const topbar=document.querySelector('.topbar,.arena-page-topbar');
+  const button=document.createElement('button');button.type='button';button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';
+  renderHeader(button,null);
+  (topbar||document.body).append(button);
+ }
  const dialog=document.createElement('dialog');dialog.id='bx-auth-dialog';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');
  dialog.innerHTML=`<div class="bx-auth-layout">
- <div class="bx-auth-art" aria-hidden="true">BENDER X ARENA</div>
+ <section class="bx-auth-art"><div class="bx-auth-art-mark">BENDER <span>X</span> ARENA</div><div class="bx-auth-art-copy"><p class="bx-auth-kicker">YOUR NEXT CHAPTER STARTS HERE</p><h1>ENTER THE<br><span>ARENA.</span></h1><p class="bx-auth-art-description">Создай свою игровую идентичность. Участвуй в турнирах. Поднимайся в рейтинге.</p><div class="bx-auth-art-index"><span>FIGHT.</span><span>COMPETE.</span><span>RISE.</span></div></div><div class="bx-auth-art-foot">PLAYER IDENTITY SYSTEM <span>BX / 001</span></div></section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
  <form id="bx-auth-form"><fieldset id="bx-auth-fields">
@@ -169,6 +174,7 @@ function mount(){
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('bx-auth-open');$('bx-auth-password').value='';if(trigger?.isConnected)trigger.focus();});
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}});
  $('bx-auth-close').onclick=close;
+ if(authPage){$('bx-auth-close').hidden=true;open(new URLSearchParams(location.search).get('mode')==='register'?'register':'login');}
  $('bx-auth-resend').onclick=()=>{
   const email=$('bx-auth-email').value.trim()||resendEmail;
   if(!email){announce('Сначала укажи почту, на которую нужно отправить письмо.');$('bx-auth-email').focus();return;}
@@ -196,7 +202,7 @@ function mount(){
    else result=await deadline(c.auth.signInWithPassword({email,password}));
    if(result.error)throw result.error;
    $('bx-auth-password').value='';
-   if(result.data?.session){publish(result.data.session);close();}
+   if(result.data?.session){publish(result.data.session);if(document.body.classList.contains('bx-auth-page'))location.href=accountURL;else close();}
    else {if(selected==='register')revealResend(email);announce(selected==='email'?'Если аккаунт с этой почтой существует, мы отправили ссылку для входа.':'Проверь почту и подтверди регистрацию. Если письмо не пришло, можно запросить его повторно после таймера.');}
   });
  };
@@ -208,9 +214,10 @@ function mount(){
   if(target.tagName==='A'){try{const u=new URL(target.href);accountLink=u.origin===location.origin&&(u.pathname===new URL(accountURL).pathname||(u.hash==='#register'&&decodeURIComponent(u.pathname).endsWith('Bender X Arena.dc.html')));}catch{}}
   if(!isTrigger&&!accountLink)return;
   event.preventDefault();event.stopImmediatePropagation();
-  if(session?.user){location.href=accountURL;}else open(target.dataset.bxAuth==='register'?'register':'login');
+  if(session?.user){location.href=accountURL;}else location.href=new URL('auth.html?mode='+(target.dataset.bxAuth==='register'?'register':'login'),base).href;
  },true);
  ready().then(()=>{
+  if(document.body.classList.contains('bx-auth-page')&&session?.user){location.replace(accountURL);return;}
   const callbackError=new URLSearchParams(location.hash.slice(1)).get('error_description');
   if(callbackError){open();announce('Вход не завершён. Попробуй ещё раз.');history.replaceState(null,'',location.pathname+location.search);return;}
   try{const path=sessionStorage.getItem('bx-auth-return');if(session&&path){sessionStorage.removeItem('bx-auth-return');const url=new URL(path,location.origin);if(url.origin===location.origin&&url.pathname.startsWith(base.pathname)&&url.pathname!==location.pathname)location.replace(url.href);}}catch{}
