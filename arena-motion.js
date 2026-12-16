@@ -436,7 +436,6 @@
     // Сначала появляются самостоятельные секции главной.
     '.bx-home #video',
     '.bx-home #arena-sections',
-    '.bx-home #news',
     '.bx-home .arena-ticker',
     '.bx-home #live-strip',
     '.bx-home #next-stream',
@@ -464,7 +463,7 @@
 
   // Крупные секции входят цельно; их внутренние части раскрываются каскадом.
   var PANEL_SELECTOR = [
-    '#video', '#arena-sections', '#news', '#register',
+    '#video', '#arena-sections',
     '.arena-ticker', '#live-strip', '#next-stream', '#broadcast-lineup',
     '.next-tournament', '#home-feed', '#bracket',
     '.arena-rank-table-panel', '.arena-rank-aside',
@@ -476,7 +475,6 @@
     video: '.bx-video__head, .bx-video__frame, .bx-video__socials',
     'arena-sections': '.feed-heading, .section-collection',
     'home-feed': ':scope > h2, :scope > .hub-filters, :scope > .feed-status, :scope > .hub-feed-list, :scope > .feed-controls',
-    news: '.feed-heading, .news-collection',
     'broadcast-lineup': ':scope > h3, :scope > #extra-streams'
   };
 
@@ -722,7 +720,6 @@
     '.bx-home #sections-title',
     '.bx-home #tournament-title',
     '.bx-home #home-feed-title',
-    '.bx-home #news-widget-title',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
