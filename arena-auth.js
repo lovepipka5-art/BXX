@@ -80,7 +80,7 @@ function ready(){
  if(!initializing)initializing=(async()=>{
   await sdk();
   if(!client){
-   client=window.supabase.createClient('https://rospclqxeijwvvrixdza.supabase.co','sb_publishable_V_gUdsAQ8zaiVW7zcwM7pg_3eSFbGoP',{
+   client=window.supabase.createClient('https://fewfpimbfgxlzghfqkmc.supabase.co','sb_publishable_5Pgf3aTIsP_HwmO5RakEA_H4DF7Mny',{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:boundedFetch}
    });
    client.auth.onAuthStateChange((_event,next)=>publish(next));
