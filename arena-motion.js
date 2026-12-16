@@ -447,7 +447,6 @@
     '.bx-home .mode-keys > .mode-key',
     '.bx-home #extra-streams > *',
     '.bx-home .hub-feed-list > *',
-    '.bx-home #home-news > *',
     '.bx-home .demo-bracket-header',
     '.bx-home .demo-bracket-round',
     '.bx-home .demo-bracket-status',
