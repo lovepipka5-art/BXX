@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="arena-motion.css?v=20261216-jitter-fix">
   <link rel="stylesheet" href="arena-cta.css?v=20261208-square2">
   <link rel="stylesheet" href="arena-video.css?v=20261213-desktop-width">
+  <link rel="stylesheet" href="arena-cookie-consent.css?v=1">
 </head>
 <body class="bx-home">
   <script src="arena-navigation.js?v=7"></script>
@@ -379,6 +380,22 @@
       </div>
     </footer>
   </div>
+  <aside class="bx-cookie-consent" id="bx-cookie-consent" aria-labelledby="bx-cookie-title" aria-describedby="bx-cookie-copy" role="region" hidden>
+    <p class="bx-cookie-kicker">BENDER X ARENA</p>
+    <h2 class="bx-cookie-title" id="bx-cookie-title">Мы используем cookies</h2>
+    <p class="bx-cookie-copy" id="bx-cookie-copy">Сайт использует необходимые файлы cookie для работы. С вашего разрешения также могут использоваться аналитические и персональные настройки. Подробнее — в <a href="Политика%20конфиденциальности.html">политике конфиденциальности</a>.</p>
+    <div class="bx-cookie-settings" hidden>
+      <label class="bx-cookie-option"><input type="checkbox" checked disabled><span>Необходимые<small>Нужны для базовой работы сайта</small></span></label>
+      <label class="bx-cookie-option"><input type="checkbox" id="bx-cookie-analytics"><span>Аналитические<small>Помогают понять, как используют сайт</small></span></label>
+      <label class="bx-cookie-option"><input type="checkbox" id="bx-cookie-personalization"><span>Персонализация<small>Сохраняют ваши настройки</small></span></label>
+    </div>
+    <div class="bx-cookie-actions">
+      <button type="button" class="bx-cookie-primary" data-cookie-accept>Принять все</button>
+      <button type="button" data-cookie-necessary>Только необходимые</button>
+      <button type="button" data-cookie-settings aria-expanded="false">Настроить</button>
+      <button type="button" data-cookie-save>Сохранить выбор</button>
+    </div>
+  </aside>
 <!-- /BX motion layer -->
 <script src="vendor/gsap/gsap.min.js" defer></script>
 <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
@@ -387,5 +404,6 @@
 <script src="vendor/swiper/swiper-bundle.min.js" defer></script>
 <script src="vendor/typed/typed.umd.js" defer></script>
 <script src="arena-motion.js?v=20261216-jitter-fix" defer></script>
+<script src="arena-cookie-consent.js?v=1" defer></script>
 </body>
 </html>
