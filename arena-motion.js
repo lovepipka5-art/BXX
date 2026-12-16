@@ -925,6 +925,7 @@
         var vars = {
           scale: 0.93,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: section,
             start: 'top top',
@@ -932,7 +933,9 @@
             pin: true,
             pinSpacing: target.pinSpacing,
             scrub: 0.8,
-            anticipatePin: 1
+            // anticipatePin намеренно не используем: закреп «встаёт» рывком
+            // ещё до подхода к нему, и это читается как дёрганье.
+            invalidateOnRefresh: true
           }
         };
         gsap.to(section, vars);
@@ -1004,30 +1007,44 @@
   var pulseNodes = [];
   var pulseObserver = null;
 
+  var pulseLastScroll = 0;
+
   function pulseVisible(node) {
     var box = node.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
     return box.top < vh * .92 && box.bottom > vh * .08;
   }
 
+  function pulseScroll() { pulseLastScroll = Date.now(); }
+
+  /* Пульс НЕ трогает сам блок: ни transform, ни размеры, ни позицию.
+     Эти блоки уже двигает прокрутка (scrub-сцены), и любое вмешательство
+     в их transform давало рывок: прокрутка ставила сдвиг, а сброс стилей
+     возвращал блок на место — отсюда «дёргается».
+     Здесь меняется только положение световой линии у псевдоэлемента. */
   function pulseOne(node) {
     if (!node || !gsap || reduced() || document.hidden) return;
+    if (node.classList.contains('is-pulsing')) return;
     if (!pulseVisible(node)) return;
-    // data-bx-pulse уже стоит ('on' при инициализации) — он и рисует линию.
+    // Пока идёт прокрутка, внимания не отвлекаем.
+    if (Date.now() - pulseLastScroll < 900) return;
+    if (ScrollTrigger && typeof ScrollTrigger.isScrolling === 'function' && ScrollTrigger.isScrolling()) return;
+
     node.classList.add('is-pulsing');
-    var timeline = gsap.timeline({
-      defaults: { ease: 'power2.out' },
-      onComplete: function () { node.classList.remove('is-pulsing'); }
-    });
-    timeline.to(node, { y: -4, duration: .42 }, 0);
-    timeline.to(node, { y: 0, duration: .58, ease: 'power2.inOut' }, .46);
-    // Световая линия слева направо: только псевдоэлемент, DOM не трогаем.
-    timeline.fromTo(node,
-      { '--bx-pulse-x': '-30%' },
-      { '--bx-pulse-x': '130%', duration: .95, ease: 'power1.inOut' }, 0);
-    timeline.set(node, { clearProps: 'transform' }, 1.05);
-    // Линия видна ровно столько, сколько едет.
-    timeline.set(node, { '--bx-pulse-x': '-30%' }, 1.1);
+    gsap.fromTo(node,
+      { '--bx-pulse-x': '-34%' },
+      {
+        '--bx-pulse-x': '134%',
+        duration: 1.25,
+        ease: 'power1.inOut',
+        onComplete: function () {
+          // Гасим с задержкой, чтобы линия ушла плавно, а не исчезла разом.
+          window.setTimeout(function () {
+            node.classList.remove('is-pulsing');
+            node.style.removeProperty('--bx-pulse-x');
+          }, 240);
+        }
+      });
   }
 
   function pulseTick() {
@@ -1053,6 +1070,7 @@
       });
     });
     if (!pulseNodes.length || pulseTimer) return;
+    window.addEventListener('scroll', pulseScroll, { passive: true });
 
     // Запускаем не сразу: даём странице «устояться» после входа блоков.
     var startDelay = window.setTimeout(function () {
@@ -1063,6 +1081,7 @@
   }
 
   function stopPulse() {
+    window.removeEventListener('scroll', pulseScroll);
     if (pulseTimer) {
       clearInterval(pulseTimer);
       clearTimeout(pulseTimer);
@@ -1070,6 +1089,7 @@
     }
     pulseNodes.forEach(function (node) {
       node.classList.remove('is-pulsing');
+      node.style.removeProperty('--bx-pulse-x');
       delete node.dataset.bxPulse;
     });
     pulseNodes = [];
