@@ -401,7 +401,9 @@
     if (drivesWithTicker) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (time) { if (lenis) lenis.raf(time * 1000); });
-      gsap.ticker.lagSmoothing(0);
+      // Keep GSAP's default lag smoothing: disabling it makes scroll-linked
+      // tweens visibly jump on slower mobile devices.
+      gsap.ticker.lagSmoothing(500, 33);
     }
 
     document.querySelectorAll('.demo-bracket-scroll, .arena-rank-table-scroll, .swiper')
@@ -431,17 +433,25 @@
      проигрывает появление один раз, когда реально входит в кадр.
      ====================================================================== */
   var ENTRANCE_SELECTORS = [
-    // Главная: афишные и ленточные блоки.
-    '.bx-home .bx-video__frame',
-    '.bx-home .broadcast-lineup',
-    '.bx-home .competition-columns > .next-tournament',
-    '.bx-home .home-feed',
+    // Сначала появляются самостоятельные секции главной.
+    '.bx-home #video',
+    '.bx-home #arena-sections',
+    '.bx-home #news',
+    '.bx-home .arena-ticker',
+    '.bx-home #live-strip',
+    '.bx-home #next-stream',
+    '.bx-home #broadcast-lineup',
+    '.bx-home .next-tournament',
+    '.bx-home #home-feed',
+    '.bx-home #bracket',
+    // Динамические карточки и элементы раскрываемых блоков.
+    '.bx-home .mode-keys > .mode-key',
+    '.bx-home #extra-streams > *',
     '.bx-home .hub-feed-list > *',
-    '.bx-home .live-strip',
-    '.bx-home .bx-video__socials > *',
-    '.bx-home .tournament-actions > *',
-    '.bx-home .classic-register-intro',
-    '.bx-home .classic-register-panel',
+    '.bx-home #home-news > *',
+    '.bx-home .demo-bracket-header',
+    '.bx-home .demo-bracket-round',
+    '.bx-home .demo-bracket-status',
     '.bx-home .classic-footer-content > *',
     '.bx-home .classic-footer-policy',
     '.bx-home .classic-footer-legal',
@@ -452,130 +462,209 @@
     '.arena-shell-page footer > div > *'
   ];
 
-  // Крупные панели поднимаются чуть выше, мелкие карточки — ближе.
+  // Крупные секции входят цельно; их внутренние части раскрываются каскадом.
   var PANEL_SELECTOR = [
-    '.bx-video__frame', '.broadcast-lineup', '.next-tournament', '.home-feed',
-    '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
+    '#video', '#arena-sections', '#news', '#register',
+    '.arena-ticker', '#live-strip', '#next-stream', '#broadcast-lineup',
+    '.next-tournament', '#home-feed', '#bracket',
+    '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
   ].join(',');
 
-  // Элементы внутри объекта, которые приходят каскадом следом за ним.
-  // Внутри блока двигаются только мелкие служебные элементы. Заголовки
-  // (h2/h3) и текстовые абзацы сюда НЕ входят: раньше блок стоял на месте,
-  // а заметно ехали одни заголовки — отсюда ощущение «анимируется только
-  // текст». Теперь объект двигается целиком, а внутри — лишь акценты.
+  var SECTION_PARTS = {
+    video: '.bx-video__head, .bx-video__frame, .bx-video__socials',
+    'arena-sections': '.feed-heading, .section-collection',
+    'home-feed': ':scope > h2, :scope > .hub-filters, :scope > .feed-status, :scope > .hub-feed-list, :scope > .feed-controls',
+    news: '.feed-heading, .news-collection',
+    'broadcast-lineup': ':scope > h3, :scope > #extra-streams'
+  };
+
+  // В небольших самостоятельных карточках двигаются только функциональные акценты.
   var CONTENT_SELECTOR = [
-    '.program-label', '.tournament-clock',
-    '.bx-video__social',
-    '.arena-news-meta',
-    '.arena-rank-poster-top',
-    '.classic-register-email > *',
-    '.arena-rank-table-head', '.hub-filters'
+    '.program-label', '.tournament-clock', '.bx-video__social',
+    '.arena-news-meta', '.arena-rank-poster-top',
+    '.classic-register-email > *', '.arena-rank-table-head', '.hub-filters'
   ].join(',');
 
-  var STAGGER = 0.075;
   var entranceTriggers = [];
+  // Вложенные секции могут подключаться каскадом; объединяем их refresh,
+  // чтобы ScrollTrigger не пересчитывал всю страницу после каждого блока.
+  // Пересчёт ScrollTrigger двигает страницу под курсором — во время прокрутки
+  // это ощущается как рывок. Поэтому обновляем только когда пользователь
+  // остановился, и не чаще одного раза в полсекунды.
+  var lastEntranceRefresh = 0;
+  var refreshSoon = debounce(function () {
+    if (ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
+    lastEntranceRefresh = Date.now();
+  }, 240);
+  var scheduleEntranceRefresh = function () {
+    if (ScrollTrigger && typeof ScrollTrigger.isScrolling === 'function' && ScrollTrigger.isScrolling()) {
+      window.setTimeout(scheduleEntranceRefresh, 260);
+      return;
+    }
+    refreshSoon();
+  };
 
-  // Рядовые элементы лент (новости, результаты, турниры) проявляются
-  // каскадом как «плитки», а не как одна серая полоса.
   function entranceVariant(node) {
-    if (node.matches('.hub-feed-list > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, footer > div > *')) {
+    if (node.matches('.hub-feed-list > *, #home-news > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *')) {
       return 'tile';
     }
     return node.matches(PANEL_SELECTOR) ? 'panel' : 'card';
   }
 
-  function entranceContext() {
-    return null;
+  function sectionParts(node) {
+    var id = node.id || (node.classList.contains('classic-register-panel') ? 'classic-register-panel' : '');
+    var selector = SECTION_PARTS[id];
+    if (!selector) return [];
+    try {
+      return Array.prototype.slice.call(node.querySelectorAll(selector))
+        .filter(function (part) {
+          if (part.hidden || part.closest('[hidden]')) return false;
+          return part.offsetParent !== null;
+        });
+    } catch (error) {
+      return [];
+    }
   }
 
-  // Снимаем всё, что мог поставить этот слой: остаются только реальные стили.
   function resetEntrance(node) {
     if (!node) return;
     var fx = node.__bxFx;
-    if (fx && fx.tweens && fx.tweens.length) {
+    if (fx && fx.tweens) {
       fx.tweens.forEach(function (tween) { try { tween.kill(); } catch (error) { /* no-op */ } });
       fx.tweens = [];
     }
     try { if (node.__bxST) node.__bxST.kill(); } catch (error) { /* no-op */ }
     node.__bxST = null;
-    // Подстраховка: снимаем инлайновые стили со всех потомков, которые мог
-    // тронуть слой, даже если они не попали в fx.parts. Иначе часть блока
-    // (например, заголовок) остаётся бледной, пока остальное уже проявилось.
-    var touched = node.querySelectorAll(
-      '.program-label, .tournament-clock, .program-note, .program-content > h2, ' +
-      '.bx-video__social, .arena-news-meta, .arena-news-copy > h2, .arena-news-excerpt, ' +
-      '.arena-rank-poster-top, .arena-rank-poster-copy, .classic-register-intro > h2, ' +
-      '.classic-register-intro > p, .classic-register-guest > h3, .classic-register-email > *, ' +
-      '.arena-rank-table-head, .hub-filters, .feed-heading'
-    );
     if (gsap) {
-      gsap.set(node, { clearProps: 'opacity,visibility,transform,filter,clipPath' });
-      if (fx && fx.parts) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform,filter' });
-      if (fx && fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
-      if (touched.length) gsap.set(touched, { clearProps: 'opacity,visibility,transform,filter' });
-    }
-    touched.forEach(function (part) {
-      part.style.removeProperty('opacity');
-      part.style.removeProperty('visibility');
-      part.style.removeProperty('transform');
-      part.style.removeProperty('filter');
-    });
-    if (fx && fx.parts) {
-      fx.parts.forEach(function (part) {
-        part.style.removeProperty('opacity');
-        part.style.removeProperty('visibility');
-        part.style.removeProperty('transform');
-        part.style.removeProperty('filter');
+      // У элементов со своим transform снимаем только то, что ставили сами,
+      // иначе сброс стирает CSS-смещение и блок прыгает на место.
+      gsap.set(node, {
+        clearProps: fx && fx.opacityOnly ? 'opacity,visibility,filter,clipPath' : 'opacity,visibility,transform,filter,clipPath'
       });
+      if (fx && fx.parts && fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform,filter' });
+      if (fx && fx.partsOpacityOnly && fx.partsOpacityOnly.length) {
+        gsap.set(fx.partsOpacityOnly, { clearProps: 'opacity,visibility,filter' });
+      }
+      if (fx && fx.image) gsap.set(fx.image, { clearProps: 'opacity,visibility,transform,filter' });
+    }
+    if (fx && fx.videoFrame) {
+      var iframe = fx.videoFrame.querySelector('iframe');
+      if (iframe) {
+        iframe.style.removeProperty('opacity');
+        iframe.removeAttribute('data-bx-reveal-done');
+      }
     }
     node.__bxFx = null;
+    node.__bxArmed = false;
     node.dataset.bxEnter = 'idle';
   }
 
-  // Начальное состояние — до того, как объект попал в кадр.
+  function revealVideoFrame(section) {
+    if (!section || section.dataset.bxEnter !== 'idle' || !gsap) return;
+    var iframe = section.querySelector('.bx-video__frame iframe');
+    if (!iframe || iframe.dataset.bxLoaded !== '1' || iframe.dataset.bxRevealDone === '1') return;
+    iframe.dataset.bxRevealDone = '1';
+    gsap.to(iframe, { opacity: 1, duration: compactQuery.matches ? 1.15 : .95, ease: 'power2.out', overwrite: true });
+  }
+
+  function prepareVideoFrame(section, frame) {
+    var iframe = frame && frame.querySelector('iframe');
+    if (!iframe) return;
+    gsap.set(iframe, { opacity: 0 });
+    if (iframe.dataset.bxLoadBound !== '1') {
+      iframe.dataset.bxLoadBound = '1';
+      iframe.addEventListener('load', function () {
+        iframe.dataset.bxLoaded = '1';
+        revealVideoFrame(section);
+      });
+    }
+  }
+
+  // Элемент уже стоит на своём месте через CSS transform (карусель новостей,
+  // ленты с раскладкой по переменным). Двигать его нельзя: inline-стили GSAP
+  // перебивают transform из CSS, блок схлопывается к нулю и потом прыгает
+  // обратно — это и читается как дёрганье. Таким элементам оставляем только
+  // прозрачность.
+  function transformOwned(node) {
+    if (!node || !window.getComputedStyle) return false;
+    var value = window.getComputedStyle(node).transform;
+    return !!value && value !== 'none';
+  }
+
   function hideEntrance(node, fx) {
     var compact = compactQuery.matches;
-    var lift = compact ? 18 : (fx.kind === 'panel' ? 34 : 26);
-    gsap.set(node, { autoAlpha: 0, y: lift, x: 0, scale: 1 });
+    var lift = compact ? (fx.kind === 'panel' ? 9 : 6) : (fx.kind === 'panel' ? 15 : 9);
+    var side = fx.kind === 'tile' ? (compact ? 3 : 6) * fx.direction : 0;
+    fx.opacityOnly = transformOwned(node);
+    if (fx.opacityOnly) {
+      gsap.set(node, { autoAlpha: 0 });
+    } else {
+      gsap.set(node, { autoAlpha: 0, y: lift, x: side, scale: 1 });
+    }
     if (fx.parts.length) {
-      gsap.set(fx.parts, { autoAlpha: 0, y: compact ? 10 : 14 });
+      // Внутри тоже бывают элементы со своим сдвигом (например, ряд фильтров).
+      fx.partsOpacityOnly = fx.parts.filter(transformOwned);
+      fx.partsMovable = fx.parts.filter(function (part) { return fx.partsOpacityOnly.indexOf(part) === -1; });
+      if (fx.partsOpacityOnly.length) gsap.set(fx.partsOpacityOnly, { autoAlpha: 0 });
+      if (fx.partsMovable.length) gsap.set(fx.partsMovable, { autoAlpha: 0, y: compact ? 4 : 6 });
     }
     node.dataset.bxEnter = 'waiting';
   }
 
   function playEntrance(node, fx, delay) {
-    if (!fx || node.dataset.bxEnter === 'shown') return;
+    if (!fx || node.dataset.bxEnter === 'shown' || node.dataset.bxEnter === 'idle') return;
     node.dataset.bxEnter = 'shown';
     var compact = compactQuery.matches;
     var panel = fx.kind === 'panel';
-    var timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    var tile = fx.kind === 'tile';
+    var timeline = gsap.timeline({ defaults: { ease: compact ? 'power2.out' : 'power3.out' } });
     if (delay) timeline.delay(delay);
     fx.tweens.push(timeline);
 
-    timeline.to(node, {
+    timeline.to(node, fx.opacityOnly ? {
       autoAlpha: 1,
-      y: 0,
-      duration: compact ? .7 : (panel ? .95 : .8)
+      duration: compact ? .62 : .72
+    } : {
+      autoAlpha: 1, y: 0, x: 0,
+      duration: compact ? (panel ? 1.02 : (tile ? .82 : .9)) : (panel ? 1.08 : (tile ? .88 : .94))
     }, 0);
 
-    if (fx.parts.length) {
-      timeline.to(fx.parts, {
+    if (fx.partsMovable && fx.partsMovable.length) {
+      timeline.to(fx.partsMovable, {
+        autoAlpha: 1, y: 0,
+        duration: compact ? .68 : .62,
+        stagger: compact ? .07 : .06
+      }, .12);
+    }
+    if (fx.partsOpacityOnly && fx.partsOpacityOnly.length) {
+      // Только прозрачность: свой transform у этих элементов не трогаем.
+      timeline.to(fx.partsOpacityOnly, {
         autoAlpha: 1,
-        y: 0,
-        duration: compact ? .55 : .65,
-        stagger: compact ? STAGGER * .7 : STAGGER
-      }, panel ? .18 : .12);
+        duration: compact ? .6 : .66,
+        stagger: compact ? .07 : .06
+      }, .12);
     }
 
-    // Сразу после проявления снимаем инлайновые стили: дальше элемент живёт
-    // обычной жизнью, hover/focus работают как раньше.
+    if (fx.image) {
+      timeline.fromTo(fx.image,
+        { opacity: 0, y: compact ? 3 : 5 },
+        { opacity: 1, y: 0, duration: compact ? .78 : .72, ease: 'power2.out' },
+        .08);
+    }
+
     timeline.eventCallback('onComplete', function () {
       if (!gsap) return;
-      gsap.set(node, { clearProps: 'opacity,visibility,transform' });
-      if (fx.parts.length) gsap.set(fx.parts, { clearProps: 'opacity,visibility,transform' });
+      // transform снимаем только у тех, кому мы его сами и ставили.
+      gsap.set(node, { clearProps: fx.opacityOnly ? 'opacity,visibility' : 'opacity,visibility,transform' });
+      if (fx.partsMovable && fx.partsMovable.length) gsap.set(fx.partsMovable, { clearProps: 'opacity,visibility,transform' });
+      if (fx.partsOpacityOnly && fx.partsOpacityOnly.length) gsap.set(fx.partsOpacityOnly, { clearProps: 'opacity,visibility' });
+      if (fx.image) gsap.set(fx.image, { clearProps: 'opacity,transform' });
       node.dataset.bxEnter = 'idle';
+      if (fx.videoFrame) revealVideoFrame(node);
+      // После появления секции подключаем её внутренние карточки и каскадные элементы.
+      if (fx.hasNested) window.requestAnimationFrame(prepareEntrance);
     });
   }
 
@@ -587,41 +676,47 @@
     if (node.__bxArmed) return;
     node.__bxArmed = true;
 
+    var kind = entranceVariant(node);
+    var siblingIndex = node.parentElement ? Array.prototype.indexOf.call(node.parentElement.children, node) : 0;
+    var parts = sectionParts(node);
+    if (!parts.length) {
+      parts = Array.prototype.slice.call(node.querySelectorAll(CONTENT_SELECTOR))
+        .filter(function (part) { return part.offsetParent !== null; }).slice(0, 4);
+    }
+    var videoFrame = node.id === 'video' ? node.querySelector('.bx-video__frame') : null;
     var fx = {
-      kind: entranceVariant(node),
+      kind: kind,
+      direction: siblingIndex % 2 === 0 ? -1 : 1,
       image: entranceImage(node),
-      tweens: [],
-      parts: Array.prototype.slice.call(node.querySelectorAll(CONTENT_SELECTOR))
-        .filter(function (part) { return part.offsetParent !== null; })
-        .slice(0, 4)
+      parts: parts,
+      videoFrame: videoFrame,
+      hasNested: !!SECTION_PARTS[node.id || (node.classList.contains('classic-register-panel') ? 'classic-register-panel' : '')],
+      tweens: []
     };
     node.__bxFx = fx;
+    if (videoFrame) prepareVideoFrame(node, videoFrame);
 
-    // Видимость считаем по реальной геометрии. Важный нюанс: элемент,
-    // который уже был на экране к моменту инициализации (первый экран,
-    // якорный переход, мгновенный переход по ссылке), не прячем вовсе —
-    // иначе пользователь видит «пустоту» и анимация выглядит как поломка.
     var box = node.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
     if (box.height === 0 && box.width === 0) {
       node.dataset.bxEnter = 'idle';
       return;
     }
-    if (box.top < vh * .92) {
-      // Объект уже в кадре при загрузке: короткое появление с каскадом,
-      // чтобы первый экран не выглядел статичным. Сам герой в список не
-      // входит — у него собственное вступление.
+
+    // На старте анимируем только действительно заметную часть секции.
+    // Остальное ждёт входа в экран и не проигрывается заранее.
+    var initiallyVisible = box.bottom > 0 && box.top < vh * (compactQuery.matches ? .70 : .78);
+    if (initiallyVisible) {
       hideEntrance(node, fx);
-      var stagger = Math.min(introIndex || 0, 5) * 0.09;
-      playEntrance(node, fx, 0.18 + stagger);
+      var stagger = Math.min(introIndex || 0, 2) * (compactQuery.matches ? .10 : .12);
+      playEntrance(node, fx, .08 + stagger);
       return;
     }
 
     hideEntrance(node, fx);
-
     var trigger = ScrollTrigger.create({
       trigger: node,
-      start: 'top 92%',
+      start: compactQuery.matches ? 'top 94%' : 'top 91%',
       once: true,
       onEnter: function () { playEntrance(node, fx); }
     });
@@ -642,37 +737,36 @@
       });
     });
     var introIndex = 0;
+    var newTriggers = 0;
     found.forEach(function (node) {
-      var inView = node.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight) * .92;
-      armEntrance(node, inView ? introIndex++ : 0);
+      var box = node.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var initiallyVisible = box.bottom > 0 && box.top < vh * (compactQuery.matches ? .70 : .78);
+      armEntrance(node, initiallyVisible ? introIndex++ : 0);
+      if (node.__bxST) newTriggers += 1;
     });
-    if (found.length && ScrollTrigger.refresh) ScrollTrigger.refresh();
+    // Refresh once after a burst of nested sections, not once per section.
+    if (newTriggers) scheduleEntranceRefresh();
   }
 
   function isEntranceCandidate(node) {
-    if (node.nodeType !== 1) return false;
-    if (node.__bxArmed) return false;
-    if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, [hidden], noscript, template, dialog')) return false;
-    // Карусель новостей и кубок живут своей раскладкой.
-    if (node.closest('.arena-news-widget') || node.classList.contains('register-cup')) return false;
+    if (!node || node.nodeType !== 1 || node.__bxArmed) return false;
+    if (node.closest('[data-bx-enter="waiting"], [data-bx-enter="armed"], [data-reveal], .swiper, .nx-track, .bx-news-panel, [hidden], noscript, template, dialog')) return false;
+    if (node.classList.contains('register-cup')) return false;
     if (node.closest('[data-scene], [data-bx-scene]')) return false;
     var style = window.getComputedStyle(node);
-    var animation = style.animationName;
-    if (animation && animation !== 'none' && animation !== 'initial') return false;
+    if (style.animationName && style.animationName !== 'none' && style.animationName !== 'initial') return false;
     if (style.position === 'fixed' || style.position === 'sticky') return false;
     if (node.offsetParent === null && style.position !== 'fixed') return false;
     return true;
   }
 
-  // Страховка: если триггер не сработал, объект в кадре не должен остаться
-  // невидимым.
-  function entranceFailsafe() {
-    if (!gsap || reduced()) return;
-    document.querySelectorAll('[data-bx-enter="waiting"]').forEach(function (node) {
-      var box = node.getBoundingClientRect();
-      if (box.top < window.innerHeight * .96 && box.bottom > 0) playEntrance(node, node.__bxFx);
-    });
-  }
+  // Раскрытые details получают свои триггеры только после открытия пользователем.
+  document.addEventListener('toggle', function (event) {
+    if (event.target && event.target.matches && event.target.matches('details[open]')) {
+      window.requestAnimationFrame(prepareEntrance);
+    }
+  }, true);
 
   /* =========================================================================
      4. Заголовки: SplitText (построчное появление)
@@ -683,7 +777,6 @@
     '.bx-home #tournament-title',
     '.bx-home #home-feed-title',
     '.bx-home #news-widget-title',
-    '.bx-home #classic-register-title',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
@@ -729,8 +822,8 @@
         stagger: { each: .35, from: 'start' },
         scrollTrigger: {
           trigger: heading,
-          start: 'top 88%',
-          end: 'bottom 45%',
+          start: compactQuery.matches ? 'top 80%' : 'top 88%',
+          end: compactQuery.matches ? 'bottom 38%' : 'bottom 45%',
           scrub: .9
         }
       });
@@ -750,9 +843,8 @@
         var animation = window.getComputedStyle(heading).animationName;
         if (animation && animation !== 'none' && animation !== 'initial') return;
 
-        // На широком экране заголовки собираются по буквам под прокрутку;
-        // на узком — прежнее построчное появление.
-        if (!compactQuery.matches && isHome && splitCharsScrub(heading)) return;
+        // Заголовки появляются цельными строками, один раз при входе в кадр.
+        // Посимвольный scrub на desktop создавал лишние вычисления при каждом scroll.
 
         var split;
         try {
@@ -773,9 +865,9 @@
         gsap.from(split.lines, {
           yPercent: 112,
           opacity: 0,
-          duration: compactQuery.matches ? 1.12 : 1.25,
+          duration: compactQuery.matches ? 1.15 : 1.3,
           ease: 'power3.out',
-          stagger: compactQuery.matches ? 0.16 : 0.14,
+          stagger: compactQuery.matches ? .18 : .2,
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
         });
       });
@@ -925,7 +1017,6 @@
         var vars = {
           scale: 0.93,
           ease: 'none',
-          force3D: true,
           scrollTrigger: {
             trigger: section,
             start: 'top top',
@@ -933,9 +1024,7 @@
             pin: true,
             pinSpacing: target.pinSpacing,
             scrub: 0.8,
-            // anticipatePin намеренно не используем: закреп «встаёт» рывком
-            // ещё до подхода к нему, и это читается как дёрганье.
-            invalidateOnRefresh: true
+            anticipatePin: 1
           }
         };
         gsap.to(section, vars);
@@ -967,7 +1056,6 @@
     { selector: '.bx-home .competition-columns > .home-feed', kind: 'card' },
     { selector: '.bx-home .broadcast-lineup', kind: 'card' },
     { selector: '.bx-home .classic-register-panel', kind: 'plain' },
-    { selector: '.bx-home .bx-video__frame', kind: 'plain' }
   ];
 
   function dressSurfaces() {
@@ -993,7 +1081,6 @@
      скрытая вкладка и телефон отключают его полностью.
      ====================================================================== */
   var PULSE_TARGETS = [
-    '.bx-home .bx-video__frame',
     '.bx-home .competition-columns > .next-tournament',
     '.bx-home .competition-columns > .home-feed',
     '.bx-home .broadcast-lineup',
@@ -1007,44 +1094,30 @@
   var pulseNodes = [];
   var pulseObserver = null;
 
-  var pulseLastScroll = 0;
-
   function pulseVisible(node) {
     var box = node.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
     return box.top < vh * .92 && box.bottom > vh * .08;
   }
 
-  function pulseScroll() { pulseLastScroll = Date.now(); }
-
-  /* Пульс НЕ трогает сам блок: ни transform, ни размеры, ни позицию.
-     Эти блоки уже двигает прокрутка (scrub-сцены), и любое вмешательство
-     в их transform давало рывок: прокрутка ставила сдвиг, а сброс стилей
-     возвращал блок на место — отсюда «дёргается».
-     Здесь меняется только положение световой линии у псевдоэлемента. */
   function pulseOne(node) {
     if (!node || !gsap || reduced() || document.hidden) return;
-    if (node.classList.contains('is-pulsing')) return;
     if (!pulseVisible(node)) return;
-    // Пока идёт прокрутка, внимания не отвлекаем.
-    if (Date.now() - pulseLastScroll < 900) return;
-    if (ScrollTrigger && typeof ScrollTrigger.isScrolling === 'function' && ScrollTrigger.isScrolling()) return;
-
+    // data-bx-pulse уже стоит ('on' при инициализации) — он и рисует линию.
     node.classList.add('is-pulsing');
-    gsap.fromTo(node,
-      { '--bx-pulse-x': '-34%' },
-      {
-        '--bx-pulse-x': '134%',
-        duration: 1.25,
-        ease: 'power1.inOut',
-        onComplete: function () {
-          // Гасим с задержкой, чтобы линия ушла плавно, а не исчезла разом.
-          window.setTimeout(function () {
-            node.classList.remove('is-pulsing');
-            node.style.removeProperty('--bx-pulse-x');
-          }, 240);
-        }
-      });
+    var timeline = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      onComplete: function () { node.classList.remove('is-pulsing'); }
+    });
+    timeline.to(node, { y: -4, duration: .42 }, 0);
+    timeline.to(node, { y: 0, duration: .58, ease: 'power2.inOut' }, .46);
+    // Световая линия слева направо: только псевдоэлемент, DOM не трогаем.
+    timeline.fromTo(node,
+      { '--bx-pulse-x': '-30%' },
+      { '--bx-pulse-x': '130%', duration: .95, ease: 'power1.inOut' }, 0);
+    timeline.set(node, { clearProps: 'transform' }, 1.05);
+    // Линия видна ровно столько, сколько едет.
+    timeline.set(node, { '--bx-pulse-x': '-30%' }, 1.1);
   }
 
   function pulseTick() {
@@ -1070,7 +1143,6 @@
       });
     });
     if (!pulseNodes.length || pulseTimer) return;
-    window.addEventListener('scroll', pulseScroll, { passive: true });
 
     // Запускаем не сразу: даём странице «устояться» после входа блоков.
     var startDelay = window.setTimeout(function () {
@@ -1081,7 +1153,6 @@
   }
 
   function stopPulse() {
-    window.removeEventListener('scroll', pulseScroll);
     if (pulseTimer) {
       clearInterval(pulseTimer);
       clearTimeout(pulseTimer);
@@ -1089,7 +1160,6 @@
     }
     pulseNodes.forEach(function (node) {
       node.classList.remove('is-pulsing');
-      node.style.removeProperty('--bx-pulse-x');
       delete node.dataset.bxPulse;
     });
     pulseNodes = [];
@@ -1776,11 +1846,12 @@
     if (!main) return;
     var refresh = debounce(function () {
       if (reduced()) return;
-      prepareEntrance();
+      // Dynamic content must never be hidden after it has already been inserted.
+      // Re-arming it here caused visible calendar/feed blocks to blink out and back in.
       splitHeadings();
       buildSpotlights();
       registerDecks();
-      if (ScrollTrigger) ScrollTrigger.refresh();
+      scheduleEntranceRefresh();
     }, 260);
 
     contentObserver = new MutationObserver(function (records) {
@@ -1798,8 +1869,6 @@
     try { buildProgress(); } catch (error) { /* no-op */ }
     try { prepareEntrance(); } catch (error) { /* no-op */ }
     try { splitHeadings(); } catch (error) { /* no-op */ }
-    try { prepareScenes(); } catch (error) { /* no-op */ }
-    try { preparePulse(); } catch (error) { /* no-op */ }
     try { buildParallax(); } catch (error) { /* no-op */ }
     try { buildTyped(); } catch (error) { /* no-op */ }
     try { buildSpotlights(); } catch (error) { /* no-op */ }
@@ -1810,7 +1879,7 @@
     motion.ready = true;
     window.BXArenaMotion = motion;
 
-    setTimeout(function () { entranceFailsafe(); splitFailsafe(); }, 2600);
+    setTimeout(function () { splitFailsafe(); }, 2600);
     if (ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 900);
   }
 
@@ -1837,8 +1906,6 @@
     } else {
       startLenis();
       prepareEntrance();
-      prepareScenes();
-      preparePulse();
     }
   };
 
@@ -1848,9 +1915,6 @@
   });
   if (compactQuery.addEventListener) compactQuery.addEventListener('change', debounce(function () {
     syncDecks();
-    // Pin и дистанция выезда зависят от ширины: пересобираем сцены.
-    stopScenes();
-    prepareScenes();
   }, 220));
 
   // Заголовок готовим сразу: чем раньше спрячем символы, тем меньше шансов
@@ -1865,7 +1929,6 @@
 
   window.addEventListener('load', function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
-    entranceFailsafe();
     splitFailsafe();
     syncDecks();
   });
@@ -1873,7 +1936,6 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
       if (ScrollTrigger) ScrollTrigger.refresh();
-      entranceFailsafe();
       splitFailsafe();
     }).catch(function () { /* no-op */ });
   }
@@ -1892,20 +1954,12 @@
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareEntrance();
-    stopScenes();
-    prepareScenes();
     syncDecks();
   };
   api.motion.pulse = {
     // Ручной «вдох» блока и полное выключение ритма.
     breathe: pulseTick,
     stop: stopPulse
-  };
-  api.motion.scenes = {
-    // Пересобрать сцены (например, после смены раскладки) или выключить их.
-    refresh: function () { stopScenes(); prepareScenes(); },
-    stop: stopScenes,
-    active: function () { return !!sceneCtx; }
   };
   api.motion.entrance = {
     // Переиграть появление объектов на странице (например, после большой
