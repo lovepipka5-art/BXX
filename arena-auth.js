@@ -110,12 +110,12 @@ function ready(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
- $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'Вход в аккаунт';
- $('bx-auth-caption').textContent=signup?'Выбери никнейм для профиля и подтверди почту.':emailOnly?'Пришлём ссылку на почту твоего аккаунта.':'Войди по почте или через Discord.';
+ $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'Вход в BX ARENA';
+ $('bx-auth-caption').textContent=signup?'Создай игровой профиль и присоединяйся к турнирам.':emailOnly?'Отправим ссылку для входа на твою почту.':'Рады снова видеть тебя на арене.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
  $('bx-auth-password').minLength=signup?8:1;$('bx-auth-password').autocomplete=signup?'new-password':'current-password';
- $('bx-auth-password').value='';$('bx-auth-password').type='password';$('bx-auth-show').textContent='Показать';$('bx-auth-show').setAttribute('aria-pressed','false');
+ $('bx-auth-password').value='';$('bx-auth-password').type='password';$('bx-auth-show').textContent='Показать пароль';$('bx-auth-show').setAttribute('aria-pressed','false');
  $('bx-auth-hint').hidden=!signup;
  $('bx-auth-submit').textContent=signup?'Создать аккаунт':emailOnly?'Получить ссылку':'Войти';
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
@@ -155,7 +155,44 @@ function mount(){
  }
  const dialog=document.createElement('dialog');dialog.id='bx-auth-dialog';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');
  dialog.innerHTML=`<div class="bx-auth-layout">
- <section class="bx-auth-art"><div class="bx-auth-art-mark">BENDER <span>X</span> ARENA</div><div class="bx-auth-art-copy"><p class="bx-auth-kicker">YOUR NEXT CHAPTER STARTS HERE</p><h1>ENTER THE<br><span>ARENA.</span></h1><p class="bx-auth-art-description">Создай свою игровую идентичность. Участвуй в турнирах. Поднимайся в рейтинге.</p><div class="bx-auth-art-index"><span>FIGHT.</span><span>COMPETE.</span><span>RISE.</span></div></div><div class="bx-auth-art-foot">PLAYER IDENTITY SYSTEM <span>BX / 001</span></div></section>
+ <section class="bx-auth-art" aria-label="Атмосфера BX ARENA">
+ <div class="bx-auth-art-top"><a class="bx-auth-brand" href="Bender X Arena.dc.html" aria-label="BX ARENA — главная">BENDER <b>X</b> ARENA</a><span class="bx-auth-live"><i></i> АРЕНА ОТКРЫТА</span></div>
+ <div class="bx-auth-scene" aria-hidden="true">
+  <div class="bx-auth-scene-grid"></div><div class="bx-auth-scene-light"></div>
+  <svg class="bx-auth-illustration" viewBox="0 0 760 640" role="presentation" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="bxSteel" x1="0" x2="1"><stop stop-color="#161719"/><stop offset=".5" stop-color="#303033"/><stop offset="1" stop-color="#111214"/></linearGradient>
+    <linearGradient id="bxRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f22b35"/><stop offset="1" stop-color="#7c0810"/></linearGradient>
+    <radialGradient id="bxHaze"><stop stop-color="#e10613" stop-opacity=".28"/><stop offset="1" stop-color="#e10613" stop-opacity="0"/></radialGradient>
+   </defs>
+   <ellipse cx="360" cy="535" rx="340" ry="78" fill="url(#bxHaze)"/>
+   <path d="M75 500V170H685V500" fill="none" stroke="#27282b" stroke-width="14"/>
+   <path d="M110 490V205H650V490" fill="none" stroke="#4a171c" stroke-width="3"/>
+   <path d="M110 205H650M110 490H650" stroke="#e10613" stroke-width="4" opacity=".8"/>
+   <path d="M145 205V490M210 205V490M275 205V490M340 205V490M405 205V490M470 205V490M535 205V490M600 205V490" stroke="#393a3d" stroke-width="2"/>
+   <path d="M110 270H650M110 340H650M110 410H650" stroke="#393a3d" stroke-width="2"/>
+   <path d="M380 70V165M160 75V155M600 75V155" stroke="#e10613" stroke-width="3" opacity=".8"/>
+   <path d="M320 75H440L420 105H340Z" fill="#e10613" opacity=".9"/>
+   <path d="M345 112L380 80L415 112L380 144Z" fill="#f2efea" opacity=".12"/>
+   <path d="M250 170V145H510V170" fill="none" stroke="#6b1119" stroke-width="10"/>
+   <path d="M0 520H760" stroke="#e10613" stroke-width="3" opacity=".5"/>
+   <path d="M0 540H760M0 570H760M0 600H760" stroke="#343538" stroke-width="2"/>
+   <path d="M40 535L210 520M520 520L720 535" stroke="#55565a" stroke-width="2" opacity=".55"/>
+   <g class="bx-auth-fighter">
+    <path d="M260 640L278 510Q288 475 316 452L340 420H420L444 452Q472 475 482 510L500 640Z" fill="#101113" stroke="#4c171c" stroke-width="4"/>
+    <path d="M318 465L350 440L380 470L410 440L442 465L430 520H330Z" fill="#202124"/>
+    <path d="M340 420Q335 380 345 350Q355 315 380 310Q405 315 415 350Q425 380 420 420L405 446H355Z" fill="#090a0b" stroke="#6e2026" stroke-width="3"/>
+    <path d="M348 365Q380 345 412 365" fill="none" stroke="#9c2028" stroke-width="5"/>
+    <path d="M340 435L302 470L285 565L310 575L350 490M420 435L458 470L475 565L450 575L410 490" fill="#111214" stroke="#5b171e" stroke-width="4"/>
+    <path d="M285 565L278 610L316 620L326 585M475 565L482 610L444 620L434 585" fill="#17181a" stroke="#6e2026" stroke-width="3"/>
+    <path d="M350 447L380 470L410 447" fill="none" stroke="#e10613" stroke-width="5"/>
+   </g>
+   <path d="M80 490V210M680 490V210" stroke="#e10613" stroke-width="8" opacity=".35"/>
+  </svg>
+  <div class="bx-auth-scene-caption"><span>01 / ВЫХОД НА АРЕНУ</span><span>BX — FIGHTER ID</span></div>
+ </div>
+ <div class="bx-auth-art-bottom"><strong>ТВОЯ ИГРА.<br><em>ТВОИ ПРАВИЛА.</em></strong><span>СОЗДАЙ ПРОФИЛЬ И ВСТУПАЙ В БИТВУ</span></div>
+</section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
  <form id="bx-auth-form"><fieldset id="bx-auth-fields">
@@ -189,7 +226,7 @@ function mount(){
  };
  $('bx-auth-login').onclick=()=>setMode('login');$('bx-auth-register').onclick=()=>setMode('register');
  $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
- $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').textContent=show?'Скрыть':'Показать';$('bx-auth-show').setAttribute('aria-pressed',String(show));};
+ $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').textContent=show?'Скрыть пароль':'Показать';$('bx-auth-show').setAttribute('aria-pressed',String(show));};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
   const selected=mode,email=$('bx-auth-email').value.trim(),password=$('bx-auth-password').value,name=$('bx-auth-name').value.trim();
