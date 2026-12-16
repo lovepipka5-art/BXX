@@ -437,7 +437,6 @@
     '.bx-home #video',
     '.bx-home #arena-sections',
     '.bx-home #news',
-    '.bx-home #register',
     '.bx-home .arena-ticker',
     '.bx-home #live-strip',
     '.bx-home #next-stream',
@@ -453,9 +452,6 @@
     '.bx-home .demo-bracket-header',
     '.bx-home .demo-bracket-round',
     '.bx-home .demo-bracket-status',
-    '.bx-home .classic-register-intro',
-    '.bx-home .classic-register-panel',
-    '.bx-home .classic-register-panel > section',
     '.bx-home .classic-footer-content > *',
     '.bx-home .classic-footer-policy',
     '.bx-home .classic-footer-legal',
@@ -471,7 +467,7 @@
     '#video', '#arena-sections', '#news', '#register',
     '.arena-ticker', '#live-strip', '#next-stream', '#broadcast-lineup',
     '.next-tournament', '#home-feed', '#bracket',
-    '.classic-register-panel', '.arena-rank-table-panel', '.arena-rank-aside',
+    '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
   ].join(',');
@@ -481,8 +477,6 @@
     'arena-sections': '.feed-heading, .section-collection',
     'home-feed': ':scope > h2, :scope > .hub-filters, :scope > .feed-status, :scope > .hub-feed-list, :scope > .feed-controls',
     news: '.feed-heading, .news-collection',
-    register: '.classic-register-intro, .classic-register-panel',
-    'classic-register-panel': ':scope > section',
     'broadcast-lineup': ':scope > h3, :scope > #extra-streams'
   };
 
@@ -729,7 +723,6 @@
     '.bx-home #tournament-title',
     '.bx-home #home-feed-title',
     '.bx-home #news-widget-title',
-    '.bx-home #classic-register-title',
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
