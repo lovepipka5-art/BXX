@@ -442,7 +442,6 @@
     '.bx-home #live-strip',
     '.bx-home #next-stream',
     '.bx-home #broadcast-lineup',
-    '.bx-home .competition-columns',
     '.bx-home .next-tournament',
     '.bx-home #home-feed',
     '.bx-home #bracket',
@@ -1800,11 +1799,11 @@
     if (!main) return;
     var refresh = debounce(function () {
       if (reduced()) return;
-      prepareEntrance();
+      // Dynamic content must never be hidden after it has already been inserted.
+      // Re-arming it here caused visible calendar/feed blocks to blink out and back in.
       splitHeadings();
       buildSpotlights();
       registerDecks();
-      // Also refresh once after dynamic headings/cards have been registered.
       scheduleEntranceRefresh();
     }, 260);
 
