@@ -8,6 +8,7 @@
   const necessaryOnly = banner.querySelector('[data-cookie-necessary]');
   const acceptAll = banner.querySelector('[data-cookie-accept]');
   const save = banner.querySelector('[data-cookie-save]');
+  save.hidden = true;
   const analytics = banner.querySelector('#bx-cookie-analytics');
   const personalization = banner.querySelector('#bx-cookie-personalization');
 
@@ -25,6 +26,7 @@
   necessaryOnly.addEventListener('click', () => store({ analytics: false, personalization: false }));
   settingsButton.addEventListener('click', () => {
     settings.hidden = !settings.hidden;
+    save.hidden = settings.hidden;
     settingsButton.setAttribute('aria-expanded', String(!settings.hidden));
   });
   save.addEventListener('click', () => store({
