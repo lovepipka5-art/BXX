@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="arena-navigation.css?v=4">
-  <link rel="stylesheet" href="arena-auth.css?v=6">
+  <link rel="stylesheet" href="arena-auth.css?v=7">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
   <link rel="stylesheet" href="arena-home.css?v=42">
   <link rel="stylesheet" href="arena-home-polish.css?v=8">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="arena-topbar.css?v=2">
 
 
-  <script src="arena-auth.js?v=12" defer></script>
+  <script src="arena-auth.js?v=13" defer></script>
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-home.js?v=25" defer></script>
   <script src="arena-news.js?v=20261208-news-gap" defer></script>
@@ -298,7 +298,7 @@
           <details id="arena-guide" class="classic-register-guide" open>
             <summary>Первый турнир</summary>
             <ul>
-              <li><a href="account.html" data-bx-auth="register">Профиль игрока</a></li>
+              <li><a href="register.html">Профиль игрока</a></li>
               <li><a href="Турнирная сетка.dc.html">Календарь турниров</a></li>
             </ul>
           </details>
@@ -311,14 +311,14 @@
           </section>
           <section class="classic-register-guest" aria-labelledby="classic-register-signin">
             <h3 id="classic-register-signin">Вход на арену</h3>
-            <button type="button" class="classic-register-control classic-register-discord" data-bx-auth="discord" aria-haspopup="dialog">
+            <button type="button" class="classic-register-control classic-register-discord" data-bx-auth="discord">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
               Войти через Discord
             </button>
             <p class="classic-register-divider">или по почте</p>
             <div class="classic-register-email">
-              <a class="classic-register-control" href="account.html" data-bx-auth="login" aria-haspopup="dialog">Войти</a>
-              <a class="classic-register-control" href="account.html" data-bx-auth="register" aria-haspopup="dialog">Зарегистрироваться</a>
+              <a class="classic-register-control" href="auth.html">Войти</a>
+              <a class="classic-register-control" href="register.html">Зарегистрироваться</a>
             </div>
           </section>
         </div>
