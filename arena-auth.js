@@ -5,7 +5,7 @@ if(window.BXArenaAuth)return;
 if(new URLSearchParams(location.search).get('demo')==='1')return;
 const $=id=>document.getElementById(id);
 const base=new URL('.',location.href),accountURL=new URL('account.html',base).href;
-let client=null,initializing=null,sdkPromise=null,session=null,busy=false,mode='login',trigger=null;
+let client=null,initializing=null,sdkPromise=null,session=null,busy=false,mode='login',trigger=null,resendTimer=null,resendUntil=0,resendEmail='';
 const profileIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
 function deadline(promise,ms=12000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Сервис входа не ответил. Проверь соединение и попробуй ещё раз.')),ms);})]).finally(()=>clearTimeout(timer));}
 async function boundedFetch(input,init={}){
@@ -27,6 +27,23 @@ function sdk(){
  return sdkPromise;
 }
 function announce(text){$('bx-auth-message').textContent=text;}
+function startResendCooldown(seconds=30){
+ resendUntil=Date.now()+seconds*1000;
+ const button=$('bx-auth-resend');if(!button)return;
+ button.hidden=false;button.disabled=true;
+ clearInterval(resendTimer);
+ const tick=()=>{
+  const left=Math.max(0,Math.ceil((resendUntil-Date.now())/1000));
+  button.textContent=left?('Повторить отправку через '+left+' сек.'):'Отправить письмо повторно';
+  button.disabled=left>0;
+  if(!left){clearInterval(resendTimer);resendTimer=null;}
+ };
+ tick();resendTimer=setInterval(tick,250);
+}
+function revealResend(email){
+ resendEmail=email||$('bx-auth-email').value.trim();
+ if(resendEmail){$('bx-auth-resend').hidden=false;startResendCooldown(30);}
+}
 function avatarURL(user){
  const meta=user.user_metadata||{};
  const discord=user.identities?.find(identity=>identity.provider==='discord')?.identity_data;
@@ -103,6 +120,7 @@ function setMode(next){
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
  $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Не помню пароль';
  announce('');
+ $('bx-auth-resend').hidden=true;
 }
 function open(next='login'){
  trigger=document.activeElement;setMode(next);
@@ -113,14 +131,14 @@ function open(next='login'){
 function close(){$('bx-auth-dialog').close();}
 function errorText(error){
  if(error.code==='invalid_credentials')return 'Проверь почту и пароль.';
- if(error.code==='email_not_confirmed')return 'Подтверди почту по ссылке из письма.';
- if(error.status===429)return 'Слишком много попыток. Попробуй немного позже.';
+ if(error.code==='email_not_confirmed'){revealResend($('bx-auth-email').value.trim());return 'Подтверди почту по ссылке из письма. Можно запросить новое письмо ниже.';}
+ if(error.status===429||/rate.?limit|too many requests/i.test(error.message||''))return 'Сервис временно ограничил отправку. Подожди и попробуй снова.';
  if(error.name==='AbortError')return 'Сервис входа не ответил. Попробуй ещё раз.';
  return error.message||'Не удалось войти. Повтори попытку.';
 }
 async function action(fn){
  if(busy)return;busy=true;$('bx-auth-fields').disabled=true;$('bx-auth-form').setAttribute('aria-busy','true');
- try{const c=await ready();await fn(c);}catch(error){announce(errorText(error));}
+ try{const c=await ready();await fn(c);}catch(error){if(mode==='register'&&(error.status===429||/rate.?limit|too many requests/i.test(error.message||''))){revealResend($('bx-auth-email').value.trim());}announce(errorText(error));}
  finally{busy=false;$('bx-auth-fields').disabled=false;$('bx-auth-form').setAttribute('aria-busy','false');}
 }
 function rememberPage(){try{sessionStorage.setItem('bx-auth-return',location.pathname);}catch{}}
@@ -142,6 +160,7 @@ function mount(){
  <label>Почта<input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label>
  <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" id="bx-auth-show" aria-pressed="false" aria-controls="bx-auth-password">Показать</button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
  <p id="bx-auth-message" role="status" aria-live="polite"></p>
+ <button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <button id="bx-auth-submit" type="submit">Войти</button>
  <button id="bx-auth-discord" type="button">Продолжить с Discord</button>
  <button id="bx-auth-help" type="button">Не помню пароль</button>
@@ -150,6 +169,18 @@ function mount(){
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('bx-auth-open');$('bx-auth-password').value='';if(trigger?.isConnected)trigger.focus();});
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}});
  $('bx-auth-close').onclick=close;
+ $('bx-auth-resend').onclick=()=>{
+  const email=$('bx-auth-email').value.trim()||resendEmail;
+  if(!email){announce('Сначала укажи почту, на которую нужно отправить письмо.');$('bx-auth-email').focus();return;}
+  if(Date.now()<resendUntil)return;
+  announce('Отправляем письмо повторно…');
+  action(async c=>{
+   const {error}=await deadline(c.auth.resend({type:'signup',email,options:{emailRedirectTo:redirect()}}));
+   if(error)throw error;
+   resendEmail=email;startResendCooldown(30);
+   announce('Запрос принят. Проверь почту и папку «Спам».');
+  });
+ };
  $('bx-auth-login').onclick=()=>setMode('login');$('bx-auth-register').onclick=()=>setMode('register');
  $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
  $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').textContent=show?'Скрыть':'Показать';$('bx-auth-show').setAttribute('aria-pressed',String(show));};
@@ -166,7 +197,7 @@ function mount(){
    if(result.error)throw result.error;
    $('bx-auth-password').value='';
    if(result.data?.session){publish(result.data.session);close();}
-   else announce(selected==='email'?'Если аккаунт с этой почтой существует, мы отправили ссылку для входа.':'Проверь почту и подтверди регистрацию. Если аккаунт уже есть, перейди во вкладку «Вход».');
+   else {if(selected==='register')revealResend(email);announce(selected==='email'?'Если аккаунт с этой почтой существует, мы отправили ссылку для входа.':'Проверь почту и подтверди регистрацию. Если письмо не пришло, можно запросить его повторно после таймера.');}
   });
  };
  $('bx-auth-discord').onclick=()=>{announce('Переходим к Discord…');action(async c=>{rememberPage();const {error}=await deadline(c.auth.signInWithOAuth({provider:'discord',options:{redirectTo:redirect()}}));if(error)throw error;});};
