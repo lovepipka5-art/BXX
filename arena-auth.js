@@ -183,40 +183,16 @@ function mount(){
   <span class="bx-auth-live"><i></i> СЕЗОН ОТКРЫТ</span>
  </div>
  <div class="bx-auth-scene" aria-hidden="true">
-  <div class="bx-auth-scene-grid"></div><div class="bx-auth-scene-light"></div>
+  <div class="bx-auth-scene-glow"></div>
+  <div class="bx-auth-scene-halo"></div>
+  <div class="bx-auth-scene-beams"><i></i><i></i><i></i></div>
+  <div class="bx-auth-scene-floor"></div>
+  <div class="bx-auth-scene-mark">ARENA</div>
+  <div class="bx-auth-scene-scan"></div>
   <div class="bx-auth-scene-frame"></div>
-  <svg class="bx-auth-illustration" viewBox="0 0 760 640" role="presentation" xmlns="http://www.w3.org/2000/svg">
-   <defs>
-    <linearGradient id="bxArmor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292a2d"/><stop offset=".52" stop-color="#111214"/><stop offset="1" stop-color="#070708"/></linearGradient>
-    <linearGradient id="bxEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3944"/><stop offset="1" stop-color="#8c0711"/></linearGradient>
-    <radialGradient id="bxGlow"><stop stop-color="#e10613" stop-opacity=".34"/><stop offset="1" stop-color="#e10613" stop-opacity="0"/></radialGradient>
-   </defs>
-   <ellipse cx="380" cy="520" rx="315" ry="92" fill="url(#bxGlow)"/>
-   <path d="M70 470V155H690V470" fill="none" stroke="#292a2d" stroke-width="10"/>
-   <path d="M92 470V176H668V470" fill="none" stroke="#6f151d" stroke-width="2"/>
-   <path d="M92 176H668M92 470H668" stroke="#e10613" stroke-width="3"/>
-   <path d="M160 176V470M260 176V470M360 176V470M460 176V470M560 176V470" stroke="#292a2d" stroke-width="2"/>
-   <path d="M92 274H668M92 372H668" stroke="#292a2d" stroke-width="2"/>
-   <path d="M380 52V150M176 76V150M584 76V150" stroke="#e10613" stroke-width="2"/>
-   <path d="M330 52H430V76H330Z" fill="#e10613"/>
-   <path d="M350 88H410V98H350Z" fill="#f2efea" opacity=".65"/>
-   <path d="M0 500H760" stroke="#e10613" stroke-width="2" opacity=".6"/>
-   <path d="M0 530H760M0 565H760M0 600H760" stroke="#292a2d" stroke-width="2"/>
-   <g class="bx-auth-fighter">
-    <path d="M248 640L265 512Q276 470 313 444L335 416H425L447 444Q484 470 495 512L512 640Z" fill="url(#bxArmor)" stroke="#50151c" stroke-width="4"/>
-    <path d="M313 462L350 432L380 458L410 432L447 462L430 514H330Z" fill="#1c1d20" stroke="#3b3c40" stroke-width="2"/>
-    <path d="M338 418Q330 380 340 345Q350 308 380 300Q410 308 420 345Q430 380 422 418L405 446H355Z" fill="#090a0b" stroke="#6f1b23" stroke-width="3"/>
-    <path d="M344 360Q380 339 416 360" fill="none" stroke="#e10613" stroke-width="4"/>
-    <path d="M354 376H371M389 376H406" stroke="#f2efea" stroke-width="4" opacity=".9"/>
-    <path d="M340 432L300 465L278 560L306 574L350 490M420 432L460 465L482 560L454 574L410 490" fill="url(#bxArmor)" stroke="#5b171e" stroke-width="4"/>
-    <path d="M278 560L272 610L316 622L326 580M482 560L488 610L444 622L434 580" fill="#17181b" stroke="#6e2026" stroke-width="3"/>
-    <path d="M350 446L380 466L410 446" fill="none" stroke="url(#bxEdge)" stroke-width="5"/>
-    <path d="M335 514H425" stroke="#e10613" stroke-width="3" opacity=".7"/>
-   </g>
-   <path d="M70 470V176M690 470V176" stroke="#e10613" stroke-width="5" opacity=".45"/>
-  </svg>
   <div class="bx-auth-scene-caption"><span>АРЕНА / 01</span><span>ВЫХОД НА БОЙ</span></div>
  </div>
+ <div class="bx-auth-art-index"><span>16 бойцов</span><span>4 режима</span><span>сезон 01</span></div>
  <div class="bx-auth-art-bottom">
   <strong>ТВОЯ ИГРА.<br><em>ТВОЯ АРЕНА.</em></strong>
   <span>СОБЕРИ ПРОФИЛЬ. ВЫХОДИ НА БОЙ. ПОДНИМАЙСЯ В РЕЙТИНГЕ.</span>
