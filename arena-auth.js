@@ -116,19 +116,20 @@ function ready(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
+ document.body.classList.toggle('is-register',signup);document.body.classList.toggle('is-login',!signup);
  $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением';
  $('bx-auth-caption').textContent=signup?'Создай игровой профиль и выходи на арену.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы продолжить игру.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
  $('bx-auth-password').minLength=signup?8:1;$('bx-auth-password').autocomplete=signup?'new-password':'current-password';
- $('bx-auth-password').value='';$('bx-auth-password').type='password';$('bx-auth-show').textContent='Показать пароль';$('bx-auth-show').setAttribute('aria-pressed','false');
+ $('bx-auth-password').value='';$('bx-auth-password').type='password';$('bx-auth-show').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>';$('bx-auth-show').setAttribute('aria-label','Показать пароль');$('bx-auth-show').setAttribute('aria-pressed','false');
  $('bx-auth-hint').hidden=!signup;
  const confirmWrap=$('bx-auth-confirm-wrap');
  if(confirmWrap){confirmWrap.hidden=!signup;const confirm=$('bx-auth-confirm');confirm.disabled=!signup;confirm.required=signup;confirm.value='';}
  const consent=$('bx-auth-consent');if(consent)consent.hidden=!signup;
  const content=$('bx-auth-dialog')?.querySelector('.bx-auth-content');
  if(content){content.classList.remove('is-switching');void content.offsetWidth;content.classList.add('is-switching');}
- $('bx-auth-submit').textContent=signup?'Создать профиль':emailOnly?'Получить ссылку':'Войти в аккаунт';
+ $('bx-auth-submit').textContent=signup?'Создать аккаунт':emailOnly?'Получить ссылку':'Войти в аккаунт';$('bx-auth-register-note').hidden=!signup;
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
  $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Не помню пароль';
  announce('');
@@ -152,9 +153,9 @@ function errorText(error){
  return error.message||'Не удалось войти. Повтори попытку.';
 }
 async function action(fn){
- if(busy)return;busy=true;$('bx-auth-fields').disabled=true;$('bx-auth-form').setAttribute('aria-busy','true');
+ if(busy)return;busy=true;$('bx-auth-fields').disabled=true;$('bx-auth-form').setAttribute('aria-busy','true');$('bx-auth-submit').classList.add('is-loading');$('bx-auth-submit').textContent=mode==='register'?'Создание аккаунта…':mode==='email'?'Отправка ссылки…':'Входим…';
  try{const c=await ready();await fn(c);}catch(error){if(mode==='register'&&(error.status===429||/rate.?limit|too many requests/i.test(error.message||''))){revealResend($('bx-auth-email').value.trim());}announce(errorText(error));}
- finally{busy=false;$('bx-auth-fields').disabled=false;$('bx-auth-form').setAttribute('aria-busy','false');}
+ finally{busy=false;$('bx-auth-fields').disabled=false;$('bx-auth-form').setAttribute('aria-busy','false');$('bx-auth-submit').classList.remove('is-loading');$('bx-auth-submit').textContent=mode==='register'?'Создать аккаунт':mode==='email'?'Получить ссылку':'Войти в аккаунт';}
 }
 function rememberPage(){try{sessionStorage.setItem('bx-auth-return',location.pathname);}catch{}}
 // Переключение «Вход / Регистрация» меняет и адрес, чтобы страницу можно было
@@ -198,11 +199,11 @@ function mount(){
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
  <form id="bx-auth-form"><fieldset id="bx-auth-fields">
  <div class="bx-auth-modes" role="group" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" aria-pressed="false">Регистрация</button></div>
- <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p>
- <label id="bx-auth-name-label" hidden>Никнейм<input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" disabled></label>
- <label>Почта<input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label>
- <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" id="bx-auth-show" aria-pressed="false" aria-controls="bx-auth-password">Показать</button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
- <div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повтори пароль</label><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" disabled></div>
+ <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p><p class="bx-auth-register-note" id="bx-auth-register-note" hidden>Один профиль для турниров, рейтинга и твоих результатов.</p>
+ <label id="bx-auth-name-label" class="bx-auth-field bx-auth-field--nickname" hidden><span>Игровой никнейм</span><input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, Scorpion" disabled></label>
+ <label class="bx-auth-field bx-auth-field--email"><span>Электронная почта</span><input id="bx-auth-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+ <div id="bx-auth-password-wrap" class="bx-auth-field bx-auth-field--password"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 8 символов"><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
+ <div id="bx-auth-confirm-wrap" class="bx-auth-field bx-auth-field--confirm" hidden><label for="bx-auth-confirm">Повтори пароль</label><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Введи пароль ещё раз" disabled></div>
  <p id="bx-auth-message" role="status" aria-live="polite"></p>
  <button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <p id="bx-auth-consent" class="bx-auth-consent" hidden>Создавая профиль, ты принимаешь <a href="Условия использования.html">условия</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a>.</p>
@@ -231,7 +232,7 @@ function mount(){
  $('bx-auth-login').onclick=()=>{setMode('login');swapPage('login');};
  $('bx-auth-register').onclick=()=>{setMode('register');swapPage('register');};
  $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
- $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').textContent=show?'Скрыть пароль':'Показать';$('bx-auth-show').setAttribute('aria-pressed',String(show));};
+ $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.9 10.9 0 0 1 12 5c6.1 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.8 7.7 2.5 12 2.5 12s3.4 7 9.5 7c1.1 0 2.1-.2 3-.6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>';$('bx-auth-show').setAttribute('aria-pressed',String(show));};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
   const selected=mode,email=$('bx-auth-email').value.trim(),password=$('bx-auth-password').value,name=$('bx-auth-name').value.trim();
