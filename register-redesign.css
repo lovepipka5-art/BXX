@@ -1,157 +1,165 @@
-/* BX ARENA — registration-only visual refinement.
-   Scope is intentionally limited to .bx-auth-page.is-register. */
-.bx-auth-page.is-register {
-  --bxx-red: #e10613;
-  --bxx-red-hover: #f21b29;
-  --bxx-text: #f3f0ec;
-  --bxx-muted: #b7b2b1;
-  --bxx-line: #393336;
-  --bxx-field: #111012;
+/* BX ARENA — account access pages. Minimal, consistent and mobile-first.
+   Scoped to the dedicated registration/login routes only. */
+.bx-auth-page:is(.is-register,.is-login) {
   min-height: 100svh;
   min-height: 100dvh;
+  margin: 0;
   overflow-x: clip;
-  color: var(--bxx-text);
-  background: #0b0a0c;
+  color: #f4f1ed;
+  background: #09090b;
   font-family: Manrope, Arial, sans-serif;
 }
-.bx-auth-page.is-register::before { display: none; }
-.bx-auth-page.is-register #bx-auth-dialog {
+.bx-auth-page:is(.is-register,.is-login)::before { display: none; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog {
+  position: static;
+  display: block;
   width: 100%;
   min-height: 100svh;
   min-height: 100dvh;
+  margin: 0;
+  padding: 0;
   overflow: visible;
-  color: var(--bxx-text);
+  border: 0;
+  border-radius: 0;
   background: transparent;
+  color: #f4f1ed;
+  text-align: left;
 }
-.bx-auth-page.is-register .bx-auth-layout {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog * { box-sizing: border-box; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog [hidden] { display: none !important; }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-layout {
   display: grid;
-  width: min(1120px, 100%);
+  width: min(1100px, 100%);
   min-height: 100svh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 64px 44px 48px;
+  padding: 30px 42px 44px;
   grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
   align-items: center;
-  gap: clamp(44px, 6vw, 88px);
+  gap: clamp(42px, 5vw, 72px);
 }
-.bx-auth-page.is-register .bx-auth-art {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art {
   display: flex;
   min-width: 0;
   min-height: 0;
-  height: min(690px, calc(100dvh - 112px));
   flex-direction: column;
   justify-content: center;
   padding: 0;
   border: 0;
   background: transparent;
 }
-.bx-auth-page.is-register .bx-auth-art-top {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-top {
   display: flex;
-  min-height: 32px;
+  min-height: 34px;
   align-items: center;
   justify-content: flex-start;
 }
-.bx-auth-page.is-register .bx-auth-brand {
-  color: #f8f5f0;
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-brand {
+  color: #f7f4ef;
   font: 800 23px/1 Manrope, Arial, sans-serif;
   letter-spacing: -.075em;
   text-decoration: none;
 }
-.bx-auth-page.is-register .bx-auth-brand b { color: var(--bxx-red); }
-.bx-auth-page.is-register .bx-auth-live,
-.bx-auth-page.is-register .bx-auth-art-index,
-.bx-auth-page.is-register .bx-auth-scene-caption,
-.bx-auth-page.is-register .bx-auth-scene-grain,
-.bx-auth-page.is-register .bx-auth-art-bottom > span { display: none; }
-.bx-auth-page.is-register .bx-auth-scene {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-brand b { color: #e10613; }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-live,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-index,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-scene-caption,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-scene-grain,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-bottom > span,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-register-note,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-hint {
+  display: none !important;
+}
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-scene {
   position: relative;
-  height: clamp(280px, 42vh, 410px);
+  height: clamp(270px, 39vh, 380px);
   min-height: 0;
-  margin: 24px 0 25px;
+  margin: 22px 0 24px;
   overflow: hidden;
   isolation: isolate;
-  background: #171316;
+  background: #141214;
+  border: 1px solid #292326;
 }
-.bx-auth-page.is-register .bx-auth-scene-photo {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-scene-photo {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 54%;
-  filter: saturate(.9) contrast(1.04) brightness(.84);
+  filter: saturate(.9) contrast(1.05) brightness(.88);
+  animation: bxx-auth-image-in .35s ease both;
 }
-.bx-auth-page.is-register .bx-auth-scene-shade {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-scene-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(8,7,9,.2), transparent 38%);
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(7,7,9,.2), transparent 42%);
 }
-.bx-auth-page.is-register .bx-auth-art-bottom {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-bottom {
   display: block;
   padding: 0;
   border: 0;
 }
-.bx-auth-page.is-register .bx-auth-art-bottom strong {
-  color: #f6f1ec;
-  font: 700 clamp(34px, 4vw, 48px)/.98 Oswald, "Arial Narrow", sans-serif;
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-bottom strong {
+  color: #f4f1ed;
+  font: 700 clamp(34px, 4vw, 46px)/.98 Oswald, "Arial Narrow", sans-serif;
   letter-spacing: -.02em;
 }
-.bx-auth-page.is-register .bx-auth-art-bottom em {
-  color: var(--bxx-red);
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-art-bottom em {
+  color: #e10613;
   font-style: normal;
 }
-.bx-auth-page.is-register .bx-auth-content {
+
+/* The form is a column in the layout, not a card inside another card. */
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-content {
   width: 100%;
   max-width: 430px;
   min-width: 0;
   justify-self: end;
-  padding: 8px 0 8px 34px;
+  align-self: center;
+  padding: 4px 0 4px 32px;
   border: 0;
-  border-left: 1px solid #342a2d;
+  border-left: 1px solid #30282b;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  animation: bxx-register-enter .28s ease both;
+  animation: bxx-auth-form-in .28s ease both;
 }
-.bx-auth-page.is-register .bx-auth-content::before { display: none; }
-.bx-auth-page.is-register .bx-auth-modes {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-content::before { display: none; }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-modes {
   display: flex;
-  gap: 25px;
+  gap: 24px;
   margin: 0 0 22px;
-  border-bottom: 1px solid #342e30;
+  border-bottom: 1px solid #30282b;
 }
-.bx-auth-page.is-register #bx-auth-dialog .bx-auth-modes button {
-  min-height: 42px;
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog .bx-auth-modes button {
+  min-height: 44px;
   padding: 0 0 11px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #b6adae;
+  color: #aaa4a5;
   font: 700 13px/1.3 Manrope, Arial, sans-serif;
   cursor: pointer;
 }
-.bx-auth-page.is-register #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"] {
-  border-bottom-color: var(--bxx-red);
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"] {
+  border-bottom-color: #e10613;
   color: #fff;
 }
-.bx-auth-page.is-register #bx-auth-dialog h2 {
-  margin: 0 0 7px;
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog h2 {
+  margin: 0 0 8px;
   color: #f7f3ee;
   font: 650 clamp(30px, 3vw, 36px)/1.08 Oswald, "Arial Narrow", sans-serif;
   letter-spacing: -.015em;
 }
-.bx-auth-page.is-register #bx-auth-caption {
-  margin: 0 0 9px;
-  color: var(--bxx-muted);
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-caption {
+  margin: 0 0 22px;
+  color: #c1babb;
   font: 500 13px/1.55 Manrope, Arial, sans-serif;
 }
-.bx-auth-page.is-register .bx-auth-register-note {
-  margin: 0 0 17px;
-  color: #b2a9aa;
-  font: 500 12px/1.5 Manrope, Arial, sans-serif;
-}
-.bx-auth-page.is-register #bx-auth-form { margin: 0; }
-.bx-auth-page.is-register #bx-auth-fields {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-form { margin: 0; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-fields {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -160,87 +168,90 @@
   padding: 0;
   border: 0;
 }
-.bx-auth-page.is-register #bx-auth-fields > label,
-.bx-auth-page.is-register .bx-auth-field {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-fields > label,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-field {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 7px;
-  margin: 0 0 13px;
-  color: #e9e3e1;
+  margin: 0 0 14px;
+  color: #e9e4e0;
   font: 650 12px/1.4 Manrope, Arial, sans-serif;
 }
-.bx-auth-page.is-register #bx-auth-fields > label[hidden],
-.bx-auth-page.is-register .bx-auth-field[hidden],
-.bx-auth-page.is-register #bx-auth-fields [hidden] { display: none !important; }
-.bx-auth-page.is-register #bx-auth-dialog input {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-fields > label[hidden],
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-field[hidden],
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-fields [hidden] { display: none !important; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog input {
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 50px;
   margin: 0;
   padding: 12px 14px 12px 42px;
-  border: 1px solid var(--bxx-line);
+  border: 1px solid #393235;
   border-radius: 5px;
   outline: 0;
-  background-color: var(--bxx-field);
+  background-color: #111012;
   color: #f7f2ed;
   font: 500 16px/1.35 Manrope, Arial, sans-serif;
   box-shadow: none;
-  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+  transition: border-color .16s ease, background-color .16s ease;
 }
-.bx-auth-page.is-register #bx-auth-dialog input::placeholder { color: #8d8586; opacity: 1; }
-.bx-auth-page.is-register #bx-auth-name,
-.bx-auth-page.is-register #bx-auth-email,
-.bx-auth-page.is-register #bx-auth-password,
-.bx-auth-page.is-register #bx-auth-confirm {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog input::placeholder {
+  color: #8e8587;
+  opacity: 1;
+}
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-name,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-email,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-password,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-confirm {
   background-repeat: no-repeat;
   background-position: 14px center;
   background-size: 17px;
 }
-.bx-auth-page.is-register #bx-auth-name {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-name {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5a4a7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20c.5-4 3-6 7.5-6s7 2 7.5 6'/%3E%3C/svg%3E");
 }
-.bx-auth-page.is-register #bx-auth-email {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-email {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5a4a7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E");
 }
-.bx-auth-page.is-register #bx-auth-password,
-.bx-auth-page.is-register #bx-auth-confirm {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-password,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-confirm {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5a4a7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
 }
-.bx-auth-page.is-register #bx-auth-dialog input:focus {
-  border-color: #e24a55;
-  background-color: #151114;
-  box-shadow: 0 0 0 2px rgba(225,6,19,.14);
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog input:focus {
+  border-color: #a63a43;
+  background-color: #131012;
+  box-shadow: none;
 }
-.bx-auth-page.is-register #bx-auth-dialog input:user-invalid {
-  border-color: #d65a63;
-  box-shadow: 0 0 0 2px rgba(214,90,99,.1);
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog input:focus-visible {
+  outline: 2px solid rgba(225,6,19,.42);
+  outline-offset: 2px;
 }
-.bx-auth-page.is-register .bx-auth-password {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-password {
   position: relative;
   display: block;
   min-width: 0;
 }
-.bx-auth-page.is-register .bx-auth-password input { padding-right: 52px; }
-.bx-auth-page.is-register #bx-auth-show {
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-password input { padding-right: 52px; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-show {
   position: absolute;
   top: 50%;
   right: 5px;
   display: grid;
-  width: 42px;
-  height: 42px;
-  min-height: 42px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
   place-items: center;
   transform: translateY(-50%);
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #c5babb;
+  color: #bdb3b4;
   cursor: pointer;
 }
-.bx-auth-page.is-register #bx-auth-show svg {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-show svg {
   width: 19px;
   height: 19px;
   fill: none;
@@ -249,44 +260,39 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.bx-auth-page.is-register #bx-auth-show:hover { color: #fff; background: rgba(255,255,255,.045); }
-.bx-auth-page.is-register #bx-auth-hint {
-  margin: 6px 0 0;
-  color: #b3a8a9;
-  font: 500 11px/1.5 Manrope, Arial, sans-serif;
-}
-.bx-auth-page.is-register #bx-auth-confirm-wrap { margin-bottom: 2px; }
-.bx-auth-page.is-register #bx-auth-message {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-show:hover { color: #fff; background: rgba(255,255,255,.04); }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-hint { display: none !important; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-message {
   min-height: 0;
   margin: 2px 0 0;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #f0c4c6;
+  color: #efc5c7;
   font: 500 12px/1.5 Manrope, Arial, sans-serif;
 }
-.bx-auth-page.is-register #bx-auth-message:not(:empty) { margin-top: 8px; }
-.bx-auth-page.is-register .bx-auth-consent {
-  margin: 10px 0 2px;
-  color: #b4aaab;
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-message:not(:empty) { margin-top: 8px; }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-consent {
+  margin: 9px 0 2px;
+  color: #b3aaab;
   font: 500 11px/1.55 Manrope, Arial, sans-serif;
 }
-.bx-auth-page.is-register .bx-auth-consent a {
-  color: #f1e8e7;
-  text-decoration-color: #95636a;
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-consent a {
+  color: #f0e7e5;
+  text-decoration-color: #876269;
   text-underline-offset: 3px;
 }
-.bx-auth-page.is-register #bx-auth-submit {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-submit {
   display: flex;
   width: 100%;
   min-height: 52px;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 15px 0 0;
-  border: 1px solid var(--bxx-red);
+  margin: 14px 0 0;
+  border: 1px solid #e10613;
   border-radius: 5px;
-  background: var(--bxx-red);
+  background: #e10613;
   color: #fff;
   box-shadow: none;
   font: 800 13px/1.2 Manrope, Arial, sans-serif;
@@ -294,26 +300,26 @@
   cursor: pointer;
   transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
 }
-.bx-auth-page.is-register #bx-auth-submit:hover:not(:disabled) {
-  border-color: var(--bxx-red-hover);
-  background: var(--bxx-red-hover);
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-submit:hover:not(:disabled) {
+  border-color: #f21b29;
+  background: #f21b29;
 }
-.bx-auth-page.is-register #bx-auth-submit:active:not(:disabled) { transform: translateY(1px); }
-.bx-auth-page.is-register #bx-auth-submit.is-loading::after {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-submit:active:not(:disabled) { transform: translateY(1px); }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-submit.is-loading::after {
   content: "";
   width: 14px;
   height: 14px;
   border: 2px solid rgba(255,255,255,.42);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: bxx-register-spin .7s linear infinite;
+  animation: bxx-auth-spin .7s linear infinite;
 }
-.bx-auth-page.is-register #bx-auth-submit:disabled { opacity: .8; cursor: wait; }
-.bx-auth-page.is-register #bx-auth-discord {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-submit:disabled { opacity: .8; cursor: wait; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-discord {
   width: 100%;
   min-height: 48px;
   margin: 10px 0 0;
-  border: 1px solid #4a4143;
+  border: 1px solid #464043;
   border-radius: 5px;
   background: transparent;
   color: #eee8e5;
@@ -321,9 +327,12 @@
   cursor: pointer;
   transition: border-color .16s ease, background-color .16s ease;
 }
-.bx-auth-page.is-register #bx-auth-discord:hover { border-color: #8a6268; background: #151113; }
-.bx-auth-page.is-register #bx-auth-help,
-.bx-auth-page.is-register #bx-auth-resend {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-discord:hover {
+  border-color: #7d6468;
+  background: #131012;
+}
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-help,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-resend {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -334,32 +343,37 @@
   font: 600 12px/1.4 Manrope, Arial, sans-serif;
   cursor: pointer;
 }
-.bx-auth-page.is-register #bx-auth-help:hover,
-.bx-auth-page.is-register #bx-auth-resend:hover:not(:disabled) { color: #fff; }
-.bx-auth-page.is-register #bx-auth-home-link { display: none; }
-.bx-auth-page.is-register .bx-auth-home-link {
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-help:hover,
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-resend:hover:not(:disabled) { color: #fff; }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-home-link {
   position: absolute;
-  top: 24px;
-  right: max(24px, calc((100vw - 1120px)/2));
-  color: #c9c1c0;
+  top: 28px;
+  right: max(24px, calc((100vw - 1100px)/2 + 42px));
+  color: #c1b9b8;
   font: 600 11px/1.4 Manrope, Arial, sans-serif;
   text-decoration: none;
 }
-.bx-auth-page.is-register .bx-auth-home-link:hover { color: #fff; }
-.bx-auth-page.is-register #bx-auth-dialog :focus-visible,
-.bx-auth-page.is-register .bx-auth-home-link:focus-visible {
-  outline: 2px solid #ff737b;
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-home-link:hover { color: #fff; }
+.bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog :focus-visible,
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-home-link:focus-visible {
+  outline: 2px solid #e45a63;
   outline-offset: 3px;
 }
-.bx-auth-page.is-register .bx-auth-content.is-switching { animation: bxx-register-enter .2s ease both; }
-@keyframes bxx-register-enter {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+.bx-auth-page:is(.is-register,.is-login) .bx-auth-content.is-switching {
+  animation: bxx-auth-form-in .18s ease both;
 }
-@keyframes bxx-register-spin { to { transform: rotate(360deg); } }
+@keyframes bxx-auth-image-in {
+  from { opacity: .6; }
+  to { opacity: 1; }
+}
+@keyframes bxx-auth-form-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bxx-auth-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 820px) {
-  .bx-auth-page.is-register .bx-auth-layout {
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-layout {
     display: flex;
     min-height: 100svh;
     min-height: 100dvh;
@@ -367,55 +381,59 @@
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
-    padding: 66px 24px max(28px, env(safe-area-inset-bottom));
+    padding: 22px 18px max(26px, env(safe-area-inset-bottom));
   }
-  .bx-auth-page.is-register .bx-auth-art {
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-art {
     height: auto;
     min-height: 0;
   }
-  .bx-auth-page.is-register .bx-auth-art-top { min-height: 28px; }
-  .bx-auth-page.is-register .bx-auth-brand { font-size: 20px; }
-  .bx-auth-page.is-register .bx-auth-scene {
-    height: clamp(108px, 17vh, 158px);
-    min-height: 108px;
-    margin: 14px 0 20px;
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-art-top {
+    min-height: 30px;
+    padding-right: 116px;
   }
-  .bx-auth-page.is-register .bx-auth-art-bottom { display: none; }
-  .bx-auth-page.is-register .bx-auth-content {
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-brand { font-size: 18px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-scene {
+    height: clamp(88px, 13vh, 108px);
+    min-height: 88px;
+    margin: 14px 0 18px;
+  }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-art-bottom { display: none; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-content {
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     align-self: center;
     padding: 0;
     border: 0;
     animation: none;
   }
-  .bx-auth-page.is-register .bx-auth-modes { margin-bottom: 19px; }
-  .bx-auth-page.is-register #bx-auth-dialog h2 { font-size: 32px; }
-  .bx-auth-page.is-register .bx-auth-register-note { margin-bottom: 15px; }
-  .bx-auth-page.is-register #bx-auth-fields > label,
-  .bx-auth-page.is-register .bx-auth-field { margin-bottom: 12px; }
-  .bx-auth-page.is-register #bx-auth-submit { margin-top: 13px; }
-  .bx-auth-page.is-register .bx-auth-home-link {
-    top: 21px;
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-modes { margin-bottom: 18px; }
+  .bx-auth-page:is(.is-register,.is-login) #bx-auth-dialog h2 { font-size: 32px; }
+  .bx-auth-page:is(.is-register,.is-login) #bx-auth-caption { margin-bottom: 18px; }
+  .bx-auth-page:is(.is-register,.is-login) #bx-auth-fields > label,
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-field { margin-bottom: 12px; }
+  .bx-auth-page:is(.is-register,.is-login) #bx-auth-submit { margin-top: 13px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-home-link {
+    top: 22px;
     right: 18px;
-    font-size: 10px;
+    font-size: 9px;
+    white-space: nowrap;
   }
 }
 @media (max-width: 380px) {
-  .bx-auth-page.is-register .bx-auth-layout { padding-inline: 16px; }
-  .bx-auth-page.is-register .bx-auth-brand { font-size: 18px; }
-  .bx-auth-page.is-register .bx-auth-home-link { right: 16px; font-size: 9px; }
-  .bx-auth-page.is-register .bx-auth-scene { height: 100px; min-height: 100px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-layout { padding-inline: 14px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-art-top { padding-right: 104px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-brand { font-size: 17px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-home-link { right: 14px; font-size: 8px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-scene { height: 84px; min-height: 84px; }
 }
 @media (min-width: 821px) and (max-height: 760px) {
-  .bx-auth-page.is-register .bx-auth-layout { padding-block: 48px 28px; }
-  .bx-auth-page.is-register .bx-auth-art { height: auto; }
-  .bx-auth-page.is-register .bx-auth-scene { height: min(34vh, 260px); }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-layout { padding-block: 36px 26px; }
+  .bx-auth-page:is(.is-register,.is-login) .bx-auth-scene { height: min(33vh, 250px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bx-auth-page.is-register *,
-  .bx-auth-page.is-register *::before,
-  .bx-auth-page.is-register *::after {
+  .bx-auth-page:is(.is-register,.is-login) *,
+  .bx-auth-page:is(.is-register,.is-login) *::before,
+  .bx-auth-page:is(.is-register,.is-login) *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
