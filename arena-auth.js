@@ -9,7 +9,7 @@ const base=new URL('.',location.href),accountURL=new URL('account.html',base).hr
 const pageURL=next=>new URL(next==='register'?'register.html':'auth.html',base).href;
 const authPage=()=>document.body.classList.contains('bx-auth-page');
 // Какую форму показывать на странице: из адреса или из data-bx-auth-mode.
-const pageMode=()=>{const asked=new URLSearchParams(location.search).get('mode');if(asked==='register'||asked==='login')return asked;return document.body.dataset.bxAuthMode==='register'?'register':'login';};
+const pageMode=()=>document.body.dataset.bxAuthMode==='register'?'register':'login';
 let client=null,initializing=null,sdkPromise=null,session=null,busy=false,mode='login',trigger=null,resendTimer=null,resendUntil=0,resendEmail='';
 const profileIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
 function deadline(promise,ms=12000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Сервис входа не ответил. Проверь соединение и попробуй ещё раз.')),ms);})]).finally(()=>clearTimeout(timer));}
