@@ -428,3 +428,24 @@
   .bx-auth-page *::before,
   .bx-auth-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.bx-auth-page .bx-auth-social-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:13px 0 0;
+  color:#77747e;
+  font:600 9px/1 "IBM Plex Mono",monospace;
+  letter-spacing:.14em;
+}
+.bx-auth-page .bx-auth-social-label::before,
+.bx-auth-page .bx-auth-social-label::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:#302f37;
+}
+.bx-auth-page .bx-auth-social-label span{flex:none}
+@media(max-width:680px){
+  .bx-auth-page .bx-auth-social-label{margin-top:12px}
+}
