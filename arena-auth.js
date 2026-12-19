@@ -11,6 +11,23 @@ const authPage=()=>document.body.classList.contains('bx-auth-page');
 // Какую форму показывать на странице: из адреса или из data-bx-auth-mode.
 const pageMode=()=>document.body.dataset.bxAuthMode==='register'?'register':'login';
 let client=null,initializing=null,sdkPromise=null,session=null,busy=false,mode='login',trigger=null,resendTimer=null,resendUntil=0,resendEmail='';
+// «Запомнить меня»: с галочкой сессия живёт в localStorage и вход переживает
+// закрытие браузера; без галочки — в sessionStorage, то есть до закрытия вкладки.
+const REMEMBER_KEY='bx-auth-remember';
+let rememberSession=true;
+try{const stored=localStorage.getItem(REMEMBER_KEY);if(stored==='0'||stored==='1')rememberSession=stored==='1';}catch{}
+const authStorage={
+ getItem(key){try{return localStorage.getItem(key)??sessionStorage.getItem(key);}catch{return null;}},
+ setItem(key,value){
+  try{
+   const keep=rememberSession?localStorage:sessionStorage;
+   const drop=rememberSession?sessionStorage:localStorage;
+   keep.setItem(key,value);
+   drop.removeItem(key);
+  }catch{}
+ },
+ removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key);}catch{}}
+};
 const profileIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
 function deadline(promise,ms=12000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Сервис входа не ответил. Проверь соединение и попробуй ещё раз.')),ms);})]).finally(()=>clearTimeout(timer));}
 async function boundedFetch(input,init={}){
@@ -105,7 +122,7 @@ function ready(){
   await sdk();
   if(!client){
    client=window.supabase.createClient('https://fewfpimbfgxlzghfqkmc.supabase.co','sb_publishable_5Pgf3aTIsP_HwmrO5RakEA_H4DF7Mny',{
-    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:boundedFetch}
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:authStorage},global:{fetch:boundedFetch}
    });
    client.auth.onAuthStateChange((_event,next)=>publish(next));
   }
@@ -130,7 +147,9 @@ function setMode(next){
  if(content){content.classList.remove('is-switching');void content.offsetWidth;content.classList.add('is-switching');}
  $('bx-auth-submit').textContent=signup?'Создать профиль':emailOnly?'Получить ссылку':'Войти в аккаунт';
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
- $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Не помню пароль';
+ $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Забыли пароль?';
+ const rememberBox=$('bx-auth-remember');
+ if(rememberBox){const rememberLabel=rememberBox.closest('.bx-auth-check');if(rememberLabel)rememberLabel.hidden=signup||emailOnly;}
  announce('');
  $('bx-auth-resend').hidden=true;
 }
@@ -199,12 +218,11 @@ function mount(){
  <label for="bx-auth-email">Электронная почта<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="name@example.com"></div></label>
  <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 8 символов"></div><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
  <div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повтори пароль</label><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" disabled></div>
- <p id="bx-auth-message" role="status" aria-live="polite"></p>
+ <div class="bx-auth-remember"><label class="bx-auth-check" for="bx-auth-remember"><input id="bx-auth-remember" type="checkbox"><span class="bx-auth-check-box" aria-hidden="true"></span><span>Запомнить меня</span></label><button id="bx-auth-help" type="button">Забыли пароль?</button></div>\n <p id="bx-auth-message" role="status" aria-live="polite"></p>
  <button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <p id="bx-auth-consent" class="bx-auth-consent" hidden>Создавая профиль, ты принимаешь <a href="Условия использования.html">условия</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a>.</p>
  <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
  <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
- <button id="bx-auth-help" type="button">Не помню пароль</button>
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
@@ -226,7 +244,9 @@ function mount(){
  };
  $('bx-auth-login').onclick=()=>{setMode('login');swapPage('login');};
  $('bx-auth-register').onclick=()=>{setMode('register');swapPage('register');};
- $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
+ const rememberInput=$('bx-auth-remember');
+$('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
+ if(rememberInput){rememberInput.checked=rememberSession;rememberInput.onchange=()=>{rememberSession=rememberInput.checked;try{localStorage.setItem(REMEMBER_KEY,rememberSession?'1':'0');}catch{}};}
  $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').setAttribute('aria-pressed',String(show));$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.2-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
