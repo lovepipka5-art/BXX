@@ -107,6 +107,56 @@ cd agent && npm test        # или: node bx-agent.js --selftest
 
 ---
 
+## С телефона
+
+### 1. Arena Agent Mode в браузере (без установки, бесплатно)
+
+Открой **arena.ai/agent** в браузере телефона (iOS/Android) — там есть
+автономный агент с песочницей, файлами и инструментами, с ежедневным
+бесплатным балансом. Ничего настраивать не нужно; подписка не нужна.
+Это самый простой способ «пользоваться AI с телефона».
+
+### 2. Чат-приложение на твой Arena-ключ (баланс $75)
+
+Любое приложение с кастомным OpenAI-совместимым провайдером:
+
+| Поле | Значение |
+| --- | --- |
+| Provider / API Mode | OpenAI API Compatible |
+| Base URL / API Host | `https://api.arena.ai/v1` |
+| API Key | твой `sk-arena-...` |
+| Model | `arena-auto` или модель со страницы Models |
+
+Приложения: **Chatbox** (Android; на iOS у кастомных эндпоинтов известный
+баг с Bearer-авторизацией — лучше брать Android-версию), **OpenCat** (iOS),
+**LobeChat**, **Maid** (Android). Если поле просит «API Host» без `/v1` —
+убери суффикс (смотри подсказку в поле).
+
+### 3. Терминал на телефоне
+
+**Android + Termux** (F-Droid или GitHub-релиз, не Play-версия):
+
+```bash
+pkg install nodejs git
+git clone <этот репозиторий> bxx && cd bxx
+export ARENA_API_KEY=sk-arena-...
+node agent/bx-agent.js "опиши структуру репозитория"
+```
+
+BX Agent — обычный Node.js-скрипт, поэтому в Termux работает из коробки.
+**Осторожно с Claude Code в Termux:** с апреля 2026 (v2.1.113) официальный
+`npm install -g @anthropic-ai/claude-code` там сломан — Anthropic перешла на
+нативный glibc-бинарь, а Termux использует Bionic; community-обходные пути
+( proot-distro Ubuntu, сторонние лаунчеры) хрупкие. Для coding-агента с
+телефона надёжнее наш BX Agent или облачный вариант ниже.
+
+**iPhone:** Termux нет. Варианты: Arena Agent Mode (п. 1), облачная среда —
+**GitHub Codespaces** в браузере телефона (открыть репозиторий → Code →
+Codespaces → терминал прямо на экране), или SSH-клиент (Termius) к машине,
+где уже запущен агент.
+
+---
+
 ## Важно про деньги и безопасность
 
 - **Баланс — не подписка.** Каждый запрос списывает токены по цене провайдера
