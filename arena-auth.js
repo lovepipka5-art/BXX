@@ -204,9 +204,8 @@ function mount(){
   <img class="bx-auth-scene-photo" src="uploads/bx-mode-fighters.webp" alt="" width="1200" height="877" decoding="async" fetchpriority="high">
   <div class="bx-auth-scene-shade"></div>
   <div class="bx-auth-scene-grain"></div>
-  <div class="bx-auth-scene-caption"><span>АРЕНА / 01</span><span>ВЫХОД НА БОЙ</span></div>
+  <div class="bx-auth-scene-caption"><span>ТУРНИРНАЯ АРЕНА</span><span>ВЫХОД НА БОЙ</span></div>
  </div>
- <div class="bx-auth-art-index"><span>16 бойцов</span><span>4 режима</span><span>сезон 01</span></div>
  <div class="bx-auth-art-bottom">
   <strong>ТВОЯ ИГРА.<br><em>ТВОЯ АРЕНА.</em></strong>
   <span>СОЗДАЙ ПРОФИЛЬ И ВЫХОДИ НА БОЙ.</span>
