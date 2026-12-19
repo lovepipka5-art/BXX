@@ -197,10 +197,6 @@ function mount(){
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
  <section class="bx-auth-art" aria-label="Арена BX ARENA">
- <div class="bx-auth-art-top">
-  <a class="bx-auth-brand" href="Bender X Arena.dc.html" aria-label="BX ARENA — главная">BENDER <b>X</b> ARENA</a>
-  <span class="bx-auth-live"><i></i> СЕЗОН ОТКРЫТ</span>
- </div>
  <div class="bx-auth-scene" aria-hidden="true">
   <img class="bx-auth-scene-photo" src="uploads/bx-mode-fighters.webp" alt="" width="1200" height="877" decoding="async" fetchpriority="high">
   <div class="bx-auth-scene-shade"></div>
