@@ -1,0 +1,16 @@
+{
+  "name": "bx-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coding-агент на Arena API без подписок (mini Claude Code)",
+  "bin": {
+    "bx-agent": "bx-agent.js"
+  },
+  "scripts": {
+    "test": "node bx-agent.js --selftest"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

@@ -5,3 +5,8 @@ skills-lock.json
 
 # Local tooling / npm cache (never part of the site)
 .cache/
+
+# Secrets — API keys live in env / local config only, never in git
+.env
+.env.*
+agent/.env

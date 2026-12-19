@@ -313,6 +313,16 @@ UX-принципы:
 - Документация Arena API не публикует эндпоинт генерации изображений (только `chat/completions`, `responses`, `messages`) — баланс Arena API для картинок в Студии не используется; для текстовых и кодовых задач применять `platform.arena.ai/docs`.
 - Бесплатный Pollinations не имеет SLA: при лимите Студия показывает понятное сообщение и отсчёт до следующего слота.
 
+## 15. AI-инструменты на Arena API вместо подписок — 19.12.2026
+
+Баланс Arena API (platform.arena.ai) применяется как замена подписок Claude Pro / ChatGPT Plus — см. `agent/README.md`:
+
+1. **Claude Code** — официально подключается к Arena: `ANTHROPIC_BASE_URL=https://api.arena.ai` + `ANTHROPIC_AUTH_TOKEN` (или setup-скрипт `https://platform.arena.ai/setup.sh`). Подписка Anthropic не требуется.
+2. **Codex CLI / OpenCode / совместимые клиенты** — base URL `https://api.arena.ai/v1` + ключ.
+3. **BX Agent** (`agent/bx-agent.js`) — свой coding-агент в репозитории без зависимостей (Node ≥ 18): инструменты list_dir/read_file/write_file/edit_file/bash, ключ только из `ARENA_API_KEY`, мок-режим и `--selftest` проходят без сети. Статус: реализовано, тесты зелёные.
+
+Правила: ключ не попадает в git (`.env` в `.gitignore`) и не хранится в чате; скомпрометированный ключ отзывается на странице API Keys. Arena API не предоставляет генерацию изображений — для картинок используется Студия (§14).
+
 ---
 
 **Статус документа:** рабочая спецификация v1.0.  
