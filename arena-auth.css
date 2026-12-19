@@ -612,3 +612,194 @@
 @media(prefers-reduced-motion:reduce){
   .bx-auth-page *, .bx-auth-page *::before, .bx-auth-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* BX ARENA — mobile one-screen registration + animated glass backdrop */
+@media (max-width:680px){
+  .bx-auth-page{
+    min-height:100svh;
+    background:#08080c;
+    overflow-x:hidden;
+  }
+  .bx-auth-page .bx-auth-layout{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    width:100%;
+    min-height:100svh;
+    min-height:100dvh;
+    margin:0;
+    overflow:hidden;
+    background:#09090e;
+  }
+  .bx-auth-page .bx-auth-art{
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-height:100%;
+    border:0;
+    background:#09090e;
+  }
+  .bx-auth-page .bx-auth-scene{position:absolute;inset:0}
+  .bx-auth-page .bx-auth-scene-photo{
+    object-position:54% 36%;
+    filter:saturate(.72) contrast(1.08) brightness(.42);
+    transform:scale(1.04);
+    animation:bx-auth-photo-drift 24s ease-in-out infinite alternate;
+  }
+  .bx-auth-page .bx-auth-scene-shade{
+    background:
+      linear-gradient(180deg,rgba(7,7,12,.44),rgba(7,7,12,.25) 35%,rgba(7,7,12,.76) 100%),
+      linear-gradient(90deg,rgba(7,7,12,.5),rgba(7,7,12,.08) 58%,rgba(7,7,12,.45));
+  }
+  .bx-auth-page .bx-auth-art::before,
+  .bx-auth-page .bx-auth-art::after{
+    content:"";
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
+    border-radius:50%;
+    filter:blur(34px);
+    opacity:.5;
+    will-change:transform,opacity;
+  }
+  .bx-auth-page .bx-auth-art::before{
+    width:70vw;height:70vw;max-width:420px;max-height:420px;
+    top:8%;right:-28%;
+    background:radial-gradient(circle,rgba(225,6,19,.34),rgba(225,6,19,0) 68%);
+    animation:bx-auth-red-orbit 13s ease-in-out infinite alternate;
+  }
+  .bx-auth-page .bx-auth-art::after{
+    width:60vw;height:60vw;max-width:360px;max-height:360px;
+    bottom:2%;left:-30%;
+    background:radial-gradient(circle,rgba(104,28,48,.28),rgba(104,28,48,0) 70%);
+    animation:bx-auth-red-orbit 17s ease-in-out infinite alternate-reverse;
+  }
+  .bx-auth-page .bx-auth-art-top{
+    z-index:4;
+    top:20px;left:20px;right:auto;
+  }
+  .bx-auth-page .bx-auth-brand{
+    font-size:19px;
+    text-shadow:0 2px 18px rgba(0,0,0,.5);
+  }
+  .bx-auth-page .bx-auth-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:100svh;
+    min-height:100dvh;
+    padding:66px 16px 14px;
+    background:transparent;
+  }
+  .bx-auth-page #bx-auth-form{
+    width:100%;
+    max-width:440px;
+    padding:19px 19px 12px;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:12px;
+    background:rgba(13,13,19,.79);
+    box-shadow:0 22px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035);
+    -webkit-backdrop-filter:blur(18px) saturate(125%);
+    backdrop-filter:blur(18px) saturate(125%);
+  }
+  .bx-auth-page .bx-auth-modes{gap:24px;margin:0 0 13px}
+  .bx-auth-page #bx-auth-dialog .bx-auth-modes button{
+    min-height:38px;
+    padding:0 0 8px;
+    font-size:13px;
+  }
+  .bx-auth-page #bx-auth-dialog h2{
+    margin:0 0 4px;
+    font-size:27px;
+    line-height:1.08;
+  }
+  .bx-auth-page #bx-auth-caption{
+    margin:0 0 13px;
+    font-size:12px;
+    line-height:1.45;
+  }
+  .bx-auth-page #bx-auth-dialog label{
+    margin:0 0 9px;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .bx-auth-page #bx-auth-dialog input{
+    min-height:43px;
+    margin-top:4px;
+    padding:9px 12px;
+    border-radius:5px;
+    font-size:16px;
+  }
+  .bx-auth-page .bx-auth-field-icon>svg{
+    left:12px;
+    width:16px;height:16px;
+    transform:translateY(-25%);
+  }
+  .bx-auth-page .bx-auth-field-icon input{padding-left:37px!important}
+  .bx-auth-page #bx-auth-dialog .bx-auth-password input{padding-right:48px}
+  .bx-auth-page #bx-auth-dialog #bx-auth-show{
+    top:3px;right:3px;width:38px;min-height:38px;
+  }
+  .bx-auth-page #bx-auth-hint{margin-top:5px;font-size:10px}
+  .bx-auth-page #bx-auth-message{margin-top:7px;padding:7px 9px;font-size:11px}
+  .bx-auth-page #bx-auth-consent{margin:7px 0 0;font-size:10px;line-height:1.45}
+  .bx-auth-page #bx-auth-submit,
+  .bx-auth-page #bx-auth-discord{
+    min-height:44px;
+    padding:9px 12px;
+    border-radius:5px;
+    font-size:12px;
+  }
+  .bx-auth-page #bx-auth-submit{margin-top:10px}
+  .bx-auth-page #bx-auth-discord{margin-top:7px}
+  .bx-auth-page #bx-auth-resend{min-height:40px;margin-top:7px;padding:8px;font-size:11px}
+  .bx-auth-page #bx-auth-dialog #bx-auth-help{
+    min-height:31px;
+    margin:3px auto 0;
+    padding:5px 4px 0;
+    font-size:11px;
+  }
+  .bx-auth-page .bx-auth-home-link{
+    z-index:5;
+    top:22px;right:17px;
+    font-size:9px;
+    color:rgba(255,255,255,.72);
+  }
+}
+@media(max-width:380px){
+  .bx-auth-page .bx-auth-content{padding:62px 12px 10px}
+  .bx-auth-page #bx-auth-form{padding:16px 15px 9px}
+  .bx-auth-page .bx-auth-modes{margin-bottom:10px}
+  .bx-auth-page #bx-auth-caption{margin-bottom:10px}
+  .bx-auth-page #bx-auth-dialog label{margin-bottom:7px}
+  .bx-auth-page #bx-auth-dialog input{min-height:41px}
+}
+@media(max-height:700px) and (max-width:680px){
+  .bx-auth-page .bx-auth-content{padding-top:58px;padding-bottom:8px}
+  .bx-auth-page #bx-auth-form{padding-top:14px;padding-bottom:7px}
+  .bx-auth-page .bx-auth-modes{margin-bottom:8px}
+  .bx-auth-page #bx-auth-dialog h2{font-size:25px}
+  .bx-auth-page #bx-auth-caption{margin-bottom:8px}
+  .bx-auth-page #bx-auth-dialog label{margin-bottom:6px}
+  .bx-auth-page #bx-auth-dialog input{min-height:39px}
+  .bx-auth-page #bx-auth-submit,.bx-auth-page #bx-auth-discord{min-height:41px}
+}
+@keyframes bx-auth-photo-drift{
+  from{transform:scale(1.04) translate3d(-.5%,0,0)}
+  to{transform:scale(1.11) translate3d(.7%,-.4%,0)}
+}
+@keyframes bx-auth-red-orbit{
+  from{transform:translate3d(-4%,0,0) scale(.92);opacity:.32}
+  to{transform:translate3d(5%,-3%,0) scale(1.12);opacity:.58}
+}
+@media(prefers-reduced-motion:reduce){
+  .bx-auth-page .bx-auth-scene-photo,
+  .bx-auth-page .bx-auth-art::before,
+  .bx-auth-page .bx-auth-art::after{animation:none!important}
+}
