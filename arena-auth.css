@@ -462,7 +462,6 @@
 .bx-auth-page .bx-auth-scene-grain{display:none}
 .bx-auth-page .bx-auth-scene::before,.bx-auth-page .bx-auth-scene::after{display:none}
 .bx-auth-page .bx-auth-scene-caption{display:none}
-.bx-auth-page .bx-auth-art-index{display:none}
 .bx-auth-page .bx-auth-art-bottom{
   position:absolute;z-index:3;right:32px;bottom:32px;left:32px;display:block;padding:0;
 }
@@ -1976,25 +1975,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 .bx-auth-page .bx-auth-scene-caption span:last-child{color:#9c939a}
 
-/* плашки-метрики справа, как блок рейтингов на постере */
-.bx-auth-page .bx-auth-art-index{
-  position:absolute;z-index:2;top:76px;left:30px;right:auto;
-  display:flex;flex-direction:row;align-items:center;gap:8px;
-  margin:0;padding:0;
-}
-.bx-auth-page .bx-auth-art-index span{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;
-  border:1px solid var(--bx-auth-line);border-radius:999px;
-  background:rgba(9,8,11,.44);
-  color:#efe9ec;font:500 9px/1 var(--bx-auth-mono);
-  letter-spacing:.2em;text-transform:uppercase;
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-}
-.bx-auth-page .bx-auth-art-index span::before{
-  content:"";width:5px;height:5px;border-radius:50%;
-  background:var(--bx-auth-red);box-shadow:0 0 9px var(--bx-auth-red);
-}
-
 /* нижний постерный блок */
 .bx-auth-page .bx-auth-art-bottom{right:30px;bottom:28px;left:30px}
 .bx-auth-page .bx-auth-art-bottom strong{
@@ -2019,7 +1999,7 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 
 /* надстрочник над табами */
 .bx-auth-page #bx-auth-form::before{
-  content:"BX ARENA / СЕЗОН 01";
+  content:"BX ARENA / ПРОФИЛЬ ИГРОКА";
   display:block;margin:0 0 16px;
   color:var(--bx-auth-red);font:600 9.5px/1 var(--bx-auth-mono);
   letter-spacing:.26em;text-transform:uppercase;
@@ -2188,23 +2168,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-scene-caption,
   .bx-auth-page .bx-auth-art-bottom{display:none!important}
 
-  /* плашки-метрики под панелью */
-  .bx-auth-page .bx-auth-art-index{
-    display:flex!important;position:fixed;z-index:25;
-    top:64px;left:14px;right:14px;
-    flex-direction:row;align-items:center;justify-content:flex-start;
-    gap:6px;margin:0;padding:0;
-  }
-  .bx-auth-page .bx-auth-art-index span{
-    padding:6px 10px;border-radius:999px;font-size:8px;letter-spacing:.16em;
-    background:rgba(8,7,10,.5);border-color:rgba(255,255,255,.2);
-  }
-  .bx-auth-page .bx-auth-home-link{
-    position:fixed;z-index:30;top:12px;right:12px;left:auto;padding:6px 11px;
-    border:1px solid #ffffff29;border-radius:999px;background:#0a0a0ec2;color:#fff;
-    font-size:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  }
-
   .bx-auth-page #bx-auth-root{position:relative;z-index:3;display:flex;flex:1 1 auto;min-height:0;width:100%}
   .bx-auth-page #bx-auth-dialog,
   .bx-auth-page .bx-auth-layout{
@@ -2257,7 +2220,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 
 /* низкие экраны */
 @media (max-width: 680px) and (max-height: 700px){
-  .bx-auth-page .bx-auth-art-index{display:none!important}
   .bx-auth-page #bx-auth-caption{display:none}
   .bx-auth-page #bx-auth-dialog h2{font-size:21px;margin-bottom:10px}
   .bx-auth-page #bx-auth-dialog input:not([type="checkbox"]){min-height:36px;margin-bottom:10px}
