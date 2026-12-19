@@ -123,7 +123,7 @@
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + (data.icon || NOTICE_ICONS[level] || NOTICE_ICONS.info) + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
