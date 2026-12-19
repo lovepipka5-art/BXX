@@ -123,7 +123,7 @@
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + (NOTICE_ICONS[level] || NOTICE_ICONS.info) + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + (data.icon || NOTICE_ICONS[level] || NOTICE_ICONS.info) + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
@@ -223,7 +223,15 @@
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
-  var ACH_KEY = 'bx-achievements';
+  var ACHIEVEMENT_ICONS = {
+ first_visit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.4 7l4.7.8-3.3 3.4.7 4.8-4.5-2.2-4.3 2.2.8-4.8L5.2 7.8 10 7z"/><path d="m8 16-1 5 5-2 5 2-1-5"/></svg>',
+ returned: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M12 7v5l3 2"/></svg>',
+ all_sections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.3 5 5.4.7-3.9 3.8.9 5.4-4.7-2.6-4.7 2.6.9-5.4-3.9-3.8 5.4-.7z"/></svg>',
+ bracket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h3a3 3 0 0 1 3 3V15"/><path d="M4 17.5h5v-5H4zM9 15h3a3 3 0 0 0 3-3"/></svg>',
+ registered: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 19 6v5.2c0 4.4-2.9 7.5-7 9.8-4.1-2.3-7-5.4-7-9.8V6z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg>',
+ auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
+ };
+ var ACH_KEY = 'bx-achievements';
   var VISIT_KEY = 'bx-visits';
 
   function readStore(key) {
@@ -247,7 +255,7 @@
     writeStore(ACH_KEY, state);
     var data = ACHIEVEMENTS[id];
     window.setTimeout(function () {
-      notify({ title: data.title, description: data.description, level: 'achievement', duration: 6200 });
+      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], duration: 6200 });
     }, delay || 0);
     return true;
   }
@@ -286,7 +294,7 @@
       else if (previousDay && previousDay !== today) unlockAchievement('returned');
       if (allSeen) unlockAchievement('all_sections', 700);
       if (key === 'bracket') unlockAchievement('bracket');
-    }, 2600);
+    }, 6000);
   }
 
   window.addEventListener('bx:toast', function (event) {
