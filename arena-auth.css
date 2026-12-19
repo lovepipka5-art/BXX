@@ -1000,3 +1000,43 @@
 @media(prefers-reduced-motion:reduce){
   .bx-auth-page .bx-auth-art::before,.bx-auth-page .bx-auth-art::after{animation:none!important}
 }
+
+
+/* BX ARENA — motion layer: moving arena light + rotating structural frame */
+.bx-auth-page .bx-auth-art{overflow:hidden}
+.bx-auth-page .bx-auth-art::before{
+  inset:-35% -55%;
+  background:
+    linear-gradient(112deg,transparent 0 42%,rgba(225,6,19,0) 46%,rgba(225,6,19,.10) 48%,rgba(255,38,51,.72) 48.12%,rgba(225,6,19,.13) 48.3%,transparent 51%),
+    linear-gradient(112deg,transparent 0 67%,rgba(255,255,255,.07) 67.1%,transparent 67.35%);
+  background-size:180% 180%;
+  animation:bx-arena-light-sweep 12s cubic-bezier(.45,0,.25,1) infinite alternate;
+  will-change:transform,background-position,opacity;
+}
+.bx-auth-page .bx-auth-art::after{
+  animation:bx-arena-frame-drift 26s linear infinite;
+  will-change:transform;
+}
+@keyframes bx-arena-light-sweep{
+  0%{transform:translate3d(-9%,5%,0) skewX(-4deg);background-position:0% 50%;opacity:.25}
+  55%{opacity:.72}
+  100%{transform:translate3d(9%,-3%,0) skewX(-4deg);background-position:100% 50%;opacity:.42}
+}
+@keyframes bx-arena-frame-drift{
+  0%{transform:rotate(45deg) translate3d(0,0,0)}
+  50%{transform:rotate(48deg) translate3d(-8px,12px,0)}
+  100%{transform:rotate(45deg) translate3d(0,0,0)}
+}
+@media(max-width:680px){
+  .bx-auth-page .bx-auth-art::before{
+    inset:-38% -75%;
+    background:
+      linear-gradient(112deg,transparent 0 43%,rgba(225,6,19,0) 46%,rgba(225,6,19,.10) 48%,rgba(255,38,51,.68) 48.12%,rgba(225,6,19,.12) 48.3%,transparent 51%),
+      linear-gradient(112deg,transparent 0 70%,rgba(255,255,255,.065) 70.1%,transparent 70.35%);
+    animation-duration:10s;
+  }
+  .bx-auth-page .bx-auth-art::after{animation-duration:30s}
+}
+@media(prefers-reduced-motion:reduce){
+  .bx-auth-page .bx-auth-art::before,.bx-auth-page .bx-auth-art::after{animation:none!important}
+}
