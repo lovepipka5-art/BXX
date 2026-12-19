@@ -1781,12 +1781,57 @@ body.bx-auth-page { padding-top: 0 !important; }
 /* высоту задаёт лэйаут: диалог больше не растягивается на целый экран */
 body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 
-/* «На главную» — справа сверху, чтобы не мешать кнопке меню */
+/* «На главную» — строгая кнопка-контур капсом, справа сверху */
 .bx-auth-page .bx-auth-home-link {
   z-index: 30;
-  top: 22px;
+  top: 18px;
   left: auto;
-  right: 22px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 3px;
+  background: transparent;
+  color: #d9d2d6;
+  font: 500 9.5px/1 var(--bx-auth-mono);
+  letter-spacing: var(--bx-auth-home-ls, .2em);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.bx-auth-page .bx-auth-home-link:hover {
+  border-color: var(--bx-auth-red);
+  background: var(--bx-auth-red);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(225,6,19,.3);
+}
+.bx-auth-page .bx-auth-home-link:active { transform: translateY(1px); }
+.bx-auth-page .bx-auth-home-label {
+  /* гасим хвостовой межбуквенный интервал, чтобы текст не лип к рамке */
+  margin-right: calc(var(--bx-auth-home-ls, .2em) * -1);
+}
+.bx-auth-page .bx-auth-home-arrow {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateX(1px);
+  transition: transform 160ms ease;
+}
+.bx-auth-page .bx-auth-home-link:hover .bx-auth-home-arrow { transform: translateX(-2px); }
+.bx-auth-page .bx-auth-home-link:focus-visible {
+  outline: 2px solid var(--bx-auth-focus);
+  outline-offset: 3px;
 }
 
 /* ── Мобильный вход и регистрация: всё в одном экране ────────────────── */
@@ -1825,18 +1870,23 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-home-link {
     position: fixed;
     z-index: 30;
-    top: 12px;
+    top: 11px;
     left: auto;
     right: 12px;
-    padding: 6px 11px;
-    border: 1px solid #ffffff29;
-    border-radius: 999px;
-    background: #0a0a0ec2;
-    color: #fff;
-    font-size: 10px;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    min-height: 32px;
+    padding: 0 12px;
+    gap: 7px;
+    border: 1px solid rgba(255,255,255,.34);
+    border-radius: 3px;
+    background: transparent;
+    color: #f1ecee;
+    --bx-auth-home-ls: .16em;
+    font-size: 9px;
+    letter-spacing: var(--bx-auth-home-ls);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
+  .bx-auth-page .bx-auth-home-arrow { width: 11px; height: 11px; }
 
   .bx-auth-page #bx-auth-root {
     display: flex;
