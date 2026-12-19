@@ -808,3 +808,82 @@
   .bx-auth-page .bx-auth-layout{overflow:visible;background:transparent}
   .bx-auth-page .bx-auth-art{position:fixed;z-index:0;inset:0;width:100%;height:100dvh;min-height:100dvh}
 }
+
+
+/* BX ARENA — pure black background with animated crimson energy lines.
+   No photographic or generated artwork is used on mobile. */
+@media(max-width:680px){
+  .bx-auth-page,
+  .bx-auth-page .bx-auth-layout,
+  .bx-auth-page .bx-auth-art,
+  .bx-auth-page .bx-auth-scene{
+    background:#050507!important;
+  }
+  .bx-auth-page .bx-auth-scene-photo{display:none!important}
+  .bx-auth-page .bx-auth-scene-shade{display:none!important}
+  .bx-auth-page .bx-auth-scene-grain{display:none!important}
+  .bx-auth-page .bx-auth-art{
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .bx-auth-page .bx-auth-art::before{
+    content:"";
+    position:absolute;
+    inset:-45%;
+    z-index:1;
+    width:auto;height:auto;max-width:none;max-height:none;
+    border-radius:0;
+    filter:none;
+    opacity:.7;
+    background:
+      repeating-linear-gradient(116deg,
+        transparent 0 74px,
+        rgba(225,6,19,0) 74px 88px,
+        rgba(225,6,19,.12) 89px,
+        rgba(255,35,48,.75) 90px,
+        rgba(225,6,19,.12) 92px,
+        transparent 93px 156px),
+      repeating-linear-gradient(116deg,
+        transparent 0 188px,
+        rgba(225,6,19,.24) 189px,
+        rgba(225,6,19,.24) 190px,
+        transparent 191px 270px);
+    animation:bx-auth-lines-travel 18s linear infinite;
+    will-change:transform,background-position;
+  }
+  .bx-auth-page .bx-auth-art::after{
+    content:"";
+    position:absolute;
+    z-index:1;
+    inset:-30%;
+    width:auto;height:auto;max-width:none;max-height:none;
+    border-radius:0;
+    filter:none;
+    opacity:.48;
+    background:
+      linear-gradient(153deg,transparent 0 46%,rgba(225,6,19,.0) 46.2%,rgba(225,6,19,.42) 46.35%,transparent 46.55%),
+      linear-gradient(153deg,transparent 0 61%,rgba(225,6,19,.0) 61.2%,rgba(225,6,19,.26) 61.35%,transparent 61.55%),
+      linear-gradient(153deg,transparent 0 78%,rgba(225,6,19,.0) 78.2%,rgba(225,6,19,.32) 78.35%,transparent 78.55%);
+    animation:bx-auth-lines-pulse 8s ease-in-out infinite alternate;
+    will-change:transform,opacity;
+  }
+  .bx-auth-page .bx-auth-art-top{z-index:4}
+  .bx-auth-page .bx-auth-content{z-index:2}
+  .bx-auth-page #bx-auth-form{
+    background:rgba(9,9,13,.82);
+    border-color:rgba(225,6,19,.22);
+    box-shadow:0 22px 65px rgba(0,0,0,.62),0 0 34px rgba(225,6,19,.055),inset 0 1px 0 rgba(255,255,255,.035);
+  }
+}
+@keyframes bx-auth-lines-travel{
+  from{transform:translate3d(-2%,1%,0)}
+  to{transform:translate3d(2%,-1%,0)}
+}
+@keyframes bx-auth-lines-pulse{
+  from{transform:translate3d(-1%,1%,0);opacity:.25}
+  to{transform:translate3d(1%,-1%,0);opacity:.58}
+}
+@media(prefers-reduced-motion:reduce){
+  .bx-auth-page .bx-auth-art::before,
+  .bx-auth-page .bx-auth-art::after{animation:none!important}
+}
