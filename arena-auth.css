@@ -1409,3 +1409,36 @@ body.bx-auth-page .bx-auth-menu-button{z-index:1001!important}
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-bg-mark img{animation:none!important;transform:translate(-50%,-50%) rotate(-5deg)}
 }
+
+
+/* MOTION REFINEMENT — calm, coordinated one-direction drift; no rocking or pulsing. */
+body.bx-auth-page::before{
+  animation:bx-auth-lines-glide 34s linear infinite!important;
+  will-change:transform;
+}
+body.bx-auth-page::after{
+  animation:bx-auth-fine-glide 46s linear infinite!important;
+  opacity:.72!important;
+  will-change:transform;
+}
+@keyframes bx-auth-lines-glide{
+  from{transform:translate3d(-.35%,0,0)}
+  to{transform:translate3d(.35%,0,0)}
+}
+@keyframes bx-auth-fine-glide{
+  from{transform:translate3d(.45%,0,0)}
+  to{transform:translate3d(-.45%,0,0)}
+}
+/* Keep the BX mark slow and restrained, like the homepage's ambient hero mark. */
+body.bx-auth-page #bx-auth-bg-mark img{
+  animation:bx-auth-brand-pulse 18s ease-in-out infinite,bx-auth-brand-drift 54s ease-in-out infinite!important;
+}
+@media(max-width:700px){
+  body.bx-auth-page::before{animation-duration:38s!important}
+  body.bx-auth-page::after{animation-duration:50s!important}
+  body.bx-auth-page #bx-auth-bg-mark img{animation-duration:18s,58s!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.bx-auth-page::before,body.bx-auth-page::after,
+  body.bx-auth-page #bx-auth-bg-mark img{animation:none!important}
+}
