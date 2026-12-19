@@ -1219,3 +1219,47 @@
 @media(prefers-reduced-motion:reduce){
   .bx-auth-page::before{animation:none!important}
 }
+
+
+/* BX ARENA — disciplined, bold flowing wave composition */
+.bx-auth-page::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset:-8%;
+  pointer-events:none;
+  opacity:.88;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1800 1200'%3E%3Cg fill='none' stroke-linecap='round'%3E%3C!-- one deliberate sweeping wave family --%3E%3Cpath d='M-180 920 C180 900 240 650 460 570 C700 480 780 680 1010 610 C1260 535 1280 250 1510 180 C1640 140 1740 170 1940 80' stroke='%237b0814' stroke-width='13' opacity='.42'/%3E%3Cpath d='M-180 970 C180 950 240 700 460 620 C700 530 780 730 1010 660 C1260 585 1280 300 1510 230 C1640 190 1740 220 1940 130' stroke='%23e10613' stroke-width='7' opacity='.86'/%3E%3Cpath d='M-180 1020 C180 1000 240 750 460 670 C700 580 780 780 1010 710 C1260 635 1280 350 1510 280 C1640 240 1740 270 1940 180' stroke='%23a80718' stroke-width='5' opacity='.66'/%3E%3C!-- second broad arc, crossing with a calm diagonal rise --%3E%3Cpath d='M-140 260 C170 360 340 430 560 390 C790 350 850 160 1080 130 C1320 95 1500 260 1940 330' stroke='%237b0814' stroke-width='12' opacity='.34'/%3E%3Cpath d='M-140 300 C170 400 340 470 560 430 C790 390 850 200 1080 170 C1320 135 1500 300 1940 370' stroke='%23e10613' stroke-width='6.5' opacity='.76'/%3E%3Cpath d='M-140 340 C170 440 340 510 560 470 C790 430 850 240 1080 210 C1320 175 1500 340 1940 410' stroke='%23a80718' stroke-width='4.5' opacity='.54'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size: min(1500px,112vw) min(1000px,92vh);
+  filter:drop-shadow(0 0 12px rgba(225,6,19,.2));
+  animation:bx-auth-composed-wave 9s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+.bx-auth-page .bx-auth-art::before,
+.bx-auth-page .bx-auth-art::after{
+  opacity:.08!important;
+  filter:none!important;
+}
+.bx-auth-page .bx-auth-art{
+  background:
+    radial-gradient(ellipse at 68% 42%,rgba(112,0,14,.14),transparent 55%),
+    #050507!important;
+}
+@keyframes bx-auth-composed-wave{
+  0%{transform:translate3d(-1.2%,.5%,0) scale(1);opacity:.74}
+  50%{transform:translate3d(.4%,-.6%,0) scale(1.015);opacity:.9}
+  100%{transform:translate3d(1.2%,-.9%,0) scale(1.025);opacity:.8}
+}
+@media(max-width:700px){
+  .bx-auth-page::before{
+    inset:-4%;
+    background-size:160vw 86vh;
+    background-position:54% 48%;
+    animation-duration:8s;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bx-auth-page::before{animation:none!important}
+}
