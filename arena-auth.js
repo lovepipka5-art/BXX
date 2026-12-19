@@ -147,9 +147,12 @@ function setMode(next){
  if(content){content.classList.remove('is-switching');void content.offsetWidth;content.classList.add('is-switching');}
  $('bx-auth-submit').textContent=signup?'Создать профиль':emailOnly?'Получить ссылку':'Войти в аккаунт';
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
+ // Строка под полями: при регистрации — только «Запомнить меня»,
+ // при входе — галочка и «Забыли пароль?», в режиме ссылки — только возврат к паролю.
  $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Забыли пароль?';
+ $('bx-auth-help').hidden=signup;
  const rememberBox=$('bx-auth-remember');
- if(rememberBox){const rememberLabel=rememberBox.closest('.bx-auth-check');if(rememberLabel)rememberLabel.hidden=signup||emailOnly;}
+ if(rememberBox){const rememberLabel=rememberBox.closest('.bx-auth-check');if(rememberLabel)rememberLabel.hidden=emailOnly;}
  announce('');
  $('bx-auth-resend').hidden=true;
 }
