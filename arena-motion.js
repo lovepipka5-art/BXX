@@ -457,14 +457,21 @@
     '.arena-shell-page .arena-news-controls',
     '.arena-shell-page :is(.arena-news-card, .arena-stream-card, .arena-rank-poster, .arena-rank-table-row, .arena-rank-table-panel, .arena-rank-aside, .arena-media-empty, .arena-media-next > div, .arena-fighter-card, .arena-tournament-card, .arena-destination, .account-panel, .account-guest, .profile-preview, .guest-emblem)',
     '.arena-shell-page :is(.arena-tournament-viewbar, .bx-tourney-results, .arena-manifesto, .arena-faq, .arena-community-panel, .arena-about-strip, .arena-about-caption)',
-    '.arena-shell-page footer > div > *'
+    '.arena-shell-page footer > div > *',
+    // Студия изображений и плагины-виджеты.
+    '.arena-shell-page .studio-panel',
+    '.arena-shell-page .studio-result',
+    '.arena-shell-page .studio-rail',
+    '.arena-shell-page .studio-gallery-item',
+    '.arena-shell-page .studio-history__head',
+    '.bx-home #plugins'
   ];
 
   // Крупные секции входят цельно; их внутренние части раскрываются каскадом.
   var PANEL_SELECTOR = [
     '#video', '#arena-sections',
     '.arena-ticker', '#live-strip', '#next-stream', '#broadcast-lineup',
-    '.next-tournament', '#home-feed', '#bracket',
+    '.next-tournament', '#home-feed', '#bracket', '#plugins',
     '.arena-rank-table-panel', '.arena-rank-aside',
     '.arena-manifesto', '.arena-community-panel', '.arena-about-strip',
     '.arena-media-empty', '.arena-news-controls'
@@ -474,7 +481,8 @@
     video: '.bx-video__head, .bx-video__frame, .bx-video__socials',
     'arena-sections': '.feed-heading, .section-collection',
     'home-feed': ':scope > h2, :scope > .hub-filters, :scope > .feed-status, :scope > .hub-feed-list, :scope > .feed-controls',
-    'broadcast-lineup': ':scope > h3, :scope > #extra-streams'
+    'broadcast-lineup': ':scope > h3, :scope > #extra-streams',
+    plugins: ':scope > .feed-heading, :scope > .widget-grid, :scope > .plugins-foot'
   };
 
   // В небольших самостоятельных карточках двигаются только функциональные акценты.
@@ -504,7 +512,7 @@
   };
 
   function entranceVariant(node) {
-    if (node.matches('.hub-feed-list > *, #home-news > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *')) {
+    if (node.matches('.hub-feed-list > *, #home-news > *, .arena-news-grid > *, .arena-stream-grid > *, .arena-rank-table-row, .arena-news-card, .arena-stream-card, .arena-fighter-card, .arena-tournament-card, .arena-destination, .mode-keys > *, footer > div > *, .studio-gallery-item')) {
       return 'tile';
     }
     return node.matches(PANEL_SELECTOR) ? 'panel' : 'card';
@@ -776,7 +784,8 @@
     '.bx-home .broadcast-lineup h3',
     '.arena-shell-page .arena-news-heading h2',
     '.arena-shell-page :is(#catalog-title, #about-manifesto)',
-    '.arena-shell-page .arena-media-next h2'
+    '.arena-shell-page .arena-media-next h2',
+    '.arena-shell-page .studio-section-title'
   ];
 
   // Заголовок собирается по буквам, пока идёт прокрутка (как .tz-itm-anim в

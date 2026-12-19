@@ -1,0 +1,283 @@
+/* ============================================================================
+   BX WIDGETS — система плагинов-виджетов BENDER X ARENA
+   Файл: arena-widgets.css
+
+   Подключение на любой странице:
+     <link rel="stylesheet" href="arena-widgets.css?v=1">
+     <script src="arena-widgets.js?v=1" defer></script>
+     <article class="widget-card" data-bx-widget="twitch" data-channel="bx_arena"></article>
+
+   Виджеты: twitch · youtube · discord · countdown · ticker.
+   Прогрессивное улучшение: без JS внутри карточки остаётся статичная
+   ссылка-фолбэк; при prefers-reduced-motion бегущая строка замирает.
+   ========================================================================== */
+
+.widget-card {
+  --w-line: var(--arena-line, #382126);
+  --w-panel: var(--arena-panel, #140e10);
+  --w-red: var(--arena-red, #f12a37);
+  --w-muted: var(--arena-muted, #c6b8bb);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--w-line);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #171013, var(--w-panel));
+  overflow: hidden;
+}
+
+.widget-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 18px;
+  font: 600 13px/1.6 Manrope, Arial, sans-serif;
+  color: var(--w-muted);
+  text-decoration: none;
+  text-align: center;
+}
+
+.widget-fallback:hover { color: #fff; }
+
+.widget-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.widget-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 11px/1.4 Manrope, Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #ffadb6;
+}
+
+.widget-card__label .widget-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ba55d;
+  box-shadow: 0 0 8px rgba(59, 165, 93, .8);
+  animation: widgetPulse 2.4s ease-in-out infinite;
+}
+
+.widget-card__link {
+  font: 600 11px/1.4 Manrope, Arial, sans-serif;
+  letter-spacing: .06em;
+  color: var(--w-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.widget-card__link:hover { color: #fff; }
+
+.widget-card__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.widget-card__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.widget-card__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* --- Discord ------------------------------------------------------------- */
+
+.widget-card__discord {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  flex: 1;
+}
+
+.widget-card__discord svg {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+}
+
+.widget-card__title {
+  font: 600 21px/1.2 Oswald, Arial, sans-serif;
+  letter-spacing: .02em;
+}
+
+.widget-card__text {
+  margin: 0;
+  font: 13px/1.7 Manrope, Arial, sans-serif;
+  color: var(--w-muted);
+}
+
+.widget-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--w-red);
+  border-radius: 5px;
+  background: #ba182b;
+  color: #fff;
+  font: 700 12px/1 Manrope, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+
+.widget-cta:hover { background: #d52233; border-color: #ff5867; }
+
+/* --- Countdown ------------------------------------------------------------ */
+
+.widget-card__countdown {
+  display: grid;
+  gap: 14px;
+  padding: 18px 16px 20px;
+  flex: 1;
+  align-content: start;
+}
+
+.widget-countdown__event {
+  font: 600 17px/1.3 Oswald, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.widget-countdown__digits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.widget-countdown__cell {
+  background: #0d090b;
+  border: 1px solid var(--w-line);
+  border-radius: 5px;
+  padding: 10px 4px 8px;
+  text-align: center;
+}
+
+.widget-countdown__cell b {
+  display: block;
+  font: 600 clamp(20px, 2.4vw, 30px)/1 Oswald, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-countdown__cell small {
+  display: block;
+  margin-top: 5px;
+  font: 10px/1.4 Manrope, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--w-muted);
+}
+
+.widget-countdown__note {
+  margin: 0;
+  font: 12px/1.6 Manrope, Arial, sans-serif;
+  color: var(--w-muted);
+}
+
+.widget-countdown__note[data-state="live"] { color: #ffadb6; }
+
+/* --- Ticker --------------------------------------------------------------- */
+
+.widget-card__ticker {
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid var(--w-line);
+  border-bottom: 1px solid var(--w-line);
+  background: #120a0d;
+}
+
+.widget-ticker__track {
+  display: flex;
+  gap: 56px;
+  width: max-content;
+  animation: widgetTicker 30s linear infinite;
+}
+
+.widget-ticker__track span {
+  font: 600 14px/1.4 Oswald, Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e7d7da;
+}
+
+.widget-ticker__track span::after {
+  content: "◆";
+  margin-left: 56px;
+  color: var(--w-red);
+  font-size: 10px;
+  vertical-align: 2px;
+}
+
+@keyframes widgetTicker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes widgetPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* --- Плагины на главной (#plugins) ---------------------------------------- */
+
+.bx-home #plugins .widget-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.bx-home #plugins .widget-card { height: 100%; }
+
+.bx-home .plugins-sub {
+  max-width: 460px;
+  margin: 0;
+  font: 400 14px/1.7 Manrope, Arial, sans-serif;
+  color: var(--home-muted, #9a9aa4);
+}
+
+.bx-home .plugins-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 26px;
+}
+
+@media (max-width: 1100px) {
+  .bx-home #plugins .widget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .bx-home #plugins .widget-grid { grid-template-columns: 1fr; }
+  .bx-home .plugins-foot { justify-content: stretch; }
+  .bx-home .plugins-foot .bx-cta { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .widget-ticker__track,
+  .widget-card__label .widget-dot { animation: none; }
+}

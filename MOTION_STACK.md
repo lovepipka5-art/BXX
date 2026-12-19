@@ -295,10 +295,25 @@ BX.motion.heroTitle.stopCycle();
 
 ---
 
-## 5. Cache-busting
+## 5. Плагины и Студия (19.12.2026)
+
+- На главную добавлена секция `#plugins` («Плагины арены»): входит как панель,
+  части (`feed-heading`, `widget-grid`, `plugins-foot`) раскрываются каскадом
+  через `SECTION_PARTS`.
+- На странице `studio.html` при скролле появляются `.studio-panel`,
+  `.studio-result`, `.studio-rail` (панели) и `.studio-gallery-item` (плитки
+  со сменой направления), `.studio-history__head`.
+- Заголовки `.studio-section-title` режутся SplitText пословно.
+- Виджеты (`arena-widgets.js`) не анимируют саму карточку-контейнер: свои
+  CSS-анимации (точка LIVE, бегущая строка) живут внутри и не мешают
+  entrance-слою — кандидат проверяется по самому узлу, а не по потомкам.
+
+---
+
+## 6. Cache-busting
 
 Версия слоя в ссылках: `arena-motion.css?v=20261216-jitter-fix` и
-`arena-motion.js?v=20261216-jitter-fix`. При любом изменении этих файлов (или
+`arena-motion.js?v=20261219-studio-widgets`. При любом изменении этих файлов (или
 обновлении библиотек в `vendor/`) поднимайте `v` на всех страницах:
 
 ```bash
