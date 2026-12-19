@@ -1146,3 +1146,25 @@
 @media(prefers-reduced-motion:reduce){
  .bx-auth-page .bx-auth-art::before,.bx-auth-page .bx-auth-art::after{animation:none!important}
 }
+
+
+/* Auth pages use the exact canonical BX ARENA sidebar from the homepage. */
+.bx-auth-page #bx-auth-dialog{
+  margin-left:224px;
+  width:calc(100% - 224px);
+}
+.bx-auth-page .bx-auth-layout{
+  width:min(1160px,calc(100% - 64px));
+}
+.bx-auth-page .bx-auth-art-top{display:none!important}
+.bx-auth-page .bx-auth-brand{display:none!important}
+@media(max-width:760px){
+  .bx-auth-page #bx-auth-dialog{
+    margin-left:0;
+    width:100%;
+  }
+  .bx-auth-page .bx-auth-layout{
+    width:calc(100% - 28px);
+    margin:14px auto;
+  }
+}
