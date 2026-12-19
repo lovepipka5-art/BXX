@@ -29,6 +29,17 @@
 }
 
 /* ── Кадр ─────────────────────────────────────────────────────────── */
+@media (min-width: 761px) {
+  .bx-home .bx-video__frame {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+  .bx-home .bx-video__socials {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+}
+
 .bx-home .bx-video__frame {
   position: relative;
   margin: 0 calc(var(--bx-video-bleed) * -1);

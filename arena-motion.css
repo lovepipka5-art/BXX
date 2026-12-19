@@ -202,6 +202,26 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* -----------------------------------------------------------------------------
+   3.1 Появление объектов при скролле
+   Начальные состояния (opacity + сдвиг) ставит только JS. В CSS нет ни
+   display:none, ни фильтров: без скриптов и при prefers-reduced-motion
+   страница выглядит как обычно.
+   -------------------------------------------------------------------------- */
+.bx-motion [data-bx-enter="waiting"],
+.bx-motion [data-bx-enter="armed"] {
+  will-change: opacity, transform;
+}
+
+/* После проявления инлайновые стили снимаются, и элемент живёт как раньше. */
+.bx-motion [data-bx-enter="idle"] {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-motion [data-bx-enter] { will-change: auto; }
+}
+
+/* -----------------------------------------------------------------------------
    4. Карточки-«плашки» с подсветкой под курсором (spotlight)
    -------------------------------------------------------------------------- */
 .bx-spot-host {
@@ -227,9 +247,120 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* -----------------------------------------------------------------------------
+   4.2 Сцены главной: щепотка стилей под приёмы Xports
+   Сами движения считает GSAP, здесь только то, что нельзя сделать инлайном:
+   видимая «поверхность» объекта, маска для буквенных заголовков и мелочи
+   для картинок.
+   -------------------------------------------------------------------------- */
+/* «Поверхность» объекта: видимая оболочка, которая едет вместе с блоком.
+   Раньше у карточки турнира и ленты результатов не было своего фона, и при
+   анимации двигался только текст внутри — выглядело так, будто анимируются
+   одни заголовки. Теперь у объекта есть собственная подложка с рамкой и
+   отступами: движется вся карточка целиком.
+
+   Только на главной и только для сценических объектов. У блоков с готовой
+   рамкой (панель входа, видео-кадр) поверхность отключается киндом plain. */
+.bx-home [data-bx-surface] {
+  position: relative;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #4a222a;
+  border-radius: 4px;
+  background:
+    linear-gradient(152deg, #ffffff08, #ffffff00 46%),
+    linear-gradient(180deg, #180f13, #0d0a0e 74%);
+  box-shadow: 0 26px 52px -40px #000, inset 0 1px 0 #ffffff0d;
+}
+
+/* У объектов с собственной рамкой (панель входа) подложку не рисуем. */
+.bx-home [data-bx-surface="plain"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Заголовкам внутри поверхности не нужен собственный верхний отступ. */
+.bx-home [data-bx-surface] > .feed-heading:first-child,
+.bx-home [data-bx-surface] > h2:first-child { margin-top: 0; }
+
+@media print {
+  .bx-home [data-bx-surface] { background: none; box-shadow: none; }
+}
+
+/* Пульс блока: по верхней кромке оболочки пробегает световая линия.
+   Сам блок не сдвигается и не масштабируется — его позицию держит прокрутка,
+   а любое вмешательство в transform давало рывок. Меняется только положение
+   и прозрачность псевдоэлемента, поэтому раскладка не пересчитывается. */
+.bx-home [data-bx-pulse] {
+  position: relative;
+}
+.bx-home [data-bx-pulse]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  width: 22%;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+  background: linear-gradient(90deg, transparent, #ff2638 48%, #ffd9dd 74%, transparent);
+  box-shadow: 0 0 8px #ff263880;
+  transform: translateX(var(--bx-pulse-x, -34%));
+}
+.bx-home [data-bx-pulse].is-pulsing::before { opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home [data-bx-pulse]::before { display: none; }
+}
+@media print {
+  .bx-home [data-bx-pulse]::before { display: none !important; }
+}
+
+/* Буквы заголовка под прокрутку: держим их в собственной строке, чтобы
+   mask не резал выносные элементы шрифта. */
+.bx-home .bx-scrub-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Картинки, которые «наплывают» на зрителя, рендерим без лишних пересчётов. */
+/* Сцены держим на собственном слое: масштаб большой секции и съезд блока
+   без этого пересобирают слой на каждом кадре — отсюда рывки прокрутки. */
+.bx-home [data-bx-scene="pin"],
+.bx-home [data-bx-scene="side"],
+.bx-home [data-bx-scene-pin="next"] {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@media print {
+  .bx-home [data-bx-scene="pin"],
+  .bx-home [data-bx-scene="side"],
+  .bx-home [data-bx-scene-pin="next"] { will-change: auto; }
+}
+
+.bx-home [data-bx-scene="zoom"] {
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .bx-scrub-char { will-change: auto; }
+  .bx-home [data-bx-scene="zoom"] { will-change: auto; }
+}
+
+@media print {
+  .bx-home .pin-spacer { display: contents !important; }
+}
+
+/* -----------------------------------------------------------------------------
    5. Заголовки, разрезанные SplitText, + Typed.js
    -------------------------------------------------------------------------- */
-.bx-motion .bx-split-word { will-change: transform; }
+.bx-motion .bx-split-line {
+  display: block;
+  will-change: transform;
+}
+
 .bx-motion .hero-context-typed {
   display: inline-block;
   min-width: 16ch;

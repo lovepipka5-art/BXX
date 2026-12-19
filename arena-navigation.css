@@ -34,3 +34,204 @@
 
 /* Keep horizontal history gestures from taking over the mobile menu swipe. */
 @media (max-width: 760px) { html { overscroll-behavior-x: none; } }
+
+
+/* Sidebar contact block and social links */
+#bx-navigation .sidebar-bottom { padding-top: 24px !important; }
+#bx-navigation .sidebar-contact-label {
+  margin: 0 0 12px !important;
+  color: #e10613 !important;
+  font: 700 10px/1.3 Oswald, Manrope, sans-serif !important;
+  letter-spacing: .14em !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px;
+  gap: 10px !important;
+  align-items: center !important;
+  padding: 11px 10px !important;
+  border: 1px solid #39252b !important;
+  background: #130e11 !important;
+}
+#bx-navigation .sidebar-discord > span { display: grid; gap: 2px; min-width: 0; }
+#bx-navigation .sidebar-discord strong { color: #f5f2ee; font: 700 12px/1.3 Manrope, sans-serif; }
+#bx-navigation .sidebar-discord small { color: #aaa1a5; font: 500 10px/1.35 Manrope, sans-serif; }
+#bx-navigation .sidebar-discord > .diagonal { width: 15px !important; height: 15px !important; color: #e10613; }
+#bx-navigation .sidebar-socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+#bx-navigation .sidebar-socials a {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid #39252b !important;
+  background: #100c0f !important;
+  color: #f2efea !important;
+  transition: color .18s ease, border-color .18s ease, background .18s ease !important;
+}
+#bx-navigation .sidebar-socials a:hover {
+  border-color: #e10613 !important;
+  background: #26090e !important;
+  color: #ff4654 !important;
+}
+#bx-navigation .sidebar-socials svg { width: 17px; height: 17px; fill: currentColor; }
+#bx-navigation .sidebar-bottom .sidebar-motto {
+  margin-top: 13px !important;
+  color: #8f858a !important;
+  font-size: 10px !important;
+}
+@media (max-width: 760px) {
+  #bx-navigation .sidebar-bottom { padding-top: 20px !important; }
+}
+
+
+/* Hard reset for the compact social icons: do not inherit sidebar-wide SVG sizing. */
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span strong,
+#bx-navigation .sidebar-bottom .sidebar-discord > span small {
+  display: block !important;
+  white-space: normal !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex: none !important;
+  color: #f2efea !important;
+  fill: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg.diagonal {
+  width: 15px !important;
+  height: 15px !important;
+  color: #e10613 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a {
+  display: grid !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  place-items: center !important;
+  padding: 0 !important;
+  color: #f2efea !important;
+  background: #100c0f !important;
+  border: 1px solid #39252b !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a > svg {
+  display: block !important;
+  width: 17px !important;
+  min-width: 17px !important;
+  max-width: 17px !important;
+  height: 17px !important;
+  min-height: 17px !important;
+  max-height: 17px !important;
+  flex: none !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+
+/* Reference-inspired open contact list: no framed cards or boxed social buttons. */
+#bx-navigation .sidebar-bottom .sidebar-discord {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0,1fr) 16px !important;
+  gap: 12px !important;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > span {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-discord > svg {
+  width: 21px !important;
+  height: 21px !important;
+  max-width: 21px !important;
+  max-height: 21px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-email {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 15px !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f2efea !important;
+  font: 500 13px/1.5 Manrope, sans-serif !important;
+  text-decoration: none !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-email > svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+  fill: none !important;
+  stroke: #e10613 !important;
+  stroke-width: 1.7 !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials {
+  gap: 28px !important;
+  margin-top: 22px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 25px !important;
+  min-width: 25px !important;
+  max-width: 25px !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  max-height: 25px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #f2efea !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a > svg {
+  width: 21px !important;
+  min-width: 21px !important;
+  max-width: 21px !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  max-height: 21px !important;
+}
+#bx-navigation .sidebar-bottom .sidebar-socials > a:hover {
+  border: 0 !important;
+  background: transparent !important;
+  color: #e10613 !important;
+}

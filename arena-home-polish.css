@@ -206,7 +206,7 @@
   display: inline-block;
   color: #f6f3ef !important;
   -webkit-text-fill-color: #f6f3ef !important;
-  text-shadow: 0 3px 0 #7c0913, 0 18px 40px #000d;
+  text-shadow: 0 18px 40px #000d;
   transform-style: preserve-3d;
 }
 .bx-home #hero-title .hero-word .bx-char {
@@ -220,7 +220,7 @@
   display: inline-block;
   color: #ed1024 !important;
   -webkit-text-fill-color: #ed1024 !important;
-  text-shadow: 0 3px 0 #7c0913, 0 0 30px #ff263873;
+  text-shadow: 0 0 30px #ff263873;
   transform-origin: 50% 62%;
   transform-style: preserve-3d;
 }

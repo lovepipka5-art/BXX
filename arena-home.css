@@ -1489,3 +1489,9 @@ body.bx-home {
   .bx-home .classic-footer-policy strong { flex-basis: 100%; }
   .bx-home .classic-footer-policy a { min-height: 42px; }
 }
+
+
+/* Give the primary tournament action more breathing room below the hero slogan. */
+@media (min-width: 761px) {
+  .bx-home .hero-actions { margin-top: 44px; }
+}
