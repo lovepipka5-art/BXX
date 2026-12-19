@@ -168,6 +168,26 @@ function swapPage(next){
 const redirect=()=>new URL('Bender X Arena.dc.html',base).href;
 function mount(){
  const authPage=document.body.classList.contains('bx-auth-page');
+ if(authPage){
+  const nav=document.createElement('nav');
+  nav.className='bx-auth-nav';
+  nav.setAttribute('aria-label','Основная навигация BX ARENA');
+  nav.innerHTML=`<a class="bx-auth-nav-brand" href="Bender X Arena.dc.html" aria-label="BX ARENA — главная"><img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt=""><span>BX<span class="bx-auth-nav-x">X</span>ARENA</span></a>
+   <div class="bx-auth-nav-links">
+    <a href="Bender X Arena.dc.html">Главная</a>
+    <a href="Расписание стримов.dc.html">Стримы</a>
+    <a href="Новости арены.dc.html">Новости</a>
+    <a href="Бойцы арены.dc.html">Бойцы</a>
+    <a href="Топ игроков.dc.html">Топ</a>
+    <a href="Турнирная сетка.dc.html">Сетка</a>
+    <a href="О арене.dc.html">Об арене</a>
+   </div>
+   <details class="bx-auth-nav-mobile"><summary aria-label="Открыть меню"><i></i><i></i><i></i></summary><div class="bx-auth-nav-mobile-panel">
+    <a href="Bender X Arena.dc.html">Главная</a><a href="Расписание стримов.dc.html">Стримы</a><a href="Новости арены.dc.html">Новости</a><a href="Бойцы арены.dc.html">Бойцы</a><a href="Топ игроков.dc.html">Топ игроков</a><a href="Турнирная сетка.dc.html">Турнирная сетка</a><a href="О арене.dc.html">Об арене</a>
+   </div></details>
+   <a class="bx-auth-nav-cta" href="register.html">Регистрация</a>`;
+  document.body.prepend(nav);
+ }
  if(!authPage){
   const topbar=document.querySelector('.topbar,.arena-page-topbar');
   const button=document.createElement('a');button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';button.href=pageURL('register');
