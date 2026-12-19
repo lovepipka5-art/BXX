@@ -1492,3 +1492,67 @@ body.bx-auth-page #bx-auth-bg-mark img{
   .bx-auth-page #bx-auth-dialog{margin:14px auto 0!important;width:100%!important}
   .bx-auth-page .bx-auth-layout{width:calc(100% - 28px)!important;margin:14px auto}
 }
+
+
+/* BX ARENA / AUTH — topographic crimson field, calm continuous movement. */
+body.bx-auth-page{
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(72,4,13,.22),transparent 58%),
+    radial-gradient(ellipse at 8% 92%,rgba(35,3,9,.26),transparent 44%),
+    #080809!important;
+}
+body.bx-auth-page::before,
+body.bx-auth-page::after{
+  content:""!important;
+  position:fixed!important;
+  display:block!important;
+  pointer-events:none!important;
+  background-repeat:no-repeat!important;
+  filter:none!important;
+  will-change:background-position!important;
+}
+body.bx-auth-page::before{
+  z-index:0!important;
+  inset:-12vh -10vw!important;
+  opacity:.68!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1800 1200'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-180 1000 C120 930 220 790 390 760 S680 850 850 760 S1100 490 1320 430 S1600 470 1980 250' stroke='%237b0814' stroke-width='2.4' opacity='.72'/%3E%3Cpath d='M-180 1025 C120 955 220 815 390 785 S680 875 850 785 S1100 515 1320 455 S1600 495 1980 275' stroke='%23e10613' stroke-width='1.15' opacity='.64'/%3E%3Cpath d='M-180 1050 C120 980 220 840 390 810 S680 900 850 810 S1100 540 1320 480 S1600 520 1980 300' stroke='%23a80718' stroke-width='1' opacity='.58'/%3E%3Cpath d='M-180 1075 C120 1005 220 865 390 835 S680 925 850 835 S1100 565 1320 505 S1600 545 1980 325' stroke='%23ff2638' stroke-width='.85' opacity='.52'/%3E%3Cpath d='M-180 1100 C120 1030 220 890 390 860 S680 950 850 860 S1100 590 1320 530 S1600 570 1980 350' stroke='%23bd0b20' stroke-width='1' opacity='.5'/%3E%3Cpath d='M-180 1125 C120 1055 220 915 390 885 S680 975 850 885 S1100 615 1320 555 S1600 595 1980 375' stroke='%23e10613' stroke-width='.8' opacity='.44'/%3E%3Cpath d='M-180 1150 C120 1080 220 940 390 910 S680 1000 850 910 S1100 640 1320 580 S1600 620 1980 400' stroke='%23ff2638' stroke-width='.8' opacity='.4'/%3E%3Cpath d='M-180 260 C100 320 250 430 430 420 S700 280 900 300 S1190 520 1390 500 S1660 340 1980 390' stroke='%237b0814' stroke-width='2.2' opacity='.66'/%3E%3Cpath d='M-180 285 C100 345 250 455 430 445 S700 305 900 325 S1190 545 1390 525 S1660 365 1980 415' stroke='%23e10613' stroke-width='1.1' opacity='.62'/%3E%3Cpath d='M-180 310 C100 370 250 480 430 470 S700 330 900 350 S1190 570 1390 550 S1660 390 1980 440' stroke='%23ff2638' stroke-width='.9' opacity='.54'/%3E%3Cpath d='M-180 335 C100 395 250 505 430 495 S700 355 900 375 S1190 595 1390 575 S1660 415 1980 465' stroke='%23a80718' stroke-width='1' opacity='.5'/%3E%3Cpath d='M-180 360 C100 420 250 530 430 520 S700 380 900 400 S1190 620 1390 600 S1660 440 1980 490' stroke='%23e10613' stroke-width='.8' opacity='.45'/%3E%3Cpath d='M-180 385 C100 445 250 555 430 545 S700 405 900 425 S1190 645 1390 625 S1660 465 1980 515' stroke='%23ff2638' stroke-width='.75' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:min(1900px,145vw) min(1260px,118vh)!important;
+  background-position:50% 50%!important;
+  animation:bx-auth-contours-a 92s ease-in-out infinite alternate!important;
+}
+body.bx-auth-page::after{
+  z-index:0!important;
+  inset:-10vh -12vw!important;
+  opacity:.42!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1800 1200'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-160 720 C130 650 280 480 470 500 S760 720 960 650 S1210 350 1420 330 S1690 450 1960 210' stroke='%23ff2638' stroke-width='1.3' opacity='.7'/%3E%3Cpath d='M-160 745 C130 675 280 505 470 525 S760 745 960 675 S1210 375 1420 355 S1690 475 1960 235' stroke='%23a80718' stroke-width='1' opacity='.62'/%3E%3Cpath d='M-160 770 C130 700 280 530 470 550 S760 770 960 700 S1210 400 1420 380 S1690 500 1960 260' stroke='%23e10613' stroke-width='.9' opacity='.56'/%3E%3Cpath d='M-160 795 C130 725 280 555 470 575 S760 795 960 725 S1210 425 1420 405 S1690 525 1960 285' stroke='%23ff3444' stroke-width='.8' opacity='.5'/%3E%3Cpath d='M-160 820 C130 750 280 580 470 600 S760 820 960 750 S1210 450 1420 430 S1690 550 1960 310' stroke='%23bd0b20' stroke-width='.8' opacity='.46'/%3E%3Cpath d='M-160 120 C120 240 300 180 480 220 S760 440 960 390 S1240 120 1440 150 S1710 280 1960 70' stroke='%23e10613' stroke-width='1.2' opacity='.58'/%3E%3Cpath d='M-160 145 C120 265 300 205 480 245 S760 465 960 415 S1240 145 1440 175 S1710 305 1960 95' stroke='%23ff2638' stroke-width='.9' opacity='.5'/%3E%3Cpath d='M-160 170 C120 290 300 230 480 270 S760 490 960 440 S1240 170 1440 200 S1710 330 1960 120' stroke='%23a80718' stroke-width='.8' opacity='.46'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:min(2000px,150vw) min(1320px,122vh)!important;
+  background-position:50% 50%!important;
+  animation:bx-auth-contours-b 108s ease-in-out infinite alternate!important;
+}
+@keyframes bx-auth-contours-a{
+  from{background-position:49.4% 49.7%}
+  to{background-position:50.6% 50.3%}
+}
+@keyframes bx-auth-contours-b{
+  from{background-position:50.5% 50.2%}
+  to{background-position:49.5% 49.8%}
+}
+/* The BX emblem stays present but no longer rocks or changes scale. */
+body.bx-auth-page #bx-auth-bg-mark img{
+  opacity:.105!important;
+  filter:drop-shadow(0 0 28px rgba(225,6,19,.14))!important;
+  animation:bx-auth-mark-breathe 24s ease-in-out infinite!important;
+}
+@keyframes bx-auth-mark-breathe{
+  0%,100%{opacity:.085;transform:translate(-50%,-50%)}
+  50%{opacity:.14;transform:translate(-50%,-50%)}
+}
+@media(max-width:700px){
+  body.bx-auth-page::before{inset:-8vh -48vw!important;background-size:245vw 112vh!important;animation-duration:100s!important}
+  body.bx-auth-page::after{inset:-8vh -52vw!important;background-size:255vw 116vh!important;animation-duration:116s!important}
+  body.bx-auth-page #bx-auth-bg-mark img{width:125vw!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.bx-auth-page::before,body.bx-auth-page::after,
+  body.bx-auth-page #bx-auth-bg-mark img{animation:none!important}
+}
