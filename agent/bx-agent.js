@@ -39,7 +39,25 @@ const { execSync } = require('child_process');
 const ROOT = path.resolve(process.env.BX_AGENT_ROOT || process.cwd());
 const BASE_URL = String(process.env.ARENA_BASE_URL || 'https://api.arena.ai/v1').replace(/\/+$/, '');
 const MODEL = process.env.ARENA_MODEL || 'arena-auto';
-const API_KEY = process.env.ARENA_API_KEY || '';
+
+/* Ключ из окружения: убираем пробелы/переносы по краям и случайные кавычки —
+   типичные причины «ключ точно верный, а 401». */
+function normalizeKey(raw) {
+  let key = String(raw == null ? '' : raw).trim();
+  if ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'"))) {
+    key = key.slice(1, -1).trim();
+  }
+  return key;
+}
+
+const API_KEY = normalizeKey(process.env.ARENA_API_KEY);
+
+/* Маска ключа для отладки: показывает начало/конец и длину, но не весь ключ. */
+function keyFingerprint(key) {
+  if (!key) return 'не задан';
+  if (key.length < 16) return 'подозрительно короткий (' + key.length + ' симв.)';
+  return key.slice(0, 10) + '…' + key.slice(-4) + ' (' + key.length + ' симв.)';
+}
 const MOCK = process.env.BX_AGENT_MOCK === '1';
 const MAX_STEPS = Number(process.env.BX_AGENT_MAX_STEPS) > 0 ? Number(process.env.BX_AGENT_MAX_STEPS) : 40;
 const TOOL_OUTPUT_LIMIT = 6000;
@@ -296,7 +314,11 @@ async function chat(messages) {
 
   if (!response.ok) {
     const body = clip(await response.text(), 500);
-    if (response.status === 401 || response.status === 403) throw new Error('ключ отклонён (' + response.status + ') — проверь ARENA_API_KEY. ' + body);
+    if (response.status === 401 || response.status === 403) throw new Error(
+      'ключ отклонён (' + response.status + '). Проверь по шагам: ' +
+      '1) echo -n "$ARENA_API_KEY" | wc -c — длина; 2) curl -sS ' + BASE_URL + '/models -H "Authorization: Bearer $ARENA_API_KEY" — жив ли ключ; ' +
+      '3) создай новый ключ на platform.arena.ai → API Keys и сравни маску выше с началом/концом нового ключа. ' + body
+    );
     if (response.status === 402) throw new Error('недостаточно средств на балансе Arena API (402). ' + body);
     if (response.status === 429) throw new Error('лимит запросов (429) — подожди и повтори. ' + body);
     throw new Error('HTTP ' + response.status + ': ' + body);
@@ -390,7 +412,7 @@ function requireKey() {
 
 async function repl() {
   console.log('BX Agent · модель: ' + MODEL + ' · корень: ' + ROOT);
-  console.log('Ключ: ' + (MOCK ? 'мок-режим' : API_KEY ? 'ARENA_API_KEY задан' : 'не задан'));
+  console.log('Ключ: ' + (MOCK ? 'мок-режим' : keyFingerprint(API_KEY)));
   console.log('Команды: /reset — очистить контекст, /exit — выход.\n');
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
@@ -468,6 +490,8 @@ async function main() {
 
   const task = argv.filter((a) => !a.startsWith('--')).join(' ').trim();
   const io = makeIo('');
+
+  console.log('ключ: ' + keyFingerprint(API_KEY) + ' · модель: ' + MODEL + ' · шлюз: ' + BASE_URL);
 
   if (!task) {
     await repl();
