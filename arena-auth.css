@@ -3301,3 +3301,25 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
     letter-spacing: .025em;
   }
 }
+
+
+/* Keep “На главную” as a restrained white-outline control. */
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link {
+  border: 1px solid rgba(255,255,255,.78) !important;
+  background: transparent !important;
+  color: #f2efea !important;
+  box-shadow: none !important;
+}
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link:is(:hover, :focus-visible) {
+  border-color: #fff !important;
+  background: rgba(255,255,255,.07) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link:active {
+  border-color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  transform: none;
+}
