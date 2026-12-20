@@ -3354,6 +3354,7 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 
 
 /* Mirror the homepage spacing between search and notification controls. */
+.bx-auth-page .bx-auth-topright { gap: inherit; }
 .bx-auth-page .bx-topbar-tools { gap: inherit; }
 @media (max-width: 760px) {
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 34px; }
@@ -3362,5 +3363,6 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; }
 }
 @media (max-width: 350px) {
+  .bx-auth-page .bx-auth-topbar { gap: 2px; }
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 29px; }
 }
