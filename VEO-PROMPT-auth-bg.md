@@ -48,8 +48,9 @@ No flashes, no flicker, no pulsing glow, no exposure change, no colour shift.
 CAMERA: completely locked. No zoom, no push-in, no shake, no cuts, no scene change.
 The emblem itself stays still — only the chains and the thin smoke move.
 
-TECH: 8 seconds, cinematic 24 fps, motion blur on the swinging links.
-Seamless loop — the last frame must match the first frame.
+TECH: 7 seconds, cinematic 24 fps, motion blur on the swinging links.
+Seamless loop — the last frame must match the first frame, so the 7-second clip repeats forever
+without a visible jump.
 ```
 
 ---
@@ -77,7 +78,8 @@ form card — keep it dark and calm.
 LIGHT: constant low-key lighting, deep red / black / steel, slow glint on the links,
 no flashes, no pulsing, no exposure change.
 CAMERA: locked, no zoom, no shake, no cuts.
-TECH: 8 seconds, 24 fps, motion blur on the moving links. Seamless loop: last frame = first frame.
+TECH: 7 seconds, 24 fps, motion blur on the moving links. Seamless loop: last frame = first frame,
+so the 7-second clip repeats forever without a visible jump.
 ```
 
 ---
@@ -114,14 +116,24 @@ ffmpeg -i clip.mp4 -vf "setpts=1.6*PTS,minterpolate=fps=60:mi_mode=mci:mc_mode=a
 ```
 
 ```bash
-# бесшовный цикл из замедленного клипа (палиндром)
-ffmpeg -i clip-slow.mp4 -filter_complex \
- "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[out]" \
- -map "[out]" -an -c:v libx264 -crf 26 -movflags +faststart loop-seamless.mp4
+# 1) привести клип ровно к 7.0 с
+ffmpeg -i clip-slow.mp4 -t 7 -an -c:v libx264 -crf 26 -movflags +faststart clip-7s.mp4
 ```
 
-8 секунд после замедления ×1.6 превращаются в ~12.8 с, а с палиндромом — в ~25 с цикла:
-как раз то, что нужно для фоновой страницы.
+```bash
+# 2) бесшовный цикл: 7 с прямо + 7 с реверс = 14 с, стык идеальный
+ffmpeg -i clip-7s.mp4 -filter_complex \
+ "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[out]" \
+ -map "[out]" -an -c:v libx264 -crf 26 -movflags +faststart loop-14s.mp4
+```
+
+Раскладка по времени: **генерируем 8 с → замедляем ×1.6 → обрезаем до 7 с → палиндром = 14 с.**
+7 секунд — это и требование площадки, и удобная единица: 7 + 7 даёт ровный цикл без склейки,
+а если нужен клип покороче, палиндром 3.5 с тоже читается (3.5 + 3.5 = 7).
+
+Про вес: 7 с в 1080p при `crf 26` — примерно 1.5–2.5 МБ, палиндром 14 с — 3–5 МБ.
+Если хочется уложиться в 4 МБ, для 14-секундной версии возьмите ширину 1280:
+`-vf scale=1280:-2 -crf 28`.
 
 ---
 
@@ -131,7 +143,7 @@ ffmpeg -i clip-slow.mp4 -filter_complex \
 | --- | --- |
 | Режим | Image → Video (JPG первым кадром) |
 | Модель | Veo 3.1 Quality |
-| Длительность | 8 с |
+| Длительность | **7 с** (если модель даёт только 8 — сгенерировать 8 и обрезать до 7) |
 | Формат | 16:9 — десктоп, 9:16 — телефон |
 | Разрешение | 1080p (720p тоже хватит для фона) |
 | Звук | выключить |
@@ -174,7 +186,7 @@ ffmpeg -i clip-slow.mp4 -filter_complex \
 - [ ] Нет вспышек, мерцаний и скачков экспозиции
 - [ ] Дым только лёгкий, по кромкам, центр не забивает
 - [ ] Камера не двигается, склеек нет
-- [ ] Стык цикла незаметен
+- [ ] Клип ровно 7 с (или 14 с после палиндрома), стык цикла незаметен
 - [ ] Вес до 4 МБ, первый кадр совпадает с `poster`
 - [ ] В зоне под карточкой формы ничего не мешает читать текст
 
