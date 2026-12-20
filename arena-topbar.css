@@ -366,3 +366,40 @@
   .bx-home .home-brand-bottom { font-size: 17px; letter-spacing: .06em; }
 }
 .bx-home .home-brand-bottom b { margin-inline: .12em; }
+
+/* Keep the homepage utility actions anchored on the right. The longer
+   one-line wordmark must use only the space left between the menu and tools. */
+@media (max-width: 760px) {
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) {
+    flex-wrap: nowrap !important;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .home-brand {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden;
+    flex-direction: row !important;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .home-brand-wordmark {
+    flex: 1 1 auto;
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .home-brand-bottom {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(11px, calc(10vw - 21px), 18px) !important;
+    letter-spacing: .015em !important;
+    text-overflow: clip;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .search,
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) .notifications,
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) > .bx-auth-trigger:not(.is-profile) {
+    flex-shrink: 0;
+  }
+  .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) > .bx-auth-trigger:not(.is-profile) {
+    margin-inline-start: 0;
+  }
+}
