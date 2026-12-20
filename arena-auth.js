@@ -205,6 +205,7 @@ function mount(){
    <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg" alt="" width="756" height="1344" decoding="async" fetchpriority="high">
    <img class="bx-auth-scene-glow" src="uploads/bx-auth-bg-tall.jpg" alt="" aria-hidden="true" decoding="async">
    <div class="bx-auth-scene-heat"></div>
+   <video class="bx-auth-scene-video" poster="uploads/bx-auth-bg-tall.jpg" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="uploads/bx-auth-bg.mp4" type="video/mp4"></video>
   </div>
   <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
   <div class="bx-auth-scene-flash"></div>

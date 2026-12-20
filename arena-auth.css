@@ -2586,3 +2586,33 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 @media (prefers-reduced-motion: reduce) {
   .bx-auth-page .bx-auth-scene-smoke { opacity: .6; }
 }
+
+/* ── ВИДЕО-ФОН: клип заменяет постер и его GSAP-слои ─────────────────── */
+.bx-auth-page .bx-auth-scene-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+  background: #07050a;
+  -webkit-filter: saturate(.96) contrast(1.04) brightness(.78);
+  filter: saturate(.96) contrast(1.04) brightness(.78);
+}
+/* постер панели остаётся фоном-заглушкой, пока видео грузится */
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-smoke,
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-embers,
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-flash {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  .bx-auth-page .bx-auth-scene-video {
+    -webkit-filter: saturate(.96) contrast(1.03) brightness(.64);
+    filter: saturate(.96) contrast(1.03) brightness(.64);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-auth-page .bx-auth-scene-video { display: none !important; }
+}

@@ -34,6 +34,22 @@
     STARTED = true;
     scene.classList.add('bx-motion');
 
+    /* Видео-фон уже несёт всё движение — GSAP-слои в этом случае не включаем,
+       иначе картинка задваивается (постер под видео + дым + угли). */
+    var video = scene.querySelector('.bx-auth-scene-video');
+    if (video) {
+      scene.classList.add('bx-auth-has-video');
+      if (motionQuery.matches) {
+        try { video.pause(); } catch (error) {}
+      } else {
+        /* клип записан с живым темпом — играем чуть медленнее, чтобы фон дышал ровно */
+        try { video.playbackRate = 0.75; } catch (error) {}
+        var attempt = video.play();
+        if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+      }
+      return;
+    }
+
     var gsap = window.gsap;
     if (!gsap || motionQuery.matches) return;
 
