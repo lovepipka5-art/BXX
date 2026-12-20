@@ -46,6 +46,24 @@
         try { video.playbackRate = 0.75; } catch (error) {}
         var attempt = video.play();
         if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+
+        /* Safari иногда не запускает автоплей (энергосбережение) — добираем первым касанием */
+        var resume = function () {
+          if (video.paused && !motionQuery.matches) {
+            var again = video.play();
+            if (again && typeof again.catch === 'function') again.catch(function () {});
+          }
+        };
+        document.addEventListener('pointerdown', resume, { once: true, passive: true });
+        document.addEventListener('touchstart', resume, { once: true, passive: true });
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) resume();
+        });
+
+        /* если файл не отдался — возвращаем постерный слой с дымом */
+        video.addEventListener('error', function () {
+          scene.classList.remove('bx-auth-has-video');
+        });
       }
       return;
     }
