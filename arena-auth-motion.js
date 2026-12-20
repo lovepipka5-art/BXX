@@ -50,7 +50,7 @@
         sourceEl.setAttribute('src', landscape);
         video.setAttribute('poster', 'uploads/bx-auth-bg-poster.jpg');
         try { video.load(); } catch (error) {}
-        try { video.playbackRate = 0.75; } catch (error) {}
+        try { video.playbackRate = 1; } catch (error) {}
         var again = video.play();
         if (again && typeof again.catch === 'function') again.catch(function () {});
       };
@@ -66,7 +66,7 @@
 
       /* клип записан с живым темпом — играем чуть медленнее, чтобы фон дышал ровно */
       var setRate = function () {
-        try { video.playbackRate = 0.75; } catch (error) {}
+        try { video.playbackRate = 1; } catch (error) {}
       };
       setRate();
       video.addEventListener('loadeddata', setRate);
