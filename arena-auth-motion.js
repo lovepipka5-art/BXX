@@ -2,15 +2,19 @@
  * BX ARENA — оживление постера входа и регистрации
  * ---------------------------------------------------------------------------
  * Плагин: GSAP 3.15 (vendor/gsap/gsap.min.js, GreenSock Standard License).
- * Что анимируется:
- *   • полотно BX в огне — медленный дрейф (scale + панорама) и параллакс от курсора;
- *   • красный дым — три слоя живут своим ритмом, всплывают и расходятся;
- *   • угли — бесконечный подъём искр.
  *
- * Принципы:
- *   • прогрессивное улучшение — если GSAP не загрузился, работает CSS-анимация;
- *   • при prefers-reduced-motion всё замирает (класс bx-motion снимает CSS-анимации);
- *   • ошибки не выходят за пределы модуля и не ломают форму.
+ * Слои, которые двигаются независимо:
+ *   • полотно BX в огне — дрейф + качание на цепях + параллакс от курсора;
+ *   • огненное свечение (screen-копия полотна) — живёт в своём ритме;
+ *   • жар у основания — пульсирует и мерцает;
+ *   • красный дым — три слоя с разными периодами;
+ *   • угли — два слоя искр с разной скоростью и плотностью.
+ *
+ * Ритм намеренно быстрый: дрейф 13 с, дым 9–15 с, искры 6–9 с, мерцание 0.6–2 с,
+ * чтобы движение читалось с первого взгляда.
+ *
+ * Принципы: прогрессивное улучшение (CSS-фолбэк), prefers-reduced-motion
+ * выключает всё, ошибки не выходят за пределы модуля.
  * ---------------------------------------------------------------------------
  */
 (function () {
@@ -30,33 +34,87 @@
     if (!photo) return;
 
     STARTED = true;
-    // GSAP забирает управление у CSS-анимаций
     scene.classList.add('bx-motion');
 
     var gsap = window.gsap;
     if (!gsap || motionQuery.matches) return;
 
     var drift = scene.querySelector('.bx-auth-scene-drift');
+    var glow = scene.querySelector('.bx-auth-scene-glow');
+    var heat = scene.querySelector('.bx-auth-scene-heat');
     var blobs = scene.querySelectorAll('.bx-auth-scene-smoke i');
-    var embers = scene.querySelector('.bx-auth-scene-embers');
+    var embers = scene.querySelectorAll('.bx-auth-scene-embers');
 
-    /* полотно: дрейф */
-    gsap.set(photo, { transformOrigin: '52% 44%', scale: 1.07, xPercent: -1, yPercent: -0.8 });
+    /* 1. полотно: быстрый дрейф + качание, будто постер висит на цепях */
+    gsap.set(photo, { transformOrigin: '52% 44%', scale: 1.08, xPercent: -1.4, yPercent: -0.8 });
     gsap.to(photo, {
-      scale: 1.15,
-      xPercent: 1.1,
-      yPercent: 0.9,
-      duration: 38,
+      scale: 1.2,
+      xPercent: 1.6,
+      yPercent: 1,
+      duration: 13,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1
     });
 
-    /* красный дым: у каждого слоя свой ритм */
+    if (drift) {
+      gsap.set(drift, { transformOrigin: '50% 0%' });
+      gsap.fromTo(drift,
+        { rotation: -0.7, xPercent: -0.5 },
+        { rotation: 0.9, xPercent: 0.5, duration: 6.5, ease: 'sine.inOut', yoyo: true, repeat: -1 }
+      );
+    }
+
+    /* 2. огненное свечение: другая скорость, обратная фаза + мерцание */
+    if (glow) {
+      gsap.set(glow, { opacity: 0.18, scale: 1.02, xPercent: 1.5, yPercent: 0.6 });
+      gsap.to(glow, {
+        scale: 1.16,
+        xPercent: -1.8,
+        yPercent: -0.7,
+        duration: 17,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1
+      });
+      gsap.to(glow, {
+        opacity: 0.5,
+        duration: 2.4,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1
+      });
+    }
+
+    /* 3. жар: пульс + случайное мерцание, как живой огонь */
+    if (heat) {
+      gsap.set(heat, { opacity: 0.2, scale: 0.94 });
+      gsap.to(heat, {
+        opacity: 0.68,
+        scale: 1.1,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1
+      });
+      var flicker = function () {
+        if (motionQuery.matches || !heat.isConnected) return;
+        gsap.to(heat, {
+          opacity: gsap.utils.random(0.3, 0.85),
+          duration: gsap.utils.random(0.6, 1.9),
+          ease: 'sine.inOut',
+          overwrite: 'auto'
+        });
+        gsap.delayedCall(gsap.utils.random(0.7, 2.1), flicker);
+      };
+      gsap.delayedCall(1.2, flicker);
+    }
+
+    /* 4. красный дым: у каждого слоя свой ритм (9–15 с) */
     var smokeTiming = [
-      { dur: 27, fromX: -7, fromY: 5, toX: 8, toY: -7, fromScale: 1.0, toScale: 1.28, fromOpacity: 0.3, toOpacity: 0.78 },
-      { dur: 33, fromX: 6, fromY: -6, toX: -8, toY: 8, fromScale: 1.18, toScale: 1.0, fromOpacity: 0.22, toOpacity: 0.64 },
-      { dur: 39, fromX: -5, fromY: 3, toX: 7, toY: -4, fromScale: 1.05, toScale: 1.3, fromOpacity: 0.18, toOpacity: 0.56 }
+      { dur: 9, fromX: -7, fromY: 5, toX: 8, toY: -7, fromScale: 1.0, toScale: 1.3, fromOpacity: 0.28, toOpacity: 0.8 },
+      { dur: 12, fromX: 6, fromY: -6, toX: -8, toY: 8, fromScale: 1.2, toScale: 1.0, fromOpacity: 0.2, toOpacity: 0.66 },
+      { dur: 15, fromX: -5, fromY: 3, toX: 7, toY: -4, fromScale: 1.05, toScale: 1.32, fromOpacity: 0.16, toOpacity: 0.58 }
     ];
     Array.prototype.forEach.call(blobs, function (blob, index) {
       var t = smokeTiming[index % smokeTiming.length];
@@ -70,31 +128,60 @@
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1,
-        delay: index * 1.6
+        delay: index * 0.9
       });
     });
 
-    /* угли: ровный подъём на высоту плитки — шов не виден */
-    if (embers) {
-      gsap.fromTo(embers, { y: 0 }, { y: -260, duration: 24, ease: 'none', repeat: -1 });
-    }
+    /* 5. угли: два слоя с разной скоростью — плотный поток искр */
+    Array.prototype.forEach.call(embers, function (layer, index) {
+      gsap.fromTo(
+        layer,
+        { y: 0 },
+        { y: -260, duration: index === 0 ? 9 : 6, ease: 'none', repeat: -1 }
+      );
+      gsap.fromTo(
+        layer,
+        { x: 0 },
+        { x: index === 0 ? -26 : 18, duration: index === 0 ? 7 : 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }
+      );
+    });
 
-    /* параллакс полотна за курсором (только мышь/трекпад) */
+    /* 6. вспышка огня из глубины + рывки цепей (случайный ритм) */
+    var flash = scene.querySelector('.bx-auth-scene-flash');
+    var burst = function () {
+      if (motionQuery.matches) return;
+      if (flash && flash.isConnected) {
+        gsap.fromTo(flash,
+          { opacity: 0 },
+          { opacity: gsap.utils.random(0.22, 0.55), duration: gsap.utils.random(0.16, 0.34), ease: 'power2.out', yoyo: true, repeat: 1, repeatDelay: 0 }
+        );
+      }
+      if (drift && drift.isConnected) {
+        // короткий толчок — будто цепи дёрнулись
+        gsap.fromTo(drift,
+          { rotation: 0 },
+          { rotation: gsap.utils.random(-1.1, 1.1), duration: 0.42, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' }
+        );
+      }
+      gsap.delayedCall(gsap.utils.random(2.6, 6.4), burst);
+    };
+    gsap.delayedCall(2, burst);
+
+    /* 7. параллакс полотна за курсором (только мышь/трекпад) */
     if (drift && finePointer.matches) {
-      var setX = gsap.quickTo(drift, 'xPercent', { duration: 1.2, ease: 'power2.out' });
-      var setY = gsap.quickTo(drift, 'yPercent', { duration: 1.2, ease: 'power2.out' });
+      var setX = gsap.quickTo(drift, 'xPercent', { duration: 1.1, ease: 'power2.out' });
+      var setY = gsap.quickTo(drift, 'yPercent', { duration: 1.1, ease: 'power2.out' });
       window.addEventListener('pointermove', function (event) {
         var nx = event.clientX / window.innerWidth - 0.5;
         var ny = event.clientY / window.innerHeight - 0.5;
-        setX(nx * -2.4);
-        setY(ny * -1.8);
+        setX(nx * -3);
+        setY(ny * -2.2);
       }, { passive: true });
     }
 
-    /* при смене системной настройки — остановить всё */
+    /* 8. системная настройка «уменьшить движение» — гасим всё */
     var stopAll = function () {
-      if (!motionQuery.matches) return;
-      if (gsap) gsap.globalTimeline.pause();
+      if (motionQuery.matches) gsap.globalTimeline.pause();
     };
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', stopAll);
   }
