@@ -2513,3 +2513,76 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   background: radial-gradient(58% 46% at 50% 42%, rgba(255,132,86,.55) 0%, rgba(236,26,32,.28) 45%, rgba(180,0,10,0) 72%);
   will-change: opacity;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   СПОКОЙНЫЙ РЕЖИМ — тихо, плавно, цикл без вспышек
+   (перекрывает «живые слои» выше: меньше света, дыма и искр)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* полотно: чуть темнее, чтобы текст и постер не «горели» */
+.bx-auth-page .bx-auth-scene-photo {
+  filter: saturate(.96) contrast(1.04) brightness(.78);
+  animation-duration: 26s;
+}
+
+/* свечение огня — еле заметное */
+.bx-auth-page .bx-auth-scene-glow {
+  opacity: .1;
+  filter: saturate(1.2) brightness(1.1) contrast(1.04);
+}
+
+/* жар — мягкий, медленный, без мерцаний */
+.bx-auth-page .bx-auth-scene-heat {
+  opacity: .14;
+  -webkit-filter: blur(34px);
+  filter: blur(34px);
+  animation: none;
+}
+
+/* дым: только две лёгкие пелены — снизу и сверху, очень прозрачные */
+.bx-auth-page .bx-auth-scene-smoke { opacity: .75; }
+.bx-auth-page .bx-auth-scene-smoke i {
+  background: radial-gradient(circle at 50% 50%, rgba(255,98,68,.44) 0%, rgba(190,14,28,.2) 46%, rgba(110,0,10,0) 74%);
+  -webkit-filter: blur(26px);
+  filter: blur(26px);
+  opacity: .3;
+  animation-duration: 34s;
+}
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(1) {
+  width: 78%; height: 26%; left: 10%; bottom: -2%; top: auto;
+  animation-duration: 30s;
+}
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(2) {
+  width: 66%; height: 22%; left: 16%; top: -2%; right: auto; bottom: auto;
+  animation-duration: 38s;
+}
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(3) {
+  width: 84%; height: 18%; left: 8%; top: 74%;
+  animation-duration: 46s;
+  opacity: .1;
+}
+
+/* угли — редкие и тусклые */
+.bx-auth-page .bx-auth-scene-embers { opacity: .16; animation-duration: 20s; }
+.bx-auth-page .bx-auth-scene-embers--fast { opacity: .1; animation-duration: 26s; }
+
+/* вспышки выключены */
+.bx-auth-page .bx-auth-scene-flash { display: none !important; }
+
+/* Вуаль чуть плотнее — фон не спорит с формой */
+.bx-auth-page .bx-auth-scene-shade {
+  background:
+    linear-gradient(180deg, rgba(6,5,9,.55) 0%, rgba(6,5,9,.18) 34%, rgba(6,5,9,.42) 66%, rgba(6,5,9,.86) 100%),
+    radial-gradient(120% 70% at 50% 40%, rgba(5,4,8,.28), rgba(5,4,8,.62) 78%);
+}
+
+@media (max-width: 680px) {
+  .bx-auth-page .bx-auth-scene-photo { filter: saturate(.96) contrast(1.03) brightness(.7); }
+  .bx-auth-page .bx-auth-scene-glow { opacity: .1; }
+  .bx-auth-page .bx-auth-scene-smoke i { -webkit-filter: blur(22px); filter: blur(22px); }
+  .bx-auth-page .bx-auth-scene-heat { -webkit-filter: blur(26px); filter: blur(26px); opacity: .12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-auth-page .bx-auth-scene-smoke { opacity: .6; }
+}
