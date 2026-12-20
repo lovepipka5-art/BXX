@@ -13,6 +13,52 @@
 
 ---
 
+## 0. Полный промпт одним блоком (можно вставлять как есть)
+
+Всё в одном: и что делать, и чего избегать. Если у модели есть отдельное поле «избегать» —
+нижний блок `AVOID` можно туда не дублировать, он уже вписан в общий текст.
+
+```
+Image-to-video. Animate this exact poster. Keep the artwork, framing and the chrome "BX"
+emblem identical in every frame — the letters never morph, never move out of place,
+never change design.
+
+DURATION AND LOOP: 7 seconds, cinematic 24 fps. Seamless loop — the last frame must match
+the first frame, so the 7-second clip repeats forever without a visible jump.
+
+TEMPO — SLOW, HEAVY, HYPNOTIC: everything moves in slow motion, as if underwater.
+One full swing of a chain takes about 4–5 seconds. Nothing ever hurries: no quick flicks,
+no speed ramps, no sudden starts or stops. The clip should feel calm and meditative even
+though the chains clearly move.
+
+MAIN MOTION — CHAINS (dominant animation, but slow): the heavy chains swing in wide, smooth
+pendulum arcs of 10–15 degrees with real weight — a long slow acceleration, a gentle overshoot,
+a long slow settle, then back the other way. The chain hanging under the emblem swings freely
+around its top attachment point and twists slowly along its own axis. The chains crossing the
+upper corners move in different directions and out of phase, so the frame feels deep.
+Individual links rotate against each other lazily, catching light as they turn.
+Continuous, weighted, unhurried — no rattling, no snapping, no jerks.
+
+SECONDARY MOTION — SMOKE (quiet, even slower): only two very faint wisps of red smoke —
+one drifting along the bottom edge, one along the top edge. Thin, soft, semi-transparent,
+barely noticeable, moving very slowly sideways. No thick smoke, no fire bursts, no spark storms.
+
+LIGHT: constant low-key lighting, existing palette (deep red, black, steel). A slow metallic
+glint travels along the moving links. No flashes, no flicker, no pulsing glow, no exposure
+change, no colour shift.
+
+CAMERA: completely locked. No zoom, no push-in, no shake, no cuts, no scene change.
+The emblem itself stays still — only the chains and the thin smoke move.
+
+MOTION BLUR on the swinging links.
+
+AVOID: fast motion, speed ramps, time-lapse, quick flicks, rapid or frantic swinging, staccato
+rhythm, chains snapping or rattling violently, physics glitches, links melting into each other,
+flashes, strobe, flicker, brightness pulses, exposure or colour changes, thick heavy smoke,
+fire bursts, spark storms, camera shake, handheld camera, zoom, dolly, cuts, scene changes,
+morphing or warping letters, changed BX logo design, new objects, people, watermark, subtitles.
+```
+
 ## 1. Основной промпт — десктоп (16:9)
 
 Загрузить `bx-auth-bg-wide.jpg` первым кадром, вставить целиком.
