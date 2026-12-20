@@ -198,6 +198,11 @@ function mount(){
  }
  const dialog=authPage?document.createElement('main'):null;
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
+ /* Клип выбираем сразу при сборке сцены: телефону — вертикальный, десктопу — горизонтальный.
+    Без повторного load() на телефоне — он ломает автоплей в iOS. */
+ const bxAuthMobile=window.matchMedia('(max-width: 680px)').matches;
+ const bxAuthVideo=bxAuthMobile?'uploads/bx-auth-bg-tall.mp4':'uploads/bx-auth-bg.mp4';
+ const bxAuthPoster=bxAuthMobile?'uploads/bx-auth-bg-tall-poster.jpg':'uploads/bx-auth-bg-poster.jpg';
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
  <section class="bx-auth-art" aria-label="Арена BX ARENA">
  <div class="bx-auth-scene" aria-hidden="true">
@@ -205,7 +210,7 @@ function mount(){
    <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg" alt="" width="756" height="1344" decoding="async" fetchpriority="high">
    <img class="bx-auth-scene-glow" src="uploads/bx-auth-bg-tall.jpg" alt="" aria-hidden="true" decoding="async">
    <div class="bx-auth-scene-heat"></div>
-   <video class="bx-auth-scene-video" poster="uploads/bx-auth-bg-poster.jpg" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="uploads/bx-auth-bg.mp4" type="video/mp4"></video>
+   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
   </div>
   <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
   <div class="bx-auth-scene-flash"></div>

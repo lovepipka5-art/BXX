@@ -35,60 +35,54 @@
     scene.classList.add('bx-motion');
 
     /* Видео-фон уже несёт всё движение — GSAP-слои в этом случае не включаем,
-       иначе картинка задваивается (постер под видео + дым + угли). */
+       иначе картинка задваивается (постер под видео + дым + угли).
+       Источник (вертикальный/горизонтальный) выбран заранее в разметке, поэтому
+       здесь нет load() — он сбивает автоплей на iOS. */
     var video = scene.querySelector('.bx-auth-scene-video');
     if (video) {
       scene.classList.add('bx-auth-has-video');
 
-      /* Телефону нужен вертикальный клип: горизонтальный кадр кроится до 26 % ширины.
-         Если вертикального файла в проекте нет — остаётся горизонтальный. */
+      /* если файл не отдался — уходим на горизонтальный клип */
       var sourceEl = video.querySelector('source');
-      var landscape = sourceEl ? sourceEl.getAttribute('src') : 'uploads/bx-auth-bg.mp4';
-      var portrait = 'uploads/bx-auth-bg-tall.mp4';
-      var portraitPoster = 'uploads/bx-auth-bg-tall-poster.jpg';
-      var useSource = function (url) {
-        if (!sourceEl || !url || sourceEl.getAttribute('src') === url) return;
-        sourceEl.setAttribute('src', url);
-        if (url === portrait) video.setAttribute('poster', portraitPoster);
+      var landscape = 'uploads/bx-auth-bg.mp4';
+      var backToLandscape = function () {
+        if (!sourceEl || sourceEl.getAttribute('src') === landscape) return;
+        sourceEl.setAttribute('src', landscape);
+        video.setAttribute('poster', 'uploads/bx-auth-bg-poster.jpg');
         try { video.load(); } catch (error) {}
-        /* load() сбрасывает playbackRate — возвращаем замедление */
         try { video.playbackRate = 0.75; } catch (error) {}
         var again = video.play();
         if (again && typeof again.catch === 'function') again.catch(function () {});
       };
-      if (window.matchMedia('(max-width: 680px)').matches && window.fetch) {
-        window.fetch(portrait, { method: 'HEAD' })
-          .then(function (response) { if (response && response.ok) useSource(portrait); })
-          .catch(function () {});
+      if (sourceEl && sourceEl.getAttribute('src') !== landscape) {
+        (sourceEl || video).addEventListener('error', backToLandscape, true);
+        video.addEventListener('error', backToLandscape, true);
       }
-      (sourceEl || video).addEventListener('error', function () { useSource(landscape); }, true);
 
       if (motionQuery.matches) {
         try { video.pause(); } catch (error) {}
-      } else {
-        /* клип записан с живым темпом — играем чуть медленнее, чтобы фон дышал ровно */
+        return;
+      }
+
+      /* клип записан с живым темпом — играем чуть медленнее, чтобы фон дышал ровно */
+      var setRate = function () {
         try { video.playbackRate = 0.75; } catch (error) {}
+      };
+      setRate();
+      video.addEventListener('loadeddata', setRate);
+
+      var kick = function () {
+        if (!video.paused || motionQuery.matches) return;
         var attempt = video.play();
         if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
-
-        /* Safari иногда не запускает автоплей (энергосбережение) — добираем первым касанием */
-        var resume = function () {
-          if (video.paused && !motionQuery.matches) {
-            var again = video.play();
-            if (again && typeof again.catch === 'function') again.catch(function () {});
-          }
-        };
-        document.addEventListener('pointerdown', resume, { once: true, passive: true });
-        document.addEventListener('touchstart', resume, { once: true, passive: true });
-        document.addEventListener('visibilitychange', function () {
-          if (!document.hidden) resume();
-        });
-
-        /* если файл не отдался — возвращаем постерный слой с дымом */
-        video.addEventListener('error', function () {
-          scene.classList.remove('bx-auth-has-video');
-        });
-      }
+      };
+      kick();
+      /* iOS в режиме энергосбережения не даёт автоплей до первого касания */
+      document.addEventListener('pointerdown', kick, { passive: true });
+      document.addEventListener('touchstart', kick, { passive: true });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+      window.addEventListener('pageshow', kick);
+      video.addEventListener('pause', function () { window.setTimeout(kick, 400); });
       return;
     }
 
