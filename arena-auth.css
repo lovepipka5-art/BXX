@@ -2806,3 +2806,244 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
       radial-gradient(120% 70% at 50% 40%, rgba(5,4,8,.02), rgba(5,4,8,.16) 80%) !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   ПОИСК И УВЕДОМЛЕНИЯ НА СТРАНИЦЕ РЕГИСТРАЦИИ
+   Правый верхний кластер: [поиск][уведомления][на главную] — как на
+   главной, где эти же иконки стоят перед кнопкой входа.
+   ══════════════════════════════════════════════════════════════════════ */
+.bx-auth-page .bx-auth-topright {
+  position: fixed;
+  z-index: 30;
+  top: 16px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bx-auth-page .bx-auth-topright .bx-auth-home-link {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+.bx-auth-page .bx-topbar-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.bx-auth-page .bx-search,
+.bx-auth-page .bx-notify { position: relative; display: flex; align-items: center; }
+.bx-auth-page .bx-topbar-tools .auth-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #e8e3e5;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.bx-auth-page .bx-topbar-tools .auth-tool .icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bx-auth-page .bx-topbar-tools .auth-tool:is(:hover, [aria-expanded="true"]) {
+  background: #241116;
+  color: #ff4654;
+}
+.bx-auth-page .bx-topbar-tools .auth-tool:focus-visible {
+  outline: 2px solid #e10613;
+  outline-offset: 3px;
+}
+.bx-auth-page #notification-count {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 17px;
+  padding-inline: 3px;
+  border: 1px solid #0a0709;
+  border-radius: 10px;
+  background: #e10613;
+  color: #fff;
+  font: 800 10px/15px Manrope, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* панели */
+.bx-auth-page .auth-tool-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 40;
+  border: 1px solid #493039;
+  border-top: 2px solid #e10613;
+  border-radius: 3px;
+  background: #100d10;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .6);
+  color: #ded7da;
+}
+.bx-auth-page .auth-tool-panel[hidden] { display: none !important; }
+.bx-auth-page .bx-search-panel { width: min(300px, calc(100vw - 24px)); padding: 10px; }
+.bx-auth-page .bx-search-panel input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid #493039;
+  border-radius: 2px;
+  background: #0b090c;
+  color: #f2efea;
+  font: 500 13px/1 Manrope, system-ui, sans-serif;
+}
+.bx-auth-page .bx-search-panel input:focus-visible { outline: 2px solid #e10613; outline-offset: 1px; }
+.bx-auth-page .search-results { display: grid; margin-top: 6px; }
+.bx-auth-page .search-results a {
+  padding: 9px 10px;
+  border-radius: 2px;
+  color: #ded7da;
+  font: 600 11px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.bx-auth-page .search-results a:is(:hover, :focus-visible) { background: #1f1218; color: #fff; }
+.bx-auth-page .search-results p {
+  margin: 0;
+  padding: 8px 10px;
+  color: #9a9298;
+  font: 500 12px/1.3 Manrope, system-ui, sans-serif;
+}
+.bx-auth-page .bx-notify-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 352px;
+  max-width: calc(100vw - 24px);
+  max-height: min(27rem, calc(100dvh - 8rem));
+  overflow: hidden;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 92% 0, #40111f 0, transparent 55%), #130e14;
+}
+.bx-auth-page .notify-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid #35242c;
+}
+.bx-auth-page .notify-head h2 {
+  margin: 0;
+  color: #f2efea;
+  font: 700 16px/1.1 Oswald, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.bx-auth-page #notification-status {
+  margin: 4px 0 0;
+  color: #9a9298;
+  font: 500 11px/1.2 Manrope, system-ui, sans-serif;
+}
+.bx-auth-page .notify-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #bcb6ba;
+  font: 400 20px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.bx-auth-page .notify-close:is(:hover, :focus-visible) { background: #241116; color: #ff4654; }
+.bx-auth-page #notification-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.bx-auth-page .notify-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #33222b;
+  border-radius: 4px;
+  background: #150f13;
+  color: #ded7da;
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.bx-auth-page .notify-item.unread { border-color: #643343; background: linear-gradient(135deg, #351720, #241720 80%); }
+.bx-auth-page .notify-item:is(:hover, :focus-visible) { border-color: #874456; background: #301b26; }
+.bx-auth-page .notify-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: #241519;
+  color: #ff5761;
+}
+.bx-auth-page .notify-item.unread .notify-symbol { background: linear-gradient(155deg, #c91e39, #811627); color: #fff; }
+.bx-auth-page .notify-symbol .icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bx-auth-page .notify-copy { display: grid; gap: 2px; min-width: 0; }
+.bx-auth-page .notify-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: #9a9298;
+  font: 600 9.5px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.bx-auth-page .notify-meta .notify-new { margin-inline-start: auto; color: #ff5761; }
+.bx-auth-page .notify-copy strong { color: #f2efea; font: 600 13px/1.25 Manrope, system-ui, sans-serif; }
+.bx-auth-page .notify-text { color: #a49ba1; font: 500 11.5px/1.35 Manrope, system-ui, sans-serif; }
+.bx-auth-page .notify-actions { display: flex; justify-content: flex-end; padding: 6px 12px; border-top: 1px solid #35242c; }
+.bx-auth-page #notification-read {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: #ff5761;
+  font: 600 10px/1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bx-auth-page #notification-read:is(:hover, :focus-visible) { color: #fff; }
+.bx-auth-page #notification-read[disabled] { color: #6b6167; cursor: default; }
+@media (max-width: 760px) {
+  .bx-auth-page .bx-auth-topright { top: 10px; right: 12px; gap: 8px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 34px; height: 38px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool .icon { width: 19px; height: 19px; }
+  .bx-auth-page .auth-tool-panel {
+    position: fixed;
+    top: 58px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    max-height: min(24rem, calc(100dvh - 8rem));
+  }
+  .bx-auth-page .bx-search-panel { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-auth-page .bx-topbar-tools .auth-tool,
+  .bx-auth-page .notify-item { transition: none; }
+}
