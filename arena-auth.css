@@ -2598,8 +2598,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   object-fit: cover;
   object-position: 50% 44%;
   background: #07050a;
-  -webkit-filter: saturate(.96) contrast(1.04) brightness(.78);
-  filter: saturate(.96) contrast(1.04) brightness(.78);
 }
 /* постер панели остаётся фоном-заглушкой, пока видео грузится */
 .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-smoke,
@@ -2607,10 +2605,16 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-flash {
   display: none !important;
 }
+/* На телефоне кадр теперь вертикальный и почти не кроится — вуаль заметно легче,
+   клип не фильтруем: CSS-фильтр на <video> в iOS умеет «замораживать» картинку. */
 @media (max-width: 680px) {
   .bx-auth-page .bx-auth-scene-video {
-    -webkit-filter: saturate(.96) contrast(1.03) brightness(.74);
-    filter: saturate(.96) contrast(1.03) brightness(.74);
+    object-position: 50% 42%;
+  }
+  .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-shade {
+    background:
+      linear-gradient(180deg, rgba(6,5,9,.16) 0%, rgba(6,5,9,0) 28%, rgba(6,5,9,.08) 60%, rgba(6,5,9,.52) 100%),
+      radial-gradient(120% 70% at 50% 40%, rgba(5,4,8,.02), rgba(5,4,8,.18) 80%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
