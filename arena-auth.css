@@ -3323,3 +3323,31 @@ body.bx-auth-page .bx-auth-topbar .bx-auth-home-link:active {
   box-shadow: none !important;
   transform: none;
 }
+
+
+/* Match the homepage registration CTA dimensions and typeface, while keeping
+   the white-outline treatment for the home link. */
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+  min-height: 44px !important;
+  padding-inline: 18px !important;
+  gap: 9px;
+  font: 500 11px/1 "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace !important;
+  letter-spacing: .18em !important;
+}
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 680px) {
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+    min-height: 38px !important;
+    padding-inline: 14px !important;
+    gap: 7px;
+    font-size: 10px !important;
+    letter-spacing: .15em !important;
+  }
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
+    width: 12px;
+    height: 12px;
+  }
+}
