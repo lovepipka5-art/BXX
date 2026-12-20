@@ -201,9 +201,15 @@ function mount(){
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
  <section class="bx-auth-art" aria-label="Арена BX ARENA">
  <div class="bx-auth-scene" aria-hidden="true">
-  <div class="bx-auth-scene-drift"><img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg" alt="" width="756" height="1344" decoding="async" fetchpriority="high"></div>
+  <div class="bx-auth-scene-drift">
+   <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg" alt="" width="756" height="1344" decoding="async" fetchpriority="high">
+   <img class="bx-auth-scene-glow" src="uploads/bx-auth-bg-tall.jpg" alt="" aria-hidden="true" decoding="async">
+   <div class="bx-auth-scene-heat"></div>
+  </div>
   <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
+  <div class="bx-auth-scene-flash"></div>
   <div class="bx-auth-scene-embers"></div>
+  <div class="bx-auth-scene-embers bx-auth-scene-embers--fast"></div>
   <div class="bx-auth-scene-shade"></div>
   <div class="bx-auth-scene-grain"></div>
   <div class="bx-auth-scene-caption"><span>ТУРНИРНАЯ АРЕНА</span><span>ВЫХОД НА БОЙ</span></div>

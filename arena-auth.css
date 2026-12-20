@@ -2441,3 +2441,75 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 .bx-auth-page .bx-auth-scene.bx-motion .bx-auth-scene-embers {
   animation: none !important;
 }
+
+/* ── живые слои: огненное свечение, жар, быстрые искры ────────────────── */
+.bx-auth-page .bx-auth-scene-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+  mix-blend-mode: screen;
+  opacity: .34;
+  filter: saturate(1.55) brightness(1.32) contrast(1.12);
+  -webkit-mask-image: radial-gradient(62% 52% at 50% 40%, #000 0%, rgba(0,0,0,.55) 52%, transparent 78%);
+  mask-image: radial-gradient(62% 52% at 50% 40%, #000 0%, rgba(0,0,0,.55) 52%, transparent 78%);
+  animation: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.bx-auth-page .bx-auth-scene-heat {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 78%;
+  height: 54%;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,96,54,.6) 0%, rgba(214,16,26,.26) 46%, rgba(160,0,12,0) 74%);
+  mix-blend-mode: screen;
+  -webkit-filter: blur(24px);
+  filter: blur(24px);
+  opacity: .38;
+  pointer-events: none;
+  animation: bx-auth-heat 3.2s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes bx-auth-heat {
+  from { opacity: .2;  transform: translate3d(-50%, -50%, 0) scale(.93); }
+  to   { opacity: .62; transform: translate3d(-50%, -50%, 0) scale(1.08); }
+}
+.bx-auth-page .bx-auth-scene-embers--fast {
+  opacity: .42;
+  background-size: 110px 260px, 170px 260px, 90px 260px;
+  background-position: 40px 0, 120px 90px, 200px 30px;
+  animation-duration: 9s;
+}
+
+/* быстрый CSS-фолбэк, если GSAP не загрузился */
+.bx-auth-page .bx-auth-scene-photo { animation-duration: 14s; }
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(1) { animation-duration: 9s; }
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(2) { animation-duration: 12s; }
+.bx-auth-page .bx-auth-scene-smoke i:nth-child(3) { animation-duration: 15s; }
+.bx-auth-page .bx-auth-scene-embers { animation-duration: 9s; }
+
+@media (max-width: 680px) {
+  .bx-auth-page .bx-auth-scene-glow { opacity: .4; }
+  .bx-auth-page .bx-auth-scene-heat { -webkit-filter: blur(18px); filter: blur(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-auth-page .bx-auth-scene-heat { animation: none !important; }
+}
+
+/* вспышка огня — короткий световой импульс из глубины постера */
+.bx-auth-page .bx-auth-scene-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: radial-gradient(58% 46% at 50% 42%, rgba(255,132,86,.55) 0%, rgba(236,26,32,.28) 45%, rgba(180,0,10,0) 72%);
+  will-change: opacity;
+}
