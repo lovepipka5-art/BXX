@@ -190,14 +190,14 @@ function swapPage(next){
 }
 const redirect=()=>new URL('Bender X Arena.dc.html',base).href;
 function mount(){
- const authPage=document.body.classList.contains('bx-auth-page');
- if(!authPage){
+ const isAuthPage=document.body.classList.contains('bx-auth-page');
+ if(!isAuthPage){
   const topbar=document.querySelector('.topbar,.arena-page-topbar');
   const button=document.createElement('a');button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';button.href=pageURL('register');
   renderHeader(button,null);
   (topbar||document.body).append(button);
  }
- const dialog=authPage?document.createElement('main'):null;
+ const dialog=isAuthPage?document.createElement('main'):null;
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
  /* Клип выбираем сразу при сборке сцены: телефону — вертикальный, десктопу — горизонтальный.
     Без повторного load() на телефоне — он ломает автоплей в iOS. */
@@ -241,7 +241,7 @@ function mount(){
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
- if(authPage){
+ if(isAuthPage){
  $('bx-auth-close').onclick=close;
  $('bx-auth-close').hidden=true;
  open(pageMode());
