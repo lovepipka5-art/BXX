@@ -3162,3 +3162,126 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 @media (max-width: 330px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 9px; letter-spacing: .01em; }
 }
+
+/* Auth and register use the same topbar layout and wordmark as the homepage.
+   Keep the existing wording on each page; only normalize placement and styling. */
+.bx-auth-page .bx-auth-topbar {
+  gap: clamp(12px, 1.65vw, 24px);
+  min-height: 76px;
+  padding: 10px clamp(16px, 4vw, 64px);
+  border-bottom: 1px solid #34262c !important;
+  box-shadow: none !important;
+}
+.bx-auth-page .bx-auth-topbar .home-brand {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  min-width: max-content;
+  gap: 0;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-wordmark {
+  display: block;
+  min-width: 0;
+  padding: 1px 0 5px;
+  line-height: .9;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-bottom {
+  margin: 0;
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bx-auth-page .bx-auth-topright {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto;
+  display: contents;
+}
+.bx-auth-page .bx-topbar-tools {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0;
+}
+.bx-auth-page .bx-topbar-tools .auth-tool {
+  width: 40px;
+  height: 40px;
+}
+.bx-auth-page .bx-auth-topbar .bx-auth-home-link,
+.bx-auth-page .bx-auth-topright .bx-auth-home-link {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #e10613;
+  border-radius: 3px;
+  background: #e10613;
+  color: #fff;
+  font: 400 .78rem/1 Russo One, sans-serif;
+  letter-spacing: .045em;
+  text-shadow: none;
+  text-decoration: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.bx-auth-page .bx-auth-home-label { margin: 0; }
+.bx-auth-page .bx-auth-home-arrow {
+  width: 13px;
+  height: 13px;
+  transform: none;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .bx-auth-page .bx-auth-topbar { gap: 10px; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 36px; }
+  .bx-auth-page .bx-auth-home-link { padding-inline: 10px; }
+}
+@media (max-width: 760px) {
+  .bx-auth-page .bx-auth-topbar {
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 16px;
+  }
+  .bx-auth-page .bx-auth-topbar .menu-button {
+    display: inline-flex;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 38px;
+  }
+  .bx-auth-page .bx-auth-topbar .home-navigation { display: none; }
+  .bx-auth-page .bx-auth-topbar .home-brand {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .bx-auth-page .bx-auth-topbar .home-brand-wordmark {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(11px, calc(10vw - 21px), 17px);
+    letter-spacing: .015em;
+  }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; height: 38px; }
+  .bx-auth-page .bx-auth-topbar .bx-auth-home-link { min-height: 36px; padding-inline: 8px; }
+}
+@media (max-width: 390px) {
+  .bx-auth-page .bx-auth-topbar { gap: 3px; padding-inline: 12px; }
+  .bx-auth-page .bx-auth-topbar .menu-button { flex-basis: 28px; width: 28px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 28px; }
+  .bx-auth-page .bx-auth-topbar .bx-auth-home-link { gap: 4px; padding-inline: 5px; font-size: 9px; letter-spacing: .035em; }
+}
+@media (max-width: 350px) {
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 11px; letter-spacing: .01em; }
+}
