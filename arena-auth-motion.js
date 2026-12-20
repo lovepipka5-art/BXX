@@ -39,6 +39,26 @@
     var video = scene.querySelector('.bx-auth-scene-video');
     if (video) {
       scene.classList.add('bx-auth-has-video');
+
+      /* Телефону нужен вертикальный клип: горизонтальный кадр кроится до 26 % ширины.
+         Если вертикального файла в проекте нет — остаётся горизонтальный. */
+      var sourceEl = video.querySelector('source');
+      var landscape = sourceEl ? sourceEl.getAttribute('src') : 'uploads/bx-auth-bg.mp4';
+      var portrait = 'uploads/bx-auth-bg-tall.mp4';
+      var useSource = function (url) {
+        if (!sourceEl || !url || sourceEl.getAttribute('src') === url) return;
+        sourceEl.setAttribute('src', url);
+        try { video.load(); } catch (error) {}
+        var again = video.play();
+        if (again && typeof again.catch === 'function') again.catch(function () {});
+      };
+      if (window.matchMedia('(max-width: 680px)').matches && window.fetch) {
+        window.fetch(portrait, { method: 'HEAD' })
+          .then(function (response) { if (response && response.ok) useSource(portrait); })
+          .catch(function () {});
+      }
+      (sourceEl || video).addEventListener('error', function () { useSource(landscape); }, true);
+
       if (motionQuery.matches) {
         try { video.pause(); } catch (error) {}
       } else {
