@@ -3062,9 +3062,8 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   text-decoration: none;
 }
 .bx-auth-page .bx-auth-topbar .home-brand-wordmark {
-  display: grid;
-  gap: 2px;
-  line-height: .9;
+  display: block;
+  line-height: .95;
   white-space: nowrap;
 }
 .bx-auth-page .bx-auth-topbar .home-brand-top {
@@ -3083,7 +3082,7 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-topbar { gap: 9px; }
   .bx-auth-page .bx-auth-topbar .home-brand { margin-left: 0; }
   .bx-auth-page .bx-auth-topbar .home-brand-top { font-size: .76rem; letter-spacing: .105em; }
-  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: .91rem; letter-spacing: .15em; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: .91rem; letter-spacing: .08em; }
 }
 
 /* ── Оптимизация композиции кинопостера и фона auth-страниц ────────────
