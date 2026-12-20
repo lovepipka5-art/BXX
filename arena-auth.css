@@ -3135,7 +3135,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 @media (min-width: 761px) and (max-width: 1040px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
-  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
 }
 @media (max-width: 760px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 20px; letter-spacing: .065em; }
@@ -3143,7 +3142,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 @media (max-width: 430px) {
   .bx-auth-page .bx-auth-topbar { gap: 6px; }
   .bx-auth-page .bx-auth-topright { right: 8px; gap: 6px; }
-  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
   .bx-auth-page .bx-auth-topright { top: 10px; }
   .bx-auth-page .bx-topbar-tools { gap: 0; }
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 30px; }
@@ -3284,4 +3282,22 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 @media (max-width: 350px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 11px; letter-spacing: .01em; }
+}
+
+/* Keep the existing “На главную” action visible beside search and notifications. */
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 430px) {
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+    display: inline-flex !important;
+    min-height: 34px;
+    padding-inline: 6px;
+    font-size: 9px;
+    letter-spacing: .025em;
+  }
 }
