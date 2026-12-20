@@ -2609,8 +2609,8 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 @media (max-width: 680px) {
   .bx-auth-page .bx-auth-scene-video {
-    -webkit-filter: saturate(.96) contrast(1.03) brightness(.64);
-    filter: saturate(.96) contrast(1.03) brightness(.64);
+    -webkit-filter: saturate(.96) contrast(1.03) brightness(.74);
+    filter: saturate(.96) contrast(1.03) brightness(.74);
   }
 }
 @media (prefers-reduced-motion: reduce) {
