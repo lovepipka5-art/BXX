@@ -3051,3 +3051,37 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-topbar-tools { gap: 1px; }
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; }
 }
+
+/* Полный wordmark в верхней панели входа и регистрации. */
+.bx-auth-page .bx-auth-topbar .home-brand {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  min-width: 0;
+  color: #f2efea;
+  text-decoration: none;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-wordmark {
+  display: grid;
+  gap: 2px;
+  line-height: .9;
+  white-space: nowrap;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-top {
+  font: 700 1.05rem/.95 Oswald, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-bottom {
+  color: #f2efea;
+  font: 700 1.18rem/.95 Oswald, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.bx-auth-page .bx-auth-topbar .home-brand b { color: #e10613; }
+@media (max-width: 760px) {
+  .bx-auth-page .bx-auth-topbar { gap: 9px; }
+  .bx-auth-page .bx-auth-topbar .home-brand { margin-left: 0; }
+  .bx-auth-page .bx-auth-topbar .home-brand-top { font-size: .76rem; letter-spacing: .105em; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: .91rem; letter-spacing: .15em; }
+}
