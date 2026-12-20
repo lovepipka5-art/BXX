@@ -3,16 +3,14 @@
  * ---------------------------------------------------------------------------
  * Плагин: GSAP 3.15 (vendor/gsap/gsap.min.js, GreenSock Standard License).
  *
- * Слои, которые двигаются независимо:
- *   • полотно BX в огне — дрейф + качание на цепях + параллакс от курсора;
- *   • огненное свечение (screen-копия полотна) — живёт в своём ритме;
- *   • жар у основания — пульсирует и мерцает;
- *   • красный дым — три слоя с разными периодами;
- *   • угли — два слоя искр с разной скоростью и плотностью.
+ * Режим «спокойный»: ровный цикл без вспышек и рывков.
+ *   • полотно BX — медленный дрейф 26 с и мягкое покачивание на цепях 16 с;
+ *   • огненное свечение — почти незаметное, в своём ритме 24 с;
+ *   • жар — тихий пульс 7 с;
+ *   • дым — две лёгкие пелены: снизу и сверху, 34–46 с, прозрачность 0.05–0.2;
+ *   • угли — редкие искры, 20 с и 26 с.
  *
- * Ритм намеренно быстрый: дрейф 13 с, дым 9–15 с, искры 6–9 с, мерцание 0.6–2 с,
- * чтобы движение читалось с первого взгляда.
- *
+ * Вспышки и случайные рывки цепей убраны — движение ровное и предсказуемое.
  * Принципы: прогрессивное улучшение (CSS-фолбэк), prefers-reduced-motion
  * выключает всё, ошибки не выходят за пределы модуля.
  * ---------------------------------------------------------------------------
@@ -45,76 +43,65 @@
     var blobs = scene.querySelectorAll('.bx-auth-scene-smoke i');
     var embers = scene.querySelectorAll('.bx-auth-scene-embers');
 
-    /* 1. полотно: быстрый дрейф + качание, будто постер висит на цепях */
-    gsap.set(photo, { transformOrigin: '52% 44%', scale: 1.08, xPercent: -1.4, yPercent: -0.8 });
+    /* 1. полотно: медленный ровный дрейф */
+    gsap.set(photo, { transformOrigin: '52% 44%', scale: 1.05, xPercent: -0.7, yPercent: -0.4 });
     gsap.to(photo, {
-      scale: 1.2,
-      xPercent: 1.6,
-      yPercent: 1,
-      duration: 13,
+      scale: 1.11,
+      xPercent: 0.8,
+      yPercent: 0.5,
+      duration: 26,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1
     });
 
+    /* 2. качание на цепях: плавное, без рывков */
     if (drift) {
       gsap.set(drift, { transformOrigin: '50% 0%' });
       gsap.fromTo(drift,
-        { rotation: -0.7, xPercent: -0.5 },
-        { rotation: 0.9, xPercent: 0.5, duration: 6.5, ease: 'sine.inOut', yoyo: true, repeat: -1 }
+        { rotation: -0.6 },
+        { rotation: 0.6, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }
       );
     }
 
-    /* 2. огненное свечение: другая скорость, обратная фаза + мерцание */
+    /* 3. огненное свечение: почти незаметная жизнь */
     if (glow) {
-      gsap.set(glow, { opacity: 0.18, scale: 1.02, xPercent: 1.5, yPercent: 0.6 });
+      gsap.set(glow, { opacity: 0.06, scale: 1.02 });
       gsap.to(glow, {
-        scale: 1.16,
-        xPercent: -1.8,
-        yPercent: -0.7,
-        duration: 17,
+        scale: 1.09,
+        xPercent: -0.8,
+        duration: 24,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1
       });
       gsap.to(glow, {
-        opacity: 0.5,
-        duration: 2.4,
+        opacity: 0.16,
+        duration: 6,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1
       });
     }
 
-    /* 3. жар: пульс + случайное мерцание, как живой огонь */
+    /* 4. жар: тихий пульс */
     if (heat) {
-      gsap.set(heat, { opacity: 0.2, scale: 0.94 });
+      gsap.set(heat, { opacity: 0.08 });
       gsap.to(heat, {
-        opacity: 0.68,
-        scale: 1.1,
-        duration: 2.6,
+        opacity: 0.22,
+        scale: 1.05,
+        duration: 7,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1
       });
-      var flicker = function () {
-        if (motionQuery.matches || !heat.isConnected) return;
-        gsap.to(heat, {
-          opacity: gsap.utils.random(0.3, 0.85),
-          duration: gsap.utils.random(0.6, 1.9),
-          ease: 'sine.inOut',
-          overwrite: 'auto'
-        });
-        gsap.delayedCall(gsap.utils.random(0.7, 2.1), flicker);
-      };
-      gsap.delayedCall(1.2, flicker);
     }
 
-    /* 4. красный дым: у каждого слоя свой ритм (9–15 с) */
+    /* 5. дым: две лёгкие пелены — снизу и сверху — плюс едва заметная в середине */
     var smokeTiming = [
-      { dur: 9, fromX: -7, fromY: 5, toX: 8, toY: -7, fromScale: 1.0, toScale: 1.3, fromOpacity: 0.28, toOpacity: 0.8 },
-      { dur: 12, fromX: 6, fromY: -6, toX: -8, toY: 8, fromScale: 1.2, toScale: 1.0, fromOpacity: 0.2, toOpacity: 0.66 },
-      { dur: 15, fromX: -5, fromY: 3, toX: 7, toY: -4, fromScale: 1.05, toScale: 1.32, fromOpacity: 0.16, toOpacity: 0.58 }
+      { dur: 34, fromX: -4, fromY: 2, toX: 5, toY: -3, fromScale: 1.0, toScale: 1.12, fromOpacity: 0.16, toOpacity: 0.42 },
+      { dur: 40, fromX: 4, fromY: -2, toX: -5, toY: 3, fromScale: 1.08, toScale: 1.0, fromOpacity: 0.14, toOpacity: 0.36 },
+      { dur: 46, fromX: -3, fromY: 1, toX: 4, toY: -2, fromScale: 1.02, toScale: 1.14, fromOpacity: 0.1, toOpacity: 0.26 }
     ];
     Array.prototype.forEach.call(blobs, function (blob, index) {
       var t = smokeTiming[index % smokeTiming.length];
@@ -128,54 +115,25 @@
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1,
-        delay: index * 0.9
+        delay: index * 2
       });
     });
 
-    /* 5. угли: два слоя с разной скоростью — плотный поток искр */
+    /* 6. угли: редкий ровный подъём */
     Array.prototype.forEach.call(embers, function (layer, index) {
-      gsap.fromTo(
-        layer,
-        { y: 0 },
-        { y: -260, duration: index === 0 ? 9 : 6, ease: 'none', repeat: -1 }
-      );
-      gsap.fromTo(
-        layer,
-        { x: 0 },
-        { x: index === 0 ? -26 : 18, duration: index === 0 ? 7 : 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }
-      );
+      gsap.fromTo(layer, { y: 0 }, { y: -260, duration: index === 0 ? 20 : 26, ease: 'none', repeat: -1 });
+      gsap.fromTo(layer, { x: 0 }, { x: index === 0 ? -10 : 8, duration: index === 0 ? 16 : 22, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     });
 
-    /* 6. вспышка огня из глубины + рывки цепей (случайный ритм) */
-    var flash = scene.querySelector('.bx-auth-scene-flash');
-    var burst = function () {
-      if (motionQuery.matches) return;
-      if (flash && flash.isConnected) {
-        gsap.fromTo(flash,
-          { opacity: 0 },
-          { opacity: gsap.utils.random(0.22, 0.55), duration: gsap.utils.random(0.16, 0.34), ease: 'power2.out', yoyo: true, repeat: 1, repeatDelay: 0 }
-        );
-      }
-      if (drift && drift.isConnected) {
-        // короткий толчок — будто цепи дёрнулись
-        gsap.fromTo(drift,
-          { rotation: 0 },
-          { rotation: gsap.utils.random(-1.1, 1.1), duration: 0.42, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' }
-        );
-      }
-      gsap.delayedCall(gsap.utils.random(2.6, 6.4), burst);
-    };
-    gsap.delayedCall(2, burst);
-
-    /* 7. параллакс полотна за курсором (только мышь/трекпад) */
+    /* 7. лёгкий параллакс за курсором */
     if (drift && finePointer.matches) {
-      var setX = gsap.quickTo(drift, 'xPercent', { duration: 1.1, ease: 'power2.out' });
-      var setY = gsap.quickTo(drift, 'yPercent', { duration: 1.1, ease: 'power2.out' });
+      var setX = gsap.quickTo(drift, 'xPercent', { duration: 1.6, ease: 'power2.out' });
+      var setY = gsap.quickTo(drift, 'yPercent', { duration: 1.6, ease: 'power2.out' });
       window.addEventListener('pointermove', function (event) {
         var nx = event.clientX / window.innerWidth - 0.5;
         var ny = event.clientY / window.innerHeight - 0.5;
-        setX(nx * -3);
-        setY(ny * -2.2);
+        setX(nx * -1.2);
+        setY(ny * -0.9);
       }, { passive: true });
     }
 
