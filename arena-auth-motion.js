@@ -74,10 +74,17 @@
       /* свойство muted, а не только атрибут: без него iOS не даёт play() из скрипта */
       try { video.muted = true; video.defaultMuted = true; video.setAttribute('muted', ''); } catch (error) {}
 
+      var playPending = false;
       var kick = function () {
-        if (!video.paused || motionQuery.matches) return;
-        var attempt = video.play();
-        if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+        if (!video.paused || motionQuery.matches || document.hidden || playPending) return;
+        playPending = true;
+        var attempt;
+        try { attempt = video.play(); } catch (error) { playPending = false; return; }
+        if (attempt && typeof attempt.then === 'function') {
+          attempt.then(function () { playPending = false; }, function () { playPending = false; });
+        } else {
+          playPending = false;
+        }
       };
       kick();
 
@@ -92,8 +99,9 @@
       var markLive = function () {
         scene.classList.remove('bx-auth-video-stalled');
       };
-      window.setTimeout(markStalled, 1500);
+      /* Дать мобильной сети время получить первый кадр до включения статичного fallback. */
       window.setTimeout(markStalled, 5000);
+      window.setTimeout(markStalled, 12000);
       video.addEventListener('playing', markLive);
       video.addEventListener('timeupdate', function () {
         if (!video.paused && video.currentTime > 0) markLive();
@@ -102,10 +110,14 @@
       /* iOS в режиме энергосбережения не даёт автоплей до первого касания */
       document.addEventListener('pointerdown', kick, { passive: true });
       document.addEventListener('touchstart', kick, { passive: true });
-      document.addEventListener('touchend', kick, { passive: true });
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          try { video.pause(); } catch (error) {}
+        } else {
+          kick();
+        }
+      });
       window.addEventListener('pageshow', kick);
-      window.addEventListener('scroll', kick, { passive: true });
       video.addEventListener('pause', function () { window.setTimeout(kick, 400); });
       return;
     }

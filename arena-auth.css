@@ -3085,3 +3085,28 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-topbar .home-brand-top { font-size: .76rem; letter-spacing: .105em; }
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: .91rem; letter-spacing: .15em; }
 }
+
+/* ── Оптимизация композиции кинопостера и фона auth-страниц ────────────
+   В самом ролике уже есть огонь и дым: не дублируем их полноразмерными
+   image/blur layers. На широких экранах не размываем движущийся фон карточкой. */
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-glow,
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-heat {
+  display: none !important;
+  animation: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+@media (min-width: 761px) {
+  body.bx-auth-page::before,
+  body.bx-auth-page::after {
+    inset: -8vh -8vw !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    background: rgba(10,9,12,.84) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

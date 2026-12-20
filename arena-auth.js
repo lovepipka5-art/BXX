@@ -208,10 +208,8 @@ function mount(){
  <section class="bx-auth-art" aria-label="Арена BX ARENA">
  <div class="bx-auth-scene" aria-hidden="true">
   <div class="bx-auth-scene-drift">
-   <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg?v=2" alt="" width="756" height="1344" decoding="async" fetchpriority="high">
-   <img class="bx-auth-scene-glow" src="uploads/bx-auth-bg-tall.jpg?v=2" alt="" aria-hidden="true" decoding="async">
-   <div class="bx-auth-scene-heat"></div>
-   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
+   <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg?v=2" alt="" width="756" height="1344" decoding="async" fetchpriority="low">
+   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
   </div>
   <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
   <div class="bx-auth-scene-flash"></div>
