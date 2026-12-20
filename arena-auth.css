@@ -3351,3 +3351,16 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     height: 12px;
   }
 }
+
+
+/* Mirror the homepage spacing between search and notification controls. */
+.bx-auth-page .bx-topbar-tools { gap: inherit; }
+@media (max-width: 760px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 34px; }
+}
+@media (max-width: 390px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; }
+}
+@media (max-width: 350px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 29px; }
+}
