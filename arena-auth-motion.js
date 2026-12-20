@@ -44,11 +44,11 @@
 
       /* если файл не отдался — уходим на горизонтальный клип */
       var sourceEl = video.querySelector('source');
-      var landscape = 'uploads/bx-auth-bg.mp4';
+      var landscape = 'uploads/bx-auth-bg.mp4?v=2';
       var backToLandscape = function () {
         if (!sourceEl || sourceEl.getAttribute('src') === landscape) return;
         sourceEl.setAttribute('src', landscape);
-        video.setAttribute('poster', 'uploads/bx-auth-bg-poster.jpg');
+        video.setAttribute('poster', 'uploads/bx-auth-bg-poster.jpg?v=2');
         try { video.load(); } catch (error) {}
         try { video.playbackRate = 1.2; } catch (error) {}
         var again = video.play();
