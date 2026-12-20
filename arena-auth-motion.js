@@ -71,17 +71,41 @@
       setRate();
       video.addEventListener('loadeddata', setRate);
 
+      /* свойство muted, а не только атрибут: без него iOS не даёт play() из скрипта */
+      try { video.muted = true; video.defaultMuted = true; video.setAttribute('muted', ''); } catch (error) {}
+
       var kick = function () {
         if (!video.paused || motionQuery.matches) return;
         var attempt = video.play();
         if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
       };
       kick();
+
+      /* Если браузер не пустил автоплей (iOS без касания, режим энергосбережения,
+         медленная сеть) — включаем «живой постер»: медленный наплыв кадра и дым,
+         чтобы фон двигался в любом случае. */
+      var markStalled = function () {
+        if (video.paused || video.readyState < 2 || !video.currentTime) {
+          scene.classList.add('bx-auth-video-stalled');
+        }
+      };
+      var markLive = function () {
+        scene.classList.remove('bx-auth-video-stalled');
+      };
+      window.setTimeout(markStalled, 1500);
+      window.setTimeout(markStalled, 5000);
+      video.addEventListener('playing', markLive);
+      video.addEventListener('timeupdate', function () {
+        if (!video.paused && video.currentTime > 0) markLive();
+      });
+
       /* iOS в режиме энергосбережения не даёт автоплей до первого касания */
       document.addEventListener('pointerdown', kick, { passive: true });
       document.addEventListener('touchstart', kick, { passive: true });
+      document.addEventListener('touchend', kick, { passive: true });
       document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
       window.addEventListener('pageshow', kick);
+      window.addEventListener('scroll', kick, { passive: true });
       video.addEventListener('pause', function () { window.setTimeout(kick, 400); });
       return;
     }

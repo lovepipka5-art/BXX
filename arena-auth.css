@@ -2599,6 +2599,13 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   object-position: 50% 44%;
   background: #07050a;
 }
+/* ВАЖНО для iOS: will-change на предке заставляет Safari растеризовать слой
+   и «замораживать» видео на первом кадре. При активном видео снимаем. */
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-drift {
+  will-change: auto;
+  transform: none;
+}
+
 /* постер панели остаётся фоном-заглушкой, пока видео грузится */
 .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-smoke,
 .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-embers,
@@ -2619,4 +2626,32 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-auth-page .bx-auth-scene-video { display: none !important; }
+}
+
+/* ── ЖИВОЙ ПОСТЕР: если видео не запустилось — фон всё равно двигается ── */
+@media (prefers-reduced-motion: no-preference) {
+  .bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-video {
+    display: none !important;
+  }
+  .bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-smoke,
+  .bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-embers {
+    display: block !important;
+  }
+  .bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-photo {
+    -webkit-filter: saturate(.98) contrast(1.03) brightness(.92);
+    filter: saturate(.98) contrast(1.03) brightness(.92);
+    transform-origin: 52% 44%;
+    animation: bx-auth-still-drift 30s ease-in-out infinite alternate !important;
+  }
+  @media (max-width: 680px) {
+    .bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-photo {
+      -webkit-filter: saturate(.98) contrast(1.03) brightness(.88);
+      filter: saturate(.98) contrast(1.03) brightness(.88);
+      transform-origin: 50% 40%;
+    }
+  }
+}
+@keyframes bx-auth-still-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.1) translate3d(-1.2%, -0.9%, 0); }
 }
