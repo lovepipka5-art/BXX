@@ -3,10 +3,11 @@
 Фон входа и регистрации: `uploads/bx-auth-bg-wide.jpg` (1344×756, десктоп)
 и `uploads/bx-auth-bg-tall.jpg` (756×1344, телефон).
 
-**Подход: цепи не трогаем.** Модель не умеет надёжно держать крепление — цепи у неё
-отрываются и начинают летать. Поэтому цепи, эмблема, камни и постройки объявлены
-**жёстко статичными**, а двигается только тонкий слой дыма по кромкам.
-Такой клип нельзя сломать: летать просто нечему.
+**Подход: цепи качаются, но только вращением вокруг закреплённых точек.** Ломается не
+движение, а «свободное» движение: как только модель начинает перемещать цепь целиком,
+она теряет крепление — цепь отрывается и улетает. Поэтому в промпте жёстко зафиксировано:
+точки крепления не двигаются, цепь только поворачивается на 2–5°, а звенья не разъединяются.
+Дополнительно — по хрому «BX» проходит мягкий блик.
 
 ---
 
@@ -15,32 +16,46 @@
 ```
 Image-to-video. Animate this exact poster.
 
-STATIC LOCK — CRITICAL: everything in the artwork is rigid and motionless except a thin layer
-of smoke. The chrome "BX" emblem, the chain that holds it, all other chains, the rocks,
-the buildings and the sky stay exactly where they are, pixel-identical between frames.
-No chain swings, no chain sways, no chain drifts, no chain detaches, no links fly, no links
-fall, nothing floats. Every link stays connected to its neighbours and to the frame, and the
-emblem stays bolted in place for the entire clip.
+ANCHOR LOCK — CRITICAL: every chain in the frame is attached at fixed anchor points, and those
+anchors never move. Chains only rotate a little around their anchors — they never translate,
+never slide, never slip, never detach, never break, never lose a link, never end in mid-air,
+never fly. Every link stays connected to its neighbours for the entire clip. The "BX" emblem
+stays bolted to its chain in the same position — it does not drop, does not drift, and its
+letters never deform, morph or change design.
 
-ONLY MOTION — thin edge smoke: two very faint wisps of red smoke, one creeping along the bottom
-edge of the frame, one along the top edge. Thin, soft, semi-transparent, barely noticeable,
-drifting slowly sideways, gently wrapping around the stationary chains without moving them.
-No thick smoke, no fire bursts, no sparks storm, no embers storm.
+MAIN MOTION — gentle chain sway: the chains swing very softly, like heavy metal in still air —
+small arcs of 4–6 degrees for the chains crossing the upper corners, and only 1–2 degrees for
+the chain that holds the emblem. Slow pendulum rhythm, one swing takes about 4–5 seconds,
+with a long soft settle. The chains move out of phase with each other. Individual links turn
+slightly against each other and catch the light. Everything reads as slow, heavy and calm —
+no rattling, no snapping, no jerks, no fast flicks.
+
+SECONDARY MOTION — BX glint: a soft specular highlight slides slowly across the chrome "BX"
+letters once per loop, from the upper-left edge of the emblem to the lower-right, taking about
+2.5 seconds, then fades back to the original chrome look. Pure light only — the letters
+themselves do not move, rotate, stretch or change shape, and the glint does not leave the emblem.
+The emblem is the brightest thing in the frame.
+
+TERTIARY MOTION — thin edge smoke: two very faint wisps of red smoke, one creeping along the
+bottom edge of the frame, one along the top edge. Thin, soft, semi-transparent, barely
+noticeable, drifting slowly sideways. No thick smoke, no fire bursts, no spark storms.
 
 LIGHT: constant low-key lighting, keep the existing palette (deep red, black, steel) and the
-existing contrast. Only a very slight shimmer inside the smoke itself.
-No flashes, no flicker, no pulsing glow, no exposure change, no colour shift.
+existing contrast. Only the metallic glint on the emblem and a slight shimmer inside the smoke.
+No flashes, no strobe, no flicker, no pulsing glow, no exposure change, no colour shift.
 
 CAMERA: completely locked. No zoom, no push-in, no shake, no parallax, no cuts, no scene change.
 
 TECH: 7 seconds, cinematic 24 fps. Seamless loop — the last frame must match the first frame,
 so the 7-second clip repeats forever without a visible jump.
 
-AVOID: moving chains, swinging chains, flying chain links, detaching chains, chains leaving
-their anchor, chains ending in mid-air, floating objects, drifting emblem, falling emblem,
-melting or merging metal, morphing letters, changed BX design, new objects, people, thick smoke,
-fire bursts, sparks, flashes, strobe, flicker, brightness pulses, exposure or colour changes,
-camera shake, handheld camera, zoom, dolly, cuts, scene changes, watermark, subtitles.
+AVOID: chains detaching, chains leaving their anchors, chains sliding or translating, flying
+chain links, broken chain, missing links, chains ending in mid-air, floating objects, emblem
+falling or drifting, letters morphing or warping, changed BX design, glint outside the letters,
+fast motion, speed ramps, time-lapse, rapid or frantic swinging, chains snapping or rattling
+violently, physics glitches, links melting together, thick smoke, fire bursts, sparks, flashes,
+strobe, flicker, brightness pulses, exposure or colour changes, camera shake, handheld camera,
+zoom, dolly, cuts, scene changes, new objects, people, watermark, subtitles.
 ```
 
 ---
@@ -52,23 +67,32 @@ camera shake, handheld camera, zoom, dolly, cuts, scene changes, watermark, subt
 ```
 Image-to-video. Animate this exact poster, composed for a vertical 9:16 frame.
 
-STATIC LOCK — CRITICAL: everything is rigid and motionless except thin smoke. The "BX" emblem,
-its chain, all other chains, rocks and buildings stay exactly in place, pixel-identical between
-frames — no swinging, no swaying, no detaching, no flying links, no floating objects.
-Every link stays connected; the emblem stays bolted.
+ANCHOR LOCK — CRITICAL: all chains hang from fixed anchor points that never move. Chains only
+rotate a little around their anchors — no sliding, no slipping, no detaching, no broken or
+missing links, no flying links, nothing ending in mid-air. Every link stays connected. The "BX"
+emblem stays bolted in place, letters never morph or change.
 
-ONLY MOTION — thin edge smoke: two faint red wisps, one along the very top edge, one along the
-bottom edge. Very thin, soft, barely visible, drifting slowly. The upper third of the frame sits
-under a translucent form card: keep it dark, calm and almost smoke-free.
-No thick smoke, no sparks, no bursts.
+MAIN MOTION — gentle chain sway: small soft arcs, 4–6 degrees for the corner chains and only
+1–2 degrees for the chain holding the emblem. One swing takes about 4–5 seconds, long slow
+settle, out of phase with each other. Slow, heavy, calm — no rattling, no jerks.
+
+SECONDARY MOTION — BX glint: a soft specular highlight slides across the chrome letters once
+per loop, upper-left to lower-right, about 2.5 seconds, then fades. Light only — the letters do
+not move or change shape, and the glint stays inside the emblem.
+
+TERTIARY MOTION — thin edge smoke: two faint red wisps, one along the very top edge, one along
+the bottom edge, thin and barely visible. The upper third of the frame sits under a translucent
+form card — keep it dark and calm there. No thick smoke, no sparks, no bursts.
 
 LIGHT: constant low-key lighting, existing deep red / black / steel palette, no flashes,
-no pulsing, no exposure change.
+no pulsing, no exposure change. The emblem reads as the brightest element.
+
 CAMERA: completely locked — no zoom, no shake, no cuts.
 TECH: 7 seconds, 24 fps, seamless loop (last frame = first frame).
 
-AVOID: moving or flying chains, detaching links, drifting emblem, floating objects, morphing
-letters, thick smoke, sparks, flashes, flicker, camera movement, cuts, watermark, subtitles.
+AVOID: detaching or flying chains, sliding chains, broken chain, drifting or falling emblem,
+warping letters, glint outside the letters, fast or frantic swinging, thick smoke, sparks,
+flashes, flicker, camera movement, cuts, watermark, subtitles.
 ```
 
 ---
@@ -76,28 +100,29 @@ letters, thick smoke, sparks, flashes, flicker, camera movement, cuts, watermark
 ## 2. Negative prompt (если есть отдельное поле)
 
 ```
-moving chains, swinging chains, flying chain links, detaching chain, chain leaving its anchor,
-chains ending in mid-air, floating objects, drifting emblem, falling emblem, melting metal,
-physics glitches, morphing letters, warping text, changed BX design, thick heavy smoke,
-fire bursts, sparks, embers storm, flashes, strobe, flicker, brightness pulses,
-exposure change, colour grading shift, camera shake, handheld camera, zoom, dolly, cut,
-scene change, new objects, people, watermark, subtitles
+chains detaching, chains leaving anchors, chains sliding, flying chain links, broken chain,
+missing links, chain ending in mid-air, floating objects, drifting emblem, falling emblem,
+melting metal, physics glitches, morphing letters, warping text, changed BX design,
+glint outside letters, fast swinging, frantic swinging, thick heavy smoke, fire bursts, sparks,
+flashes, strobe, flicker, brightness pulses, exposure change, colour grading shift,
+camera shake, handheld camera, zoom, dolly, cut, scene change, new objects, people,
+watermark, subtitles
 ```
 
 ---
 
-## 3. Если хочется хоть какое-то движение металла (на свой риск)
+## 3. Если цепи всё равно отрываются
 
-Компромисс, который модель обычно выдерживает: цепи стоят, а двигается **только свет по ним** —
-никакой геометрии, значит и оторваться нечему.
+Два ослабления, каждое убирает половину риска:
 
-```
-STATIC LOCK: chains and the emblem do not move at all. The only change on the metal is a slow,
-soft reflection of the firelight sliding across the fixed links — no geometry change,
-no movement of the links themselves.
-```
+1. **Оставить качание только угловым цепям** — та, что держит эмблему, почти неподвижна:
+   `The chain above the emblem stays almost still (1 degree only), firmly attached; the gentle
+   swaying happens only in the chains crossing the corners of the frame.`
+2. **Только свет, без геометрии** — цепи стоят, по металлу медленно скользит отражение огня:
+   `The chains do not move at all; only a slow soft reflection of firelight slides across the
+   fixed links and the emblem.`
 
-Если и это ломается — возвращаемся к варианту из секции 0 (только дым).
+Блик по «BX» из основного промпта работает в любом из этих вариантов — он не меняет геометрию.
 
 ---
 
@@ -168,8 +193,9 @@ ffmpeg -i clip-7s.mp4 -filter_complex \
 
 ## 7. Чек-лист приёмки
 
-- [ ] Цепи и эмблема стоят на месте во всех кадрах, звенья не летают
-- [ ] Двигается только тонкий дым по кромкам
+- [ ] Цепи качаются мягко, на 2–6°, крепления на месте, звенья не летают
+- [ ] По «BX» проходит один мягкий блик, буквы не плывут
+- [ ] Дым тонкий, только по верхней и нижней кромке
 - [ ] Нет вспышек, мерцаний, скачков экспозиции
 - [ ] Камера не двигается, склеек нет
 - [ ] Клип ровно 7 с (или 14 с после палиндрома), стык незаметен
