@@ -336,3 +336,33 @@
 @media (min-width: 761px) {
   .bx-home .topbar > #menu-toggle { display: none !important; }
 }
+
+/* Unified full-size wordmark in every homepage masthead: one line, all caps. */
+.bx-home .home-brand-wordmark {
+  display: block;
+  min-width: 0;
+  padding: 1px 0 5px;
+  line-height: .9;
+}
+.bx-home .home-brand-top { display: none; }
+.bx-home .home-brand-bottom {
+  margin-top: 0;
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .bx-home .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
+}
+@media (max-width: 760px) {
+  .bx-home .home-brand { flex: 0 0 auto; flex-direction: row; overflow: visible; }
+  .bx-home .home-brand-wordmark { min-width: 0; padding-bottom: 4px; }
+  .bx-home .home-brand-bottom { font-size: 20px; letter-spacing: .065em; }
+  .bx-home .home-brand-bottom::after { bottom: -4px; height: 2px; }
+}
+@media (max-width: 390px) {
+  .bx-home .home-brand-bottom { font-size: 18px; letter-spacing: .065em; }
+}
+@media (max-width: 350px) {
+  .bx-home .home-brand-bottom { font-size: 17px; letter-spacing: .06em; }
+}
+.bx-home .home-brand-bottom b { margin-inline: .12em; }

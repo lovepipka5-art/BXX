@@ -242,3 +242,63 @@ body.arena-shell-page{margin:0;background:var(--arena-bg)!important;color:var(--
 @media(max-width:1000px){.arena-tournament-grid-v2{grid-template-columns:1fr}}
 @media(max-width:600px){.arena-tournament-viewbar{align-items:stretch;flex-direction:column}.arena-tournament-viewbar>div button{flex:1}.arena-event-dateband{padding:24px;min-height:136px}.arena-tournament-grid-v2 .arena-tournament-copy{padding:24px}.arena-tournament-grid-v2 .arena-tournament-actions{padding:0 24px 24px}.arena-tournament-grid-v2[data-view="list"] .arena-tournament-card{display:flex}.arena-tournament-grid-v2[data-view="list"] .arena-event-dateband{flex-direction:row;align-items:end;justify-content:space-between;border-right:0;border-bottom:1px solid var(--arena-line);min-height:112px}.arena-tournament-grid-v2[data-view="list"] .arena-event-dateband strong{font-size:44px}.arena-tournament-grid-v2[data-view="list"] .arena-event-dateband>p{text-align:right}}
 @media(prefers-reduced-motion:reduce){.arena-tournament-grid-v2 .arena-tournament-card{transition:none}}
+
+/* Full-width, all-caps BX Arena wordmark in shared interior-page topbars. */
+.arena-topbar-brand {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-bottom: 4px;
+  color: #f2efea;
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.arena-topbar-brand b { color: #e10613; font-weight: 700; }
+.arena-topbar-brand::after {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 3px;
+  content: "";
+  background: #e10613;
+  clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%);
+}
+.arena-page-topbar > .arena-topbar-brand { order: 0; }
+.arena-page-topbar > .arena-breadcrumb { order: 1; }
+.arena-page-topbar > .bx-menu-button { order: 2; }
+.arena-page-topbar > .arena-account-link { order: 3; }
+.arena-page-topbar > .bx-auth-trigger { order: 3; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  .arena-topbar-brand { font-size: 22px; letter-spacing: .065em; }
+}
+@media (max-width: 760px) {
+  .arena-page-topbar > .bx-menu-button { order: 0; }
+  .arena-page-topbar > .arena-topbar-brand { order: 1; margin-right: auto; font-size: 20px; letter-spacing: .065em; }
+  .arena-page-topbar > .arena-breadcrumb { display: none; }
+  .arena-page-topbar > .arena-account-link { order: 2; }
+  .arena-topbar-brand { padding-bottom: 3px; }
+  .arena-topbar-brand::after { bottom: -3px; height: 2px; }
+}
+@media (max-width: 390px) {
+  .arena-page-topbar > .arena-topbar-brand { font-size: 18px; }
+}
+@media (max-width: 350px) {
+  .arena-page-topbar > .arena-topbar-brand { font-size: 17px; letter-spacing: .06em; }
+}
+@media (max-width: 760px) {
+  .arena-page-topbar > .bx-auth-trigger { order: 3; margin-left: 0; }
+}
+@media (max-width: 350px) {
+  .arena-page-topbar { margin-inline: 8px; gap: 4px; }
+  .arena-page-topbar > .arena-topbar-brand { font-size: 15px; letter-spacing: .05em; }
+  .arena-page-topbar > .bx-auth-trigger.bx-auth-entry {
+    padding-inline: 8px !important;
+    font-size: 9px !important;
+    letter-spacing: .12em !important;
+  }
+}
+.arena-topbar-brand b { margin-inline: .12em; }

@@ -3109,3 +3109,56 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
     backdrop-filter: none !important;
   }
 }
+
+/* Match the unified header brand accent on auth/register pages. */
+.bx-auth-page .bx-auth-topbar .home-brand-bottom {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-bottom::after {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: #e10613;
+  clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%);
+}
+.bx-auth-page .bx-auth-topbar .home-brand b { margin-inline: .12em; }
+
+/* The full-size header wordmark is shared with every other site page. */
+.bx-auth-page .bx-auth-topbar .home-brand-bottom {
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
+  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
+}
+@media (max-width: 760px) {
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 20px; letter-spacing: .065em; }
+}
+@media (max-width: 430px) {
+  .bx-auth-page .bx-auth-topbar { gap: 6px; }
+  .bx-auth-page .bx-auth-topright { right: 8px; gap: 6px; }
+  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
+  .bx-auth-page .bx-auth-topright { top: 10px; }
+  .bx-auth-page .bx-topbar-tools { gap: 0; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 30px; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 18px; letter-spacing: .025em; }
+}
+@media (max-width: 375px) {
+  .bx-auth-page .bx-auth-topright { gap: 5px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 29px; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 15px; letter-spacing: .02em; }
+}
+@media (max-width: 350px) {
+  .bx-auth-page .bx-auth-topright { right: 4px; gap: 4px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 28px; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 12px; letter-spacing: .015em; }
+}
+@media (max-width: 330px) {
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 9px; letter-spacing: .01em; }
+}
