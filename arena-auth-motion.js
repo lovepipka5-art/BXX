@@ -45,10 +45,14 @@
       var sourceEl = video.querySelector('source');
       var landscape = sourceEl ? sourceEl.getAttribute('src') : 'uploads/bx-auth-bg.mp4';
       var portrait = 'uploads/bx-auth-bg-tall.mp4';
+      var portraitPoster = 'uploads/bx-auth-bg-tall-poster.jpg';
       var useSource = function (url) {
         if (!sourceEl || !url || sourceEl.getAttribute('src') === url) return;
         sourceEl.setAttribute('src', url);
+        if (url === portrait) video.setAttribute('poster', portraitPoster);
         try { video.load(); } catch (error) {}
+        /* load() сбрасывает playbackRate — возвращаем замедление */
+        try { video.playbackRate = 0.75; } catch (error) {}
         var again = video.play();
         if (again && typeof again.catch === 'function') again.catch(function () {});
       };
