@@ -81,11 +81,12 @@ function avatarURL(user){
 function renderHeader(button,user){
  if(!button)return;
  button.classList.toggle('is-profile',!!user);
- button.classList.toggle('bx-cta',!user);
+ /* «Регистрация» — тот же контурный капс, что у кнопки «На главную», только красный.
+    Пилюлю .bx-cta больше не навешиваем: стиль теперь один на всех страницах. */
+ button.classList.remove('bx-cta');
+ button.classList.toggle('bx-auth-entry',!user);
  if(!user){
-  button.innerHTML=document.body.classList.contains('bx-home')
-   ?'<span class="bx-cta__label">РЕГИСТРАЦИЯ</span><span class="bx-cta__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></svg></span>'
-   :'РЕГИСТРАЦИЯ';
+  button.innerHTML='<span class="bx-auth-entry__label">РЕГИСТРАЦИЯ</span><svg class="bx-auth-entry__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>';
   button.removeAttribute('aria-label');
   button.removeAttribute('aria-haspopup');
   if(button.tagName==='A')button.href=pageURL('register');
