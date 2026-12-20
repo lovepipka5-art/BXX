@@ -2694,16 +2694,16 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   min-height: 44px !important;
   margin-left: auto;
   padding: 0 18px !important;
-  border: 1px solid rgba(225,6,19,.62) !important;
+  border: 1px solid #e10613 !important;
   border-radius: 4px !important;
-  background: transparent !important;
-  color: #ff5761 !important;
+  background: #e10613 !important;
+  color: #fff !important;
   font: 500 11px/1 "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace !important;
   letter-spacing: .18em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
   white-space: nowrap;
-  box-shadow: none !important;
+  box-shadow: 0 4px 16px rgba(225,6,19,.28) !important;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
@@ -2711,16 +2711,16 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 .bx-auth-trigger.bx-auth-entry:hover,
 .bx-auth-trigger.bx-auth-entry:focus-visible {
-  border-color: #e10613 !important;
-  background: #e10613 !important;
+  border-color: #f5111f !important;
+  background: #f5111f !important;
   color: #fff !important;
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(225,6,19,.32) !important;
+  box-shadow: 0 10px 28px rgba(225,6,19,.45) !important;
   outline: none;
 }
 .bx-auth-trigger.bx-auth-entry:active {
-  border-color: #c30511 !important;
-  background: #c30511 !important;
+  border-color: #b8040f !important;
+  background: #b8040f !important;
   color: #fff !important;
   transform: translateY(1px) scale(.96);
   box-shadow: 0 3px 12px rgba(225,6,19,.42) !important;
