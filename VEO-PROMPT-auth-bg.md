@@ -31,12 +31,18 @@ One full swing of a chain takes about 4–5 seconds. Nothing ever hurries: no qu
 no speed ramps, no sudden starts or stops. The clip should feel calm and meditative even
 though the chains clearly move.
 
+MOUNTING LOCK — CRITICAL: the chain that holds the "BX" emblem stays attached to the emblem's
+top mount and to the frame in every single frame. It never detaches, never slips off, never
+breaks, never unlinks, never floats free. The emblem never drops, never falls, never tilts out
+of place: its suspension point is fixed and the emblem only rocks gently around it.
+All chain links stay connected to each other at all times — a continuous, unbroken chain.
+
 MAIN MOTION — CHAINS (dominant animation, but slow): the heavy chains swing in wide, smooth
 pendulum arcs of 10–15 degrees with real weight — a long slow acceleration, a gentle overshoot,
-a long slow settle, then back the other way. The chain hanging under the emblem swings freely
-around its top attachment point and twists slowly along its own axis. The chains crossing the
-upper corners move in different directions and out of phase, so the frame feels deep.
-Individual links rotate against each other lazily, catching light as they turn.
+a long slow settle, then back the other way. The chain over the emblem sways a few degrees
+around its attachment point, always taut and connected, twisting only slightly.
+The chains crossing the upper corners move in different directions and out of phase, so the
+frame feels deep. Individual links rotate against each other lazily, catching light as they turn.
 Continuous, weighted, unhurried — no rattling, no snapping, no jerks.
 
 SECONDARY MOTION — SMOKE (quiet, even slower): only two very faint wisps of red smoke —
@@ -52,7 +58,9 @@ The emblem itself stays still — only the chains and the thin smoke move.
 
 MOTION BLUR on the swinging links.
 
-AVOID: fast motion, speed ramps, time-lapse, quick flicks, rapid or frantic swinging, staccato
+AVOID: the chain detaching from the emblem, a chain falling off or slipping away, a chain ending
+in mid-air, unlinked or broken chain, the emblem falling, dropping or drifting out of position,
+fast motion, speed ramps, time-lapse, quick flicks, rapid or frantic swinging, staccato
 rhythm, chains snapping or rattling violently, physics glitches, links melting into each other,
 flashes, strobe, flicker, brightness pulses, exposure or colour changes, thick heavy smoke,
 fire bursts, spark storms, camera shake, handheld camera, zoom, dolly, cuts, scene changes,
@@ -73,13 +81,17 @@ everything moves in slow motion, as if underwater. One full swing of a chain tak
 4–5 seconds. Nothing ever hurries: no quick flicks, no speed ramps, no sudden starts or stops.
 The clip should feel calm and meditative even though the chains clearly move.
 
+MOUNTING LOCK — CRITICAL: the chain holding the emblem never detaches. It stays connected to the
+emblem's top mount and to the frame in every frame — no slipping, no breaking, no unlinked or
+free-floating chain, and the emblem itself never drops or drifts out of place.
+
 MAIN MOTION — CHAINS (dominant animation, but slow):
 the heavy chains swing in wide, smooth pendulum arcs of 10–15 degrees with real weight —
 a long slow acceleration, a gentle overshoot, a long slow settle, then back the other way.
-The chain hanging under the emblem swings freely around its top attachment point and twists
-slowly along its own axis. The chains crossing the upper corners move in different directions
-and out of phase, so the frame feels deep. Individual links rotate against each other lazily,
-catching light as they turn.
+The chain over the emblem sways a few degrees around its attachment point, always taut and
+connected, twisting only slightly. The chains crossing the upper corners move in different
+directions and out of phase, so the frame feels deep. Individual links rotate against each
+other lazily, catching light as they turn.
 Continuous, weighted, unhurried — no rattling, no snapping, no jerks.
 
 SECONDARY MOTION — SMOKE (quiet, even slower):
@@ -112,11 +124,14 @@ emblem identical in every frame — the letters never morph and never move out o
 TEMPO — SLOW AND HEAVY: slow-motion feel, one full chain swing takes about 4–5 seconds,
 nothing hurries, no speed ramps, no sudden starts.
 
+MOUNTING LOCK — CRITICAL: the chain holding the emblem never detaches from it — connected in
+every frame, no slipping, no breaking, no free-floating ends, the emblem never drops.
+
 MAIN MOTION — CHAINS (dominant but slow):
 wide smooth pendulum arcs of 10–15 degrees with real weight — long acceleration, gentle
-overshoot, long settle. The hanging chain swings around its top point and twists slowly along
-its axis; chains crossing the frame move out of phase; individual links rotate lazily and catch
-the light. No rattling, no snapping.
+overshoot, long settle. The chain over the emblem sways a few degrees around its attachment
+point, taut and connected; chains crossing the frame move out of phase; individual links rotate
+lazily and catch the light. No rattling, no snapping, no unlinked chain.
 
 SMOKE (quiet): two faint red wisps, one at the very top edge, one at the bottom edge,
 barely noticeable, moving very slowly. The upper third of the frame sits under a translucent
@@ -133,6 +148,8 @@ so the 7-second clip repeats forever without a visible jump.
 ## 3. Negative prompt
 
 ```
+chain detaching, chain slipping off, chain falling away, chain ending in mid-air,
+unlinked chain, broken chain, missing links, emblem falling, emblem dropping, emblem drifting,
 fast motion, speed ramp, time-lapse, quick flicks, rapid swinging, frantic movement,
 sudden acceleration, staccato rhythm, chains snapping, chains rattling violently,
 physics glitch, links melting into each other,
@@ -141,6 +158,25 @@ thick heavy smoke, fire bursts, spark storm, camera shake, handheld camera, zoom
 cut, scene change, morphing letters, warping text, changing the BX design, new objects,
 people, watermark, subtitles
 ```
+
+---
+
+## 3.1 Если цепь у BX «отпадает»
+
+Самая частая ошибка: модель раскачивает висящую цепь и теряет крепление — цепь уходит в
+сторону, обрывается в воздухе или вообще исчезает с эмблемы. Что помогает:
+
+1. **Оставить этой цепи почти статичное движение** — пусть качаются только цепи в углах кадра:
+   `The chain above the emblem stays almost still (1–2 degrees only) and firmly attached;
+   the big swinging happens only in the chains crossing the upper corners of the frame.`
+2. **Усилить лок физики:**
+   `Physics lock: all chain links and attachment points are rigidly connected for the whole
+   clip; nothing detaches, breaks, floats or ends in mid-air.`
+3. **Сузить свободу эмблемы:**
+   `The emblem is fixed in place and only rocks 1–2 degrees around its attachment point;
+   it never translates, never drops, never leaves the frame.`
+4. Перегенерировать 2–3 раза и выбрать дубль, где крепление не рвётся, — на коротком
+   7-секундном клипе это быстрее, чем бесконечно править текст.
 
 ---
 
