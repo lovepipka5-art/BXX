@@ -2208,7 +2208,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-scene-photo{
     display:block!important;object-position:58% 20%;
     filter:saturate(.7) contrast(1.12) brightness(.56);
-    transform:scale(1.02);animation:none!important;
   }
   .bx-auth-page .bx-auth-scene-shade{
     display:block!important;
@@ -2428,3 +2427,17 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 /* надпись шапки постера должна быть над вуалью и дымом */
 .bx-auth-page .bx-auth-scene-caption { z-index: 5; color: #f2ecef; }
 .bx-auth-page .bx-auth-scene-caption span:last-child { color: #c9c0c6; }
+
+/* слой-обёртка: даёт запас для параллакса от GSAP */
+.bx-auth-page .bx-auth-scene-drift {
+  position: absolute;
+  inset: -3%;
+  z-index: 0;
+  will-change: transform;
+}
+/* когда за дело берётся GSAP, CSS-анимации уступают ему управление */
+.bx-auth-page .bx-auth-scene.bx-motion .bx-auth-scene-photo,
+.bx-auth-page .bx-auth-scene.bx-motion .bx-auth-scene-smoke i,
+.bx-auth-page .bx-auth-scene.bx-motion .bx-auth-scene-embers {
+  animation: none !important;
+}
