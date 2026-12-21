@@ -220,7 +220,8 @@ function mount(){
   <div class="bx-auth-scene-caption" aria-hidden="true"></div>
  </div>
  <div class="bx-auth-art-bottom">
-  <strong>ТВОЯ ИГРА.<br><em>ТВОЯ АРЕНА.</em></strong>
+  <strong>BENDER <em>X</em> ARENA</strong>
+  <div class="bx-auth-art-title">ПРОФИЛЬ<br>БОЙЦА</div>
   <span>Турниры, результаты и история матчей — в одном профиле игрока.</span>
  </div>
 </section>
