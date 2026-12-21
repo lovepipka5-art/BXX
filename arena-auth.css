@@ -4404,3 +4404,74 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   width:18px !important;
   height:18px !important;
 }
+
+/* The helper repeats the password placeholder; keep the guidance in the field only. */
+.bx-auth-page #bx-auth-dialog #bx-auth-hint { display:none !important; }
+
+/* Normalize header controls on one shared center line (menu, wordmark, links, tools). */
+body.bx-auth-page header.bx-auth-topbar {
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  height:76px !important;
+  min-height:76px !important;
+  padding:0 clamp(16px,4vw,64px) !important;
+}
+body.bx-auth-page header.bx-auth-topbar > .menu-button,
+body.bx-auth-page header.bx-auth-topbar > .home-brand,
+body.bx-auth-page header.bx-auth-topbar > .home-navigation,
+body.bx-auth-page header.bx-auth-topbar .bx-topbar-tools,
+body.bx-auth-page header.bx-auth-topbar .bx-auth-home-link {
+  align-self:center !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+body.bx-auth-page header.bx-auth-topbar > .home-navigation { flex:1 1 auto; }
+body.bx-auth-page header.bx-auth-topbar .bx-topbar-tools .auth-tool {
+  box-sizing:border-box;
+  height:44px;
+}
+body.bx-auth-page header.bx-auth-topbar .bx-topbar-tools .auth-tool img.icon {
+  display:block;
+  flex:none;
+}
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright { display:contents !important; }
+@media (max-width:760px) {
+  body.bx-auth-page header.bx-auth-topbar {
+    height:62px !important;
+    min-height:62px !important;
+    padding:0 12px !important;
+    gap:5px !important;
+  }
+  body.bx-auth-page header.bx-auth-topbar > .menu-button {
+    flex:0 0 36px !important;
+    width:36px !important;
+    height:38px !important;
+    min-height:38px !important;
+  }
+  body.bx-auth-page header.bx-auth-topbar > .home-brand {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    height:38px;
+    overflow:hidden;
+  }
+  body.bx-auth-page header.bx-auth-topbar .bx-topbar-tools .auth-tool {
+    width:36px !important;
+    height:38px !important;
+    min-height:38px !important;
+  }
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+    height:38px !important;
+    min-height:38px !important;
+    padding:0 10px !important;
+    line-height:1 !important;
+  }
+}
+@media (max-width:390px) {
+  body.bx-auth-page header.bx-auth-topbar { padding-inline:9px !important;gap:3px !important; }
+  body.bx-auth-page header.bx-auth-topbar > .menu-button { flex-basis:32px !important;width:32px !important; }
+  body.bx-auth-page header.bx-auth-topbar .bx-topbar-tools .auth-tool { width:32px !important; }
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link { padding-inline:7px !important; }
+}
