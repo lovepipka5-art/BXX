@@ -244,7 +244,7 @@ function mount(){
  <button class="bx-auth-provider bx-auth-provider--steam" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="7.5" r="4.5"/><circle cx="15.5" cy="7.5" r="1.5"/><circle cx="7" cy="17" r="2.5"/><path d="m9.3 15.6 3-2.4M4.7 16.1l-2-1"/></svg><span>Steam</span></button>
  <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span></button>
  </div>
- <p id="bx-auth-provider-note" class="bx-auth-provider-note">Вход через Steam и Warner Bros. пока не подключён. Привязка Warner Bros. потребуется для участия в арене.</p>
+ <p id="bx-auth-provider-note" class="bx-auth-provider-note">Подключение Warner Bros. потребуется для участия в арене.</p>
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
