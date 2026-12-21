@@ -3846,6 +3846,8 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     max-width:480px !important;
     margin:0 auto !important;
     padding:22px 20px 20px !important;
+    max-height:none !important;
+    overflow:visible !important;
     border:1px solid rgba(255,255,255,.15) !important;
     border-radius:18px !important;
     background:rgba(9,7,10,.82) !important;
