@@ -86,7 +86,8 @@ function renderHeader(button,user){
  button.classList.remove('bx-cta');
  button.classList.toggle('bx-auth-entry',!user);
  if(!user){
-  button.innerHTML='<span class="bx-auth-entry__label">РЕГИСТРАЦИЯ</span><svg class="bx-auth-entry__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>';
+  if(button.classList.contains('bx-auth-entry')&&button.querySelector('.bx-auth-entry__label')){if(button.tagName==='A')button.href=pageURL('register');return;}
+  button.innerHTML='<span class="bx-auth-entry__label">РЕГИСТРАЦИЯ</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="bx-auth-entry__arrow"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>';
   button.removeAttribute('aria-label');
   button.removeAttribute('aria-haspopup');
   if(button.tagName==='A')button.href=pageURL('register');
@@ -193,9 +194,14 @@ function mount(){
  const isAuthPage=document.body.classList.contains('bx-auth-page');
  if(!isAuthPage){
   const topbar=document.querySelector('.topbar,.arena-page-topbar');
-  const button=document.createElement('a');button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';button.href=pageURL('register');
-  renderHeader(button,null);
-  (topbar||document.body).append(button);
+  let button=document.getElementById('bx-auth-trigger');
+  if(!button){
+   button=document.createElement('a');button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';button.href=pageURL('register');
+   renderHeader(button,null);
+   (topbar||document.body).append(button);
+  }else if(!button.classList.contains('bx-auth-entry')){
+   renderHeader(button,null);
+  }
  }
  const dialog=isAuthPage?document.createElement('main'):null;
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}

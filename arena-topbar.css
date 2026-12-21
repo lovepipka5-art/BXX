@@ -308,6 +308,13 @@
 }
 .bx-home .home-brand:hover { color: #fff; text-decoration: none; }
 .bx-home .home-brand:hover .home-brand-bottom::after { background: #ff3542; }
+/* Keep the wordmark underline static during page hydration; it should never flash in/out. */
+.bx-home .home-brand-bottom::after {
+  opacity:1 !important;
+  visibility:visible !important;
+  animation:none !important;
+  transition:none !important;
+}
 @media (min-width: 761px) and (max-width: 1040px) {
   .bx-home .home-brand-wordmark { min-width: 94px; }
   .bx-home .home-brand-top { font-size: 10px; }
