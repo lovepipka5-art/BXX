@@ -3649,3 +3649,29 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     padding-inline: 34px !important;
   }
 }
+
+/* Consistent inner spacing for auth fields and social action. */
+.bx-auth-page #bx-auth-dialog input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 16px !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-password input:not([type="checkbox"]) {
+  padding-inline: 16px 58px !important;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-discord {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 22px !important;
+  text-align: center;
+  line-height: 1.4;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-discord svg { flex: 0 0 19px; }
+@media (max-width: 680px) {
+  .bx-auth-page #bx-auth-dialog input:not([type="checkbox"]) { padding-inline: 14px !important; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-password input:not([type="checkbox"]) { padding-inline: 14px 54px !important; }
+  .bx-auth-page #bx-auth-dialog #bx-auth-discord { padding-inline: 18px !important; gap: 10px; }
+}
