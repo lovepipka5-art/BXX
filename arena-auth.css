@@ -3865,3 +3865,14 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media (prefers-reduced-motion:reduce) {
   .bx-auth-page #bx-auth-submit { transition:none !important; }
 }
+
+/* Keep password text clear of the lock glyph on narrow viewports. */
+.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input:not([type="checkbox"]) {
+  padding-left:56px !important;
+}
+@media (max-width:680px) {
+  .bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input:not([type="checkbox"]) {
+    padding-left:56px !important;
+    padding-right:54px !important;
+  }
+}
