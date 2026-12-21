@@ -31,6 +31,14 @@
     var photo = scene.querySelector('.bx-auth-scene-photo');
     if (!photo) return;
 
+    /* Keep the login/register backdrop on its still poster: mobile video decode,
+       autoplay retries, and the moving fallback caused visible refresh jitter. */
+    if (document.body.classList.contains('bx-auth-page')) {
+      scene.classList.add('bx-auth-static');
+      STARTED = true;
+      return;
+    }
+
     STARTED = true;
     scene.classList.add('bx-motion');
 
