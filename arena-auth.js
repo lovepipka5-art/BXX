@@ -134,7 +134,7 @@ function ready(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
- $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением';
+ $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением!';
  $('bx-auth-caption').textContent=signup?'Игровой профиль объединит твой ник, турнирные заявки, результаты и историю матчей.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и результаты.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
