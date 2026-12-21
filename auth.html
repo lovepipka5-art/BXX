@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="arena-navigation.css?v=4">
-  <link rel="stylesheet" href="arena-auth.css?v=88">
+  <link rel="stylesheet" href="arena-auth.css?v=89">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
   <script src="arena-navigation.js?v=9" defer></script>
   <script src="arena-notifications.js?v=1" defer></script>
@@ -40,7 +40,7 @@
     <div class="bx-topbar-tools">
       <div class="bx-search">
         <button type="button" class="auth-tool" id="search-toggle" aria-label="Поиск по разделам" aria-expanded="false" aria-controls="search-panel">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+          <img class="icon auth-search-icon" src="uploads/search-auth-icon.png?v=1" alt="">
         </button>
         <div class="auth-tool-panel bx-search-panel" id="search-panel" role="search" aria-label="Поиск по разделам арены" hidden>
           <input id="section-search" type="search" placeholder="Найти раздел…" aria-label="Найти раздел арены" aria-controls="search-results" autocomplete="off">
@@ -49,7 +49,7 @@
       </div>
       <div class="bx-notify">
         <button type="button" class="auth-tool" id="notification-toggle" aria-label="Уведомления" aria-expanded="false" aria-controls="notification-panel">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <img class="icon auth-notification-icon" src="uploads/notification-auth-icon.png?v=1" alt="">
           <span id="notification-count" aria-hidden="true" hidden></span>
         </button>
         <section class="auth-tool-panel bx-notify-panel" id="notification-panel" aria-labelledby="notification-title" hidden inert>

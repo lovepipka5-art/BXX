@@ -4372,3 +4372,16 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media (max-width:680px) {
   .bx-auth-page #bx-auth-discord .bx-auth-discord-icon { flex-basis:19px;width:19px;height:19px; }
 }
+
+/* Topbar pictograms supplied by the user. */
+.bx-auth-page .bx-topbar-tools .auth-tool img.icon {
+  display:block;
+  width:21px;
+  height:21px;
+  object-fit:contain;
+  opacity:.9;
+  filter:grayscale(1) brightness(1.45);
+}
+@media (max-width:680px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool img.icon { width:20px;height:20px; }
+}
