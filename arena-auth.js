@@ -135,7 +135,7 @@ function ready(){
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
  $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением';
- $('bx-auth-caption').textContent=signup?'Игровой профиль поможет заявить о себе, следить за турнирами и результатами, находить соперников и собирать свою историю на арене.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы продолжить игру и открыть профиль, турниры и результаты.';
+ $('bx-auth-caption').textContent=signup?'Игровой профиль объединит твой ник, турнирные заявки, результаты и историю матчей.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и результаты.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
  $('bx-auth-password').minLength=signup?8:1;$('bx-auth-password').autocomplete=signup?'new-password':'current-password';
@@ -221,11 +221,12 @@ function mount(){
  </div>
  <div class="bx-auth-art-bottom">
   <strong>ТВОЯ ИГРА.<br><em>ТВОЯ АРЕНА.</em></strong>
-  <span>Игровой профиль объединяет твой ник, турнирные заявки, результаты и историю матчей — всё нужное для участия в жизни арены.</span>
+  <span>Турниры, результаты и история матчей — в одном профиле игрока.</span>
  </div>
 </section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
+ <div class="bx-auth-mark" aria-label="Bender X Arena — профиль игрока"><span class="bx-auth-mark__name">BENDER <b>X</b> ARENA</span><span class="bx-auth-mark__profile">ПРОФИЛЬ ИГРОКА</span></div>
  <form id="bx-auth-form"><fieldset id="bx-auth-fields">
  <div class="bx-auth-modes" role="group" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" aria-pressed="false">Регистрация</button></div>
  <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p>
@@ -238,10 +239,10 @@ function mount(){
  <p id="bx-auth-consent" class="bx-auth-consent" hidden>Создавая профиль, ты принимаешь <a href="Условия использования.html">условия</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a>.</p>
  <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
  <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
- <p class="bx-auth-provider-label">Другие способы входа</p>
- <button class="bx-auth-provider-placeholder" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="4.2"/><circle cx="15.5" cy="8.5" r="1.6"/><circle cx="7" cy="16.5" r="2.5"/><path d="m9.2 15.3 3.2-2.4M4.8 15.5 2.5 14.6"/></svg><strong>Steam</strong><span class="bx-auth-provider-status">Скоро</span></button>
- <button class="bx-auth-provider-placeholder bx-auth-provider-placeholder--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><strong>Warner Bros.</strong><span class="bx-auth-provider-status">Скоро · привязка обязательна</span></button>
- <p id="bx-auth-provider-note" class="bx-auth-provider-note">Steam и Warner Bros. пока не подключены. Привязка Warner Bros. потребуется для участия в арене.</p>
+ <p class="bx-auth-providers-title">Другие платформы <span>скоро</span></p>
+ <button class="bx-auth-provider" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="7.5" r="4.5"/><circle cx="15.5" cy="7.5" r="1.5"/><circle cx="7" cy="17" r="2.5"/><path d="m9.3 15.6 3-2.4M4.7 16.1l-2-1"/></svg><span>Steam</span><small>Скоро</small></button>
+ <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span><small>Будет обязательна</small></button>
+ <p id="bx-auth-provider-note" class="bx-auth-provider-note">Привязка Warner Bros. потребуется для участия в арене.</p>
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
