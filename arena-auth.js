@@ -238,7 +238,7 @@ function mount(){
  <button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <p id="bx-auth-consent" class="bx-auth-consent" hidden>Создавая профиль, ты принимаешь <a href="Условия использования.html">условия</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a>.</p>
  <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
- <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
+ <button id="bx-auth-discord" type="button"><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt="">Продолжить с Discord</button>
  <p class="bx-auth-providers-title">Другие платформы <span>скоро</span></p>
  <div class="bx-auth-provider-list">
  <button class="bx-auth-provider bx-auth-provider--steam" type="button" disabled aria-describedby="bx-auth-provider-note"><img class="bx-auth-provider-steam-icon" src="uploads/steam-auth-icon.png?v=1" alt=""><span>Steam</span></button>
