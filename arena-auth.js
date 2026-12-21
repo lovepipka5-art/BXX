@@ -226,8 +226,7 @@ function mount(){
 </section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
- <div class="bx-auth-mark" aria-label="Bender X Arena — профиль игрока"><span class="bx-auth-mark__name">BENDER <b>X</b> ARENA</span><span class="bx-auth-mark__profile">ПРОФИЛЬ ИГРОКА</span></div>
- <form id="bx-auth-form"><fieldset id="bx-auth-fields">
+ <form id="bx-auth-form"><div class="bx-auth-mark" aria-label="Bender X Arena — профиль игрока"><span class="bx-auth-mark__name">BENDER <b>X</b> ARENA</span><span class="bx-auth-mark__profile">ПРОФИЛЬ ИГРОКА</span></div><fieldset id="bx-auth-fields">
  <div class="bx-auth-modes" role="group" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" aria-pressed="false">Регистрация</button></div>
  <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p>
  <label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой никнейм<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, Scorpion" disabled></div></label>
