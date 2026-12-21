@@ -6,7 +6,7 @@
   gap: clamp(12px, 1.65vw, 24px);
   min-height: 76px;
   padding-block: 10px;
-  border-bottom: 1px solid #34262c;
+  border-bottom: 0;
   background: transparent;
   isolation: isolate;
 }
@@ -410,3 +410,6 @@
     margin-inline-start: 0;
   }
 }
+
+/* No separator rule under the homepage masthead. */
+.bx-home .topbar { border-bottom:0 !important; }

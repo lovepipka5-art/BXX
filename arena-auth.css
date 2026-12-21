@@ -4509,3 +4509,26 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright { display:contents !im
 .bx-auth-page #bx-auth-fields > .bx-auth-providers-title { animation-delay:1.1s !important; }
 .bx-auth-page #bx-auth-fields > .bx-auth-provider-list { animation-delay:1.24s !important; }
 .bx-auth-page #bx-auth-fields > .bx-auth-provider-note { animation-delay:1.38s !important; }
+
+/* Stable registration/login artwork: use the existing dark arena poster without
+   autoplay retries, animated fallback drift, smoke, embers, or GPU-heavy overlays. */
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-drift {
+  inset:0 !important;
+  transform:none !important;
+  will-change:auto !important;
+}
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-photo {
+  display:block !important;
+  animation:none !important;
+  transform:none !important;
+  will-change:auto !important;
+}
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-video,
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-smoke,
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-embers,
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-flash,
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-glow,
+.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-heat {
+  display:none !important;
+  animation:none !important;
+}
