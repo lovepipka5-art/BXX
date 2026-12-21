@@ -4385,3 +4385,22 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media (max-width:680px) {
   .bx-auth-page .bx-topbar-tools .auth-tool img.icon { width:20px;height:20px; }
 }
+
+/* Keep the password visibility control centered inside the input on every viewport. */
+.bx-auth-page #bx-auth-dialog .bx-auth-password #bx-auth-show {
+  top:50% !important;
+  right:5px !important;
+  width:38px !important;
+  height:38px !important;
+  min-height:38px !important;
+  padding:0 !important;
+  transform:translateY(-50%) !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:6px !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-password #bx-auth-show svg {
+  display:block;
+  width:18px !important;
+  height:18px !important;
+}
