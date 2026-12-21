@@ -242,7 +242,7 @@ function mount(){
  <p class="bx-auth-providers-title">Другие платформы <span>скоро</span></p>
  <div class="bx-auth-provider-list">
  <button class="bx-auth-provider bx-auth-provider--steam" type="button" disabled aria-describedby="bx-auth-provider-note"><img class="bx-auth-provider-steam-icon" src="uploads/steam-auth-icon.png?v=1" alt=""><span>Steam</span></button>
- <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span></button>
+ <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><img class="bx-auth-provider-wb-icon" src="uploads/warner-auth-icon.png?v=1" alt=""><span>Warner Bros</span></button>
  </div>
  <p id="bx-auth-provider-note" class="bx-auth-provider-note">Подключение Warner Bros. потребуется для участия в арене.</p>
  </fieldset></form></div></div>`;
