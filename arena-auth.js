@@ -239,9 +239,9 @@ function mount(){
  <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
  <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
  <p class="bx-auth-provider-label">Другие способы входа</p>
- <button class="bx-auth-provider-placeholder" type="button" disabled aria-describedby="bx-auth-provider-note">Steam <span>Скоро</span></button>
- <button class="bx-auth-provider-placeholder bx-auth-provider-placeholder--wb" type="button" disabled aria-describedby="bx-auth-provider-note">Warner Bros. <span>Обязательная привязка · скоро</span></button>
- <p id="bx-auth-provider-note" class="bx-auth-provider-note">Кнопки Steam и Warner Bros. пока демонстрационные — авторизация и привязка ещё не подключены. Для участия в арене потребуется привязать аккаунт Warner Bros., когда функция станет доступна.</p>
+ <button class="bx-auth-provider-placeholder" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="4.2"/><circle cx="15.5" cy="8.5" r="1.6"/><circle cx="7" cy="16.5" r="2.5"/><path d="m9.2 15.3 3.2-2.4M4.8 15.5 2.5 14.6"/></svg><strong>Steam</strong><span class="bx-auth-provider-status">Скоро</span></button>
+ <button class="bx-auth-provider-placeholder bx-auth-provider-placeholder--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><strong>Warner Bros.</strong><span class="bx-auth-provider-status">Скоро · привязка обязательна</span></button>
+ <p id="bx-auth-provider-note" class="bx-auth-provider-note">Steam и Warner Bros. пока не подключены. Привязка Warner Bros. потребуется для участия в арене.</p>
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
