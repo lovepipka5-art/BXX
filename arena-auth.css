@@ -3625,3 +3625,26 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media(prefers-reduced-motion:reduce) {
  .bx-auth-page .bx-auth-mark,.bx-auth-page .bx-auth-mark__profile::after,.bx-auth-page #bx-auth-submit::before { animation:none !important; }
 }
+
+/* Desktop auth panel: restore generous width and align it firmly to the right. */
+@media (min-width: 681px) {
+  body.bx-auth-page .bx-auth-layout {
+    grid-template-columns: minmax(0,1fr) minmax(560px, min(46vw, 680px)) !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    justify-self: stretch;
+    width: auto;
+    margin: 82px clamp(24px,3.2vw,52px) 34px 0 !important;
+    padding: clamp(34px,3vw,52px) clamp(38px,3.7vw,58px) !important;
+  }
+  body.bx-auth-page #bx-auth-form { max-width: 520px !important; }
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+  body.bx-auth-page .bx-auth-layout {
+    grid-template-columns: minmax(0,1fr) minmax(520px,54vw) !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    margin-right: 24px !important;
+    padding-inline: 34px !important;
+  }
+}
