@@ -3675,3 +3675,25 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   .bx-auth-page #bx-auth-dialog .bx-auth-password input:not([type="checkbox"]) { padding-inline: 14px 54px !important; }
   .bx-auth-page #bx-auth-dialog #bx-auth-discord { padding-inline: 18px !important; gap: 10px; }
 }
+
+/* Put the brand lockup fully inside the auth form plate and remove stray frame accents. */
+.bx-auth-page .bx-auth-content {
+  border: 0 !important;
+  box-shadow: -22px 24px 90px rgba(0,0,0,.34) !important;
+}
+.bx-auth-page .bx-auth-content::before { content: none !important; display: none !important; }
+.bx-auth-page #bx-auth-form { width: 100%; }
+.bx-auth-page .bx-auth-mark {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+.bx-auth-page .bx-auth-mark__name { font-size: clamp(17px,1.7vw,23px); }
+.bx-auth-page .bx-auth-mark__profile { font-size: clamp(20px,2vw,28px); }
+.bx-auth-page .bx-auth-mark__profile::after { animation: none; }
+@media (max-width: 680px) {
+  .bx-auth-page .bx-auth-mark { margin-bottom: 14px; }
+  .bx-auth-page .bx-auth-mark__name { font-size: 17px; }
+  .bx-auth-page .bx-auth-mark__profile { font-size: 21px; }
+}
