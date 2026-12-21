@@ -4009,3 +4009,65 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   .bx-auth-page #bx-auth-dialog .bx-auth-modes { gap:18px !important; }
   .bx-auth-page #bx-auth-dialog .bx-auth-modes button { font-size:14px !important; }
 }
+
+/* Steam / Warner Bros. provider pair styled like the approved reference. */
+.bx-auth-page .bx-auth-provider-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+  margin-top:10px;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-provider {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  min-height:52px !important;
+  margin:0 !important;
+  padding:10px 12px !important;
+  border:1px solid rgba(255,255,255,.23) !important;
+  border-left:1px solid rgba(255,255,255,.23) !important;
+  border-radius:10px !important;
+  background:rgba(12,11,14,.66) !important;
+  color:#c9c3c8 !important;
+  opacity:.78 !important;
+  text-align:center;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+}
+.bx-auth-page .bx-auth-provider > svg {
+  flex:0 0 21px;
+  width:21px !important;
+  height:21px !important;
+  color:currentColor;
+  stroke:currentColor;
+}
+.bx-auth-page .bx-auth-provider > span {
+  min-width:0;
+  color:currentColor !important;
+  font:700 12px/1.2 Manrope,Arial,sans-serif !important;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.bx-auth-page .bx-auth-provider > small { display:none !important; }
+.bx-auth-page .bx-auth-provider--steam,
+.bx-auth-page .bx-auth-provider--wb { border-left:1px solid rgba(255,255,255,.23) !important; }
+.bx-auth-page .bx-auth-provider-note {
+  margin-top:10px !important;
+  color:#c6c0c5 !important;
+  font:500 11px/1.45 Manrope,Arial,sans-serif !important;
+}
+@media (max-width:420px) {
+  .bx-auth-page .bx-auth-provider-list { gap:7px; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-provider { gap:6px;padding-inline:7px !important;min-height:48px !important; }
+  .bx-auth-page .bx-auth-provider > svg { flex-basis:19px;width:19px !important;height:19px !important; }
+  .bx-auth-page .bx-auth-provider > span { font-size:11px !important; }
+}
+@media (max-width:340px) {
+  .bx-auth-page .bx-auth-provider-list { grid-template-columns:1fr; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-provider { justify-content:flex-start;padding-inline:15px !important; }
+  .bx-auth-page .bx-auth-provider > span { font-size:12px !important; }
+}
