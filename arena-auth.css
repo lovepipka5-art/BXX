@@ -4359,3 +4359,16 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     animation:none !important;
   }
 }
+
+/* Current Discord mark supplied by the user. */
+.bx-auth-page #bx-auth-discord .bx-auth-discord-icon {
+  display:block;
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  object-fit:contain;
+  opacity:.92;
+}
+@media (max-width:680px) {
+  .bx-auth-page #bx-auth-discord .bx-auth-discord-icon { flex-basis:19px;width:19px;height:19px; }
+}
