@@ -3135,7 +3135,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 }
 @media (min-width: 761px) and (max-width: 1040px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
-  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
 }
 @media (max-width: 760px) {
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 20px; letter-spacing: .065em; }
@@ -3143,7 +3142,6 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
 @media (max-width: 430px) {
   .bx-auth-page .bx-auth-topbar { gap: 6px; }
   .bx-auth-page .bx-auth-topright { right: 8px; gap: 6px; }
-  .bx-auth-page .bx-auth-topright .bx-auth-home-link { display: none !important; }
   .bx-auth-page .bx-auth-topright { top: 10px; }
   .bx-auth-page .bx-topbar-tools { gap: 0; }
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 30px; }
@@ -3163,6 +3161,330 @@ body.bx-auth-page #bx-auth-dialog { min-height: 0; }
   .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 9px; letter-spacing: .01em; }
 }
 
+/* Auth and register use the same topbar layout and wordmark as the homepage.
+   Keep the existing wording on each page; only normalize placement and styling. */
+.bx-auth-page .bx-auth-topbar {
+  gap: clamp(12px, 1.65vw, 24px);
+  min-height: 76px;
+  padding: 10px clamp(16px, 4vw, 64px);
+  border-bottom: 1px solid #34262c !important;
+  box-shadow: none !important;
+}
+.bx-auth-page .bx-auth-topbar .home-brand {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  min-width: max-content;
+  gap: 0;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-wordmark {
+  display: block;
+  min-width: 0;
+  padding: 1px 0 5px;
+  line-height: .9;
+}
+.bx-auth-page .bx-auth-topbar .home-brand-bottom {
+  margin: 0;
+  font: 700 25px/.9 Oswald, sans-serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bx-auth-page .bx-auth-topright {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto;
+  display: contents;
+}
+.bx-auth-page .bx-topbar-tools {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0;
+}
+.bx-auth-page .bx-topbar-tools .auth-tool {
+  width: 40px;
+  height: 40px;
+}
+.bx-auth-page .bx-auth-topbar .bx-auth-home-link,
+.bx-auth-page .bx-auth-topright .bx-auth-home-link {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #e10613;
+  border-radius: 3px;
+  background: #e10613;
+  color: #fff;
+  font: 400 .78rem/1 Russo One, sans-serif;
+  letter-spacing: .045em;
+  text-shadow: none;
+  text-decoration: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.bx-auth-page .bx-auth-home-label { margin: 0; }
+.bx-auth-page .bx-auth-home-arrow {
+  width: 13px;
+  height: 13px;
+  transform: none;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .bx-auth-page .bx-auth-topbar { gap: 10px; }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 22px; letter-spacing: .065em; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 36px; }
+  .bx-auth-page .bx-auth-home-link { padding-inline: 10px; }
+}
+@media (max-width: 760px) {
+  .bx-auth-page .bx-auth-topbar {
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 16px;
+  }
+  .bx-auth-page .bx-auth-topbar .menu-button {
+    display: inline-flex;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 38px;
+  }
+  .bx-auth-page .bx-auth-topbar .home-navigation { display: none; }
+  .bx-auth-page .bx-auth-topbar .home-brand {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .bx-auth-page .bx-auth-topbar .home-brand-wordmark {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(11px, calc(10vw - 21px), 17px);
+    letter-spacing: .015em;
+  }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; height: 38px; }
+  .bx-auth-page .bx-auth-topbar .bx-auth-home-link { min-height: 36px; padding-inline: 8px; }
+}
+@media (max-width: 390px) {
+  .bx-auth-page .bx-auth-topbar { gap: 3px; padding-inline: 12px; }
+  .bx-auth-page .bx-auth-topbar .menu-button { flex-basis: 28px; width: 28px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 28px; }
+  .bx-auth-page .bx-auth-topbar .bx-auth-home-link { gap: 4px; padding-inline: 5px; font-size: 9px; letter-spacing: .035em; }
+}
+@media (max-width: 350px) {
+  .bx-auth-page .bx-auth-topbar .home-brand-bottom { font-size: 11px; letter-spacing: .01em; }
+}
+
+/* Keep the existing “На главную” action visible beside search and notifications. */
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 430px) {
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+    display: inline-flex !important;
+    min-height: 34px;
+    padding-inline: 6px;
+    font-size: 9px;
+    letter-spacing: .025em;
+  }
+}
+
+
+/* Keep “На главную” as a restrained white-outline control. */
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link {
+  border: 1px solid rgba(255,255,255,.78) !important;
+  background: transparent !important;
+  color: #f2efea !important;
+  box-shadow: none !important;
+}
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link:is(:hover, :focus-visible) {
+  border-color: #fff !important;
+  background: rgba(255,255,255,.07) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+body.bx-auth-page .bx-auth-topbar .bx-auth-home-link:active {
+  border-color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+
+/* Match the homepage registration CTA dimensions and typeface, while keeping
+   the white-outline treatment for the home link. */
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+  min-height: 44px !important;
+  padding-inline: 18px !important;
+  gap: 9px;
+  font: 500 11px/1 "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace !important;
+  letter-spacing: .18em !important;
+}
+body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 680px) {
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-link {
+    min-height: 38px !important;
+    padding-inline: 14px !important;
+    gap: 7px;
+    font-size: 10px !important;
+    letter-spacing: .15em !important;
+  }
+  body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
+/* Mirror the homepage spacing between search and notification controls. */
+.bx-auth-page .bx-auth-topright { gap: inherit; }
+.bx-auth-page .bx-topbar-tools { gap: inherit; }
+@media (max-width: 760px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 34px; }
+}
+@media (max-width: 390px) {
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 31px; }
+}
+@media (max-width: 350px) {
+  .bx-auth-page .bx-auth-topbar { gap: 2px; }
+  .bx-auth-page .bx-topbar-tools .auth-tool { width: 29px; }
+}
+
+/* Auth refresh: full-bleed desktop scene, useful profile copy, no poster micro-taglines. */
+@media (min-width: 681px) {
+  body.bx-auth-page { min-height: 100vh; background: #08070a; }
+  body.bx-auth-page .bx-auth-layout {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 480px) !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: hidden;
+  }
+  body.bx-auth-page .bx-auth-art {
+    position: absolute !important;
+    inset: 0 !important;
+    min-height: 100% !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: #08070a !important;
+  }
+  body.bx-auth-page .bx-auth-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+  }
+  body.bx-auth-page .bx-auth-scene-caption { display: none !important; }
+  body.bx-auth-page .bx-auth-art-bottom {
+    display: block !important;
+    right: auto !important;
+    bottom: clamp(42px, 8vh, 96px) !important;
+    left: clamp(32px, 7vw, 120px) !important;
+    width: min(560px, 46vw) !important;
+    z-index: 4 !important;
+  }
+  body.bx-auth-page .bx-auth-art-bottom strong {
+    font-size: clamp(48px, 5.8vw, 84px) !important;
+    line-height: .92 !important;
+  }
+  body.bx-auth-page .bx-auth-art-bottom > span {
+    display: block !important;
+    max-width: 520px !important;
+    margin-top: 20px !important;
+    padding-top: 15px !important;
+    border-top: 1px solid rgba(255,255,255,.3) !important;
+    color: #f2ecef !important;
+    font: 600 clamp(15px, 1.1vw, 17px)/1.55 Manrope, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    grid-column: 2;
+    z-index: 5;
+    align-self: center;
+    margin: 86px 5vw 38px 0;
+    padding: clamp(30px, 3vw, 48px) !important;
+    border: 0 !important;
+    background: linear-gradient(90deg, rgba(8,7,10,.78), rgba(8,7,10,.92)) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 680px) {
+  body.bx-auth-page .bx-auth-art-bottom > span {
+    font: 500 13px/1.55 Manrope, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+}
+
+/* Clearly marked, disabled placeholders for providers without live auth integration. */
+.bx-auth-page .bx-auth-provider-label {
+  margin: 16px 0 8px;
+  color: #e3dfe4;
+  font: 700 13px/1.4 Manrope, Arial, sans-serif;
+}
+.bx-auth-page .bx-auth-provider-placeholder {
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border: 1px solid #444149;
+  border-radius: 6px;
+  background: rgba(25,24,29,.78);
+  color: #f1edf1;
+  text-align: left;
+  opacity: .88;
+  cursor: not-allowed !important;
+}
+.bx-auth-page .bx-auth-provider-placeholder > svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.bx-auth-page .bx-auth-provider-placeholder > svg text { fill: currentColor; stroke: none; font: 700 7px Manrope, Arial, sans-serif; }
+.bx-auth-page .bx-auth-provider-placeholder strong { font: 700 13px/1.3 Manrope, Arial, sans-serif; }
+.bx-auth-page .bx-auth-provider-status {
+  max-width: 170px;
+  color: #c3bdc6;
+  font: 600 11px/1.3 Manrope, Arial, sans-serif;
+  text-align: right;
+}
+.bx-auth-page .bx-auth-provider-note {
+  margin: 8px 0 0;
+  color: #c0bbc3;
+  font: 500 12px/1.5 Manrope, Arial, sans-serif;
+}
+@media (max-width: 680px) {
+  .bx-auth-page .bx-auth-provider-label { margin-top: 11px; }
+  .bx-auth-page .bx-auth-provider-placeholder { min-height: 44px; margin-top: 6px; padding: 7px 10px; }
+  .bx-auth-page .bx-auth-provider-note { font-size: 11px; line-height: 1.4; }
+  .bx-auth-page .bx-auth-provider-status { font-size: 10px; }
+}
 /* Auth identity and CTA refinement: bolder player label, custom profile plate. */
 .bx-auth-page .bx-auth-content {
   position: relative !important;

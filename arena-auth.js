@@ -190,14 +190,14 @@ function swapPage(next){
 }
 const redirect=()=>new URL('Bender X Arena.dc.html',base).href;
 function mount(){
- const authPage=document.body.classList.contains('bx-auth-page');
- if(!authPage){
+ const isAuthPage=document.body.classList.contains('bx-auth-page');
+ if(!isAuthPage){
   const topbar=document.querySelector('.topbar,.arena-page-topbar');
   const button=document.createElement('a');button.id='bx-auth-trigger';button.className='bx-auth-trigger';button.dataset.bxAuth='register';button.href=pageURL('register');
   renderHeader(button,null);
   (topbar||document.body).append(button);
  }
- const dialog=authPage?document.createElement('main'):null;
+ const dialog=isAuthPage?document.createElement('main'):null;
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
  /* Клип выбираем сразу при сборке сцены: телефону — вертикальный, десктопу — горизонтальный.
     Без повторного load() на телефоне — он ломает автоплей в iOS. */
@@ -240,13 +240,13 @@ function mount(){
  <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
  <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
  <p class="bx-auth-providers-title">Другие платформы <span>скоро</span></p>
- <button class="bx-auth-provider" type="button" disabled aria-label="Steam — скоро"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="8.5" r="4.2"/><circle cx="15.5" cy="8.5" r="1.6"/><circle cx="7" cy="16.5" r="2.5"/><path d="m9.2 15.3 3.2-2.4M4.8 15.5 2.5 14.6"/></svg><span>Steam</span><small>Скоро</small></button>
- <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-label="Warner Bros. — скоро"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span><small>Будет обязательна</small></button>
- <p class="bx-auth-provider-note">Привязка Warner Bros. потребуется для участия в арене.</p>
+ <button class="bx-auth-provider" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="7.5" r="4.5"/><circle cx="15.5" cy="7.5" r="1.5"/><circle cx="7" cy="17" r="2.5"/><path d="m9.3 15.6 3-2.4M4.7 16.1l-2-1"/></svg><span>Steam</span><small>Скоро</small></button>
+ <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span><small>Будет обязательна</small></button>
+ <p id="bx-auth-provider-note" class="bx-auth-provider-note">Привязка Warner Bros. потребуется для участия в арене.</p>
  </fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
- if(authPage){
+ if(isAuthPage){
  $('bx-auth-close').onclick=close;
  $('bx-auth-close').hidden=true;
  open(pageMode());

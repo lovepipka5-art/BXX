@@ -390,7 +390,7 @@
     width: max-content;
     max-width: 100%;
     overflow: hidden;
-    font-size: clamp(11px, calc(10vw - 21px), 18px) !important;
+    font-size: clamp(11px, calc(10vw - 21px), 17px) !important;
     letter-spacing: .015em !important;
     text-overflow: clip;
   }
