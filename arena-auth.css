@@ -3876,3 +3876,36 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     padding-right:54px !important;
   }
 }
+
+/* Flat, angular primary action selected from the visual references. */
+.bx-auth-page #bx-auth-submit {
+  min-height:58px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#d90f20 !important;
+  box-shadow:none !important;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  color:#fff !important;
+  font:800 15px/1.2 Manrope,Arial,sans-serif !important;
+  letter-spacing:.12em !important;
+  text-transform:uppercase;
+  transform:none !important;
+  filter:none;
+  transition:background-color .16s ease,filter .16s ease !important;
+}
+.bx-auth-page #bx-auth-submit::before { content:none !important;display:none !important;animation:none !important; }
+.bx-auth-page #bx-auth-submit:hover {
+  background:#ef1c2d !important;
+  box-shadow:none !important;
+  transform:none !important;
+  filter:none !important;
+}
+.bx-auth-page #bx-auth-submit:active {
+  background:#c80d1c !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+.bx-auth-page #bx-auth-submit:focus-visible { outline:2px solid #fff;outline-offset:4px; }
+@media (max-width:680px) {
+  .bx-auth-page #bx-auth-submit { min-height:54px !important;font-size:13px !important;letter-spacing:.09em !important; }
+}
