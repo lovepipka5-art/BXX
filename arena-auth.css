@@ -3909,3 +3909,65 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media (max-width:680px) {
   .bx-auth-page #bx-auth-submit { min-height:54px !important;font-size:13px !important;letter-spacing:.09em !important; }
 }
+
+/* Mobile registration must grow with its fields and use page-level scrolling. */
+@media (max-width:680px) {
+  body.bx-auth-page {
+    height:auto !important;
+    min-height:100dvh !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  body.bx-auth-page #bx-auth-root {
+    position:relative !important;
+    z-index:3 !important;
+    display:block !important;
+    flex:0 0 auto !important;
+    min-height:0 !important;
+    width:100% !important;
+  }
+  body.bx-auth-page #bx-auth-dialog {
+    position:relative !important;
+    display:block !important;
+    flex:none !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  body.bx-auth-page .bx-auth-layout {
+    position:relative !important;
+    display:flex !important;
+    flex-direction:column !important;
+    flex:none !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:calc(100dvh - 54px) !important;
+    margin:0 !important;
+    overflow:visible !important;
+  }
+  body.bx-auth-page .bx-auth-art {
+    position:fixed !important;
+    z-index:-1 !important;
+    inset:0 !important;
+    width:100vw !important;
+    height:100dvh !important;
+    min-height:100dvh !important;
+    pointer-events:none !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    display:block !important;
+    flex:none !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:calc(100dvh - 54px) !important;
+    max-height:none !important;
+    overflow:visible !important;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom)) !important;
+  }
+  body.bx-auth-page #bx-auth-form {
+    max-height:none !important;
+    overflow:visible !important;
+  }
+}
