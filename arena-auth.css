@@ -3366,3 +3366,111 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   .bx-auth-page .bx-auth-topbar { gap: 2px; }
   .bx-auth-page .bx-topbar-tools .auth-tool { width: 29px; }
 }
+
+/* Auth refresh: full-bleed desktop scene, useful profile copy, no poster micro-taglines. */
+@media (min-width: 681px) {
+  body.bx-auth-page { min-height: 100vh; background: #08070a; }
+  body.bx-auth-page .bx-auth-layout {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 480px) !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: hidden;
+  }
+  body.bx-auth-page .bx-auth-art {
+    position: absolute !important;
+    inset: 0 !important;
+    min-height: 100% !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: #08070a !important;
+  }
+  body.bx-auth-page .bx-auth-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+  }
+  body.bx-auth-page .bx-auth-scene-caption { display: none !important; }
+  body.bx-auth-page .bx-auth-art-bottom {
+    display: block !important;
+    right: auto !important;
+    bottom: 8vh !important;
+    left: clamp(32px, 7vw, 120px) !important;
+    width: min(660px, 52vw) !important;
+    z-index: 4 !important;
+  }
+  body.bx-auth-page .bx-auth-art-bottom strong {
+    font-size: clamp(54px, 7vw, 104px) !important;
+    line-height: .92 !important;
+  }
+  body.bx-auth-page .bx-auth-art-bottom > span {
+    display: block !important;
+    max-width: 570px !important;
+    margin-top: 24px !important;
+    padding-top: 18px !important;
+    border-top: 1px solid rgba(255,255,255,.3) !important;
+    color: #f2ecef !important;
+    font: 600 clamp(15px, 1.35vw, 19px)/1.65 Manrope, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  body.bx-auth-page .bx-auth-content {
+    grid-column: 2;
+    z-index: 5;
+    align-self: center;
+    margin: 86px 5vw 38px 0;
+    padding: clamp(30px, 3vw, 48px) !important;
+    border: 0 !important;
+    background: linear-gradient(90deg, rgba(8,7,10,.78), rgba(8,7,10,.92)) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 680px) {
+  body.bx-auth-page .bx-auth-art-bottom > span {
+    font: 500 13px/1.55 Manrope, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+}
+
+/* Clearly marked, disabled placeholders for providers without live auth integration. */
+.bx-auth-page .bx-auth-provider-label {
+  margin: 20px 0 8px;
+  color: #c6c1c8;
+  font: 700 12px/1.4 Manrope, Arial, sans-serif;
+}
+.bx-auth-page .bx-auth-provider-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid #39363e;
+  border-radius: 6px;
+  background: rgba(25,24,29,.68);
+  color: #eeebee;
+  text-align: left;
+  opacity: .76;
+  cursor: not-allowed !important;
+}
+.bx-auth-page .bx-auth-provider-placeholder span {
+  color: #c1aeb3;
+  font: 600 11px/1.4 Manrope, Arial, sans-serif;
+}
+.bx-auth-page .bx-auth-provider-placeholder--wb { border-color: rgba(225,6,19,.42); }
+.bx-auth-page .bx-auth-provider-note {
+  margin: 9px 0 0;
+  color: #aaa5ad;
+  font: 500 11px/1.55 Manrope, Arial, sans-serif;
+}
