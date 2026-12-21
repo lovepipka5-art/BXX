@@ -4240,3 +4240,17 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   body.bx-auth-page #bx-auth-submit { min-height:43px !important;height:43px !important;margin-top:7px !important; }
   body.bx-auth-page #bx-auth-discord { min-height:40px !important;height:40px !important;margin-top:5px !important; }
 }
+
+/* Warner Bros. emblem supplied by the user. */
+.bx-auth-page .bx-auth-provider-wb-icon {
+  display:block;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  object-fit:contain;
+  opacity:.74;
+  filter:grayscale(1) brightness(.82);
+}
+@media (max-width:420px) {
+  .bx-auth-page .bx-auth-provider-wb-icon { flex-basis:19px;width:19px;height:19px; }
+}
