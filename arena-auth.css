@@ -3971,3 +3971,41 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
     overflow:visible !important;
   }
 }
+
+/* More legible mode tabs and a larger password-recovery action. */
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button {
+  min-height:52px !important;
+  padding:0 0 13px !important;
+  color:#c8c1c7 !important;
+  font:700 16px/1.25 Manrope,Arial,sans-serif !important;
+  letter-spacing:.015em !important;
+  text-transform:none !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"] {
+  color:#fff !important;
+  border-bottom-width:3px !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button:hover { color:#fff !important; }
+.bx-auth-page #bx-auth-dialog .bx-auth-remember #bx-auth-help {
+  min-height:46px !important;
+  padding:0 8px !important;
+  color:#f3edef !important;
+  font:700 14px/1.35 Manrope,Arial,sans-serif !important;
+  letter-spacing:0 !important;
+  white-space:nowrap;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-remember #bx-auth-help:hover {
+  color:#fff !important;
+  text-decoration:underline;
+  text-decoration-color:rgba(225,6,19,.8);
+  text-underline-offset:4px;
+}
+@media (max-width:680px) {
+  .bx-auth-page #bx-auth-dialog .bx-auth-modes { gap:26px !important;margin-bottom:18px !important; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-modes button { min-height:48px !important;font-size:15px !important; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-remember #bx-auth-help { min-height:44px !important;font-size:13px !important; }
+}
+@media (max-width:360px) {
+  .bx-auth-page #bx-auth-dialog .bx-auth-modes { gap:18px !important; }
+  .bx-auth-page #bx-auth-dialog .bx-auth-modes button { font-size:14px !important; }
+}
