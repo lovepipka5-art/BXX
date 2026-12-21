@@ -4254,3 +4254,108 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 @media (max-width:420px) {
   .bx-auth-page .bx-auth-provider-wb-icon { flex-basis:19px;width:19px;height:19px; }
 }
+
+/* Typography polish: give labels and helper copy enough air to read cleanly. */
+.bx-auth-page #bx-auth-dialog #bx-auth-fields > label,
+.bx-auth-page #bx-auth-dialog #bx-auth-password-wrap > label,
+.bx-auth-page #bx-auth-dialog #bx-auth-confirm-wrap > label {
+  line-height:1.5 !important;
+  letter-spacing:.035em !important;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-caption {
+  line-height:1.65 !important;
+  letter-spacing:.01em !important;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-consent,
+.bx-auth-page #bx-auth-dialog #bx-auth-hint,
+.bx-auth-page #bx-auth-dialog .bx-auth-provider-note {
+  line-height:1.6 !important;
+  letter-spacing:.01em !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-providers-title {
+  line-height:1.5 !important;
+  letter-spacing:.035em !important;
+}
+.bx-auth-page #bx-auth-dialog input:not([type="checkbox"]) {
+  line-height:1.45 !important;
+  letter-spacing:.015em !important;
+}
+@media (max-width:680px) {
+  .bx-auth-page #bx-auth-dialog #bx-auth-fields > label,
+  .bx-auth-page #bx-auth-dialog #bx-auth-password-wrap > label,
+  .bx-auth-page #bx-auth-dialog #bx-auth-confirm-wrap > label {
+    margin-top:9px !important;
+    margin-bottom:4px !important;
+    font-size:11.5px !important;
+    line-height:1.45 !important;
+    letter-spacing:.025em !important;
+  }
+  .bx-auth-page #bx-auth-dialog input:not([type="checkbox"]) {
+    font-size:15px !important;
+    line-height:1.45 !important;
+    letter-spacing:.01em !important;
+  }
+  .bx-auth-page #bx-auth-dialog #bx-auth-consent,
+  .bx-auth-page #bx-auth-dialog #bx-auth-hint,
+  .bx-auth-page #bx-auth-dialog .bx-auth-provider-note {
+    font-size:9.5px !important;
+    line-height:1.55 !important;
+    letter-spacing:.012em !important;
+  }
+}
+
+/* Calm staggered entrance for the auth card and its controls. */
+@keyframes bx-auth-card-enter {
+  from { opacity:0;transform:translateY(14px) scale(.99); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+@keyframes bx-auth-item-enter {
+  from { opacity:0;transform:translateY(8px); }
+  to { opacity:1;transform:translateY(0); }
+}
+.bx-auth-page #bx-auth-form {
+  animation:bx-auth-card-enter .55s cubic-bezier(.2,.7,.25,1) both;
+}
+.bx-auth-page #bx-auth-fields > .bx-auth-modes,
+.bx-auth-page #bx-auth-fields > h2,
+.bx-auth-page #bx-auth-fields > label,
+.bx-auth-page #bx-auth-fields > #bx-auth-password-wrap,
+.bx-auth-page #bx-auth-fields > #bx-auth-confirm-wrap,
+.bx-auth-page #bx-auth-fields > .bx-auth-remember,
+.bx-auth-page #bx-auth-fields > #bx-auth-consent,
+.bx-auth-page #bx-auth-fields > #bx-auth-submit,
+.bx-auth-page #bx-auth-fields > #bx-auth-discord,
+.bx-auth-page #bx-auth-fields > .bx-auth-providers-title,
+.bx-auth-page #bx-auth-fields > .bx-auth-provider-list,
+.bx-auth-page #bx-auth-fields > .bx-auth-provider-note {
+  animation:bx-auth-item-enter .42s cubic-bezier(.2,.7,.25,1) both;
+}
+.bx-auth-page #bx-auth-fields > .bx-auth-modes { animation-delay:.08s; }
+.bx-auth-page #bx-auth-fields > h2 { animation-delay:.13s; }
+.bx-auth-page #bx-auth-fields > label,
+.bx-auth-page #bx-auth-fields > #bx-auth-password-wrap,
+.bx-auth-page #bx-auth-fields > #bx-auth-confirm-wrap { animation-delay:.18s; }
+.bx-auth-page #bx-auth-fields > .bx-auth-remember { animation-delay:.24s; }
+.bx-auth-page #bx-auth-fields > #bx-auth-consent { animation-delay:.27s; }
+.bx-auth-page #bx-auth-fields > #bx-auth-submit { animation-delay:.3s; }
+.bx-auth-page #bx-auth-fields > #bx-auth-discord { animation-delay:.35s; }
+.bx-auth-page #bx-auth-fields > .bx-auth-providers-title { animation-delay:.4s; }
+.bx-auth-page #bx-auth-fields > .bx-auth-provider-list { animation-delay:.44s; }
+.bx-auth-page #bx-auth-fields > .bx-auth-provider-note { animation-delay:.48s; }
+@media (prefers-reduced-motion:reduce) {
+  .bx-auth-page #bx-auth-form,
+  .bx-auth-page #bx-auth-fields > .bx-auth-modes,
+  .bx-auth-page #bx-auth-fields > h2,
+  .bx-auth-page #bx-auth-fields > label,
+  .bx-auth-page #bx-auth-fields > #bx-auth-password-wrap,
+  .bx-auth-page #bx-auth-fields > #bx-auth-confirm-wrap,
+  .bx-auth-page #bx-auth-fields > .bx-auth-remember,
+  .bx-auth-page #bx-auth-fields > #bx-auth-consent,
+  .bx-auth-page #bx-auth-fields > #bx-auth-submit,
+  .bx-auth-page #bx-auth-fields > #bx-auth-discord,
+  .bx-auth-page #bx-auth-fields > .bx-auth-providers-title,
+  .bx-auth-page #bx-auth-fields > .bx-auth-provider-list,
+  .bx-auth-page #bx-auth-fields > .bx-auth-provider-note {
+    animation:none !important;
+  }
+}
