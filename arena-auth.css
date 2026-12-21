@@ -4130,3 +4130,17 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
   .bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:not([type="checkbox"]) { padding-left:54px !important; }
   .bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input:not([type="checkbox"]) { padding-right:52px !important; }
 }
+
+/* Use the supplied Steam emblem asset in the auth provider button. */
+.bx-auth-page .bx-auth-provider-steam-icon {
+  display:block;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  object-fit:contain;
+  opacity:.74;
+  filter:grayscale(1) brightness(.82);
+}
+@media (max-width:420px) {
+  .bx-auth-page .bx-auth-provider-steam-icon { flex-basis:19px;width:19px;height:19px; }
+}

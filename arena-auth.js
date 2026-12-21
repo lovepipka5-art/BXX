@@ -241,7 +241,7 @@ function mount(){
  <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
  <p class="bx-auth-providers-title">Другие платформы <span>скоро</span></p>
  <div class="bx-auth-provider-list">
- <button class="bx-auth-provider bx-auth-provider--steam" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="7.5" r="4.5"/><circle cx="15.5" cy="7.5" r="1.5"/><circle cx="7" cy="17" r="2.5"/><path d="m9.3 15.6 3-2.4M4.7 16.1l-2-1"/></svg><span>Steam</span></button>
+ <button class="bx-auth-provider bx-auth-provider--steam" type="button" disabled aria-describedby="bx-auth-provider-note"><img class="bx-auth-provider-steam-icon" src="uploads/steam-auth-icon.png?v=1" alt=""><span>Steam</span></button>
  <button class="bx-auth-provider bx-auth-provider--wb" type="button" disabled aria-describedby="bx-auth-provider-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9 8 11 4.6-2 8-5.8 8-11V5l-8-3Z"/><text x="12" y="14" text-anchor="middle">WB</text></svg><span>Warner Bros.</span></button>
  </div>
  <p id="bx-auth-provider-note" class="bx-auth-provider-note">Подключение Warner Bros. потребуется для участия в арене.</p>
