@@ -3601,7 +3601,8 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright .bx-auth-home-arrow {
 .bx-auth-page .bx-auth-provider > svg text { fill:currentColor;stroke:none;font:700 7px Manrope,Arial,sans-serif; }
 .bx-auth-page .bx-auth-provider > span { font:700 13px/1.3 Manrope,Arial,sans-serif; }
 .bx-auth-page .bx-auth-provider > small { color:#c6c0c8;font:600 10px/1.3 Manrope,Arial,sans-serif;text-align:right; }
-.bx-auth-page .bx-auth-provider--wb { border-left:2px solid rgba(225,6,19,.7) !important; }
+.bx-auth-page .bx-auth-provider--wb,
+.bx-auth-page .bx-auth-provider--steam { border-left:2px solid rgba(225,6,19,.7) !important; }
 .bx-auth-page .bx-auth-provider-note { margin:7px 0 0;color:#c5c0c8;font:500 11px/1.45 Manrope,Arial,sans-serif; }
 .bx-auth-page .bx-auth-art-bottom > span {
   display:block;
