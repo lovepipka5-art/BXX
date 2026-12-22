@@ -4498,36 +4498,34 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright { display:contents !im
 .bx-auth-page #bx-auth-fields > .bx-auth-provider-list { animation-delay:1.24s !important; }
 .bx-auth-page #bx-auth-fields > .bx-auth-provider-note { animation-delay:1.38s !important; }
 
-/* Keep the video disabled for reliability, but let the poster breathe with a
-   very slow, subtle drift instead of looking frozen. */
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-drift {
-  inset:0 !important;
+/* Buffer on the poster first, then fade in the clip once a real frame is playing. */
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-video {
+  opacity:0;
+  transition:opacity 900ms ease;
+}
+.bx-auth-page .bx-auth-scene.bx-auth-video-ready .bx-auth-scene-video { opacity:1; }
+.bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-video {
+  display:none !important;
+  opacity:0 !important;
+}
+.bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-photo {
+  animation:none !important;
   transform:none !important;
   will-change:auto !important;
 }
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-photo {
-  display:block !important;
-  transform-origin:50% 44%;
-  animation:bx-auth-poster-drift 54s ease-in-out infinite alternate !important;
-  will-change:transform !important;
+@media (prefers-reduced-motion:reduce) {
+  .bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-video { transition:none; }
 }
-@keyframes bx-auth-poster-drift {
-  from { transform:scale(1.035) translate3d(-.35%,0,0); }
-  to { transform:scale(1.075) translate3d(.35%,.25%,0); }
+.bx-auth-page .bx-auth-scene.bx-auth-has-video .bx-auth-scene-photo {
+  animation:none !important;
+  transform:none !important;
+  will-change:auto !important;
 }
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-video,
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-smoke,
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-embers,
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-flash,
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-glow,
-.bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-heat {
+.bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-smoke,
+.bx-auth-page .bx-auth-scene.bx-auth-video-stalled .bx-auth-scene-embers {
   display:none !important;
   animation:none !important;
 }
 @media (prefers-reduced-motion:reduce) {
-  .bx-auth-page .bx-auth-scene.bx-auth-static .bx-auth-scene-photo {
-    animation:none !important;
-    transform:scale(1.055) !important;
-    will-change:auto !important;
-  }
+  .bx-auth-page .bx-auth-scene-photo { animation:none !important;transform:none !important; }
 }
