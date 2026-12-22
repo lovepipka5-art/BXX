@@ -212,10 +212,10 @@ function mount(){
  const bxAuthPoster=bxAuthMobile?'uploads/bx-auth-bg-tall-poster.jpg?v=2':'uploads/bx-auth-bg-poster.jpg?v=2';
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
  <section class="bx-auth-art" aria-label="Арена BX ARENA">
- <div class="bx-auth-scene" aria-hidden="true">
+ <div class="bx-auth-scene bx-auth-has-video" aria-hidden="true">
   <div class="bx-auth-scene-drift">
    <img class="bx-auth-scene-photo" src="uploads/bx-auth-bg-tall.jpg?v=2" alt="" width="756" height="1344" decoding="async" fetchpriority="low">
-   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
+   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
   </div>
   <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
   <div class="bx-auth-scene-flash"></div>

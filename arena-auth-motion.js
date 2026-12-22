@@ -31,14 +31,6 @@
     var photo = scene.querySelector('.bx-auth-scene-photo');
     if (!photo) return;
 
-    /* Keep the login/register backdrop on its still poster: mobile video decode,
-       autoplay retries, and the moving fallback caused visible refresh jitter. */
-    if (document.body.classList.contains('bx-auth-page')) {
-      scene.classList.add('bx-auth-static');
-      STARTED = true;
-      return;
-    }
-
     STARTED = true;
     scene.classList.add('bx-motion');
 
@@ -50,34 +42,13 @@
     if (video) {
       scene.classList.add('bx-auth-has-video');
 
-      /* если файл не отдался — уходим на горизонтальный клип */
-      var sourceEl = video.querySelector('source');
-      var landscape = 'uploads/bx-auth-bg.mp4?v=2';
-      var backToLandscape = function () {
-        if (!sourceEl || sourceEl.getAttribute('src') === landscape) return;
-        sourceEl.setAttribute('src', landscape);
-        video.setAttribute('poster', 'uploads/bx-auth-bg-poster.jpg?v=2');
-        try { video.load(); } catch (error) {}
-        try { video.playbackRate = 1.2; } catch (error) {}
-        var again = video.play();
-        if (again && typeof again.catch === 'function') again.catch(function () {});
-      };
-      if (sourceEl && sourceEl.getAttribute('src') !== landscape) {
-        (sourceEl || video).addEventListener('error', backToLandscape, true);
-        video.addEventListener('error', backToLandscape, true);
-      }
-
       if (motionQuery.matches) {
         try { video.pause(); } catch (error) {}
         return;
       }
 
-      /* клип записан с живым темпом — играем чуть медленнее, чтобы фон дышал ровно */
-      var setRate = function () {
-        try { video.playbackRate = 1.2; } catch (error) {}
-      };
-      setRate();
-      video.addEventListener('loadeddata', setRate);
+      /* Play at the encoded frame rate to avoid mobile decoding judder. */
+      try { video.playbackRate = 1; } catch (error) {}
 
       /* свойство muted, а не только атрибут: без него iOS не даёт play() из скрипта */
       try { video.muted = true; video.defaultMuted = true; video.setAttribute('muted', ''); } catch (error) {}
@@ -106,10 +77,10 @@
       };
       var markLive = function () {
         scene.classList.remove('bx-auth-video-stalled');
+        scene.classList.add('bx-auth-video-ready');
       };
-      /* Дать мобильной сети время получить первый кадр до включения статичного fallback. */
-      window.setTimeout(markStalled, 5000);
-      window.setTimeout(markStalled, 12000);
+      /* Keep the matching poster visible while the first video frame buffers. */
+      window.setTimeout(markStalled, 10000);
       video.addEventListener('playing', markLive);
       video.addEventListener('timeupdate', function () {
         if (!video.paused && video.currentTime > 0) markLive();
@@ -126,7 +97,6 @@
         }
       });
       window.addEventListener('pageshow', kick);
-      video.addEventListener('pause', function () { window.setTimeout(kick, 400); });
       return;
     }
 
