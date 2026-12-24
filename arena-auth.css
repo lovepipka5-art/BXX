@@ -6391,3 +6391,143 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"]{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* BX AUTH v124 — restore natural page scrolling and use a deep-crimson glass surface. */
+body.bx-auth-page{
+  display:block!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+}
+body.bx-auth-page #bx-auth-root,
+body.bx-auth-page #bx-auth-dialog,
+body.bx-auth-page .bx-auth-layout,
+body.bx-auth-page .bx-auth-content{
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.bx-auth-page #bx-auth-dialog{
+  min-height:calc(100dvh - 60px)!important;
+}
+body.bx-auth-page .bx-auth-layout{
+  overflow:visible!important;
+}
+body.bx-auth-page .bx-auth-content{
+  align-items:flex-start!important;
+  padding-top:clamp(24px,5vh,54px)!important;
+  padding-bottom:calc(44px + env(safe-area-inset-bottom))!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,104,116,.27)!important;
+  border-radius:16px!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(160,8,27,.34),transparent 48%),
+    linear-gradient(145deg,rgba(49,8,16,.79) 0%,rgba(23,8,14,.82) 48%,rgba(10,10,15,.86) 100%)!important;
+  box-shadow:
+    0 28px 80px rgba(0,0,0,.54),
+    0 0 55px rgba(170,5,25,.13),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 0 34px rgba(225,6,19,.045)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%)!important;
+  backdrop-filter:blur(24px) saturate(145%)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:0!important;left:8%!important;right:8%!important;
+  height:2px!important;
+  background:linear-gradient(90deg,transparent,rgba(255,45,62,.95),rgba(225,6,19,.28),transparent)!important;
+  pointer-events:none!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card::after,
+body.bx-auth-page #bx-auth-dialog .bx-auth-content::after{
+  content:none!important;
+  display:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+  background:transparent!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-layout{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-card-brand{
+  color:#f0e5e7!important;
+}
+@media(max-width:900px){
+  body.bx-auth-page #bx-auth-dialog{
+    min-height:0!important;
+  }
+  body.bx-auth-page .bx-auth-content{
+    padding:20px 14px calc(38px + env(safe-area-inset-bottom))!important;
+  }
+  body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{
+    width:min(100%,560px)!important;
+    max-width:560px!important;
+    margin:0 auto!important;
+    background:
+      radial-gradient(ellipse at 90% 0%,rgba(175,7,28,.38),transparent 52%),
+      linear-gradient(145deg,rgba(54,8,18,.84),rgba(21,8,14,.88) 54%,rgba(9,9,14,.9))!important;
+    -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+    backdrop-filter:blur(22px) saturate(145%)!important;
+  }
+}
+@media(max-width:680px){
+  body.bx-auth-page{
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    display:block!important;
+  }
+  body.bx-auth-page .bx-auth-topbar{
+    position:relative!important;
+    flex:none!important;
+  }
+  body.bx-auth-page #bx-auth-root{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  body.bx-auth-page #bx-auth-dialog,
+  body.bx-auth-page .bx-auth-layout{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  body.bx-auth-page .bx-auth-content{
+    display:block!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    overflow:visible!important;
+    padding:18px 13px calc(34px + env(safe-area-inset-bottom))!important;
+  }
+  body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{
+    width:min(100%,520px)!important;
+    max-width:520px!important;
+    margin:0 auto!important;
+    padding:25px 20px 24px!important;
+    border-radius:14px!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{
+    background:rgba(25,8,13,.97)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
