@@ -75,7 +75,18 @@
           scene.classList.add('bx-auth-video-stalled');
         }
       };
+      var revealScheduled = false;
       var markLive = function () {
+        if (video.readyState < 2 || video.currentTime <= 0) return;
+        if (typeof video.requestVideoFrameCallback === 'function') {
+          if (revealScheduled) return;
+          revealScheduled = true;
+          video.requestVideoFrameCallback(function () {
+            scene.classList.remove('bx-auth-video-stalled');
+            scene.classList.add('bx-auth-video-ready');
+          });
+          return;
+        }
         scene.classList.remove('bx-auth-video-stalled');
         scene.classList.add('bx-auth-video-ready');
       };
