@@ -116,7 +116,7 @@ function ready(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
- $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением';
+ $('bx-auth-title').textContent=signup?'Вступай в бой!':emailOnly?'Вход по ссылке':'С возвращением!';
  $('bx-auth-caption').textContent=signup?'Создай игровой профиль и выходи на арену.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы продолжить игру.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
@@ -125,12 +125,12 @@ function setMode(next){
  $('bx-auth-hint').hidden=!signup;
  const confirmWrap=$('bx-auth-confirm-wrap');
  if(confirmWrap){confirmWrap.hidden=!signup;const confirm=$('bx-auth-confirm');confirm.disabled=!signup;confirm.required=signup;confirm.value='';}
- const consent=$('bx-auth-consent');if(consent)consent.hidden=!signup;
+ const consent=$('bx-auth-consent');if(consent)consent.hidden=!signup;const terms=$('bx-auth-terms');if(terms)terms.checked=false;const strength=$('bx-auth-strength');if(strength)strength.hidden=!signup;
  const content=$('bx-auth-dialog')?.querySelector('.bx-auth-content');
  if(content){content.classList.remove('is-switching');void content.offsetWidth;content.classList.add('is-switching');}
  $('bx-auth-submit').textContent=signup?'Создать профиль':emailOnly?'Получить ссылку':'Войти в аккаунт';
  $('bx-auth-login').setAttribute('aria-pressed',String(mode==='login'));$('bx-auth-register').setAttribute('aria-pressed',String(signup));
- $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Не помню пароль';
+ $('bx-auth-help').textContent=emailOnly?'Вернуться к паролю':'Забыли пароль?';
  announce('');
  $('bx-auth-resend').hidden=true;
 }
@@ -197,39 +197,23 @@ function mount(){
  const dialog=authPage?document.createElement('main'):null;
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
- <section class="bx-auth-art" aria-label="Арена BX ARENA">
- <div class="bx-auth-art-top">
-  <a class="bx-auth-brand" href="Bender X Arena.dc.html" aria-label="BX ARENA — главная">BENDER <b>X</b> ARENA</a>
-  <span class="bx-auth-live"><i></i> СЕЗОН ОТКРЫТ</span>
- </div>
- <div class="bx-auth-scene" aria-hidden="true">
-  <img class="bx-auth-scene-photo" src="uploads/bx-mode-fighters.webp" alt="" width="1200" height="877" decoding="async" fetchpriority="high">
-  <div class="bx-auth-scene-shade"></div>
-  <div class="bx-auth-scene-grain"></div>
-  <div class="bx-auth-scene-caption"><span>АРЕНА / 01</span><span>ВЫХОД НА БОЙ</span></div>
- </div>
- <div class="bx-auth-art-index"><span>16 бойцов</span><span>4 режима</span><span>сезон 01</span></div>
- <div class="bx-auth-art-bottom">
-  <strong>ТВОЯ ИГРА.<br><em>ТВОЯ АРЕНА.</em></strong>
-  <span>СОЗДАЙ ПРОФИЛЬ И ВЫХОДИ НА БОЙ.</span>
- </div>
-</section>
- <div class="bx-auth-content">
- <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
- <form id="bx-auth-form"><fieldset id="bx-auth-fields">
- <div class="bx-auth-modes" role="group" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" aria-pressed="false">Регистрация</button></div>
- <h2 id="bx-auth-title">Вход в аккаунт</h2><p id="bx-auth-caption">Войди по почте или через Discord.</p>
- <label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой никнейм<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, Scorpion" disabled></div></label>
- <label for="bx-auth-email">Электронная почта<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="name@example.com"></div></label>
- <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 8 символов"></div><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
- <div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повтори пароль</label><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" disabled></div>
- <p id="bx-auth-message" role="status" aria-live="polite"></p>
- <button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
- <p id="bx-auth-consent" class="bx-auth-consent" hidden>Создавая профиль, ты принимаешь <a href="Условия использования.html">условия</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a>.</p>
- <button id="bx-auth-submit" type="submit">Войти в аккаунт</button>
- <button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
- <button id="bx-auth-help" type="button">Не помню пароль</button>
- </fieldset></form></div></div>`;
+<section class="bx-auth-art" aria-hidden="true"></section><div class="bx-auth-content">
+<form id="bx-auth-form" class="bx-auth-card"><fieldset id="bx-auth-fields">
+<div class="bx-auth-card-brand">BENDER <b>X</b> ARENA</div><h1 class="bx-auth-player-title">Профиль игрока</h1>
+<div class="bx-auth-modes" role="tablist" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" role="tab" aria-selected="true" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" role="tab" aria-selected="false" aria-pressed="false">Регистрация</button></div>
+<h2 id="bx-auth-title">С возвращением!</h2><p id="bx-auth-caption">Войди, чтобы продолжить игру.</p>
+<label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой ник<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, IronBender" disabled></div></label>
+<label for="bx-auth-email">Электронная почта<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="name@example.com"></div></label>
+<div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 8 символов"></div><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="bx-auth-strength" class="bx-auth-strength" hidden aria-live="polite"><div class="bx-auth-strength-bars"><i></i><i></i><i></i><i></i></div><span id="bx-auth-strength-label">Слабый</span></div><p id="bx-auth-hint" hidden>Не менее 8 символов.</p></div>
+<div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повторите пароль</label><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Ещё раз пароль" disabled></div></div>
+<div class="bx-auth-login-options"><button id="bx-auth-help" type="button">Забыли пароль?</button></div>
+<p id="bx-auth-message" role="status" aria-live="polite"></p><button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
+<div id="bx-auth-consent" hidden><label class="bx-auth-terms" for="bx-auth-terms"><input id="bx-auth-terms" type="checkbox"><span>Принимаю <a href="Условия использования.html">правила арены</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a></span></label></div>
+<button id="bx-auth-submit" type="submit"><span>Войти в аккаунт</span></button>
+<button id="bx-auth-discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-5.9 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9 1 12.7 1.4 16.4a17 17 0 0 0 5.2 2.7l1.1-1.8-1.7-.8.4-.3a12 12 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.7c.5-4.3-.8-8-3.2-11.2ZM8.7 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Продолжить с Discord</button>
+<div class="bx-auth-other"><p><strong>Другие платформы</strong><span>СКОРО</span></p><div><button type="button" disabled><b>STEAM</b> Steam</button><button type="button" disabled><b>W</b> Warner Bros.</button></div><small>Подключение Warner Bros. потребуется для участия в арене.</small></div>
+</fieldset></form></div></div>`;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
  if(authPage){
@@ -248,6 +232,7 @@ function mount(){
    announce('Запрос принят. Проверь почту и папку «Спам».');
   });
  };
+ $('bx-auth-password').addEventListener('input',()=>{const value=$('bx-auth-password').value;const score=[value.length>=8,/[A-ZА-Я]/.test(value),/[a-zа-я]/.test(value),/\d/.test(value),/[^A-Za-zА-Яа-я0-9]/.test(value)].filter(Boolean).length;const level=value?Math.min(4,Math.max(1,score-1)):0;const meter=$('bx-auth-strength');if(meter){meter.hidden=mode!=='register'||!value;meter.dataset.level=String(level);$('bx-auth-strength-label').textContent=['','Слабый','Средний','Хороший','Надёжный'][level];meter.querySelectorAll('i').forEach((bar,index)=>bar.classList.toggle('is-active',index<level));}});
  $('bx-auth-login').onclick=()=>{setMode('login');swapPage('login');};
  $('bx-auth-register').onclick=()=>{setMode('register');swapPage('register');};
  $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
@@ -256,6 +241,7 @@ function mount(){
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
   const selected=mode,email=$('bx-auth-email').value.trim(),password=$('bx-auth-password').value,name=$('bx-auth-name').value.trim();
   if(selected==='register'&&name.length<2){announce('Ник должен содержать минимум 2 символа.');return;}
+  if(selected==='register'&&!$('bx-auth-terms').checked){announce('Подтверди согласие с правилами арены.');$('bx-auth-terms').focus();return;}
   if(selected==='register'){const confirm=$('bx-auth-confirm');if(confirm&&!confirm.disabled&&confirm.value!==password){announce('Пароли не совпадают.');confirm.focus();return;}}
   announce(selected==='email'?'Отправляем ссылку…':'Подключаемся…');
   action(async c=>{
