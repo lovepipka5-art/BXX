@@ -163,7 +163,9 @@ function validatePlayerNick(){
 }
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
- $('bx-auth-title').textContent=signup?'Создать аккаунт':emailOnly?'Вход по ссылке':'С возвращением!';
+ $('bx-auth-player-heading').textContent=signup?'Создать аккаунт':'Профиль игрока';
+ $('bx-auth-title').textContent=signup?'':emailOnly?'Вход по ссылке':'С возвращением!';
+ $('bx-auth-title').hidden=signup;
  $('bx-auth-caption').textContent=signup?'Игровой профиль объединит твой ник, турнирные заявки, результаты и историю матчей.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и результаты.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
@@ -257,7 +259,7 @@ function mount(){
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
  <form id="bx-auth-form" class="bx-auth-card"><fieldset id="bx-auth-fields">
- <div class="bx-auth-card-brand">BENDER <b>X</b> ARENA</div><h1 class="bx-auth-player-title">Профиль игрока</h1>
+ <div class="bx-auth-card-brand">BENDER <b>X</b> ARENA</div><h1 id="bx-auth-player-heading" class="bx-auth-player-title">Профиль игрока</h1>
  <div class="bx-auth-modes" role="tablist" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" role="tab" aria-selected="true" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" role="tab" aria-selected="false" aria-pressed="false">Регистрация</button></div>
  <h2 id="bx-auth-title">С возвращением!</h2><p id="bx-auth-caption">Войди, чтобы продолжить игру.</p>
  <label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой ник<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="3" maxlength="20" pattern="[\p{L}\p{N}_-]+" placeholder="3–20 символов, например IronBender" aria-describedby="bx-auth-name-hint" disabled><small id="bx-auth-name-hint" class="bx-auth-name-hint">3–20 символов: буквы, цифры, дефис и нижнее подчёркивание. Оскорбительные и непристойные ники запрещены.</small></div></label>
