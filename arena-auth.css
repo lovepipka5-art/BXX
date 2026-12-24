@@ -5481,3 +5481,10 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
 .bx-auth-page #bx-auth-dialog .bx-auth-match-criteria li.is-invalid::before{
   flex:0 0 7px!important;width:7px!important;height:7px!important;
 }
+
+
+/* Tighten the gap directly below the password confirmation field. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria{
+  margin-top:2px!important;
+  margin-bottom:4px!important;
+}
