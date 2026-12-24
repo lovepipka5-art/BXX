@@ -4964,3 +4964,18 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-show svg{
     margin-bottom:0!important;
   }
 }
+
+/* Live password requirements checklist */
+.bx-auth-page .bx-auth-criteria{
+  display:grid;gap:7px;margin:10px 0 15px;padding:0;list-style:none;
+  color:#92919b;font:500 12px/1.45 Manrope,Arial,sans-serif;
+}
+.bx-auth-page .bx-auth-criteria li{display:flex;align-items:center;gap:9px;transition:color .16s ease}
+.bx-auth-page .bx-auth-criteria li::before{
+  content:"";display:block;flex:0 0 7px;width:7px;height:7px;
+  border:1px solid #777781;border-radius:50%;background:transparent;
+}
+.bx-auth-page .bx-auth-criteria li.is-met{color:#65c58b}
+.bx-auth-page .bx-auth-criteria li.is-met::before{
+  border-color:#65c58b;background:#65c58b;box-shadow:0 0 7px rgba(101,197,139,.28);
+}
