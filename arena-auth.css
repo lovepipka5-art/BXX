@@ -5413,7 +5413,7 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{
   display:block!important;
   margin:0!important;
   color:#f1eff0!important;
-  font:750 10px/1.2 Manrope,Arial,sans-serif!important;
+  font:800 12px/1.2 Manrope,Arial,sans-serif!important;
   letter-spacing:0!important;
   overflow-wrap:anywhere!important;
 }
@@ -5422,7 +5422,7 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{
   display:block!important;
   margin:0!important;
   color:#85838d!important;
-  font:600 7px/1.1 "IBM Plex Mono",monospace!important;
+  font:650 9px/1.1 "IBM Plex Mono",monospace!important;
   letter-spacing:.08em!important;
   white-space:nowrap!important;
 }
@@ -5462,8 +5462,8 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider>img{
     flex-basis:23px!important;width:23px!important;height:23px!important;
   }
-  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{font-size:9px!important}
-  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{font-size:6px!important;letter-spacing:.045em!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{font-size:11px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{font-size:8px!important;letter-spacing:.035em!important}
 }
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
