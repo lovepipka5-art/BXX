@@ -6531,3 +6531,96 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-card-brand{
     backdrop-filter:none!important;
   }
 }
+
+
+/* BX AUTH v125 — force document scrolling; remove legacy flex/viewport scroll traps. */
+html:has(body.bx-auth-page){
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body.bx-auth-page{
+  position:relative!important;
+  display:block!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+}
+body.bx-auth-page .bx-auth-topbar{
+  position:relative!important;
+  inset:auto!important;
+}
+body.bx-auth-page #bx-auth-root{
+  position:relative!important;
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.bx-auth-page #bx-auth-dialog{
+  position:relative!important;
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-layout{
+  position:relative!important;
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+  position:relative!important;
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior: auto!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-art{
+  pointer-events:none!important;
+}
+@media(max-width:680px){
+  html:has(body.bx-auth-page){overflow-y:auto!important}
+  body.bx-auth-page{
+    display:block!important;
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow:visible!important;
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+  }
+  body.bx-auth-page .bx-auth-topbar{position:relative!important}
+  body.bx-auth-page #bx-auth-root,
+  body.bx-auth-page #bx-auth-dialog,
+  body.bx-auth-page #bx-auth-dialog .bx-auth-layout,
+  body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+    display:block!important;
+    flex:none!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+    padding:18px 13px calc(38px + env(safe-area-inset-bottom))!important;
+  }
+}
