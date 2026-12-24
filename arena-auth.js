@@ -265,7 +265,32 @@ function mount(){
  const rememberInput=$('bx-auth-remember');
 $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
  if(rememberInput){rememberInput.checked=rememberSession;rememberInput.onchange=()=>{rememberSession=rememberInput.checked;try{localStorage.setItem(REMEMBER_KEY,rememberSession?'1':'0');}catch{}};}
- $('bx-auth-password').addEventListener('input',()=>{const value=$('bx-auth-password').value;const score=[value.length>=8,/[A-ZА-Я]/.test(value),/[a-zа-я]/.test(value),/\d/.test(value),/[^A-Za-zА-Яа-я0-9]/.test(value)].filter(Boolean).length;const level=value?Math.min(4,Math.max(1,score-1)):0;const meter=$('bx-auth-strength');if(meter){meter.hidden=mode!=='register'||!value;meter.dataset.level=String(level);$('bx-auth-strength-label').textContent=['','Слабый','Средний','Хороший','Надёжный'][level];meter.querySelectorAll('i').forEach((bar,index)=>bar.classList.toggle('is-active',index<level));}});
+ const passwordStrength=value=>{
+   if(!value)return 0;
+   let score=0;
+   if(value.length>=8)score=1;
+   if(value.length>=12)score=2;
+   if(value.length>=16)score=3;
+   if(value.length>=20)score=4;
+   const classes=[/[a-zа-я]/.test(value),/[A-ZА-Я]/.test(value),/\d/.test(value),/[^\p{L}\p{N}]/u.test(value)].filter(Boolean).length;
+   score+=Math.max(0,classes-1);
+   if(/(.)\1{3,}/u.test(value))score-=2;
+   if(/(0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|abcd|qwer|йцук|asdf)/iu.test(value))score-=1;
+   if(/^(password|пароль|qwerty|123456|12345678|admin|welcome)/iu.test(value))score=0;
+   return Math.max(0,Math.min(7,score));
+  };
+  const updatePasswordStrength=()=>{
+   const value=$('bx-auth-password').value,score=passwordStrength(value);
+   const level=!value?0:score<=2?1:score<=3?2:score<=5?3:4;
+   const meter=$('bx-auth-strength');
+   if(meter){
+    meter.hidden=mode!=='register'||!value;
+    meter.dataset.level=String(level);
+    $('bx-auth-strength-label').textContent=['','Слабый','Средний','Хороший','Надёжный'][level];
+    meter.querySelectorAll('i').forEach((bar,index)=>bar.classList.toggle('is-active',index<level));
+   }
+  };
+  $('bx-auth-password').addEventListener('input',updatePasswordStrength);
  $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').setAttribute('aria-pressed',String(show));$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.2-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
