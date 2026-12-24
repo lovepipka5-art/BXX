@@ -6717,3 +6717,13 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card::before{
   content:none!important;
   display:none!important;
 }
+
+
+/* BX AUTH v128 — make the social sign-in separator easier to read. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  color:rgba(255,255,255,.94)!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+  letter-spacing:.12em!important;
+  margin-bottom:11px!important;
+}
