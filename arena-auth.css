@@ -5468,3 +5468,16 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
 }
+
+
+/* Password match feedback: clear status text and a green check when valid. */
+.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria li.is-met::before{
+  content:"✓"!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 15px!important;width:15px!important;height:15px!important;
+  border:1px solid #65c58b!important;border-radius:50%!important;
+  background:rgba(101,197,139,.13)!important;color:#65c58b!important;
+  font:800 10px/1 Arial,sans-serif!important;box-shadow:0 0 7px rgba(101,197,139,.2)!important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria li.is-invalid::before{
+  flex:0 0 7px!important;width:7px!important;height:7px!important;
+}
