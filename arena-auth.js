@@ -293,6 +293,7 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
     const item=$(id);if(!item)return;
     item.classList.toggle('is-met',valid);
     item.classList.toggle('is-invalid',active&&!valid);
+    if(id==='bx-criterion-match')item.textContent=valid?'Пароли совпадают':active?'Пароли не совпадают':'Пароли совпадают';
     item.setAttribute('aria-checked',String(valid));
    });
    const list=$('bx-auth-criteria');if(list)list.hidden=mode!=='register';
