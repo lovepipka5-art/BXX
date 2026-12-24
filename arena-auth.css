@@ -5074,3 +5074,28 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-discord:hover{
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-dialog #bx-auth-discord{transition:none!important}
 }
+
+
+/* Password validation: preserve the native hidden state despite custom display rules. */
+.bx-auth-page #bx-auth-dialog .bx-auth-strength[hidden],
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria[hidden]{display:none!important}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria{
+  display:grid!important;gap:6px;margin:9px 0 12px;padding:0;list-style:none;
+  color:#92919b;font:600 11px/1.45 Manrope,Arial,sans-serif;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li{
+  display:flex;align-items:center;gap:8px;transition:color .16s ease;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li::before{
+  content:"";display:block;flex:0 0 7px;width:7px;height:7px;
+  border:1px solid #777781;border-radius:50%;background:transparent;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li.is-met{color:#65c58b}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li.is-met::before{
+  border-color:#65c58b;background:#65c58b;box-shadow:0 0 7px rgba(101,197,139,.28);
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li.is-invalid{color:#e16b73}
+.bx-auth-page #bx-auth-dialog .bx-auth-criteria li.is-invalid::before{
+  border-color:#e16b73;background:#e16b73;box-shadow:0 0 6px rgba(225,107,115,.2);
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria{margin-top:7px;margin-bottom:12px}
