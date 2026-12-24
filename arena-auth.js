@@ -166,7 +166,7 @@ function setMode(next){
  $('bx-auth-player-heading').textContent=signup?'Создать аккаунт':'Профиль игрока';
  $('bx-auth-title').textContent=signup?'':emailOnly?'Вход по ссылке':'С возвращением!';
  $('bx-auth-title').hidden=signup;
- $('bx-auth-caption').textContent=signup?'Игровой профиль объединит твой ник, турнирные заявки, результаты и историю матчей.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и результаты.';
+ $('bx-auth-caption').textContent=signup?'Создай профиль бойца и участвуй в турнирах BX ARENA.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и историю матчей.';
  $('bx-auth-name-label').hidden=!signup;$('bx-auth-name').required=signup;$('bx-auth-name').disabled=!signup;
  $('bx-auth-password-wrap').hidden=emailOnly;$('bx-auth-password').disabled=emailOnly;$('bx-auth-password').required=!emailOnly;
  $('bx-auth-password').minLength=signup?6:1;$('bx-auth-password').autocomplete=signup?'new-password':'current-password';
@@ -254,7 +254,7 @@ function mount(){
   <div class="bx-auth-scene-flash"></div><div class="bx-auth-scene-embers"></div><div class="bx-auth-scene-embers bx-auth-scene-embers--fast"></div>
   <div class="bx-auth-scene-shade"></div><div class="bx-auth-scene-grain"></div><div class="bx-auth-scene-caption" aria-hidden="true"></div>
  </div>
- <div class="bx-auth-art-bottom"><strong>BENDER <em>X</em> ARENA</strong><div class="bx-auth-art-title">ПРОФИЛЬ<br>БОЙЦА</div><span>Турниры, результаты и история матчей — в одном профиле игрока.</span></div>
+ <div class="bx-auth-art-bottom"><span class="bx-auth-art-kicker">BX / FIGHT NIGHT</span><strong>BENDER <em>X</em> ARENA</strong><div class="bx-auth-art-title">ТВОЙ ВЫХОД<br>НА АРЕНУ</div><span>Создай профиль бойца. Участвуй в турнирах. Оставляй свой след в истории матчей.</span></div>
 </section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
@@ -272,7 +272,7 @@ function mount(){
  <div id="bx-auth-consent" hidden><label class="bx-auth-terms" for="bx-auth-terms"><input id="bx-auth-terms" type="checkbox"><span>Принимаю <a href="Условия использования.html">правила арены</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a></span></label></div>
  <button id="bx-auth-submit" type="submit"><span>Войти в аккаунт</span></button>
  <div class="bx-auth-other"><p><strong>Или войти через</strong></p><div class="bx-auth-provider-list">
-  <button id="bx-auth-discord" class="bx-auth-provider bx-auth-provider-discord" type="button" aria-label="Продолжить с Discord"><span class="bx-provider-index" aria-hidden="true">01</span><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Discord</strong><small>Авторизация через Discord</small></span><span class="bx-provider-action">ВОЙТИ <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></span></button>
+  <button id="bx-auth-discord" class="bx-auth-provider bx-auth-provider-discord" type="button" aria-label="Войти через Discord"><span class="bx-provider-index" aria-hidden="true">01</span><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Discord</strong><small>Авторизация через Discord</small></span><span class="bx-provider-action">ВОЙТИ <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></span></button>
   <button class="bx-auth-provider bx-auth-provider-steam" type="button" disabled><span class="bx-provider-index" aria-hidden="true">02</span><img src="uploads/steam-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Steam</strong><small>Игровой профиль и статистика</small></span><span class="bx-provider-action">СКОРО</span></button>
   <button class="bx-auth-provider bx-auth-provider-warner" type="button" disabled><span class="bx-provider-index" aria-hidden="true">03</span><img src="uploads/warner-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Warner Bros.</strong><small>Профиль Warner Bros. Games</small></span><span class="bx-provider-action">СКОРО</span></button>
  </div><small>Интеграция Warner Bros. потребуется для участия в турнирах BX ARENA.</small></div>
