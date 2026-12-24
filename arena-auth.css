@@ -6121,3 +6121,66 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-consent .bx-auth-terms{
     gap:6px!important;
   }
 }
+
+
+/* BX AUTH — make the cinematic scene a real hero panel, not a narrow header strip. */
+@media (min-width: 901px) {
+  body.bx-auth-page #bx-auth-dialog .bx-auth-layout {
+    min-height: min(820px, calc(100dvh - 112px))!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art {
+    display:block!important;
+    position:relative!important;
+    min-height:100%!important;
+    height:100%!important;
+    align-self:stretch!important;
+    overflow:hidden!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-bottom {
+    right:clamp(28px,4vw,64px)!important;
+    bottom:clamp(30px,5vh,64px)!important;
+    left:clamp(28px,4vw,64px)!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-title {
+    font-size:clamp(44px,5vw,76px)!important;
+    line-height:.98!important;
+  }
+}
+@media (max-width: 900px) {
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art {
+    height:clamp(210px,30vw,270px)!important;
+    min-height:clamp(210px,30vw,270px)!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-bottom {
+    right:clamp(20px,5vw,38px)!important;
+    bottom:clamp(18px,4vw,28px)!important;
+    left:clamp(20px,5vw,38px)!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-kicker {
+    font-size:10px!important;
+    margin-bottom:10px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-bottom>strong {
+    font-size:13px!important;
+    margin-bottom:8px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-title {
+    font-size:clamp(38px,7vw,54px)!important;
+    line-height:.96!important;
+    margin-bottom:7px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-title::after {
+    width:48px!important;
+    height:3px!important;
+    margin-top:10px!important;
+  }
+}
+@media (max-width: 480px) {
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art {
+    height:220px!important;
+    min-height:220px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art-title {
+    font-size:clamp(36px,10vw,46px)!important;
+  }
+}
