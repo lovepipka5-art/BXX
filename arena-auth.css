@@ -5556,3 +5556,16 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-resend{
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{font-size:9px!important}
   body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{font-size:10px!important}
 }
+
+
+/* Player nickname guidance and validation feedback. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-name-hint{
+ display:block!important;margin:7px 1px 0!important;color:#aaa8b1!important;
+ font:500 11px/1.5 Manrope,Arial,sans-serif!important;letter-spacing:0!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name[aria-invalid="true"]{
+ border-color:#d85b65!important;box-shadow:0 0 0 1px rgba(216,91,101,.18)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name[aria-invalid="false"]{
+ border-color:rgba(101,197,139,.55)!important;
+}
