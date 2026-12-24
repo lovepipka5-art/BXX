@@ -4905,3 +4905,9 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other button img{
     padding:21px 16px 19px!important;
   }
 }
+
+/* Password strength feedback colors */
+.bx-auth-page .bx-auth-strength[data-level="1"] .bx-auth-strength-bars i.is-active{background:#e14b55;box-shadow:0 0 7px rgba(225,75,85,.35)}
+.bx-auth-page .bx-auth-strength[data-level="2"] .bx-auth-strength-bars i.is-active{background:#d69b45;box-shadow:0 0 7px rgba(214,155,69,.3)}
+.bx-auth-page .bx-auth-strength[data-level="3"] .bx-auth-strength-bars i.is-active{background:#9cbd55;box-shadow:0 0 7px rgba(156,189,85,.3)}
+.bx-auth-page .bx-auth-strength[data-level="4"] .bx-auth-strength-bars i.is-active{background:#46b978;box-shadow:0 0 7px rgba(70,185,120,.35)}
