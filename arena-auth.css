@@ -6763,3 +6763,9 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{
     transform:translateY(-50%)!important;
   }
 }
+
+
+/* BX AUTH v130 — remove the remaining red top rule from the artwork panel. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-art{
+  border-top:0!important;
+}
