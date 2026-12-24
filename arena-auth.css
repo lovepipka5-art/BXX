@@ -4911,3 +4911,56 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other button img{
 .bx-auth-page .bx-auth-strength[data-level="2"] .bx-auth-strength-bars i.is-active{background:#d69b45;box-shadow:0 0 7px rgba(214,155,69,.3)}
 .bx-auth-page .bx-auth-strength[data-level="3"] .bx-auth-strength-bars i.is-active{background:#9cbd55;box-shadow:0 0 7px rgba(156,189,85,.3)}
 .bx-auth-page .bx-auth-strength[data-level="4"] .bx-auth-strength-bars i.is-active{background:#46b978;box-shadow:0 0 7px rgba(70,185,120,.35)}
+
+
+/* Mobile auth form — input pills sized to match the supplied reference. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:not([type="checkbox"]){
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:58px!important;
+  min-height:58px!important;
+  margin:7px 0 16px!important;
+  padding:0 48px 0 52px!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  border-radius:24px!important;
+  background:rgba(0,0,0,.48)!important;
+  color:#f5f3f1!important;
+  font:500 16px/1.35 Manrope,Arial,sans-serif!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input:not([type="checkbox"]){
+  padding-right:52px!important;
+  margin-bottom:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input::placeholder{
+  color:#77777e!important;
+  opacity:1;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>svg{
+  left:20px!important;
+  width:19px!important;
+  height:19px!important;
+  min-width:19px!important;
+  max-width:19px!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show{
+  right:10px!important;
+  width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show svg{
+  width:19px!important;
+  height:19px!important;
+}
+@media(max-width:700px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:not([type="checkbox"]){
+    height:58px!important;
+    min-height:58px!important;
+    margin-bottom:17px!important;
+    border-radius:24px!important;
+    font-size:16px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input:not([type="checkbox"]){
+    margin-bottom:0!important;
+  }
+}
