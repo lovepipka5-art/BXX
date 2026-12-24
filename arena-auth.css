@@ -5959,3 +5959,36 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-message{
   body.bx-auth-page #bx-auth-dialog .bx-auth-modes button,
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
 }
+
+
+/* Nickname validation stays below the field, never inside the icon row. */
+body.bx-auth-page #bx-auth-dialog #bx-auth-name-label .bx-auth-field-icon{
+  position:relative!important;display:block!important;width:100%!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name-label .bx-auth-field-icon>svg{
+  top:calc(50% + 3px)!important;
+  transform:translateY(-50%)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name{
+  padding-left:43px!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-name-criteria{
+  margin:5px 0 5px!important;padding:0!important;
+  font-size:11px!important;line-height:1.35!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name[aria-invalid="true"]{
+  border-color:rgba(225,74,82,.78)!important;
+  box-shadow:0 0 0 2px rgba(225,74,82,.09)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name[aria-invalid="false"]{
+  border-color:rgba(101,197,139,.55)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-confirm-wrap #bx-auth-match-criteria{
+  margin-top:3px!important;margin-bottom:2px!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent{
+  margin-top:3px!important;padding-top:0!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent .bx-auth-terms{
+  margin-top:0!important;padding-top:0!important;
+}
