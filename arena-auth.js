@@ -241,8 +241,11 @@ function mount(){
  <p id="bx-auth-message" role="status" aria-live="polite"></p><button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <div id="bx-auth-consent" hidden><label class="bx-auth-terms" for="bx-auth-terms"><input id="bx-auth-terms" type="checkbox"><span>Принимаю <a href="Условия использования.html">правила арены</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a></span></label></div>
  <button id="bx-auth-submit" type="submit"><span>Войти в аккаунт</span></button>
- <button id="bx-auth-discord" type="button"><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt="">Продолжить с Discord</button>
- <div class="bx-auth-other"><p><strong>Другие платформы</strong><span>СКОРО</span></p><div><button type="button" disabled><img src="uploads/steam-auth-icon.png?v=1" alt=""> Steam</button><button type="button" disabled><img src="uploads/warner-auth-icon.png?v=1" alt=""> Warner Bros.</button></div><small>Подключение Warner Bros. потребуется для участия в арене.</small></div>
+ <div class="bx-auth-other"><p><strong>Подключение аккаунта</strong><span>BX NETWORK</span></p><div class="bx-auth-provider-list">
+  <button id="bx-auth-discord" class="bx-auth-provider bx-auth-provider-discord" type="button" aria-label="Продолжить с Discord"><span class="bx-provider-index" aria-hidden="true">01</span><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Discord</strong><small>Вход через игровой аккаунт</small></span><span class="bx-provider-action">ПОДКЛЮЧИТЬ <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></span></button>
+  <button class="bx-auth-provider bx-auth-provider-steam" type="button" disabled><span class="bx-provider-index" aria-hidden="true">02</span><img src="uploads/steam-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Steam</strong><small>Игровой профиль и статистика</small></span><span class="bx-provider-action">СКОРО</span></button>
+  <button class="bx-auth-provider bx-auth-provider-warner" type="button" disabled><span class="bx-provider-index" aria-hidden="true">03</span><img src="uploads/warner-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Warner Bros.</strong><small>Профиль Warner Bros. Games</small></span><span class="bx-provider-action">СКОРО</span></button>
+ </div><small>Интеграция Warner Bros. потребуется для участия в турнирах BX ARENA.</small></div>
  </fieldset></form></div></div>`;;
  const host=document.getElementById('bx-auth-root');
  if(dialog)(host||document.body).append(dialog);
