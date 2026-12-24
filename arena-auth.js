@@ -150,7 +150,8 @@ function validatePlayerNick(){
  const field=$('bx-auth-name');if(!field)return true;
  const nick=field.value.trim();
  let message='';
- if(nick.length<3||nick.length>20)message='Ник должен содержать от 3 до 20 символов.';
+ if(nick.length<5)message='Слишком короткий никнейм. Нужно минимум 5 символов.';
+ else if(nick.length>20)message='Никнейм должен быть не длиннее 20 символов.';
  else if(!/^[\p{L}\p{N}_-]+$/u.test(nick))message='Разрешены только буквы, цифры, дефис и нижнее подчёркивание.';
  else{
   const normalized=normalizePlayerNick(nick);
@@ -159,6 +160,14 @@ function validatePlayerNick(){
  }
  field.setCustomValidity(message);
  field.setAttribute('aria-invalid',String(Boolean(message)));
+ const list=$('bx-auth-name-criteria'),item=$('bx-auth-name-criterion');
+ if(list&&item){
+  list.hidden=!nick;
+  item.textContent=message||'Никнейм подходит';
+  item.classList.toggle('is-met',Boolean(nick)&&!message);
+  item.classList.toggle('is-invalid',Boolean(nick)&&Boolean(message));
+  item.setAttribute('aria-checked',String(Boolean(nick)&&!message));
+ }
  return !message;
 }
 function setMode(next){
@@ -262,7 +271,7 @@ function mount(){
  <div class="bx-auth-card-brand">BENDER <b>X</b> ARENA</div><h1 id="bx-auth-player-heading" class="bx-auth-player-title">Профиль игрока</h1>
  <div class="bx-auth-modes" role="tablist" aria-label="Вход или регистрация"><button type="button" id="bx-auth-login" role="tab" aria-selected="true" aria-pressed="true">Вход</button><button type="button" id="bx-auth-register" role="tab" aria-selected="false" aria-pressed="false">Регистрация</button></div>
  <h2 id="bx-auth-title">С возвращением!</h2><p id="bx-auth-caption">Войди, чтобы продолжить игру.</p>
- <label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой ник<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="3" maxlength="20" pattern="[\p{L}\p{N}_-]+" placeholder="3–20 символов, например IronBender" aria-describedby="bx-auth-name-hint" disabled><small id="bx-auth-name-hint" class="bx-auth-name-hint">3–20 символов: буквы, цифры, дефис и нижнее подчёркивание. Оскорбительные и непристойные ники запрещены.</small></div></label>
+ <label id="bx-auth-name-label" for="bx-auth-name" hidden>Никнейм игрока<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="5" maxlength="20" pattern="[\p{L}\p{N}_-]+" placeholder="Никнейм игрока" aria-describedby="bx-auth-name-criteria" disabled></div><ul id="bx-auth-name-criteria" class="bx-auth-criteria bx-auth-name-criteria" hidden aria-live="polite"><li id="bx-auth-name-criterion">Минимум 5 символов</li></ul></label>
  <label for="bx-auth-email">Электронная почта<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="name@example.com"></div></label>
  <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 6 символов"></div><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
  <div id="bx-auth-strength" class="bx-auth-strength" hidden aria-live="polite"><div class="bx-auth-strength-bars"><i></i><i></i><i></i><i></i></div><span id="bx-auth-strength-label">Слабый</span></div><ul id="bx-auth-criteria" class="bx-auth-criteria" hidden aria-live="polite"><li id="bx-criterion-length">Не менее 6 символов</li><li id="bx-criterion-uppercase">Заглавная буква</li></ul><p id="bx-auth-hint" hidden>Не менее 6 символов.</p></div>
