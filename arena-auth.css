@@ -4979,3 +4979,9 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-show svg{
 .bx-auth-page .bx-auth-criteria li.is-met::before{
   border-color:#65c58b;background:#65c58b;box-shadow:0 0 7px rgba(101,197,139,.28);
 }
+
+
+/* Slightly tighter corner radius for auth input fields */
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:not([type="checkbox"]){
+  border-radius:17px!important;
+}
