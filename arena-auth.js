@@ -235,8 +235,8 @@ function mount(){
  <label id="bx-auth-name-label" for="bx-auth-name" hidden>Игровой ник<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><input id="bx-auth-name" autocomplete="nickname" minlength="2" maxlength="32" placeholder="Например, IronBender" disabled></div></label>
  <label for="bx-auth-email">Электронная почта<div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input id="bx-auth-email" type="email" autocomplete="username" required maxlength="254" placeholder="name@example.com"></div></label>
  <div id="bx-auth-password-wrap"><label for="bx-auth-password">Пароль</label><div class="bx-auth-password"><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Не менее 6 символов"></div><button type="button" id="bx-auth-show" aria-label="Показать пароль" aria-pressed="false" aria-controls="bx-auth-password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
- <div id="bx-auth-strength" class="bx-auth-strength" hidden aria-live="polite"><div class="bx-auth-strength-bars"><i></i><i></i><i></i><i></i></div><span id="bx-auth-strength-label">Слабый</span></div><ul id="bx-auth-criteria" class="bx-auth-criteria" hidden aria-live="polite"><li id="bx-criterion-length">Не менее 6 символов</li><li id="bx-criterion-uppercase">Заглавная буква</li><li id="bx-criterion-match">Пароли совпадают</li></ul><p id="bx-auth-hint" hidden>Не менее 6 символов.</p></div>
- <div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повторите пароль</label><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Ещё раз пароль" disabled></div></div>
+ <div id="bx-auth-strength" class="bx-auth-strength" hidden aria-live="polite"><div class="bx-auth-strength-bars"><i></i><i></i><i></i><i></i></div><span id="bx-auth-strength-label">Слабый</span></div><ul id="bx-auth-criteria" class="bx-auth-criteria" hidden aria-live="polite"><li id="bx-criterion-length">Не менее 6 символов</li><li id="bx-criterion-uppercase">Заглавная буква</li></ul><p id="bx-auth-hint" hidden>Не менее 6 символов.</p></div>
+ <div id="bx-auth-confirm-wrap" hidden><label for="bx-auth-confirm">Повторите пароль</label><div class="bx-auth-field-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="bx-auth-confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Ещё раз пароль" disabled></div><ul id="bx-auth-match-criteria" class="bx-auth-criteria bx-auth-match-criteria" hidden aria-live="polite"><li id="bx-criterion-match">Пароли совпадают</li></ul></div>
  <div class="bx-auth-login-options"><label class="bx-auth-terms bx-auth-remember-check" for="bx-auth-remember"><input id="bx-auth-remember" type="checkbox"><span>Запомнить меня</span></label><button id="bx-auth-help" type="button">Забыли пароль?</button></div>
  <p id="bx-auth-message" role="status" aria-live="polite"></p><button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <div id="bx-auth-consent" hidden><label class="bx-auth-terms" for="bx-auth-terms"><input id="bx-auth-terms" type="checkbox"><span>Принимаю <a href="Условия использования.html">правила арены</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a></span></label></div>
@@ -269,36 +269,36 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
  if(rememberInput){rememberInput.checked=rememberSession;rememberInput.onchange=()=>{rememberSession=rememberInput.checked;try{localStorage.setItem(REMEMBER_KEY,rememberSession?'1':'0');}catch{}};}
  const passwordStrength=value=>{
    if(!value)return 0;
-   let score=0;
-   if(value.length>=8)score=1;
-   if(value.length>=12)score=2;
-   if(value.length>=16)score=3;
-   if(value.length>=20)score=4;
-   const classes=[/[a-zа-я]/.test(value),/[A-ZА-Я]/.test(value),/\d/.test(value),/[^\p{L}\p{N}]/u.test(value)].filter(Boolean).length;
+   let score=value.length>=6?1:0;
+   if(value.length>=10)score++;
+   if(value.length>=14)score++;
+   if(value.length>=18)score++;
+   const classes=[/[a-zа-яё]/.test(value),/[A-ZА-ЯЁ]/.test(value),/\\d/.test(value),/[^\\p{L}\\p{N}]/u.test(value)].filter(Boolean).length;
    score+=Math.max(0,classes-1);
-   if(/(.)\1{3,}/u.test(value))score-=2;
+   if(/(.)\\1{3,}/u.test(value))score-=2;
    if(/(0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|abcd|qwer|йцук|asdf)/iu.test(value))score-=1;
-   if(/^(password|пароль|qwerty|123456|12345678|admin|welcome)/iu.test(value))score=0;
+   if(/^(password|пароль|qwerty|123456|12345678|admin|welcome)$/iu.test(value))score=0;
    return Math.max(0,Math.min(7,score));
   };
   const updatePasswordCriteria=()=>{
    const password=$('bx-auth-password').value,confirm=$('bx-auth-confirm')?.value||'';
-   const criteria=$('bx-auth-criteria');
-   if(criteria){
-    criteria.hidden=mode!=='register';
-    const checks={
-     'bx-criterion-length':password.length>=6,
-     'bx-criterion-uppercase':/[A-ZА-ЯЁ]/.test(password),
-     'bx-criterion-match':password.length>0&&confirm.length>0&&password===confirm
-    };
-    Object.entries(checks).forEach(([id,valid])=>{
-     const item=$(id);if(item){item.classList.toggle('is-met',valid);item.setAttribute('aria-checked',String(valid));}
-    });
-   }
+   const checks=[
+    {id:'bx-criterion-length',valid:password.length>=6,active:password.length>0},
+    {id:'bx-criterion-uppercase',valid:/[A-ZА-ЯЁ]/.test(password),active:password.length>0},
+    {id:'bx-criterion-match',valid:password.length>0&&confirm.length>0&&password===confirm,active:confirm.length>0}
+   ];
+   checks.forEach(({id,valid,active})=>{
+    const item=$(id);if(!item)return;
+    item.classList.toggle('is-met',valid);
+    item.classList.toggle('is-invalid',active&&!valid);
+    item.setAttribute('aria-checked',String(valid));
+   });
+   const list=$('bx-auth-criteria');if(list)list.hidden=mode!=='register';
+   const matchList=$('bx-auth-match-criteria');if(matchList)matchList.hidden=mode!=='register';
   };
   const updatePasswordStrength=()=>{
    const value=$('bx-auth-password').value,score=passwordStrength(value);
-   const level=!value?0:score<=2?1:score<=3?2:score<=5?3:4;
+   const level=!value?0:score<=1?1:score<=2?2:score<=4?3:4;
    const meter=$('bx-auth-strength');
    if(meter){
     meter.hidden=mode!=='register'||!value;
@@ -310,7 +310,7 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
   };
   $('bx-auth-password').addEventListener('input',updatePasswordStrength);
   $('bx-auth-confirm').addEventListener('input',updatePasswordCriteria);
- $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').setAttribute('aria-pressed',String(show));$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.2-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';};
+  $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').setAttribute('aria-pressed',String(show));$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.2-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
   const selected=mode,email=$('bx-auth-email').value.trim(),password=$('bx-auth-password').value,name=$('bx-auth-name').value.trim();
