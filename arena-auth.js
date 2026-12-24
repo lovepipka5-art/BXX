@@ -249,7 +249,6 @@ function mount(){
  if(isAuthPage){
  $('bx-auth-close').onclick=close;
  $('bx-auth-close').hidden=true;
- open(pageMode());
  $('bx-auth-resend').onclick=()=>{
   const email=$('bx-auth-email').value.trim()||resendEmail;
   if(!email){announce('Сначала укажи почту, на которую нужно отправить письмо.');$('bx-auth-email').focus();return;}
@@ -310,6 +309,8 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
   };
   $('bx-auth-password').addEventListener('input',updatePasswordStrength);
   $('bx-auth-confirm').addEventListener('input',updatePasswordCriteria);
+  // Инициализируем режим только после объявления функций проверки пароля.
+  open(pageMode());
   $('bx-auth-show').onclick=()=>{const show=$('bx-auth-password').type==='password';$('bx-auth-password').type=show?'text':'password';$('bx-auth-show').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');$('bx-auth-show').setAttribute('aria-pressed',String(show));$('bx-auth-show').innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.2-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';};
  $('bx-auth-form').onsubmit=event=>{
   event.preventDefault();if(!$('bx-auth-form').reportValidity())return;
