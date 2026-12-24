@@ -150,7 +150,7 @@ function validatePlayerNick(){
  const field=$('bx-auth-name');if(!field)return true;
  const nick=field.value.trim();
  let message='';
- if(nick.length<5)message='Слишком короткий никнейм. Нужно минимум 5 символов.';
+ if(nick.length<5)message='Слишком короткий никнейм — минимум 5 символов.';
  else if(nick.length>20)message='Никнейм должен быть не длиннее 20 символов.';
  else if(!/^[\p{L}\p{N}_-]+$/u.test(nick))message='Разрешены только буквы, цифры, дефис и нижнее подчёркивание.';
  else{
@@ -163,7 +163,7 @@ function validatePlayerNick(){
  const list=$('bx-auth-name-criteria'),item=$('bx-auth-name-criterion');
  if(list&&item){
   list.hidden=!nick;
-  item.textContent=message||'Никнейм подходит';
+  item.textContent=message||(nick.length>4?'Никнейм одобрен':'Слишком короткий никнейм');
   item.classList.toggle('is-met',Boolean(nick)&&!message);
   item.classList.toggle('is-invalid',Boolean(nick)&&Boolean(message));
   item.setAttribute('aria-checked',String(Boolean(nick)&&!message));
