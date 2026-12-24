@@ -5329,3 +5329,142 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
 }
+
+
+/* BX ARENA / platform actions — three compact, equal standalone buttons. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-other{
+  margin-top:16px!important;
+  padding-top:13px!important;
+  border-top:1px solid rgba(255,255,255,.085)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  margin:0 0 10px!important;
+  color:#e9e7e8!important;
+  font:700 10px/1.35 Manrope,Arial,sans-serif!important;
+  letter-spacing:.025em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p::before{content:none!important;display:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p span{
+  margin-left:auto!important;
+  padding:0!important;
+  border:0!important;
+  background:none!important;
+  color:#85838d!important;
+  font:600 8px/1.2 "IBM Plex Mono",monospace!important;
+  letter-spacing:.08em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-list{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:9px!important;
+  width:100%!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  height:82px!important;
+  min-height:82px!important;
+  margin:0!important;
+  padding:9px 5px 8px!important;
+  overflow:hidden!important;
+  border:1px solid #34343d!important;
+  border-radius:7px!important;
+  background:#15151b!important;
+  color:#f3f1f0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  text-transform:none!important;
+  letter-spacing:0!important;
+  transform:none!important;
+  opacity:1!important;
+  cursor:not-allowed!important;
+  transition:border-color .16s ease,background .16s ease!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider::before,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider::after{
+  content:none!important;
+  display:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-index{display:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider>img{
+  display:block!important;
+  flex:0 0 25px!important;
+  width:25px!important;
+  height:25px!important;
+  max-width:25px!important;
+  max-height:25px!important;
+  margin:0!important;
+  object-fit:contain!important;
+  opacity:.96!important;
+  filter:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{
+  display:block!important;
+  margin:0!important;
+  color:#f1eff0!important;
+  font:750 10px/1.2 Manrope,Arial,sans-serif!important;
+  letter-spacing:0!important;
+  overflow-wrap:anywhere!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy small{display:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{
+  display:block!important;
+  margin:0!important;
+  color:#85838d!important;
+  font:600 7px/1.1 "IBM Plex Mono",monospace!important;
+  letter-spacing:.08em!important;
+  white-space:nowrap!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action svg{display:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-discord{
+  border-color:rgba(112,121,242,.48)!important;
+  background:linear-gradient(180deg,rgba(88,101,242,.12),#15151b 72%)!important;
+  cursor:pointer!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-discord .bx-provider-action{
+  color:#b5b9ff!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-steam .bx-provider-action,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-warner .bx-provider-action{
+  color:#898892!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider:disabled{
+  opacity:1!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-discord:hover{
+  border-color:rgba(137,145,255,.82)!important;
+  background:linear-gradient(180deg,rgba(88,101,242,.2),#191920 78%)!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.2)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
+  display:block!important;
+  margin:8px 0 0!important;
+  color:#777680!important;
+  font:500 9px/1.4 Manrope,Arial,sans-serif!important;
+}
+@media(max-width:420px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider-list{gap:7px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{
+    height:76px!important;min-height:76px!important;padding:7px 3px!important;gap:6px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider>img{
+    flex-basis:23px!important;width:23px!important;height:23px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{font-size:9px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{font-size:6px!important;letter-spacing:.045em!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
+}
