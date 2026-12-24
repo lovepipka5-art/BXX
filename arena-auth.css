@@ -6710,3 +6710,10 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-form{
     backdrop-filter:blur(24px) saturate(145%)!important;
   }
 }
+
+
+/* BX AUTH v127 — remove the thin red divider at the top of the glass form. */
+body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card::before{
+  content:none!important;
+  display:none!important;
+}
