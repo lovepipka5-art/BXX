@@ -5207,3 +5207,98 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
 @media(prefers-reduced-motion:reduce){
   body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-auth-provider{transition:none!important}
 }
+
+
+/* BX ARENA / provider system — minimal gaming with restrained platform identity. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-other{
+  position:relative!important;margin-top:16px!important;padding-top:13px!important;
+  border-top:1px solid rgba(255,255,255,.105)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 9px!important;
+  color:#e9e7e8!important;font:800 9px/1.35 "IBM Plex Mono",monospace!important;letter-spacing:.13em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p::before{
+  content:"";display:block;width:14px;height:2px;flex:0 0 14px;background:#e10613;
+  box-shadow:0 0 8px rgba(225,6,19,.32);
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p span{
+  margin-left:auto!important;padding:3px 6px!important;border:1px solid rgba(225,6,19,.28)!important;
+  border-radius:2px!important;background:rgba(225,6,19,.07)!important;color:#d98a90!important;
+  font:600 8px/1.1 "IBM Plex Mono",monospace!important;letter-spacing:.1em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>div{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;grid-template-columns:22px 19px minmax(0,1fr) auto!important;
+  align-items:center!important;justify-content:initial!important;gap:9px!important;
+  width:100%!important;min-width:0!important;min-height:48px!important;margin:0!important;padding:0 13px!important;
+  border:1px solid #34343c!important;border-radius:5px!important;background:#141419!important;color:#eeeceb!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+  font:750 10px/1.25 Manrope,Arial,sans-serif!important;letter-spacing:.025em!important;
+  text-align:left!important;text-transform:none!important;opacity:1!important;cursor:not-allowed!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord{
+  min-height:49px!important;margin-top:11px!important;border-color:rgba(88,101,242,.38)!important;
+  background:linear-gradient(100deg,rgba(88,101,242,.095),#141419 42%)!important;
+  color:#f4f2f5!important;cursor:pointer!important;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord::before,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button::before{
+  display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;flex:none!important;
+  background:none!important;box-shadow:none!important;color:#777780!important;
+  font:600 8px/1 "IBM Plex Mono",monospace!important;letter-spacing:0!important;pointer-events:none!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord::before{content:"00"!important;color:#9da3ff!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(1)::before{content:"01"!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(2)::before{content:"02"!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord::after,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button::after{
+  position:static!important;inset:auto!important;display:block!important;width:auto!important;height:auto!important;
+  pointer-events:none!important;background:none!important;box-shadow:none!important;filter:none!important;transform:none!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord::after{
+  content:"↗"!important;color:#a6abff!important;font:600 15px/1 Arial,sans-serif!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(1)::after{
+  content:"SOON"!important;color:#9ba9b2!important;font:600 7px/1 "IBM Plex Mono",monospace!important;letter-spacing:.04em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(2)::after{
+  content:"SOON"!important;color:#c5ad7e!important;font:600 7px/1 "IBM Plex Mono",monospace!important;letter-spacing:.04em!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord .bx-auth-discord-icon,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button img{
+  display:block!important;position:static!important;grid-column:2!important;width:18px!important;height:18px!important;
+  max-width:18px!important;max-height:18px!important;margin:0!important;object-fit:contain!important;opacity:1!important;filter:none!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord{grid-template-columns:22px 20px minmax(0,1fr) auto!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button{
+  min-height:47px!important;padding:0 9px!important;gap:6px!important;background:#121216!important;
+  color:#c9c7ca!important;font-size:9px!important;letter-spacing:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(1) img{filter:grayscale(.15)!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:nth-child(2) img{filter:sepia(.18) saturate(.8)!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other button:disabled{opacity:1!important;filter:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord:hover{
+  border-color:rgba(119,129,255,.78)!important;background:linear-gradient(100deg,rgba(88,101,242,.16),#17171e 48%)!important;
+  box-shadow:inset 2px 0 0 #6874f5,0 5px 16px rgba(0,0,0,.18)!important;transform:translateY(-1px)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other small{
+  display:block!important;margin:8px 0 0!important;padding-left:1px!important;color:#777780!important;
+  font:500 9px/1.45 "IBM Plex Mono",monospace!important;letter-spacing:.005em!important;
+}
+@media(max-width:380px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other>div{gap:6px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other button{
+    grid-template-columns:16px 16px minmax(0,1fr) auto!important;padding-inline:6px!important;gap:4px!important;font-size:8px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other button img{
+    width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other button::after{font-size:6px!important}
+}
+@media(prefers-reduced-motion:reduce){body.bx-auth-page #bx-auth-dialog #bx-auth-discord{transition:none!important}}
