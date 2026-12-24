@@ -5581,3 +5581,37 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-player-title{
  text-wrap:balance;
 }
 body.bx-auth-page #bx-auth-dialog #bx-auth-title[hidden]{display:none!important}
+
+
+/* Auth methods: email/password OR external provider sign-in. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-other{
+  position:relative!important;
+  margin-top:18px!important;
+  padding-top:17px!important;
+  border-top:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other::before{
+  content:""!important;position:absolute!important;top:0!important;left:0!important;right:0!important;
+  height:1px!important;background:rgba(255,255,255,.12)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0 0 12px!important;color:#aaa8b1!important;
+  font:600 11px/1.4 Manrope,Arial,sans-serif!important;letter-spacing:.025em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p strong{font:inherit!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p span{display:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show{
+  z-index:5!important;position:absolute!important;display:grid!important;
+  place-items:center!important;pointer-events:auto!important;cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show svg{
+  pointer-events:none!important;display:block!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon{
+  position:relative!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input{
+  padding-right:58px!important;
+}
