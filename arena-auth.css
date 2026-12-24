@@ -5907,7 +5907,7 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-message{
     padding:29px 26px 26px!important;
   }
 }
-@media(max-width:760px){
+@media(max-width:900px){
   body.bx-auth-page #bx-auth-dialog .bx-auth-layout{
     display:flex!important;flex-direction:column!important;
     width:calc(100% - 24px)!important;min-height:0!important;
