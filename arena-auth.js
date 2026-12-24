@@ -284,7 +284,7 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
    const checks=[
     {id:'bx-criterion-length',valid:password.length>=6,active:password.length>0},
     {id:'bx-criterion-uppercase',valid:/[A-ZА-ЯЁ]/.test(password),active:password.length>0},
-    {id:'bx-criterion-match',valid:password.length>0&&confirm.length>0&&password===confirm,active:confirm.length>0}
+    {id:'bx-criterion-match',valid:password.length>0&&confirm.length>0&&password===confirm,active:password.length>0&&confirm.length>0}
    ];
    checks.forEach(({id,valid,active})=>{
     const item=$(id);if(!item)return;
