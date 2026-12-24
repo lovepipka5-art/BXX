@@ -6184,3 +6184,85 @@ body.bx-auth-page #bx-auth-dialog #bx-auth-consent .bx-auth-terms{
     font-size:clamp(36px,10vw,46px)!important;
   }
 }
+
+
+/* BX AUTH — normalize every input plate to one shared text/icon grid. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  line-height:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>input{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:50px!important;
+  min-height:50px!important;
+  margin:7px 0 0!important;
+  padding:0 46px 0 44px!important;
+  border:1px solid #34343d!important;
+  border-radius:8px!important;
+  background:#17171d!important;
+  color:#f5f2ee!important;
+  font:500 14px/50px Manrope,Arial,sans-serif!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+  text-indent:0!important;
+  vertical-align:middle!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>input::placeholder{
+  padding:0!important;
+  color:#777680!important;
+  font:500 14px/50px Manrope,Arial,sans-serif!important;
+  letter-spacing:0!important;
+  text-align:left!important;
+  opacity:1!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>svg{
+  top:calc(50% + 3.5px)!important;
+  left:15px!important;
+  width:17px!important;
+  height:17px!important;
+  transform:translateY(-50%)!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name,
+body.bx-auth-page #bx-auth-dialog #bx-auth-email,
+body.bx-auth-page #bx-auth-dialog #bx-auth-password,
+body.bx-auth-page #bx-auth-dialog #bx-auth-confirm{
+  padding-left:44px!important;
+  text-indent:0!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-password,
+body.bx-auth-page #bx-auth-dialog #bx-auth-confirm{
+  padding-right:58px!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name-label,
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields>label[for="bx-auth-email"],
+body.bx-auth-page #bx-auth-dialog #bx-auth-password-wrap>label,
+body.bx-auth-page #bx-auth-dialog #bx-auth-confirm-wrap>label{
+  display:block!important;
+  margin:0 0 12px!important;
+  color:#e5e2e4!important;
+  font:700 11px/1.4 Manrope,Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name-label .bx-auth-name-criteria{
+  margin:5px 0 0!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show{
+  top:11px!important;
+  right:5px!important;
+  height:40px!important;
+  min-height:40px!important;
+}
+@media(max-width:680px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>input,
+  body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>input::placeholder{
+    font-size:16px!important;
+    line-height:50px!important;
+  }
+}
