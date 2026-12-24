@@ -5488,3 +5488,71 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria{
   margin-top:2px!important;
   margin-bottom:4px!important;
 }
+
+
+/* AUTH PAGE TYPE SCALE v113 — improve readability without changing the layout. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-card-brand{
+  font-size:15px!important;line-height:1.25!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-player-title{
+  font-size:clamp(29px,3vw,34px)!important;line-height:1.08!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-title{
+  font-size:23px!important;line-height:1.2!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-caption{
+  font-size:13px!important;line-height:1.55!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-modes button{
+  font-size:14px!important;line-height:1.25!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields > label:not(.bx-auth-terms){
+  font-size:12px!important;line-height:1.4!important;letter-spacing:.025em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{
+  font-size:15px!important;line-height:1.35!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-login-options,
+body.bx-auth-page #bx-auth-dialog .bx-auth-login-options .bx-auth-terms,
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent .bx-auth-terms{
+  font-size:12px!important;line-height:1.45!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-help{
+  font-size:12px!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-strength,
+body.bx-auth-page #bx-auth-dialog .bx-auth-strength-label{
+  font-size:12px!important;line-height:1.4!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-criteria,
+body.bx-auth-page #bx-auth-dialog .bx-auth-match-criteria{
+  font-size:12px!important;line-height:1.45!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-submit,
+body.bx-auth-page #bx-auth-dialog #bx-auth-discord{
+  font-size:14px!important;line-height:1.25!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  font-size:12px!important;line-height:1.4!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p span{
+  font-size:10px!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{
+  font-size:13px!important;line-height:1.2!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{
+  font-size:10px!important;line-height:1.2!important;letter-spacing:.035em!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{
+  font-size:11px!important;line-height:1.5!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-message,
+body.bx-auth-page #bx-auth-dialog #bx-auth-resend{
+  font-size:12px!important;line-height:1.5!important;
+}
+@media(max-width:420px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-copy strong{font-size:12px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other .bx-provider-action{font-size:9px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{font-size:10px!important}
+}
