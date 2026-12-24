@@ -1108,3 +1108,70 @@
  .bx-auth-page .bx-auth-art::after{background-size:760px 295px;opacity:.38;animation-duration:25s}
 }
 @media(prefers-reduced-motion:reduce){.bx-auth-page .bx-auth-art::before,.bx-auth-page .bx-auth-art::after{animation:none!important}}
+
+/* BX ARENA AUTH — reference form composition; preserve the existing animated arena backdrop. */
+.bx-auth-page #bx-auth-dialog{position:relative;display:block;width:100%;min-height:calc(100dvh - 60px);height:auto;max-width:none;max-height:none;margin:0;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;color:#f5f3f1}
+.bx-auth-page .bx-auth-layout{display:block;position:relative;width:100%;min-height:calc(100dvh - 60px);margin:0;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.bx-auth-page .bx-auth-art{position:fixed;z-index:0;inset:60px 0 0;width:auto;height:auto;min-height:0;padding:0;display:block;overflow:hidden;border:0;background:transparent!important;pointer-events:none;isolation:isolate}
+.bx-auth-page .bx-auth-content{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;min-height:calc(100dvh - 60px);padding:38px 20px 52px;background:transparent!important;border:0!important;box-shadow:none!important}
+.bx-auth-page #bx-auth-form.bx-auth-card{position:relative;width:min(100%,520px);max-width:520px;margin:0;padding:34px 38px 32px;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(7,7,10,.78);color:#f5f3f1;box-shadow:0 30px 80px -20px rgba(0,0,0,.92),0 0 80px -30px rgba(225,15,31,.55),inset 0 1px 0 rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.bx-auth-page #bx-auth-form.bx-auth-card::before{content:"";position:absolute;inset:0 40px auto;height:1px;background:linear-gradient(90deg,transparent,rgba(225,6,19,.9),transparent);pointer-events:none}
+.bx-auth-page #bx-auth-fields{position:relative;min-width:0;margin:0;padding:0;border:0}
+.bx-auth-page .bx-auth-card-brand{color:#fff;font:800 17px/1 Manrope,Arial,sans-serif;letter-spacing:-.055em}
+.bx-auth-page .bx-auth-card-brand b{color:#e10613;text-shadow:0 0 12px rgba(225,6,19,.7)}
+.bx-auth-page .bx-auth-player-title{position:relative;display:inline-block;margin:9px 0 0!important;padding:0 0 7px;color:#fff;font:800 clamp(29px,5vw,39px)/1.08 Manrope,Arial,sans-serif!important;letter-spacing:-.055em}
+.bx-auth-page .bx-auth-player-title::after{content:"";position:absolute;bottom:0;left:0;width:34%;height:3px;background:#e10613;box-shadow:0 0 12px rgba(225,6,19,.85)}
+.bx-auth-page .bx-auth-modes{display:flex;position:relative;gap:30px;margin:25px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button{position:relative;min-height:46px;padding:0 0 12px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:rgba(255,255,255,.52);font:800 16px/1.3 Manrope,Arial,sans-serif;transition:color .2s,border-color .2s}
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button:hover,.bx-auth-page #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"]{color:#fff}
+.bx-auth-page #bx-auth-dialog .bx-auth-modes button[aria-pressed="true"]{border-bottom-color:#e10613}
+.bx-auth-page #bx-auth-dialog h2{margin:0 0 8px;color:#fff;font:800 clamp(27px,4vw,34px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-.045em;text-transform:none}
+.bx-auth-page #bx-auth-caption{margin:0 0 22px;color:#aaa9b1;font:500 13px/1.6 Manrope,Arial,sans-serif}
+.bx-auth-page #bx-auth-dialog label:not(.bx-auth-terms){display:block;margin:0 0 15px;color:#f1eff1;font:700 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase}
+.bx-auth-page .bx-auth-field-icon{position:relative}
+.bx-auth-page .bx-auth-field-icon>svg{position:absolute;z-index:1;top:50%;left:15px;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:rgba(255,255,255,.48);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{display:block;width:100%;min-width:0;min-height:53px;margin:7px 0 0;padding:12px 14px 12px 44px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(0,0,0,.46);color:#fff;box-shadow:none;font:500 14px/1.45 Manrope,Arial,sans-serif;transition:border-color .2s,box-shadow .2s,background .2s}
+.bx-auth-page #bx-auth-dialog input::placeholder{color:rgba(255,255,255,.34)}
+.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:hover{border-color:rgba(255,255,255,.3)}
+.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input:focus{border-color:#e10613;background:rgba(20,0,2,.58);box-shadow:0 0 0 3px rgba(225,6,19,.18),0 0 28px -6px rgba(225,6,19,.4);outline:0}
+.bx-auth-page .bx-auth-password{position:relative}
+.bx-auth-page #bx-auth-dialog .bx-auth-password input{padding-right:54px;margin-bottom:0}
+.bx-auth-page #bx-auth-dialog #bx-auth-show{position:absolute;z-index:2;top:11px;right:5px;display:grid;place-items:center;width:42px;min-height:42px;padding:0;border:0;border-radius:9px;background:transparent;color:#aaa9b1;font-size:0}
+.bx-auth-page #bx-auth-show svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bx-auth-page #bx-auth-hint{margin:7px 0 0;color:#a5a3ad;font-size:11px}
+.bx-auth-page .bx-auth-strength{display:flex;align-items:center;gap:12px;margin:10px 0 2px}
+.bx-auth-page .bx-auth-strength-bars{display:flex;flex:1;gap:5px}
+.bx-auth-page .bx-auth-strength-bars i{height:5px;flex:1;border-radius:9px;background:rgba(255,255,255,.12);transition:background .2s,box-shadow .2s}
+.bx-auth-page .bx-auth-strength-bars i.is-active{background:#e10613;box-shadow:0 0 8px rgba(225,6,19,.65)}
+.bx-auth-page .bx-auth-strength>span{width:74px;color:#aaa9b1;text-align:right;font:800 10px/1 Manrope,Arial,sans-serif;text-transform:uppercase}
+.bx-auth-page .bx-auth-login-options{display:flex;justify-content:flex-end;margin:-1px 0 0}
+.bx-auth-page #bx-auth-dialog #bx-auth-help{display:inline-flex;align-items:center;justify-content:flex-end;min-height:36px;margin:0;padding:0;border:0;background:transparent;color:rgba(255,255,255,.8);font:700 11px/1.4 Manrope,Arial,sans-serif}
+.bx-auth-page #bx-auth-dialog #bx-auth-help:hover{color:#fff;text-decoration:underline;text-decoration-color:#e10613;text-underline-offset:4px}
+.bx-auth-page #bx-auth-message{margin:9px 0 0;padding:9px 12px;border:1px solid rgba(255,65,81,.3);border-left:2px solid #e10613;border-radius:10px;background:rgba(255,65,81,.08);color:#ffd9dc;font-size:12px;line-height:1.5}
+.bx-auth-page #bx-auth-message:empty{display:none}
+.bx-auth-page #bx-auth-resend{display:block;width:100%;min-height:42px;margin-top:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:rgba(255,255,255,.04);color:#eee;font:700 12px/1.4 Manrope,Arial,sans-serif}
+.bx-auth-page #bx-auth-consent{margin:5px 0 0}
+.bx-auth-page .bx-auth-terms{display:flex!important;align-items:flex-start;gap:10px;margin:0!important;color:rgba(255,255,255,.82)!important;font:500 11px/1.55 Manrope,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
+.bx-auth-page #bx-auth-dialog .bx-auth-terms input{appearance:none;display:block;flex:none;width:17px;height:17px;min-height:17px;margin:1px 0 0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:5px;background:rgba(0,0,0,.45)}
+.bx-auth-page #bx-auth-dialog .bx-auth-terms input:checked{border-color:#e10613;background:#e10613;box-shadow:inset 0 0 0 3px #111}
+.bx-auth-page .bx-auth-terms a{color:#fff;text-decoration:underline;text-decoration-color:#e10613;text-underline-offset:3px}
+.bx-auth-page #bx-auth-submit,.bx-auth-page #bx-auth-discord{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:54px;padding:13px 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff;font:800 13px/1.3 Manrope,Arial,sans-serif;cursor:pointer;transition:filter .2s,border-color .2s,transform .15s,box-shadow .2s}
+.bx-auth-page #bx-auth-submit{margin-top:17px;border-color:#e10613;background:linear-gradient(180deg,#f0121f,#b50a15);box-shadow:0 0 38px -8px rgba(225,15,31,.75);letter-spacing:.13em;text-transform:uppercase;position:relative;isolation:isolate;overflow:hidden}
+.bx-auth-page #bx-auth-submit::before{content:"";position:absolute;inset:0 auto 0 -35%;width:32%;background:rgba(255,255,255,.18);filter:blur(12px);transform:skewX(-20deg);animation:bx-auth-button-sweep 3.2s ease-in-out infinite;pointer-events:none}
+.bx-auth-page #bx-auth-submit:hover{filter:brightness(1.12);box-shadow:0 0 44px -7px rgba(225,15,31,.9)}
+.bx-auth-page #bx-auth-submit:active,.bx-auth-page #bx-auth-discord:active{transform:scale(.99)}
+@keyframes bx-auth-button-sweep{0%{left:-35%}60%,100%{left:125%}}
+.bx-auth-page #bx-auth-discord{margin-top:12px;border-color:rgba(255,255,255,.2);background:rgba(0,0,0,.38);font-size:12px;letter-spacing:.035em;text-transform:uppercase}
+.bx-auth-page #bx-auth-discord:hover{border-color:#5865f2;background:rgba(88,101,242,.12);box-shadow:0 0 28px -8px #5865f2}
+.bx-auth-page #bx-auth-discord svg{width:20px;height:20px;fill:currentColor}
+.bx-auth-page .bx-auth-other{margin-top:19px}
+.bx-auth-page .bx-auth-other>p{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;color:#fff;font:700 12px/1.4 Manrope,Arial,sans-serif}
+.bx-auth-page .bx-auth-other>p span{color:rgba(255,255,255,.48);font-size:10px;letter-spacing:.08em}
+.bx-auth-page .bx-auth-other>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bx-auth-page .bx-auth-other button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:47px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(0,0,0,.24);color:rgba(255,255,255,.48);font:700 11px/1.2 Manrope,Arial,sans-serif}
+.bx-auth-page .bx-auth-other button b{font-size:12px;letter-spacing:.04em}
+.bx-auth-page .bx-auth-other small{display:block;margin-top:9px;color:rgba(255,255,255,.48);font:500 10px/1.5 Manrope,Arial,sans-serif}
+.bx-auth-page #bx-auth-dialog :focus-visible{outline:2px solid #ff6872;outline-offset:3px}
+@media(max-width:700px){.bx-auth-page #bx-auth-dialog,.bx-auth-page .bx-auth-layout{min-height:calc(100dvh - 60px)}.bx-auth-page .bx-auth-content{min-height:calc(100dvh - 60px);padding:24px 16px 34px;align-items:flex-start}.bx-auth-page #bx-auth-form.bx-auth-card{width:min(100%,520px);margin:auto;padding:27px 22px 24px;border-radius:23px}.bx-auth-page .bx-auth-modes{gap:26px;margin:22px 0}.bx-auth-page #bx-auth-dialog h2{font-size:29px}.bx-auth-page #bx-auth-caption{margin-bottom:19px;font-size:12px}.bx-auth-page #bx-auth-dialog label:not(.bx-auth-terms){font-size:10px;margin-bottom:13px}.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{min-height:50px;font-size:14px}.bx-auth-page #bx-auth-submit,.bx-auth-page #bx-auth-discord{min-height:51px}.bx-auth-page .bx-auth-other{margin-top:15px}}
+@media(max-width:380px){.bx-auth-page #bx-auth-form.bx-auth-card{padding:24px 18px 21px}.bx-auth-page .bx-auth-card-brand{font-size:15px}.bx-auth-page .bx-auth-player-title{font-size:29px!important}}
+@media(prefers-reduced-motion:reduce){.bx-auth-page #bx-auth-submit::before{animation:none}}
