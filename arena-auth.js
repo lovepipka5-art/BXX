@@ -142,6 +142,7 @@ function normalizePlayerNick(value){
 const blockedNickTerms=[
  'хуй','хуи','пизд','бля','еба','ебл','ебн','муд','залуп','гандон','гондон','шлюх','проститут',
  'сука','сукa','сучар','чмо','уеб','уёб','долбо','даун','дебил','идиот','мраз',
+ 'порно','порн','секс','хентай','эротик','минет','аналь',
  'fuck','shit','bitch','cunt','dick','pussy','cock','porn','porno','xxx','sex','nude',
  'nigger','faggot','retard','whore','slut'
 ];
