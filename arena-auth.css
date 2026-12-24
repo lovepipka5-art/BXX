@@ -4599,3 +4599,204 @@ body.bx-auth-page header.bx-auth-topbar .bx-auth-topright { display:contents !im
 @media(max-width:700px){.bx-auth-page #bx-auth-dialog,.bx-auth-page .bx-auth-layout{min-height:calc(100dvh - 60px)}.bx-auth-page .bx-auth-content{min-height:calc(100dvh - 60px);padding:24px 16px 34px;align-items:flex-start}.bx-auth-page #bx-auth-form.bx-auth-card{width:min(100%,520px);margin:auto;padding:27px 22px 24px;border-radius:23px}.bx-auth-page .bx-auth-modes{gap:26px;margin:22px 0}.bx-auth-page #bx-auth-dialog h2{font-size:29px}.bx-auth-page #bx-auth-caption{margin-bottom:19px;font-size:12px}.bx-auth-page #bx-auth-dialog label:not(.bx-auth-terms){font-size:10px;margin-bottom:13px}.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{min-height:50px;font-size:14px}.bx-auth-page #bx-auth-submit,.bx-auth-page #bx-auth-discord{min-height:51px}.bx-auth-page .bx-auth-other{margin-top:15px}}
 @media(max-width:380px){.bx-auth-page #bx-auth-form.bx-auth-card{padding:24px 18px 21px}.bx-auth-page .bx-auth-card-brand{font-size:15px}.bx-auth-page .bx-auth-player-title{font-size:29px!important}}
 @media(prefers-reduced-motion:reduce){.bx-auth-page #bx-auth-submit::before{animation:none}}
+
+
+/* AUTH FORM ALIGNMENT PASS — consistent field rhythm and deliberately small icons. */
+.bx-auth-page #bx-auth-form.bx-auth-card{
+  width:min(100%,480px);
+  padding:32px 34px 30px;
+  border-radius:20px;
+}
+.bx-auth-page #bx-auth-fields{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+}
+.bx-auth-page .bx-auth-card-brand,
+.bx-auth-page .bx-auth-player-title,
+.bx-auth-page .bx-auth-modes,
+.bx-auth-page #bx-auth-title,
+.bx-auth-page #bx-auth-caption,
+.bx-auth-page #bx-auth-name-label,
+.bx-auth-page #bx-auth-email,
+.bx-auth-page #bx-auth-password-wrap,
+.bx-auth-page #bx-auth-confirm-wrap,
+.bx-auth-page .bx-auth-login-options,
+.bx-auth-page #bx-auth-message,
+.bx-auth-page #bx-auth-resend,
+.bx-auth-page #bx-auth-consent,
+.bx-auth-page #bx-auth-submit,
+.bx-auth-page #bx-auth-discord,
+.bx-auth-page .bx-auth-other{
+  width:100%;
+  min-width:0;
+}
+.bx-auth-page #bx-auth-dialog label:not(.bx-auth-terms){
+  width:100%;
+  margin:0 0 14px;
+  text-align:left;
+  letter-spacing:.045em;
+}
+.bx-auth-page .bx-auth-field-icon{
+  display:block;
+  position:relative;
+  width:100%;
+  min-width:0;
+}
+.bx-auth-page .bx-auth-field-icon>svg{
+  position:absolute;
+  top:50%;
+  left:14px;
+  width:16px !important;
+  height:16px !important;
+  min-width:16px;
+  max-width:16px;
+  transform:translateY(-50%);
+  stroke-width:1.65;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{
+  width:100%;
+  height:48px;
+  min-height:48px;
+  margin:7px 0 0;
+  padding:0 42px 0 40px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.3;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-password .bx-auth-field-icon input{
+  padding-right:48px;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-password #bx-auth-show{
+  width:34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  right:7px !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-password #bx-auth-show svg{
+  width:16px !important;
+  height:16px !important;
+}
+.bx-auth-page .bx-auth-login-options{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:34px;
+  margin:0;
+}
+.bx-auth-page .bx-auth-login-options .bx-auth-terms{
+  display:inline-flex !important;
+  align-items:center;
+  gap:8px;
+  width:auto;
+  min-width:0;
+  font-size:11px !important;
+  line-height:1.35 !important;
+}
+.bx-auth-page #bx-auth-dialog .bx-auth-terms input{
+  width:15px;
+  height:15px;
+  min-width:15px;
+  min-height:15px;
+  margin:0;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-help{
+  flex:0 0 auto;
+  min-height:32px;
+  font-size:11px;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-submit,
+.bx-auth-page #bx-auth-dialog #bx-auth-discord{
+  min-height:48px;
+  border-radius:10px;
+  font-size:12px;
+  letter-spacing:.045em;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-discord{
+  gap:9px;
+}
+.bx-auth-page #bx-auth-dialog #bx-auth-discord .bx-auth-discord-icon{
+  display:block;
+  flex:0 0 17px;
+  width:17px !important;
+  height:17px !important;
+  max-width:17px;
+  max-height:17px;
+  object-fit:contain;
+}
+.bx-auth-page .bx-auth-other>div{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+}
+.bx-auth-page .bx-auth-other button{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:42px;
+  padding:8px 10px;
+  font-size:10px;
+  white-space:nowrap;
+}
+.bx-auth-page .bx-auth-other button img{
+  display:block;
+  flex:0 0 16px;
+  width:16px !important;
+  height:16px !important;
+  max-width:16px;
+  max-height:16px;
+  object-fit:contain;
+}
+.bx-auth-page .bx-auth-strength{
+  width:100%;
+  gap:10px;
+}
+.bx-auth-page #bx-auth-consent .bx-auth-terms{
+  display:flex !important;
+  align-items:flex-start;
+  width:100%;
+  gap:8px;
+  font-size:10px !important;
+}
+.bx-auth-page #bx-auth-consent .bx-auth-terms input{
+  flex:0 0 15px;
+  margin-top:1px !important;
+}
+.bx-auth-page #bx-auth-message{
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+  .bx-auth-page .bx-auth-content{
+    padding:22px 14px 28px;
+  }
+  .bx-auth-page #bx-auth-form.bx-auth-card{
+    width:min(100%,440px);
+    padding:25px 22px 23px;
+    border-radius:17px;
+  }
+  .bx-auth-page .bx-auth-modes{
+    gap:24px;
+    margin:20px 0 22px;
+  }
+  .bx-auth-page #bx-auth-dialog .bx-auth-field-icon input{
+    height:46px;
+    min-height:46px;
+  }
+}
+@media(max-width:360px){
+  .bx-auth-page #bx-auth-form.bx-auth-card{
+    padding:22px 17px 20px;
+  }
+  .bx-auth-page .bx-auth-other button{
+    gap:5px;
+    padding-inline:6px;
+    font-size:9px;
+  }
+}
