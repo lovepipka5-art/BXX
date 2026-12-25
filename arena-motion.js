@@ -146,6 +146,7 @@
     var host = stackNode();
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
+    if (xpReward > 0) card.classList.add('bx-notice--has-reward');
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
     var trustedIcon = (level === 'achievement' || level === 'welcome') && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
     var iconMarkup = trustedIcon
