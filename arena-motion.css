@@ -110,6 +110,7 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 .bx-notice__icon svg { display: block; width: 17px; height: 17px; }
+.bx-notice__achievement-image { display: block; width: 27px; height: 27px; object-fit: contain; }
 
 .bx-notice__text { min-width: 0; }
 
@@ -188,7 +189,7 @@ html.lenis { scroll-behavior: auto !important; }
   .bx-stack {
     top: auto;
     right: 12px;
-    bottom: 14px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     left: auto;
     width: min(88vw, 340px);
   }
