@@ -158,21 +158,25 @@
       }
     }
 
-    if (gsap && !reduced()) {
+    if (gsap && !reduced() && (level === 'achievement' || level === 'welcome')) {
       var entrance = gsap.timeline();
       entrance.fromTo(card,
-        { autoAlpha: 0, x: 42, y: 0, scale: 0.96, filter: 'blur(5px)' },
-        { autoAlpha: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.56, ease: 'power3.out' });
+        { autoAlpha: 0, x: 24, clipPath: 'inset(0 0 0 100%)' },
+        { autoAlpha: 1, x: 0, clipPath: 'inset(0 0 0 0%)', duration: 0.48, ease: 'power4.out', onComplete: function () { gsap.set(card, { clearProps: 'clipPath' }); } });
       var badge = card.querySelector('.bx-notice__icon');
-      if (badge && (level === 'achievement' || level === 'welcome')) {
-        entrance.fromTo(badge, { autoAlpha: 0, scale: 0.55, rotation: -14 },
-          { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.42, ease: 'back.out(2.1)' }, '-=0.3');
-      }
+      if (badge) entrance.fromTo(badge, { autoAlpha: 0, scale: 0.42, rotation: -18 },
+        { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.48, ease: 'back.out(2.4)' }, '-=0.22');
+      var copy = card.querySelectorAll('.bx-notice__title, .bx-notice__desc');
+      if (copy.length) entrance.fromTo(copy, { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.075, ease: 'power2.out' }, '-=0.27');
       var reward = card.querySelector('.bx-notice__reward');
-      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.65, y: 7 },
-        { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: 'back.out(2)' }, '-=0.23');
-    } else if (!reduced()) {
+      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.62, y: 9 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.2)' }, '-=0.24');
+    } else if (!reduced() && (level === 'achievement' || level === 'welcome')) {
       card.classList.add('bx-notice--entry-css');
+    } else if (gsap && !reduced()) {
+      gsap.fromTo(card, { opacity: 0, y: 14, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power3.out' });
     }
 
     if (seconds > 0) {
