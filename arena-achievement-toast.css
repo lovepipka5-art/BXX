@@ -1,0 +1,142 @@
+/* Flat BX tournament plate: strong left field, no metallic frame or timer stripe. */
+.bx-notice--achievement,
+.bx-notice--welcome {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 48px minmax(0, 1fr) 18px;
+  gap: 8px;
+  align-items: center;
+  align-self: center;
+  width: min(330px, calc(100vw - 36px));
+  min-height: 74px;
+  margin-bottom: -46px;
+  padding: 9px 9px 10px 7px;
+  border: 0;
+  border-left: 4px solid #ed2638;
+  border-radius: 0 11px 0 0;
+  background: linear-gradient(90deg, #47131f 0 66px, #812233 66px 67px, #171116 67px 100%);
+  box-shadow: 0 14px 34px #0009;
+  will-change: transform, opacity;
+}
+.bx-notice--achievement.bx-notice--has-reward { grid-template-columns: 48px minmax(0, 1fr) 48px 18px; width: min(340px, calc(100vw - 36px)); }
+.bx-notice--achievement .bx-notice__icon,
+.bx-notice--welcome .bx-notice__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #ff5668;
+  transform-origin: center;
+}
+.bx-notice--achievement .bx-notice__icon svg,
+.bx-notice--welcome .bx-notice__icon svg { width: 44px; height: 44px; }
+.bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image,
+.bx-notice--welcome .bx-notice__icon .bx-notice__achievement-image { display: block; width: 46px; height: 46px; object-fit: contain; }
+.bx-notice--achievement .bx-notice__text,
+.bx-notice--welcome .bx-notice__text { position: relative; min-width: 0; }
+.bx-notice--achievement .bx-notice__text::before,
+.bx-notice--welcome .bx-notice__text::before {
+  display: block;
+  margin: 0 0 5px;
+  color: #ff5968;
+  content: "НОВОЕ ДОСТИЖЕНИЕ";
+  font: 800 8px/1.15 "Manrope", system-ui, sans-serif;
+  letter-spacing: .14em;
+}
+.bx-notice--welcome .bx-notice__text::before { color: #f0b94d; content: "СНОВА НА АРЕНЕ"; }
+.bx-notice--achievement .bx-notice__title,
+.bx-notice--welcome .bx-notice__title {
+  color: #fff8f5;
+  font: 700 17px/1.15 "Oswald", "Manrope", system-ui, sans-serif;
+  letter-spacing: .015em;
+}
+.bx-notice--achievement .bx-notice__desc,
+.bx-notice--welcome .bx-notice__desc {
+  margin-top: 8px;
+  color: #d6cbd0;
+  font: 500 11px/1.45 "Manrope", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.bx-notice__reward {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 2px;
+  background: #ffbd43;
+  color: #171014;
+  line-height: 1;
+}
+.bx-notice__reward b { font: 800 15px/1 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
+.bx-notice__reward small { margin-top: 3px; font: 800 8px/1 "Manrope", system-ui, sans-serif; letter-spacing: .12em; }
+.bx-notice--achievement .bx-notice__close,
+.bx-notice--welcome .bx-notice__close { position: relative; color: #baadb2; }
+.bx-notice--achievement .bx-notice__close:hover,
+.bx-notice--welcome .bx-notice__close:hover { color: #fff; background: #ffffff12; }
+/* Timer still runs in JS, but there is no animated stripe beneath the plate. */
+.bx-notice--achievement .bx-notice__bar,
+.bx-notice--welcome .bx-notice__bar { display: none; }
+.bx-notice--achievement:is(:hover, :focus-within),
+.bx-notice--welcome:is(:hover, :focus-within) { filter: brightness(1.08); }
+
+/* Fallback entrance when GSAP is unavailable; the emblem joins immediately. */
+.bx-notice--entry-css { animation: bx-arena-arrive .42s cubic-bezier(.2, .8, .2, 1) both; }
+.bx-notice--entry-css .bx-notice__icon { animation: bx-sigil-arrive .28s ease-out both; }
+.bx-notice--entry-css .bx-notice__title { animation: bx-copy-hit .25s ease-out .08s both; }
+.bx-notice--entry-css .bx-notice__desc { animation: bx-copy-hit .25s ease-out .14s both; }
+.bx-notice--entry-css .bx-notice__reward { animation: bx-xp-lock .3s ease-out .18s both; }
+@keyframes bx-arena-arrive { from { opacity: 0; transform: translateX(22px) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes bx-sigil-arrive { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes bx-copy-hit { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bx-xp-lock { from { opacity: 0; transform: translateY(4px) scale(.84); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.bx-home .bx-stack { width: min(340px, calc(100vw - 36px)); }
+@media(max-width:760px) {
+  .bx-notice--achievement,
+  .bx-notice--welcome {
+    grid-template-columns: 44px minmax(0, 1fr) 18px;
+    gap: 7px;
+    min-height: 68px;
+    margin-bottom: -40px;
+    padding: 8px 8px 9px 5px;
+  }
+  .bx-notice--achievement,
+  .bx-notice--welcome { background: linear-gradient(90deg, #47131f 0 59px, #812233 59px 60px, #171116 60px 100%); }
+  .bx-notice--achievement.bx-notice--has-reward { grid-template-columns: 44px minmax(0, 1fr) 44px 18px; width: min(340px, calc(100vw - 36px)); }
+  .bx-notice--achievement .bx-notice__icon,
+  .bx-notice--welcome .bx-notice__icon { width: 42px; height: 42px; }
+  .bx-notice--achievement .bx-notice__icon svg,
+  .bx-notice--welcome .bx-notice__icon svg { width: 38px; height: 38px; }
+  .bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image,
+  .bx-notice--welcome .bx-notice__icon .bx-notice__achievement-image { width: 42px; height: 42px; }
+  .bx-notice--achievement .bx-notice__title,
+  .bx-notice--welcome .bx-notice__title { font-size: 15px; }
+  .bx-notice--achievement .bx-notice__desc,
+  .bx-notice--welcome .bx-notice__desc { margin-top: 6px; font-size: 10px; }
+  .bx-notice__reward { min-width: 46px; min-height: 40px; padding: 6px 5px; }
+  .bx-notice__reward b { font-size: 13px; }
+  .bx-home .bx-stack { top: calc(76px + env(safe-area-inset-top, 0px)); right: 12px; bottom: auto; left: 12px; width: auto; }
+  .bx-stack:hover .bx-notice--achievement,
+  .bx-stack:focus-within .bx-notice--achievement,
+  .bx-stack:hover .bx-notice--welcome,
+  .bx-stack:focus-within .bx-notice--welcome { margin-bottom: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bx-notice--entry-css,
+  .bx-notice--entry-css .bx-notice__icon,
+  .bx-notice--entry-css .bx-notice__title,
+  .bx-notice--entry-css .bx-notice__desc,
+  .bx-notice--entry-css .bx-notice__reward { animation: none; }
+  .bx-notice--achievement,
+  .bx-notice--welcome { transition: none !important; }
+}
+.bx-auth-page .bx-stack {
+  top: auto; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: auto;
+  width: min(340px, calc(100vw - 24px));
+}
