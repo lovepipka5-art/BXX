@@ -1495,3 +1495,91 @@ body.bx-home {
 @media (min-width: 761px) {
   .bx-home .hero-actions { margin-top: 44px; }
 }
+
+/* BX ARENA notifications — compact, high-contrast red/black esports HUD. */
+.bx-home .notification-panel {
+  width: min(336px, calc(100vw - 24px));
+  max-height: min(27rem, calc(100dvh - 7rem));
+  border: 1px solid #5a2028;
+  border-radius: 10px;
+  background: #111114;
+  box-shadow: 0 18px 42px #000b, 0 0 0 1px #ffffff08;
+}
+.bx-home .notification-heading {
+  padding: 10px 12px 9px;
+  border-bottom: 1px solid #33272a;
+}
+.bx-home .notification-heading h2 {
+  color: #fff;
+  font: 800 1.05rem/1.2 var(--editorial-display);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.bx-home #notification-status { color: #bcb8bb; font-size: .8125rem; }
+.bx-home #notification-close { color: #d8d5d6; }
+.bx-home #notification-close:hover { color:#fff; background:#ffffff0c; }
+.bx-home #notification-list { padding: 0 12px; }
+.bx-home #notification-list li + li {
+  margin: 0;
+  border-top: 1px solid #393337;
+}
+.bx-home #notification-list li:first-child:not(:only-child) {
+  margin: 0;
+  padding: 0;
+}
+.bx-home #notification-list li:first-child:not(:only-child)::before,
+.bx-home #notification-list li:first-child:not(:only-child)::after { content:none; }
+.bx-home .notification-item {
+  grid-template-columns: 34px minmax(0,1fr);
+  gap: 10px;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.bx-home .notification-item.unread {
+  position: relative;
+  border: 0;
+  background: #1a1215;
+}
+.bx-home .notification-item.unread::before {
+  content:'';
+  position:absolute;
+  inset: 8px auto 8px -12px;
+  width: 3px;
+  background:#ed2638;
+}
+.bx-home .notification-item:is(:hover,:focus-visible) { background:#21171a; }
+.bx-home .notification-symbol {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #543039;
+  border-radius: 8px;
+  background:#211719;
+  color:#ff5966;
+}
+.bx-home .unread .notification-symbol { background:#a91d2c; border-color:#e63746; color:#fff; }
+.bx-home .notification-meta { color:#d0cacc; font-size:.75rem; }
+.bx-home .notification-new { color:#ff5261; }
+.bx-home .notification-description { color:#d4d0d2; }
+.bx-home .notification-actions { padding: 4px 12px; border-top:1px solid #393337; }
+.bx-home #notification-read {
+  min-height:42px;
+  padding-inline:0;
+  color:#ff5261;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+.bx-home #notification-read:hover:not(:disabled) { background:transparent; color:#fff; }
+.bx-home #notification-count { background:#e52335; }
+@media (max-width: 600px) {
+  .bx-home .notification-panel {
+    width:min(336px, calc(100vw - 20px));
+    max-height:calc(100dvh - 6.5rem);
+  }
+}

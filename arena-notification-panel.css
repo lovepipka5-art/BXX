@@ -1,0 +1,134 @@
+/* Shared notification dropdown: compact, legible BX ARENA red/black HUD. */
+.bx-home .notification-panel,
+.bx-auth-page .bx-notify-panel {
+  width: min(336px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(27rem, calc(100dvh - 7rem));
+  overflow: hidden;
+  border: 1px solid #57232b;
+  border-top: 2px solid #ed2638;
+  border-radius: 8px;
+  background: #111114;
+  box-shadow: 0 18px 42px #000b, 0 0 0 1px #ffffff08;
+  color: #f6f4f5;
+}
+.bx-home .notification-heading,
+.bx-auth-page .notify-head {
+  align-items: center;
+  padding: 10px 12px 9px;
+  border-bottom: 1px solid #393337;
+}
+.bx-home .notification-heading h2,
+.bx-auth-page .notify-head h2 {
+  color: #fff;
+  font: 800 1.05rem/1.2 var(--editorial-display, Manrope, sans-serif);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.bx-home #notification-status,
+.bx-auth-page #notification-status { color: #c4bec1; font-size: .8rem; }
+.bx-home #notification-close,
+.bx-auth-page .notify-close { color: #ddd9db; }
+.bx-home #notification-close:hover,
+.bx-auth-page .notify-close:hover { color: #fff; background: #ffffff0c; }
+.bx-home #notification-list,
+.bx-auth-page #notification-list {
+  display: block;
+  padding: 0 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bx-home #notification-list li + li,
+.bx-auth-page #notification-list li + li {
+  margin: 0;
+  border-top: 1px solid #393337;
+}
+/* Replace the old stacked-card decoration with simple divided rows. */
+.bx-home #notification-list li:first-child:not(:only-child) { margin: 0; }
+.bx-home #notification-list li:first-child:not(:only-child)::before,
+.bx-home #notification-list li:first-child:not(:only-child)::after { content: none; }
+.bx-home .notification-item,
+.bx-auth-page .notify-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.bx-home .notification-item.unread,
+.bx-auth-page .notify-item.unread { border: 0; background: #1b1216; }
+.bx-home .notification-item.unread::before,
+.bx-auth-page .notify-item.unread::before {
+  content: '';
+  position: absolute;
+  inset: 8px auto 8px -12px;
+  width: 3px;
+  background: #ed2638;
+}
+.bx-home .notification-item:is(:hover,:focus-visible),
+.bx-auth-page .notify-item:is(:hover,:focus-visible) { background: #24171b; }
+.bx-home .notification-symbol,
+.bx-auth-page .notify-symbol {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #56323a;
+  border-radius: 7px;
+  background: #211719;
+  color: #ff5966;
+}
+.bx-home .notification-symbol .icon,
+.bx-auth-page .notify-symbol .icon { width: 16px; height: 16px; }
+.bx-home .unread .notification-symbol,
+.bx-auth-page .notify-item.unread .notify-symbol { background: #a91d2c; border-color: #e63746; color: #fff; }
+.bx-home .notification-copy,
+.bx-auth-page .notify-copy { display: grid; gap: 3px; min-width: 0; }
+.bx-home .notification-meta,
+.bx-auth-page .notify-meta { color: #d0cacc; font-size: .75rem; }
+.bx-home .notification-copy strong,
+.bx-auth-page .notify-copy strong { color: #fff; font-size: .9rem; font-weight: 700; }
+.bx-home .notification-description,
+.bx-auth-page .notify-text { color: #d1cccf; font-size: .8rem; line-height: 1.4; }
+.bx-home .notification-new,
+.bx-auth-page .notify-meta .notify-new { color: #ff5966; }
+.bx-home .notification-actions,
+.bx-auth-page .notify-actions { padding: 4px 12px; border-top: 1px solid #393337; }
+.bx-home #notification-read,
+.bx-auth-page #notification-read {
+  min-height: 42px;
+  padding: 4px 0;
+  color: #ff5966;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.bx-home #notification-read:hover:not(:disabled),
+.bx-auth-page #notification-read:hover:not(:disabled) { color: #fff; background: transparent; }
+.bx-home #notification-count,
+.bx-auth-page #notification-count { background: #e52335; }
+@media (max-width: 760px) {
+  .bx-auth-page .bx-notify-panel {
+    position: fixed;
+    top: 58px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    max-height: min(24rem, calc(100dvh - 7rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .notification-panel,
+  .bx-home .notification-item,
+  .bx-auth-page .notify-item { animation: none !important; transition: none !important; }
+}

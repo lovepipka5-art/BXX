@@ -1,0 +1,280 @@
+/* BX ARENA homepage refresh — dark fighting-game editorial + esports HUD. */
+.bx-home {
+  --arena-bg:#08090b;
+  --arena-panel:#111216;
+  --arena-panel-2:#17181d;
+  --arena-line:#34353a;
+  --arena-muted:#a5a5aa;
+  --arena-white:#f5f4f2;
+  --arena-red:#ed2638;
+  --arena-red-bright:#ff4858;
+  --arena-gold:#e4b34f;
+  background:var(--arena-bg);
+  color:var(--arena-white);
+  font-family:Manrope,system-ui,sans-serif;
+}
+.bx-home .workspace,
+.bx-home main,
+.bx-home .classic-footer { width:100%; }
+.bx-home .topbar {
+  position:relative;
+  z-index:60;
+  min-height:76px;
+  padding-inline:clamp(18px,5vw,84px);
+  border-bottom:1px solid #ffffff18;
+  background:#090a0cf2;
+  backdrop-filter:blur(14px);
+}
+.bx-home .home-brand-bottom { font:700 1.24rem/.95 Oswald,Impact,sans-serif; letter-spacing:.08em; }
+.bx-home .home-brand-bottom b { color:var(--arena-red); }
+.bx-home .home-navigation { gap:clamp(16px,2.1vw,34px); }
+.bx-home .home-navigation a {
+  color:#c6c4c5;
+  font:700 .73rem/1.2 "IBM Plex Mono",monospace;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+.bx-home .home-navigation a::after { bottom:-5px; height:2px; background:var(--arena-red); }
+.bx-home :is(.search-toggle,.notification-button) { color:#e8e7e5; }
+.bx-home .arena-program { background:#0b0c0e; }
+.bx-home .arena-poster {
+  min-height:clamp(580px,calc(100svh - 76px),820px);
+  grid-template-columns:minmax(0,1.04fr) minmax(300px,.76fr);
+  align-items:center;
+  justify-items:stretch;
+  gap:clamp(22px,5vw,86px);
+  padding:clamp(42px,7vw,104px) clamp(24px,8vw,130px);
+  text-align:left;
+  background:#090a0c;
+}
+.bx-home .poster-stage { background:#090a0c url("uploads/bx-arena-hero.webp") center/cover no-repeat; }
+.bx-home .poster-stage::before {
+  background:repeating-linear-gradient(0deg,transparent 0 47px,#ffffff08 48px),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 48px),linear-gradient(110deg,#08090bf5 3%,#08090be8 38%,#08090b70 70%,#08090b8c);
+  mask-image:none;
+}
+.bx-home .poster-stage::after {
+  background:linear-gradient(90deg,#08090b 0%,#08090bd9 25%,#08090b1c 76%,#08090b9c 100%),linear-gradient(0deg,#08090b 0%,transparent 28%,#08090b35 100%);
+}
+.bx-home .hero-bx { top:54%; left:76%; width:min(52vw,730px); opacity:.07; filter:grayscale(1); }
+.bx-home .hero-content {
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  padding:0;
+  text-align:left;
+}
+.bx-home .hero-context {
+  justify-content:flex-start;
+  min-height:20px;
+  margin:0 0 22px;
+  color:#f2c7cb;
+  font:700 .74rem/1.3 "IBM Plex Mono",monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.bx-home .hero-live-dot,.bx-home .fighter-card-status i {
+  display:inline-block;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--arena-red);
+  box-shadow:0 0 13px #ed2638a3;
+}
+.bx-home #hero-title {
+  margin:0;
+  font:800 clamp(3.3rem,7.3vw,7.4rem)/.91 Oswald,Impact,sans-serif;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  text-shadow:none;
+}
+.bx-home #hero-title .hero-word { color:#fff; }
+.bx-home #hero-title .hero-word-arena { color:var(--arena-red); }
+.bx-home #hero-title .hero-x { color:var(--arena-red); }
+.bx-home .hero-slogan {
+  max-width:520px;
+  margin-top:24px;
+  color:#d1cfd0;
+  font:500 clamp(1rem,1.5vw,1.24rem)/1.65 Manrope,system-ui,sans-serif;
+  text-shadow:none;
+}
+.bx-home .hero-actions { justify-content:flex-start; gap:16px 26px; margin-top:32px; }
+.bx-home .bx-cta--hero {
+  min-height:54px;
+  padding:0 20px;
+  border:0;
+  border-radius:2px;
+  background:var(--arena-red);
+  color:#fff;
+  font:800 .82rem/1 "IBM Plex Mono",monospace;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+  box-shadow:none;
+  clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%);
+}
+.bx-home .bx-cta--hero:hover { background:#ff3448; transform:translateY(-2px); box-shadow:0 10px 28px #ed263832; }
+.bx-home .bx-cta__chip { margin-left:18px; background:#ffffff18; }
+.bx-home .hero-secondary {
+  display:inline-flex; align-items:center; gap:10px;
+  min-height:44px; color:#e7e5e5;
+  font:700 .76rem/1.2 "IBM Plex Mono",monospace;
+  letter-spacing:.04em; text-decoration:none; text-transform:uppercase;
+}
+.bx-home .hero-secondary .icon { width:18px;height:18px;color:var(--arena-red);transition:transform 160ms ease; }
+.bx-home .hero-secondary:hover { color:#fff; }
+.bx-home .hero-secondary:hover .icon { transform:translateX(4px); }
+.bx-home .hero-microline { display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:48px;color:#a8a5a7;font:600 .63rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em; }
+.bx-home .hero-microline span { display:flex;align-items:center;gap:9px; }
+.bx-home .hero-microline span:first-letter { color:var(--arena-red); }
+.bx-home .hero-microline i { width:26px;height:1px;background:#5b4145; }
+.bx-home .hero-fighter-card {
+  position:relative;
+  justify-self:end;
+  width:min(100%,470px);
+  aspect-ratio:.79;
+  max-height:560px;
+  overflow:hidden;
+  border:1px solid #ffffff35;
+  background:#141519;
+  box-shadow:16px 16px 0 #ed26381c;
+  isolation:isolate;
+}
+.bx-home .hero-fighter-card::before { content:"";position:absolute;z-index:1;inset:12px;border:1px solid #ffffff2a;pointer-events:none; }
+.bx-home .hero-fighter-card > img { width:100%;height:100%;object-fit:cover;object-position:62% center;filter:saturate(.74) contrast(1.08); }
+.bx-home .fighter-card-shade { position:absolute;inset:0;background:linear-gradient(180deg,#05050748 0%,transparent 32%,#08090b12 53%,#08090bf2 100%),linear-gradient(90deg,#08090b32,transparent 70%); }
+.bx-home .fighter-card-label { position:absolute;z-index:2;top:26px;right:27px;left:27px;display:flex;justify-content:space-between;gap:8px;color:#f1eeee;font:700 .61rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.1em; }
+.bx-home .fighter-card-index { color:#d2cccd; }
+.bx-home .fighter-card-status { display:flex;align-items:center;gap:7px;color:#f4d9dc; }
+.bx-home .fighter-card-status i { width:6px;height:6px; }
+.bx-home .fighter-card-copy { position:absolute;z-index:2;right:28px;bottom:28px;left:28px;display:grid;gap:9px; }
+.bx-home .fighter-card-copy p { margin:0;color:#ff6975;font:700 .67rem/1 "IBM Plex Mono",monospace;letter-spacing:.13em; }
+.bx-home .fighter-card-copy strong { color:#fff;font:700 clamp(2rem,4vw,3.3rem)/.91 Oswald,Impact,sans-serif;letter-spacing:.01em; }
+.bx-home .fighter-card-copy span { color:#d0cbcd;font-size:.8rem; }
+.bx-home .fighter-card-mark { position:absolute;z-index:1;top:37%;right:16px;color:#ffffff12;font:800 clamp(5rem,12vw,10rem)/1 Oswald,Impact,sans-serif;transform:rotate(-90deg); }
+.bx-home .arena-ticker { min-height:44px;background:#101114;border-top:1px solid #292a2e;border-bottom:1px solid #292a2e;color:#d9d6d7; }
+.bx-home .ticker-group { font-size:.72rem;letter-spacing:.11em; }
+.bx-home .ticker-group b:nth-of-type(2n) { color:#ff707b; }
+.bx-home .ticker-group i { color:var(--arena-red); }
+.bx-home :is(.home-band,.competition,.classic-register) { padding-inline:clamp(20px,7vw,112px); }
+.bx-home .home-band { max-width:1600px;margin-inline:auto; }
+.bx-home :is(.feed-heading,.bx-video__head) { margin-bottom:24px; }
+.bx-home :is(.feed-heading h2,.bx-video__title,.home-feed h2,.classic-register-intro h2) {
+  color:#fff;font:700 clamp(1.8rem,3.2vw,3rem)/1 Oswald,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;
+}
+.bx-home .section-showcase { padding-top:clamp(68px,8vw,112px);padding-bottom:clamp(68px,8vw,112px);background:#0c0d0f; }
+.bx-home .section-showcase .feed-heading { display:flex;align-items:end;justify-content:space-between; }
+.bx-home .section-showcase .feed-heading::after { content:'CHOOSE YOUR NEXT MOVE';color:#9e989b;font:600 .65rem/1 "IBM Plex Mono",monospace;letter-spacing:.11em; }
+.bx-home .mode-keys { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.bx-home .section-collection .mode-key { min-height:320px;border:1px solid #38393e;border-radius:2px;background:#121316; }
+.bx-home .mode-face { min-height:320px; }
+.bx-home .mode-key::after { content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090bf2 0%,#08090b48 49%,transparent 100%); }
+.bx-home .mode-art { opacity:.78;filter:grayscale(.22) saturate(.83);transition:transform .4s ease,filter .4s ease; }
+.bx-home .mode-key:hover .mode-art { transform:scale(1.035);filter:grayscale(0) saturate(1.05); }
+.bx-home .mode-index { z-index:2;top:18px;left:18px;color:#fff;font:700 .7rem/1 "IBM Plex Mono",monospace; }
+.bx-home .mode-name { z-index:2;font:700 clamp(1.6rem,3vw,2.5rem)/1 Oswald,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase; }
+.bx-home .mode-note { z-index:2;color:#d2cdcf;font:600 .72rem/1.3 "IBM Plex Mono",monospace;text-transform:uppercase; }
+.bx-home .mode-dot { background:var(--arena-red);box-shadow:0 0 9px #ed2638; }
+.bx-home .section-collection .mode-key:hover { border-color:var(--arena-red);box-shadow:0 12px 36px #0008; }
+.bx-home .mode-stream-info { margin-top:16px;border:1px solid #34353a;background:#121316;color:#e6e3e4; }
+.bx-home .broadcast-lineup { color:#eee; }
+.bx-home .competition { padding-top:clamp(68px,8vw,112px);padding-bottom:clamp(68px,8vw,112px);background:#090a0c; }
+.bx-home .competition-columns { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px; }
+.bx-home .next-tournament,.bx-home .home-feed { border:1px solid #393a40;border-radius:2px;background:#111216; }
+.bx-home .next-tournament { position:relative;min-height:420px;overflow:hidden; }
+.bx-home .next-tournament::after { content:'BX';position:absolute;right:-15px;bottom:-48px;color:#ffffff08;font:800 14rem/1 Oswald,Impact,sans-serif;pointer-events:none; }
+.bx-home .program-content { position:relative;z-index:1;padding:clamp(24px,4vw,48px); }
+.bx-home .program-label { color:#ff7983;font:700 .7rem/1.3 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase; }
+.bx-home #tournament-title { color:#fff;font:700 clamp(2.5rem,5vw,4.5rem)/.96 Oswald,Impact,sans-serif;text-transform:uppercase; }
+.bx-home .program-note { color:#d1ced0;font-size:1rem; }
+.bx-home .tournament-clock span { border:1px solid #3b3438;background:#0b0c0e; }
+.bx-home .tournament-clock b { color:#fff;font:700 1.7rem/1 Oswald,Impact,sans-serif; }
+.bx-home .tournament-clock small { color:#aba5a8; }
+.bx-home .home-feed { padding:clamp(22px,3vw,36px); }
+.bx-home .home-feed h2 { margin-bottom:22px; }
+.bx-home .hub-filters { border-bottom:1px solid #3c3b40; }
+.bx-home .hub-filters button { color:#bab5b8; }
+.bx-home .hub-filters button[aria-pressed="true"] { border-color:var(--arena-red);color:#fff; }
+.bx-home .feed-status { color:#c7c1c4; }
+.bx-home .feed-controls button { border-color:#523139;background:#1d1518;color:#fff; }
+.bx-home .arena-news-widget { padding-top:clamp(68px,8vw,112px);padding-bottom:clamp(68px,8vw,112px);background:#0d0e10; }
+.bx-home .news-widget-list { gap:12px; }
+.bx-home .news-widget-list > * { border:1px solid #37383d;border-radius:2px;background:#131417; }
+.bx-home .classic-register { position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);align-items:center;gap:clamp(28px,6vw,88px);min-height:480px;padding-top:clamp(58px,8vw,100px);padding-bottom:clamp(58px,8vw,100px);overflow:hidden;background:#101114; }
+.bx-home .classic-register::before { content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0a0b0df2,#111216d9),url("uploads/bx-arena-hero.webp") center 55%/cover;opacity:.65; }
+.bx-home .classic-register > * { position:relative;z-index:1; }
+.bx-home .classic-register-intro h2 { font-size:clamp(3rem,6vw,6rem); }
+.bx-home .classic-register-intro h2 span { color:var(--arena-red); }
+.bx-home .classic-register-intro > p { max-width:460px;color:#cfcbcd;font-size:1rem;line-height:1.7; }
+.bx-home .classic-register-guide { max-width:410px;margin-top:28px;border-top:1px solid #4a4448;border-bottom:1px solid #4a4448; }
+.bx-home .classic-register-guide summary { padding:15px 0;color:#fff;font:700 .8rem/1 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase; }
+.bx-home .classic-register-guide li { color:#d3cfd0; }
+.bx-home .classic-register-panel { border:1px solid #514047;border-radius:2px;background:#111216eF;box-shadow:12px 12px 0 #ed26381a; }
+.bx-home .classic-register-panel h3 { color:#fff;font:700 1.5rem/1 Oswald,Impact,sans-serif;text-transform:uppercase; }
+.bx-home .classic-register-control { border-radius:2px;box-shadow:none; }
+.bx-home .classic-register-control:not(.classic-register-discord) { background:transparent; }
+.bx-home .classic-register-discord { background:#ed2638; }
+.bx-home .classic-footer { border-top:1px solid #36363b;background:#08090b; }
+.bx-home .classic-footer-content { max-width:1420px;padding:60px clamp(20px,7vw,100px); }
+.bx-home .classic-footer-logo strong { color:#fff;font-family:Oswald,Impact,sans-serif;letter-spacing:.05em; }
+.bx-home .classic-footer-logo strong span { color:var(--arena-red); }
+.bx-home .classic-footer-policy,.bx-home .classic-footer-legal { color:#a4a1a4; }
+.bx-home .mobile-dock { background:#0b0c0ff2;border-top:1px solid #3b3034; }
+.bx-home .mobile-dock :is(a,button) { color:#c9c5c7; }
+.bx-home .mobile-dock [aria-current],.bx-home .mobile-dock :is(a,button):hover { color:#fff; }
+@media (max-width:900px) {
+  .bx-home .topbar { min-height:68px;padding-inline:18px; }
+  .bx-home .arena-poster { min-height:auto;grid-template-columns:minmax(0,1.1fr) minmax(240px,.75fr);gap:24px;padding:84px 28px 72px; }
+  .bx-home .hero-fighter-card { width:min(100%,360px); }
+  .bx-home .hero-microline { margin-top:32px; }
+  .bx-home .competition-columns { grid-template-columns:1fr; }
+}
+@media (max-width:680px) {
+  .bx-home .topbar { min-height:62px;padding-inline:12px; }
+  .bx-home .home-navigation { display:none; }
+  .bx-home .arena-poster { display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:64px 20px 40px; }
+  .bx-home .poster-stage { background-position:58% center; }
+  .bx-home .poster-stage::before { background:repeating-linear-gradient(0deg,transparent 0 39px,#ffffff07 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff07 40px),linear-gradient(180deg,#08090be8 0%,#08090bbf 55%,#08090b 100%); }
+  .bx-home .poster-stage::after { background:linear-gradient(0deg,#08090b 0%,#08090b20 34%,#08090b7a 100%); }
+  .bx-home .hero-content { width:100%; }
+  .bx-home .hero-context { margin-bottom:16px;font-size:.62rem; }
+  .bx-home #hero-title { font-size:clamp(3rem,14vw,5.2rem); }
+  .bx-home .hero-slogan { max-width:440px;margin-top:16px;font-size:.98rem; }
+  .bx-home .hero-actions { align-items:flex-start;flex-direction:column;gap:10px;margin-top:22px; }
+  .bx-home .hero-secondary { min-height:40px; }
+  .bx-home .hero-microline { gap:9px 16px;margin-top:22px;font-size:.55rem; }
+  .bx-home .hero-fighter-card { justify-self:stretch;width:100%;max-width:none;max-height:none;aspect-ratio:1.56;box-shadow:7px 7px 0 #ed26381c; }
+  .bx-home .hero-fighter-card > img { object-position:58% 38%; }
+  .bx-home .fighter-card-label { top:19px;right:20px;left:20px;font-size:.53rem; }
+  .bx-home .fighter-card-copy { right:20px;bottom:20px;left:20px;gap:6px; }
+  .bx-home .fighter-card-copy strong { font-size:2.4rem; }
+  .bx-home .fighter-card-copy span { font-size:.7rem; }
+  .bx-home .fighter-card-mark { top:24%;right:8px;font-size:6rem; }
+  .bx-home .arena-ticker { min-height:38px; }
+  .bx-home .ticker-group { font-size:.6rem; }
+  .bx-home .home-band,.bx-home .competition,.bx-home .classic-register { padding-inline:20px; }
+  .bx-home .section-showcase,.bx-home .competition,.bx-home .arena-news-widget { padding-block:56px; }
+  .bx-home .section-showcase .feed-heading::after { max-width:120px;text-align:right;font-size:.53rem;line-height:1.5; }
+  .bx-home .mode-keys { grid-template-columns:1fr;gap:10px; }
+  .bx-home .section-collection .mode-key,.bx-home .mode-face { min-height:230px; }
+  .bx-home .mode-index { top:14px;left:15px; }
+  .bx-home .mode-name { font-size:2rem; }
+  .bx-home .next-tournament { min-height:370px; }
+  .bx-home .program-content { padding:24px; }
+  .bx-home .home-feed { padding:22px 18px; }
+  .bx-home .classic-register { grid-template-columns:1fr;gap:30px;min-height:0;padding-block:56px; }
+  .bx-home .classic-register-intro h2 { font-size:3.6rem; }
+  .bx-home .classic-register-panel { max-width:520px;width:100%; }
+  .bx-home .classic-footer-content { padding:44px 20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bx-home .hero-fighter-card > img,.bx-home .hero-secondary .icon,.bx-home .mode-art { transition:none; }
+}
+.bx-home .classic-register .register-cup {
+  position:absolute;
+  z-index:0;
+  left:1%;
+  bottom:0;
+  width:auto;
+  max-width:min(38vw,420px);
+  max-height:88%;
+  opacity:.15;
+  pointer-events:none;
+}
