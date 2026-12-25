@@ -142,7 +142,6 @@
   const notifications = byId('notification-panel');
   const notificationTypes = {
     tournament: { icon: 'trophy', label: 'Турнир' },
-    achievement: { icon: 'trophy', label: 'Достижение' },
     news: { icon: 'news', label: 'Новости' },
     update: { icon: 'info', label: 'Обновление сайта' }
   };

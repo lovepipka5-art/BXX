@@ -6,7 +6,7 @@
   gap: clamp(12px, 1.65vw, 24px);
   min-height: 76px;
   padding-block: 10px;
-  border-bottom: 0;
+  border-bottom: 1px solid #34262c;
   background: transparent;
   isolation: isolate;
 }
@@ -308,13 +308,6 @@
 }
 .bx-home .home-brand:hover { color: #fff; text-decoration: none; }
 .bx-home .home-brand:hover .home-brand-bottom::after { background: #ff3542; }
-/* Keep the wordmark underline static during page hydration; it should never flash in/out. */
-.bx-home .home-brand-bottom::after {
-  opacity:1 !important;
-  visibility:visible !important;
-  animation:none !important;
-  transition:none !important;
-}
 @media (min-width: 761px) and (max-width: 1040px) {
   .bx-home .home-brand-wordmark { min-width: 94px; }
   .bx-home .home-brand-top { font-size: 10px; }
@@ -397,7 +390,7 @@
     width: max-content;
     max-width: 100%;
     overflow: hidden;
-    font-size: clamp(11px, calc(10vw - 21px), 17px) !important;
+    font-size: clamp(11px, calc(10vw - 21px), 18px) !important;
     letter-spacing: .015em !important;
     text-overflow: clip;
   }
@@ -409,175 +402,4 @@
   .bx-home .topbar:has(.bx-auth-trigger:not(.is-profile)) > .bx-auth-trigger:not(.is-profile) {
     margin-inline-start: 0;
   }
-}
-
-/* No separator rule under the homepage masthead. */
-.bx-home .topbar { border-bottom:0 !important; }
-
-/* BX ARENA — compact Mortal Kombat tournament notification system */
-.bx-home .notification-panel {
-  width: 316px !important;
-  max-width: min(316px, calc(100vw - 24px)) !important;
-  max-height: min(25rem, calc(100dvh - 96px)) !important;
-  border: 1px solid #55303a !important;
-  border-top: 2px solid #e10613 !important;
-  border-radius: 5px !important;
-  background:
-    linear-gradient(115deg, transparent 0 72%, #e1061308 100%),
-    linear-gradient(180deg, #171216 0%, #0d0c0f 100%) !important;
-  box-shadow: 0 18px 48px #000c, inset 0 1px #ffffff0a, 0 0 22px #e1061310 !important;
-  transform-origin: calc(100% - 20px) 0;
-}
-.bx-home .notification-heading {
-  position: relative;
-  min-height: 54px;
-  padding: 9px 10px 8px 13px !important;
-  border-bottom: 1px solid #38242b;
-  background: linear-gradient(90deg, #261118, #171216 68%, #130f13);
-}
-.bx-home .notification-heading > div:first-child::before {
-  content: "BX / ARENA";
-  display: block;
-  margin-bottom: 3px;
-  color: #e34a58;
-  font: 700 9px/1 "IBM Plex Mono", monospace;
-  letter-spacing: .16em;
-}
-.bx-home .notification-heading h2 {
-  color: #f5f1ee;
-  font: 700 17px/1.05 "Russo One", var(--editorial-display, sans-serif) !important;
-  letter-spacing: .015em;
-  text-transform: uppercase;
-}
-.bx-home #notification-status {
-  margin-top: 3px !important;
-  color: #a9a0a5 !important;
-  font: 500 10px/1.25 "IBM Plex Mono", monospace !important;
-}
-.bx-home #notification-close {
-  width: 30px !important;
-  height: 30px !important;
-  border: 1px solid #49313a !important;
-  border-radius: 3px !important;
-  color: #d7cbd0;
-  font-size: 19px !important;
-}
-.bx-home #notification-close:hover {
-  border-color: #a52a3a !important;
-  background: #35131b !important;
-  color: #fff;
-}
-.bx-home #notification-list {
-  padding: 7px !important;
-  scrollbar-color: #63303c #120f12;
-  scrollbar-width: thin;
-}
-.bx-home #notification-list li + li { margin-top: 5px !important; }
-.bx-home #notification-list li:first-child:not(:only-child) { margin-bottom: 5px !important; }
-.bx-home #notification-list li:first-child:not(:only-child)::before,
-.bx-home #notification-list li:first-child:not(:only-child)::after { content: none !important; }
-.bx-home .notification-item {
-  position: relative;
-  grid-template-columns: 30px minmax(0, 1fr) !important;
-  gap: 8px !important;
-  min-height: 52px;
-  padding: 7px 8px !important;
-  border: 1px solid #332830 !important;
-  border-radius: 4px !important;
-  background: linear-gradient(105deg, #1c171c, #151216 72%) !important;
-  color: #f0ecea;
-  font-size: 12px !important;
-  line-height: 1.35 !important;
-  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
-}
-.bx-home .notification-item.unread {
-  border-color: #71313e !important;
-  background: linear-gradient(105deg, #35151e, #20151b 74%) !important;
-}
-.bx-home .notification-item.unread::before {
-  content: "";
-  position: absolute;
-  inset: 6px auto 6px -1px;
-  width: 2px;
-  background: #e10613;
-  box-shadow: 0 0 9px #e1061370;
-}
-.bx-home .notification-item:is(:hover, :focus-visible) {
-  border-color: #a63b4b !important;
-  background: linear-gradient(105deg, #3a1721, #21151b 78%) !important;
-}
-.bx-home .notification-item:hover { transform: translateX(1px); }
-.bx-home .notification-symbol {
-  width: 30px !important;
-  height: 30px !important;
-  border: 1px solid #443039;
-  border-radius: 3px !important;
-  background: linear-gradient(145deg, #30242b, #1c171c) !important;
-  color: #c9b9bf !important;
-}
-.bx-home .unread .notification-symbol {
-  border-color: #9d3445 !important;
-  background: linear-gradient(145deg, #bd1b32, #681323) !important;
-  color: #fff !important;
-  box-shadow: inset 0 1px #ffffff25, 0 3px 9px #e1061320;
-}
-.bx-home .notification-symbol .icon { width: 16px !important; height: 16px !important; }
-.bx-home .notification-copy { gap: 3px !important; min-width: 0; }
-.bx-home .notification-meta {
-  align-items: center !important;
-  gap: 4px 7px !important;
-  color: #a69aa1 !important;
-  font: 500 9px/1.2 "IBM Plex Mono", monospace !important;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.bx-home .notification-meta b { color: #d0c2c7; font-weight: 600; }
-.bx-home .notification-new {
-  padding: 2px 5px;
-  border: 1px solid #8e293a;
-  border-radius: 2px;
-  background: #50121e;
-  color: #ff6977 !important;
-  font: 700 8px/1.1 "IBM Plex Mono", monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.bx-home .notification-copy strong {
-  color: #f5f0ed;
-  font: 600 12px/1.25 "Manrope", sans-serif;
-}
-.bx-home .notification-description {
-  color: #b7adb2 !important;
-  font-size: 10px !important;
-  line-height: 1.35 !important;
-}
-.bx-home .notification-actions {
-  min-height: 35px;
-  padding: 3px 8px !important;
-  border-top: 1px solid #38242b !important;
-  background: #100d10;
-}
-.bx-home #notification-read {
-  min-height: 28px !important;
-  padding: 3px 7px !important;
-  border: 1px solid transparent;
-  border-radius: 3px !important;
-  color: #ed6875 !important;
-  font: 600 10px/1.2 "Manrope", sans-serif !important;
-}
-.bx-home #notification-read:hover:not(:disabled) {
-  border-color: #71313e;
-  background: #2a141b !important;
-  color: #fff !important;
-}
-.bx-home #notification-read:disabled { opacity: .42; }
-@media (max-width: 760px) {
-  .bx-home .notification-panel {
-    width: min(316px, calc(100vw - 24px)) !important;
-    max-width: min(316px, calc(100vw - 24px)) !important;
-    max-height: min(24rem, calc(100dvh - 82px)) !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bx-home .notification-item { transition: none !important; }
 }

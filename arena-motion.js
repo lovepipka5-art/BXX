@@ -248,7 +248,7 @@
   }
 
   function unlockAchievement(id, delay) {
-    if (!ACHIEVEMENTS[id]) return false;
+    if (id !== 'registered' || !ACHIEVEMENTS[id]) return false;
     var state = readStore(ACH_KEY) || {};
     if (state[id]) return false;
     state[id] = Date.now();
@@ -342,7 +342,11 @@
     if (session && session.user && id) unlockAchievement('auth');
     if (session && session.user) {
       var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
-      toast(name ? 'Ты на арене, ' + name : 'Вход выполнен. Добро пожаловать на арену.', { level: 'success' });
+      notify({
+        title: 'Добро пожаловать на арену',
+        description: name ? 'Рады видеть тебя, ' + name + '. Хороших боёв!' : 'Вход выполнен. Хороших боёв!',
+        level: 'achievement'
+      });
     } else {
       toast('Ты вышел из аккаунта. Арена будет ждать.', { level: 'info' });
     }
