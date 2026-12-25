@@ -188,14 +188,14 @@
         { autoAlpha: 1, x: 0, scale: 1, duration: 0.48, ease: 'power3.out' });
       card.bxEntrance = entrance;
       var badge = card.querySelector('.bx-notice__icon');
-      if (badge) entrance.fromTo(badge, { autoAlpha: 0, scale: 0.42, rotation: -18 },
-        { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.48, ease: 'back.out(2.4)' }, '-=0.22');
+      if (badge) entrance.fromTo(badge, { autoAlpha: 0, scale: 0.9 },
+        { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'power2.out' }, 0);
       var copy = card.querySelectorAll('.bx-notice__title, .bx-notice__desc');
-      if (copy.length) entrance.fromTo(copy, { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.075, ease: 'power2.out' }, '-=0.27');
+      if (copy.length) entrance.fromTo(copy, { autoAlpha: 0, y: 9 },
+        { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.065, ease: 'power2.out' }, 0.1);
       var reward = card.querySelector('.bx-notice__reward');
-      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.62, y: 9 },
-        { autoAlpha: 1, scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.2)' }, '-=0.24');
+      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.84, y: 4 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.34, ease: 'power2.out' }, 0.18);
     } else if (!reduced() && (level === 'achievement' || level === 'welcome')) {
       card.classList.add('bx-notice--entry-css');
     } else if (gsap && !reduced()) {
@@ -280,6 +280,9 @@
  registered: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 16 7v11c0 10-6.5 17-16 22C14.5 39 8 32 8 22V11l16-7Z"/><path d="m16 24 5 5 11-12"/><path d="M16 12h16"/></svg>',
  auth: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 13 8l8 3 3-5 3 5 8-3 5 8-4 7 4 9-10 4-6-5-6 5-10-4 4-9-4-7Z"/><path d="M15 23h7m4 0h7m-17 7 8-3 8 3M24 28v5"/><path d="M20 18v-3m8 3v-3"/></svg>'
  };
+  var achievementArtworkPreload = new Image();
+  achievementArtworkPreload.decoding = 'async';
+  achievementArtworkPreload.src = ACHIEVEMENT_ICONS.first_visit;
  var ACH_KEY = 'bx-achievements';
   var XP_KEY = 'bx-progression-v1';
   var XP_NOTIFY_TOKEN = {};

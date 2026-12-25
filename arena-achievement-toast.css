@@ -1,44 +1,46 @@
-/* Tournament achievement HUD — angular, flat, with no timer stripe. */
+/* Flat BX tournament plate: strong left field, no metallic frame or timer stripe. */
 .bx-notice--achievement,
 .bx-notice--welcome {
   position: relative;
-  grid-template-columns: 52px minmax(0, 1fr) auto 18px;
-  gap: 10px;
+  isolation: isolate;
+  grid-template-columns: 54px minmax(0, 1fr) auto 18px;
+  gap: 11px;
   align-items: center;
   width: min(390px, calc(100vw - 28px));
-  min-height: 76px;
-  margin-bottom: -44px;
-  padding: 11px 12px 13px;
-  border: 1px solid #54212d;
-  border-left: 3px solid #e5223b;
-  border-radius: 4px;
-  background: #130f13;
+  min-height: 82px;
+  margin-bottom: -46px;
+  padding: 11px 12px 13px 7px;
+  border: 0;
+  border-left: 4px solid #ed2638;
+  border-radius: 0 11px 0 0;
+  background: linear-gradient(90deg, #47131f 0 65px, #812233 65px 66px, #171116 66px 100%);
   box-shadow: 0 14px 34px #0009;
   will-change: transform, opacity;
 }
 .bx-notice--achievement .bx-notice__icon,
 .bx-notice--welcome .bx-notice__icon {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: #ff5668;
-  transform-origin: 50% 70%;
+  transform-origin: center;
 }
 .bx-notice--achievement .bx-notice__icon svg,
 .bx-notice--welcome .bx-notice__icon svg { width: 44px; height: 44px; }
 .bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image,
-.bx-notice--welcome .bx-notice__icon .bx-notice__achievement-image { width: 50px; height: 50px; object-fit: contain; }
+.bx-notice--welcome .bx-notice__icon .bx-notice__achievement-image { display: block; width: 50px; height: 50px; object-fit: contain; }
 .bx-notice--achievement .bx-notice__text,
-.bx-notice--welcome .bx-notice__text { min-width: 0; }
+.bx-notice--welcome .bx-notice__text { position: relative; min-width: 0; }
 .bx-notice--achievement .bx-notice__text::before,
 .bx-notice--welcome .bx-notice__text::before {
   display: block;
   margin: 0 0 5px;
-  color: #f04a5d;
+  color: #ff5968;
   content: "НОВОЕ ДОСТИЖЕНИЕ";
   font: 800 8px/1.15 "Manrope", system-ui, sans-serif;
   letter-spacing: .14em;
@@ -47,7 +49,7 @@
 .bx-notice--achievement .bx-notice__title,
 .bx-notice--welcome .bx-notice__title {
   color: #fff8f5;
-  font: 700 16px/1.15 "Oswald", "Manrope", system-ui, sans-serif;
+  font: 700 17px/1.15 "Oswald", "Manrope", system-ui, sans-serif;
   letter-spacing: .015em;
 }
 .bx-notice--achievement .bx-notice__desc,
@@ -58,48 +60,52 @@
   overflow-wrap: anywhere;
 }
 .bx-notice__reward {
+  position: relative;
   display: grid;
   place-items: center;
-  min-width: 50px;
-  padding: 7px 7px 6px;
+  min-width: 54px;
+  min-height: 44px;
+  padding: 6px 8px;
   border: 0;
   border-radius: 2px;
   background: #ffbd43;
   color: #171014;
   line-height: 1;
 }
-.bx-notice__reward b { font: 800 14px/1 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
+.bx-notice__reward b { font: 800 15px/1 "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
 .bx-notice__reward small { margin-top: 3px; font: 800 8px/1 "Manrope", system-ui, sans-serif; letter-spacing: .12em; }
 .bx-notice--achievement .bx-notice__close,
-.bx-notice--welcome .bx-notice__close { color: #baadb2; }
+.bx-notice--welcome .bx-notice__close { position: relative; color: #baadb2; }
 .bx-notice--achievement .bx-notice__close:hover,
 .bx-notice--welcome .bx-notice__close:hover { color: #fff; background: #ffffff12; }
-/* The bar remains in the DOM for the common toast timer, but is deliberately invisible. */
+/* Timer still runs in JS, but there is no animated stripe beneath the plate. */
 .bx-notice--achievement .bx-notice__bar,
 .bx-notice--welcome .bx-notice__bar { display: none; }
 .bx-notice--achievement:is(:hover, :focus-within),
-.bx-notice--welcome:is(:hover, :focus-within) { border-color: #a32b3c; }
+.bx-notice--welcome:is(:hover, :focus-within) { filter: brightness(1.08); }
 
-/* Fallback when GSAP is unavailable: segmented reveal, emblem stamp, text and XP enter in sequence. */
-.bx-notice--entry-css { animation: bx-arena-arrive .48s cubic-bezier(.16, 1, .3, 1) both; }
-.bx-notice--entry-css .bx-notice__icon { animation: bx-sigil-stamp .48s cubic-bezier(.2, 1.5, .4, 1) .12s both; }
-.bx-notice--entry-css .bx-notice__title { animation: bx-copy-hit .3s cubic-bezier(.16, 1, .3, 1) .16s both; }
-.bx-notice--entry-css .bx-notice__desc { animation: bx-copy-hit .3s cubic-bezier(.16, 1, .3, 1) .23s both; }
-.bx-notice--entry-css .bx-notice__reward { animation: bx-xp-lock .38s cubic-bezier(.2, 1.4, .4, 1) .28s both; }
-@keyframes bx-arena-arrive { from { opacity: 0; transform: translateX(30px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
-@keyframes bx-sigil-stamp { from { opacity: 0; transform: scale(.35) rotate(-20deg); } 72% { opacity: 1; transform: scale(1.1) rotate(3deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes bx-copy-hit { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes bx-xp-lock { from { opacity: 0; transform: translateY(8px) scale(.62); } 75% { opacity: 1; transform: translateY(-2px) scale(1.08); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Fallback entrance when GSAP is unavailable; the emblem joins immediately. */
+.bx-notice--entry-css { animation: bx-arena-arrive .42s cubic-bezier(.2, .8, .2, 1) both; }
+.bx-notice--entry-css .bx-notice__icon { animation: bx-sigil-arrive .28s ease-out both; }
+.bx-notice--entry-css .bx-notice__title { animation: bx-copy-hit .25s ease-out .08s both; }
+.bx-notice--entry-css .bx-notice__desc { animation: bx-copy-hit .25s ease-out .14s both; }
+.bx-notice--entry-css .bx-notice__reward { animation: bx-xp-lock .3s ease-out .18s both; }
+@keyframes bx-arena-arrive { from { opacity: 0; transform: translateX(22px) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes bx-sigil-arrive { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes bx-copy-hit { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bx-xp-lock { from { opacity: 0; transform: translateY(4px) scale(.84); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .bx-home .bx-stack { width: min(390px, calc(100vw - 28px)); }
 @media(max-width:760px) {
   .bx-notice--achievement,
   .bx-notice--welcome {
     grid-template-columns: 44px minmax(0, 1fr) auto 18px;
     gap: 8px;
-    min-height: 68px;
-    margin-bottom: -40px;
-    padding: 9px 9px 11px;
+    min-height: 72px;
+    margin-bottom: -42px;
+    padding: 9px 9px 11px 5px;
   }
+  .bx-notice--achievement,
+  .bx-notice--welcome { background: linear-gradient(90deg, #47131f 0 53px, #812233 53px 54px, #171116 54px 100%); }
   .bx-notice--achievement .bx-notice__icon,
   .bx-notice--welcome .bx-notice__icon { width: 42px; height: 42px; }
   .bx-notice--achievement .bx-notice__icon svg,
@@ -110,7 +116,7 @@
   .bx-notice--welcome .bx-notice__title { font-size: 15px; }
   .bx-notice--achievement .bx-notice__desc,
   .bx-notice--welcome .bx-notice__desc { margin-top: 6px; font-size: 10px; }
-  .bx-notice__reward { min-width: 44px; padding: 7px 5px 6px; }
+  .bx-notice__reward { min-width: 46px; min-height: 40px; padding: 6px 5px; }
   .bx-notice__reward b { font-size: 13px; }
   .bx-home .bx-stack { top: calc(76px + env(safe-area-inset-top, 0px)); right: 12px; bottom: auto; left: 12px; width: auto; }
   .bx-stack:hover .bx-notice--achievement,
