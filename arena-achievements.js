@@ -38,7 +38,7 @@ function render(){
  allBtn.setAttribute('aria-expanded',String(expanded));
  allBtn.innerHTML=expanded?'Свернуть список <span aria-hidden="true">−</span>':'Показать все достижения <span aria-hidden="true">＋</span>';
 }
-filterRoot.innerHTML='<button type="button" aria-pressed="true">ВСЕ КАТЕГОРИИ</button>'+filterRoot.innerHTML;
+filterRoot.insertAdjacentHTML('afterbegin','<button type="button" aria-pressed="true">ВСЕ КАТЕГОРИИ</button>');
 filterRoot.firstElementChild.addEventListener('click',()=>{active=-1;expanded=false;filterRoot.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===0)));render();});
 allBtn.addEventListener('click',()=>{expanded=!expanded;render();});
 render();
