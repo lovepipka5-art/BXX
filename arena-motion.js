@@ -224,12 +224,12 @@
   };
 
   var ACHIEVEMENT_ICONS = {
- first_visit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.4 7l4.7.8-3.3 3.4.7 4.8-4.5-2.2-4.3 2.2.8-4.8L5.2 7.8 10 7z"/><path d="m8 16-1 5 5-2 5 2-1-5"/></svg>',
- returned: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M12 7v5l3 2"/></svg>',
- all_sections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.3 5 5.4.7-3.9 3.8.9 5.4-4.7-2.6-4.7 2.6.9-5.4-3.9-3.8 5.4-.7z"/></svg>',
- bracket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h3a3 3 0 0 1 3 3V15"/><path d="M4 17.5h5v-5H4zM9 15h3a3 3 0 0 0 3-3"/></svg>',
- registered: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 19 6v5.2c0 4.4-2.9 7.5-7 9.8-4.1-2.3-7-5.4-7-9.8V6z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg>',
- auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
+ first_visit: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 29 16l13 2-9.5 9 2.3 13L24 34l-10.8 6 2.3-13L6 18l13-2 5-12Z"/><path d="M17 43h14M19 38l-2 5m12-5 2 5"/><circle cx="24" cy="22" r="4"/></svg>',
+ returned: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 16a16 16 0 1 0 3 11"/><path d="M34 7v11h11M24 14v11l8 5"/><path d="m12 36 5-1-1 5"/></svg>',
+ all_sections: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="m24 6 4 14-4 4-4-4 4-14Zm18 18-14 4-4-4 4-4 14 4ZM24 42l-4-14 4-4 4 4-4 14ZM6 24l14-4 4 4-4 4-14-4Z"/></svg>',
+ bracket: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11v10H7zM30 30h11v10H30zM18 13h7a7 7 0 0 1 7 7v10M7 30h11V20H7zM18 35h7a7 7 0 0 0 7-7"/><path d="m21 23 4 4 8-9"/></svg>',
+ registered: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 16 7v11c0 10-6.5 17-16 22C14.5 39 8 32 8 22V11l16-7Z"/><path d="m16 24 5 5 11-12"/><path d="M16 12h16"/></svg>',
+ auth: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 13 8l8 3 3-5 3 5 8-3 5 8-4 7 4 9-10 4-6-5-6 5-10-4 4-9-4-7Z"/><path d="M15 23h7m4 0h7m-17 7 8-3 8 3M24 28v5"/><path d="M20 18v-3m8 3v-3"/></svg>'
  };
  var ACH_KEY = 'bx-achievements';
   var VISIT_KEY = 'bx-visits';
