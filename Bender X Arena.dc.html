@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="arena-navigation.css?v=5">
   <link rel="stylesheet" href="arena-auth.css?v=55">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-home.css?v=20261216-cinematic">
+  <link rel="stylesheet" href="arena-home.css?v=20261216-cinematic">\n  <link rel="stylesheet" href="arena-achievements.css?v=1">
   <link rel="stylesheet" href="arena-home-polish.css?v=8">
   <link rel="stylesheet" href="arena-news.css?v=20261208-news-gap">
   <link rel="stylesheet" href="arena-modes.css?v=20261208-modes">
@@ -23,7 +23,7 @@
   <script src="arena-auth.js?v=36" defer></script>
   <script src="arena-content.js?v=1" defer></script>
   <script src="arena-notifications.js?v=1" defer></script>
-  <script src="arena-home.js?v=26" defer></script>
+  <script src="arena-home.js?v=26" defer></script>\n  <script src="arena-achievements.js?v=1" defer></script>
   <script src="arena-news.js?v=20261208-news-gap" defer></script>
   <script src="arena-modes.js?v=20261208-modes" defer></script>
   <script src="arena-cta.js?v=20261208-pill2" defer></script>
@@ -280,6 +280,15 @@
           </div>
           <p id="demo-bracket-status" class="demo-bracket-status" role="status"></p>
         </details>
+      </section>
+
+      <section class="arena-achievements home-band" id="achievements" aria-labelledby="achievements-title">
+        <header class="achievements-heading">
+          <div><p class="achievements-kicker">БОЕВОЙ ПУТЬ</p><h2 id="achievements-title">Достижения арены</h2><p class="achievements-lead">Твой путь бойца. Каждая победа оставляет след.</p></div>
+          <div class="achievements-total"><strong>70</strong><span>достижений</span></div>
+        </header>
+        <div class="achievements-toolbar"><div id="achievement-filters" class="achievement-filters" aria-label="Категории достижений"></div><button type="button" id="achievement-show-all" aria-expanded="false">Показать все достижения <span aria-hidden="true">＋</span></button></div>
+        <div id="home-achievement-list" class="home-achievement-list" aria-live="polite"></div>
       </section>
 
       <section class="arena-news-widget home-band" id="news" aria-labelledby="news-widget-title">
