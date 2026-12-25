@@ -122,8 +122,14 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
+    var iconIsTrusted = level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
+    var iconMarkup = iconIsTrusted
+      ? (data.icon.indexOf('uploads/achievements/') === 0
+        ? '<img class="bx-notice__achievement-image" src="' + data.icon + '" alt="" draggable="false">'
+        : data.icon)
+      : (NOTICE_ICONS[level] || NOTICE_ICONS.info);
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + iconMarkup + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
@@ -215,20 +221,20 @@
   /* --- Достижения ------------------------------------------------------- */
 
   var ACHIEVEMENTS = {
-    first_visit: { title: 'Первый вход', description: 'Добро пожаловать на арену BENDER X.' },
+    first_visit: { title: 'Первый вдох', description: 'Ты впервые пришёл на арену BX ARENA.' },
     returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
     all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
-    bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
-    registered: { title: 'В деле', description: 'Заявка на турнир отправлена.' },
+    bracket: { title: 'Призванный на турнир', description: 'Ты впервые зарегистрировался на официальный турнир.' },
+    registered: { title: 'Призыв Арены', description: 'Регистрация аккаунта принята. Проверь письмо для подтверждения.' },
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
   var ACHIEVEMENT_ICONS = {
- first_visit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.4 7l4.7.8-3.3 3.4.7 4.8-4.5-2.2-4.3 2.2.8-4.8L5.2 7.8 10 7z"/><path d="m8 16-1 5 5-2 5 2-1-5"/></svg>',
+ first_visit: 'uploads/achievements/11-presence-pervyy-vdok.png',
  returned: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M12 7v5l3 2"/></svg>',
  all_sections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.3 5 5.4.7-3.9 3.8.9 5.4-4.7-2.6-4.7 2.6.9-5.4-3.9-3.8 5.4-.7z"/></svg>',
- bracket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h3a3 3 0 0 1 3 3V15"/><path d="M4 17.5h5v-5H4zM9 15h3a3 3 0 0 0 3-3"/></svg>',
- registered: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 19 6v5.2c0 4.4-2.9 7.5-7 9.8-4.1-2.3-7-5.4-7-9.8V6z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg>',
+ bracket: 'uploads/achievements/36-tournament-prizvannyy-na-turnir.png',
+ registered: 'uploads/achievements/01-init-prizyv-areny.png',
  auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
  };
  var ACH_KEY = 'bx-achievements';
@@ -248,7 +254,7 @@
   }
 
   function unlockAchievement(id, delay) {
-    if (!ACHIEVEMENTS[id]) return false;
+    if (id !== 'registered' || !ACHIEVEMENTS[id]) return false;
     var state = readStore(ACH_KEY) || {};
     if (state[id]) return false;
     state[id] = Date.now();
@@ -276,27 +282,6 @@
 
   var ALL_SECTIONS = ['fighters', 'news', 'streams', 'rank', 'bracket', 'about'];
 
-  function trackAchievements() {
-    var key = pageKey();
-    var visits = readStore(VISIT_KEY) || {};
-    var firstEver = !readStore(ACH_KEY);
-    var previousDay = visits.__day || '';
-    var today = new Date().toDateString();
-
-    visits[key] = Date.now();
-    visits.__day = today;
-    writeStore(VISIT_KEY, visits);
-
-    var allSeen = ALL_SECTIONS.every(function (section) { return !!visits[section]; });
-
-    window.setTimeout(function () {
-      if (firstEver) unlockAchievement('first_visit');
-      else if (previousDay && previousDay !== today) unlockAchievement('returned');
-      if (allSeen) unlockAchievement('all_sections', 700);
-      if (key === 'bracket') unlockAchievement('bracket');
-    }, 6000);
-  }
-
   window.addEventListener('bx:toast', function (event) {
     var detail = event.detail;
     if (typeof detail === 'string') { toast(detail); return; }
@@ -305,16 +290,10 @@
     toast(data.message || data.text || '', data);
   });
 
-  // Заявка на турнир: ловим отправку любой формы регистрации.
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || !form.closest) return;
-    if (form.closest('.classic-register-panel, [data-bx-register], #register-form, form[name="register"]')) {
-      unlockAchievement('registered', 400);
-    }
-  }, true);
-
-  try { trackAchievements(); } catch (error) { /* no-op */ }
+  // «Призыв Арены» открывается только по событию успешного ответа signup API.
+  window.addEventListener('bx:registration-success', function () {
+    unlockAchievement('registered', 420);
+  });
 
   window.addEventListener('bx:auth-error', function (event) {
     var message = event.detail && event.detail.message;
@@ -342,10 +321,13 @@
     if (knownUserId === null) { knownUserId = id; return; }
     if (id === knownUserId) return;
     knownUserId = id;
-    if (session && session.user && id) unlockAchievement('auth');
     if (session && session.user) {
       var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
-      toast(name ? 'Ты на арене, ' + name : 'Вход выполнен. Добро пожаловать на арену.', { level: 'success' });
+      notify({
+        title: 'Добро пожаловать на арену',
+        description: name ? 'Рады видеть тебя, ' + name + '. Хороших боёв!' : 'Вход выполнен. Хороших боёв!',
+        level: 'achievement'
+      });
     } else {
       toast('Ты вышел из аккаунта. Арена будет ждать.', { level: 'info' });
     }
