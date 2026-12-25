@@ -78,6 +78,6 @@ renderAchievements();
 
 const tabs=[...document.querySelectorAll('[data-account-tab]')];
 function selectTab(tab){tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accountTab===tab)));$('profile-form').hidden=tab!=='profile';$('achievements-panel').hidden=tab!=='achievements';$('connections').hidden=tab!=='connections';$('password-settings').hidden=tab!=='security';$('session-panel').hidden=tab!=='security';if($('demo-settings'))$('demo-settings').hidden=tab!=='settings';}
-tabs.forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.accountTab)));selectTab('profile');
+tabs.forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.accountTab)));const requestedTab=new URLSearchParams(location.search).get('tab');selectTab(tabs.some(b=>b.dataset.accountTab===requestedTab)?requestedTab:'profile');
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
