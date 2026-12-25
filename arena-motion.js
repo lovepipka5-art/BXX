@@ -122,14 +122,8 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
-    var iconIsTrusted = level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
-    var iconMarkup = iconIsTrusted
-      ? (data.icon.indexOf('uploads/achievements/') === 0
-        ? '<img class="bx-notice__achievement-image" src="' + data.icon + '" alt="" draggable="false">'
-        : data.icon)
-      : (NOTICE_ICONS[level] || NOTICE_ICONS.info);
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + iconMarkup + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
@@ -221,21 +215,21 @@
   /* --- Достижения ------------------------------------------------------- */
 
   var ACHIEVEMENTS = {
-    first_visit: { title: 'Первый вдох', description: 'Ты впервые пришёл на арену BX ARENA.' },
+    first_visit: { title: 'Первый вход', description: 'Добро пожаловать на арену BENDER X.' },
     returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
     all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
-    bracket: { title: 'Призванный на турнир', description: 'Ты впервые зарегистрировался на официальный турнир.' },
-    registered: { title: 'Призыв Арены', description: 'Регистрация аккаунта принята. Проверь письмо для подтверждения.' },
+    bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
+    registered: { title: 'Первый шаг', description: 'Регистрация принята. Подтверди почту и выходи на арену.' },
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
   var ACHIEVEMENT_ICONS = {
- first_visit: 'uploads/achievements/11-presence-pervyy-vdok.png',
- returned: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M12 7v5l3 2"/></svg>',
- all_sections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.3 5 5.4.7-3.9 3.8.9 5.4-4.7-2.6-4.7 2.6.9-5.4-3.9-3.8 5.4-.7z"/></svg>',
- bracket: 'uploads/achievements/36-tournament-prizvannyy-na-turnir.png',
- registered: 'uploads/achievements/01-init-prizyv-areny.png',
- auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
+ first_visit: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 29 16l13 2-9.5 9 2.3 13L24 34l-10.8 6 2.3-13L6 18l13-2 5-12Z"/><path d="M17 43h14M19 38l-2 5m12-5 2 5"/><circle cx="24" cy="22" r="4"/></svg>',
+ returned: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 16a16 16 0 1 0 3 11"/><path d="M34 7v11h11M24 14v11l8 5"/><path d="m12 36 5-1-1 5"/></svg>',
+ all_sections: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="m24 6 4 14-4 4-4-4 4-14Zm18 18-14 4-4-4 4-4 14 4ZM24 42l-4-14 4-4 4 4-4 14ZM6 24l14-4 4 4-4 4-14-4Z"/></svg>',
+ bracket: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11v10H7zM30 30h11v10H30zM18 13h7a7 7 0 0 1 7 7v10M7 30h11V20H7zM18 35h7a7 7 0 0 0 7-7"/><path d="m21 23 4 4 8-9"/></svg>',
+ registered: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 16 7v11c0 10-6.5 17-16 22C14.5 39 8 32 8 22V11l16-7Z"/><path d="m16 24 5 5 11-12"/><path d="M16 12h16"/></svg>',
+ auth: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 13 8l8 3 3-5 3 5 8-3 5 8-4 7 4 9-10 4-6-5-6 5-10-4 4-9-4-7Z"/><path d="M15 23h7m4 0h7m-17 7 8-3 8 3M24 28v5"/><path d="M20 18v-3m8 3v-3"/></svg>'
  };
  var ACH_KEY = 'bx-achievements';
   var VISIT_KEY = 'bx-visits';
@@ -282,6 +276,27 @@
 
   var ALL_SECTIONS = ['fighters', 'news', 'streams', 'rank', 'bracket', 'about'];
 
+  function trackAchievements() {
+    var key = pageKey();
+    var visits = readStore(VISIT_KEY) || {};
+    var firstEver = !readStore(ACH_KEY);
+    var previousDay = visits.__day || '';
+    var today = new Date().toDateString();
+
+    visits[key] = Date.now();
+    visits.__day = today;
+    writeStore(VISIT_KEY, visits);
+
+    var allSeen = ALL_SECTIONS.every(function (section) { return !!visits[section]; });
+
+    window.setTimeout(function () {
+      if (firstEver) unlockAchievement('first_visit');
+      else if (previousDay && previousDay !== today) unlockAchievement('returned');
+      if (allSeen) unlockAchievement('all_sections', 700);
+      if (key === 'bracket') unlockAchievement('bracket');
+    }, 6000);
+  }
+
   window.addEventListener('bx:toast', function (event) {
     var detail = event.detail;
     if (typeof detail === 'string') { toast(detail); return; }
@@ -290,10 +305,13 @@
     toast(data.message || data.text || '', data);
   });
 
-  // «Призыв Арены» открывается только по событию успешного ответа signup API.
+  // Регистрационное достижение открывается только после успешного ответа auth API,
+  // а не при простой попытке отправить форму.
   window.addEventListener('bx:registration-success', function () {
     unlockAchievement('registered', 420);
   });
+
+  try { trackAchievements(); } catch (error) { /* no-op */ }
 
   window.addEventListener('bx:auth-error', function (event) {
     var message = event.detail && event.detail.message;
@@ -321,6 +339,7 @@
     if (knownUserId === null) { knownUserId = id; return; }
     if (id === knownUserId) return;
     knownUserId = id;
+    if (session && session.user && id) unlockAchievement('auth');
     if (session && session.user) {
       var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
       notify({
@@ -368,6 +387,7 @@
 
   function startLenis() {
     if (lenis || !LenisCtor) return;
+    if (!isHome && !body.classList.contains('arena-shell-page')) return;
     if (reduced() || !hoverQuery.matches) return;
     if (body.classList.contains('arena-admin')) return;
 
