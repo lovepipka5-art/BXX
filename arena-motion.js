@@ -76,6 +76,7 @@
     error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4h.01"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 9.5v4.2"/><path d="M12 16.8h.01"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>',
+    welcome: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg>',
     achievement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4.2a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 5.6H4.4v1a3.1 3.1 0 0 0 3.1 3.1"/><path d="M16.5 5.6h3.1v1a3.1 3.1 0 0 1-3.1 3.1"/><path d="M12 12.7V17"/><path d="M9.4 20.5h5.2"/><path d="M10.2 17h3.6l.6 3.5h-4.8l.6-3.5Z"/></svg>'
   };
 
@@ -123,7 +124,7 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
-    var trustedIcon = level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
+    var trustedIcon = (level === 'achievement' || level === 'welcome') && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
     var iconMarkup = trustedIcon
       ? (data.icon.indexOf('uploads/achievements/') === 0
         ? '<img class="bx-notice__achievement-image" src="' + data.icon + '" alt="" draggable="false">'
@@ -158,8 +159,20 @@
     }
 
     if (gsap && !reduced()) {
-      gsap.fromTo(card, { opacity: 0, y: 16, scale: 0.97 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' });
+      var entrance = gsap.timeline();
+      entrance.fromTo(card,
+        { autoAlpha: 0, x: 42, y: 0, scale: 0.96, filter: 'blur(5px)' },
+        { autoAlpha: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.56, ease: 'power3.out' });
+      var badge = card.querySelector('.bx-notice__icon');
+      if (badge && (level === 'achievement' || level === 'welcome')) {
+        entrance.fromTo(badge, { autoAlpha: 0, scale: 0.55, rotation: -14 },
+          { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.42, ease: 'back.out(2.1)' }, '-=0.3');
+      }
+      var reward = card.querySelector('.bx-notice__reward');
+      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.65, y: 7 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: 'back.out(2)' }, '-=0.23');
+    } else if (!reduced()) {
+      card.classList.add('bx-notice--entry-css');
     }
 
     if (seconds > 0) {
@@ -227,7 +240,7 @@
     returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
     all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
     bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
-    registered: { title: 'Первый шаг', description: 'Регистрация принята. Подтверди почту и выходи на арену.' },
+    registered: { title: 'Первый шаг', description: 'Аккаунт создан. Подтверди почту и выходи на арену.' },
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
@@ -389,10 +402,11 @@
   // ВРЕМЕННО: диагностическое приветствие появляется на каждой загрузке,
   // чтобы проверить видимость стека уведомлений на разных устройствах.
   notify({
-    title: 'Добро пожаловать на арену',
-    description: 'Первый заход на сайт. Временно показывается при каждом обновлении страницы.',
-    level: 'achievement',
-    icon: ACHIEVEMENT_ICONS.first_visit
+    title: 'Добро пожаловать',
+    description: 'Турнирная арена уже ждёт тебя.',
+    level: 'welcome',
+    icon: ACHIEVEMENT_ICONS.first_visit,
+    duration: 4200
   });
 
   var knownUserId = null;
