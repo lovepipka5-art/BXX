@@ -370,7 +370,7 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
    else if(selected==='register')result=await deadline(c.auth.signUp({email,password,options:{emailRedirectTo:redirect(),data:{display_name:name,bx_profile:{nickname:name,banner:'crimson',emblem:'BX'}}}}));
    else result=await deadline(c.auth.signInWithPassword({email,password}));
    if(result.error)throw result.error;
-   if(selected==='register')window.dispatchEvent(new CustomEvent('bx:registration-success'));
+   if(selected==='register')window.dispatchEvent(new CustomEvent('bx:registration-success',{detail:{userId:result.data?.user?.id||''}}));
    $('bx-auth-password').value='';
    if(result.data?.session){publish(result.data.session);if(authPage())location.href=accountURL;else close();}
    else {if(selected==='register')revealResend(email);announce(selected==='email'?'Если аккаунт с этой почтой существует, мы отправили ссылку для входа.':'Проверь почту и подтверди регистрацию. Если письмо не пришло, можно запросить его повторно после таймера.');}
