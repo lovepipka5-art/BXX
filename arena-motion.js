@@ -76,6 +76,7 @@
     error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4h.01"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 9.5v4.2"/><path d="M12 16.8h.01"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>',
+    welcome: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg>',
     achievement: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4.2a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 5.6H4.4v1a3.1 3.1 0 0 0 3.1 3.1"/><path d="M16.5 5.6h3.1v1a3.1 3.1 0 0 1-3.1 3.1"/><path d="M12 12.7V17"/><path d="M9.4 20.5h5.2"/><path d="M10.2 17h3.6l.6 3.5h-4.8l.6-3.5Z"/></svg>'
   };
 
@@ -111,6 +112,7 @@
     if (!title && !description) return null;
 
     var level = data.level || 'info';
+    var xpReward = data.progressionToken === XP_NOTIFY_TOKEN ? Math.max(0, Number(data.xpReward) || 0) : 0;
     if (!NOTICE_ICONS[level]) level = 'info';
 
     var key = title + '|' + description;
@@ -122,12 +124,19 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
+    var trustedIcon = (level === 'achievement' || level === 'welcome') && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
+    var iconMarkup = trustedIcon
+      ? (data.icon.indexOf('uploads/achievements/') === 0
+        ? '<img class="bx-notice__achievement-image" src="' + data.icon + '" alt="" draggable="false">'
+        : data.icon)
+      : (NOTICE_ICONS[level] || NOTICE_ICONS.info);
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + iconMarkup + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
       '</div>' +
+      (xpReward > 0 ? '<span class="bx-notice__reward"><b>+' + xpReward + '</b><small>XP</small></span>' : '') +
       '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
       '<span class="bx-notice__bar" aria-hidden="true"></span>';
 
@@ -150,8 +159,20 @@
     }
 
     if (gsap && !reduced()) {
-      gsap.fromTo(card, { opacity: 0, y: 16, scale: 0.97 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' });
+      var entrance = gsap.timeline();
+      entrance.fromTo(card,
+        { autoAlpha: 0, x: 42, y: 0, scale: 0.96, filter: 'blur(5px)' },
+        { autoAlpha: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.56, ease: 'power3.out' });
+      var badge = card.querySelector('.bx-notice__icon');
+      if (badge && (level === 'achievement' || level === 'welcome')) {
+        entrance.fromTo(badge, { autoAlpha: 0, scale: 0.55, rotation: -14 },
+          { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.42, ease: 'back.out(2.1)' }, '-=0.3');
+      }
+      var reward = card.querySelector('.bx-notice__reward');
+      if (reward) entrance.fromTo(reward, { autoAlpha: 0, scale: 0.65, y: 7 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: 'back.out(2)' }, '-=0.23');
+    } else if (!reduced()) {
+      card.classList.add('bx-notice--entry-css');
     }
 
     if (seconds > 0) {
@@ -219,19 +240,22 @@
     returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
     all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
     bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
-    registered: { title: 'В деле', description: 'Заявка на турнир отправлена.' },
+    registered: { title: 'Первый шаг', description: 'Аккаунт создан. Подтверди почту и выходи на арену.' },
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
   var ACHIEVEMENT_ICONS = {
- first_visit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.4 7l4.7.8-3.3 3.4.7 4.8-4.5-2.2-4.3 2.2.8-4.8L5.2 7.8 10 7z"/><path d="m8 16-1 5 5-2 5 2-1-5"/></svg>',
- returned: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M12 7v5l3 2"/></svg>',
- all_sections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.3 5 5.4.7-3.9 3.8.9 5.4-4.7-2.6-4.7 2.6.9-5.4-3.9-3.8 5.4-.7z"/></svg>',
- bracket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h3a3 3 0 0 1 3 3V15"/><path d="M4 17.5h5v-5H4zM9 15h3a3 3 0 0 0 3-3"/></svg>',
- registered: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 19 6v5.2c0 4.4-2.9 7.5-7 9.8-4.1-2.3-7-5.4-7-9.8V6z"/><path d="m8.5 11.8 2.2 2.2 4.8-5"/></svg>',
- auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
+ first_visit: 'uploads/achievements/01-init-prizyv-areny.png',
+ returned: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 16a16 16 0 1 0 3 11"/><path d="M34 7v11h11M24 14v11l8 5"/><path d="m12 36 5-1-1 5"/></svg>',
+ all_sections: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="m24 6 4 14-4 4-4-4 4-14Zm18 18-14 4-4-4 4-4 14 4ZM24 42l-4-14 4-4 4 4-4 14ZM6 24l14-4 4 4-4 4-14-4Z"/></svg>',
+ bracket: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11v10H7zM30 30h11v10H30zM18 13h7a7 7 0 0 1 7 7v10M7 30h11V20H7zM18 35h7a7 7 0 0 0 7-7"/><path d="m21 23 4 4 8-9"/></svg>',
+ registered: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 16 7v11c0 10-6.5 17-16 22C14.5 39 8 32 8 22V11l16-7Z"/><path d="m16 24 5 5 11-12"/><path d="M16 12h16"/></svg>',
+ auth: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 13 8l8 3 3-5 3 5 8-3 5 8-4 7 4 9-10 4-6-5-6 5-10-4 4-9-4-7Z"/><path d="M15 23h7m4 0h7m-17 7 8-3 8 3M24 28v5"/><path d="M20 18v-3m8 3v-3"/></svg>'
  };
  var ACH_KEY = 'bx-achievements';
+  var XP_KEY = 'bx-progression-v1';
+  var XP_NOTIFY_TOKEN = {};
+  var XP_REWARDS = { registered: 50 };
   var VISIT_KEY = 'bx-visits';
 
   function readStore(key) {
@@ -247,15 +271,71 @@
     try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* no-op */ }
   }
 
-  function unlockAchievement(id, delay) {
-    if (!ACHIEVEMENTS[id]) return false;
-    var state = readStore(ACH_KEY) || {};
+  function currentAccountKey() {
+    var auth = window.BXArenaAuth;
+    return (auth && auth.session && auth.session.user && auth.session.user.id) || 'guest';
+  }
+
+  function progressionStorageKey(accountId) { return XP_KEY + ':' + (accountId || currentAccountKey()); }
+  function achievementStorageKey(accountId) { return ACH_KEY + ':' + (accountId || currentAccountKey()); }
+
+  // XP ladder: each level costs 100 XP. Until match data is server-verified,
+  // only a successful account registration grants points.
+  function progressionState(accountId) {
+    var stored = readStore(progressionStorageKey(accountId)) || {};
+    var total = Math.max(0, Number(stored.total) || 0);
+    return { total: total, level: Math.floor(total / 100) + 1, current: total % 100 };
+  }
+
+  function updateProgressionUI(accountId) {
+    var panel = document.querySelector('[data-bx-progression]');
+    if (!panel) return;
+    var state = progressionState(accountId);
+    var fill = panel.querySelector('[data-bx-xp-fill]');
+    if (fill) fill.style.width = state.current + '%';
+    var level = panel.querySelector('[data-bx-xp-level]');
+    if (level) level.textContent = String(state.level);
+    var total = panel.querySelector('[data-bx-xp-total]');
+    if (total) total.textContent = String(state.total);
+    var left = panel.querySelector('[data-bx-xp-left]');
+    if (left) left.textContent = String(100 - state.current);
+    var bar = panel.querySelector('[role="progressbar"]');
+    if (bar) { bar.setAttribute('aria-valuenow', String(state.current)); bar.setAttribute('aria-valuetext', state.current + ' из 100 XP до следующего уровня'); }
+  }
+
+  function awardXP(amount, accountId) {
+    var previous = progressionState(accountId);
+    var total = previous.total + Math.max(0, Number(amount) || 0);
+    writeStore(progressionStorageKey(accountId), { total: total });
+    updateProgressionUI(accountId);
+    var next = progressionState(accountId);
+    if (next.level > previous.level) {
+      var panel = document.querySelector('[data-bx-progression]');
+      if (panel) {
+        panel.classList.remove('is-level-up');
+        void panel.offsetWidth;
+        panel.classList.add('is-level-up');
+        window.setTimeout(function () { panel.classList.remove('is-level-up'); }, 900);
+      }
+      window.dispatchEvent(new CustomEvent('bx:level-up', { detail: { level: next.level, total: next.total } }));
+    }
+    return next;
+  }
+  document.addEventListener('DOMContentLoaded', function () { updateProgressionUI(); });
+  updateProgressionUI();
+
+  function unlockAchievement(id, delay, accountId) {
+    if (id !== 'registered' || !ACHIEVEMENTS[id]) return false;
+    var key = achievementStorageKey(accountId);
+    var state = readStore(key) || {};
     if (state[id]) return false;
     state[id] = Date.now();
-    writeStore(ACH_KEY, state);
+    writeStore(key, state);
     var data = ACHIEVEMENTS[id];
     window.setTimeout(function () {
-      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], duration: 6200 });
+      var xp = XP_REWARDS[id] || 0;
+      if (xp) awardXP(xp, accountId);
+      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], xpReward: xp, progressionToken: XP_NOTIFY_TOKEN, duration: 6800 });
     }, delay || 0);
     return true;
   }
@@ -305,14 +385,12 @@
     toast(data.message || data.text || '', data);
   });
 
-  // Заявка на турнир: ловим отправку любой формы регистрации.
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || !form.closest) return;
-    if (form.closest('.classic-register-panel, [data-bx-register], #register-form, form[name="register"]')) {
-      unlockAchievement('registered', 400);
-    }
-  }, true);
+  // Регистрационное достижение открывается только после успешного ответа auth API,
+  // а не при простой попытке отправить форму.
+  window.addEventListener('bx:registration-success', function (event) {
+    var accountId = event.detail && event.detail.userId;
+    unlockAchievement('registered', 420, accountId);
+  });
 
   try { trackAchievements(); } catch (error) { /* no-op */ }
 
@@ -321,16 +399,22 @@
     if (message) toast(message, { level: 'error' });
   });
 
-  // Долой лишний шум при первой загрузке: приветствие показываем только
-  // если пользователь действительно вошёл сейчас.
+  // ВРЕМЕННО: диагностическое приветствие появляется на каждой загрузке,
+  // чтобы проверить видимость стека уведомлений на разных устройствах.
+  notify({
+    title: 'Добро пожаловать',
+    description: 'Турнирная арена уже ждёт тебя.',
+    level: 'welcome',
+    icon: ACHIEVEMENT_ICONS.first_visit,
+    duration: 4200
+  });
+
   var knownUserId = null;
 
   function userIdOf(session) {
     return (session && session.user && session.user.id) || '';
   }
 
-  // Базовое состояние сессии фиксируем после загрузки: восстановление сессии
-  // при открытии страницы не должно выглядеть как новый вход.
   setTimeout(function () {
     var auth = window.BXArenaAuth;
     knownUserId = userIdOf(auth && auth.session);
@@ -342,11 +426,7 @@
     if (knownUserId === null) { knownUserId = id; return; }
     if (id === knownUserId) return;
     knownUserId = id;
-    if (session && session.user && id) unlockAchievement('auth');
-    if (session && session.user) {
-      var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
-      toast(name ? 'Ты на арене, ' + name : 'Вход выполнен. Добро пожаловать на арену.', { level: 'success' });
-    } else {
+    if (!session || !session.user) {
       toast('Ты вышел из аккаунта. Арена будет ждать.', { level: 'info' });
     }
   });
@@ -386,6 +466,7 @@
 
   function startLenis() {
     if (lenis || !LenisCtor) return;
+    if (!isHome && !body.classList.contains('arena-shell-page')) return;
     if (reduced() || !hoverQuery.matches) return;
     if (body.classList.contains('arena-admin')) return;
 
@@ -1951,10 +2032,10 @@
   api.toast = toast;
   api.motion = motion;
   api.achievements = {
-    unlock: unlockAchievement,
     list: function () { return ACHIEVEMENTS; },
-    seen: function () { return readStore(ACH_KEY) || {}; }
+    seen: function () { return readStore(achievementStorageKey()) || {}; }
   };
+  api.progression = { snapshot: progressionState };
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();
     prepareEntrance();
