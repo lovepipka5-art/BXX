@@ -219,7 +219,7 @@
     returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
     all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
     bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
-    registered: { title: 'В деле', description: 'Заявка на турнир отправлена.' },
+    registered: { title: 'Первый шаг', description: 'Регистрация принята. Подтверди почту и выходи на арену.' },
     auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
   };
 
@@ -305,14 +305,11 @@
     toast(data.message || data.text || '', data);
   });
 
-  // Заявка на турнир: ловим отправку любой формы регистрации.
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || !form.closest) return;
-    if (form.closest('.classic-register-panel, [data-bx-register], #register-form, form[name="register"]')) {
-      unlockAchievement('registered', 400);
-    }
-  }, true);
+  // Регистрационное достижение открывается только после успешного ответа auth API,
+  // а не при простой попытке отправить форму.
+  window.addEventListener('bx:registration-success', function () {
+    unlockAchievement('registered', 420);
+  });
 
   try { trackAchievements(); } catch (error) { /* no-op */ }
 
@@ -386,6 +383,7 @@
 
   function startLenis() {
     if (lenis || !LenisCtor) return;
+    if (!isHome && !body.classList.contains('arena-shell-page')) return;
     if (reduced() || !hoverQuery.matches) return;
     if (body.classList.contains('arena-admin')) return;
 
