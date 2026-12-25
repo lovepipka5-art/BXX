@@ -122,8 +122,14 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
+    var trustedIcon = level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; });
+    var iconMarkup = trustedIcon
+      ? (data.icon.indexOf('uploads/achievements/') === 0
+        ? '<img class="bx-notice__achievement-image" src="' + data.icon + '" alt="" draggable="false">'
+        : data.icon)
+      : (NOTICE_ICONS[level] || NOTICE_ICONS.info);
     card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
+      '<span class="bx-notice__icon" aria-hidden="true">' + iconMarkup + '</span>' +
       '<div class="bx-notice__text">' +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
@@ -224,7 +230,7 @@
   };
 
   var ACHIEVEMENT_ICONS = {
- first_visit: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 29 16l13 2-9.5 9 2.3 13L24 34l-10.8 6 2.3-13L6 18l13-2 5-12Z"/><path d="M17 43h14M19 38l-2 5m12-5 2 5"/><circle cx="24" cy="22" r="4"/></svg>',
+ first_visit: 'uploads/achievements/01-init-prizyv-areny.png',
  returned: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 16a16 16 0 1 0 3 11"/><path d="M34 7v11h11M24 14v11l8 5"/><path d="m12 36 5-1-1 5"/></svg>',
  all_sections: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="m24 6 4 14-4 4-4-4 4-14Zm18 18-14 4-4-4 4-4 14 4ZM24 42l-4-14 4-4 4 4-4 14ZM6 24l14-4 4 4-4 4-14-4Z"/></svg>',
  bracket: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11v10H7zM30 30h11v10H30zM18 13h7a7 7 0 0 1 7 7v10M7 30h11V20H7zM18 35h7a7 7 0 0 0 7-7"/><path d="m21 23 4 4 8-9"/></svg>',
@@ -323,7 +329,8 @@
   notify({
     title: 'Добро пожаловать на арену',
     description: 'Первый заход на сайт. Временно показывается при каждом обновлении страницы.',
-    level: 'achievement'
+    level: 'achievement',
+    icon: ACHIEVEMENT_ICONS.first_visit
   });
 
   var knownUserId = null;
