@@ -43,41 +43,8 @@ run(async()=>{if(!user)throw Error('Сначала войди в аккаунт.
 document.querySelectorAll('[data-demo-setting]').forEach(el=>el.addEventListener('change',()=>{if(!demoMode)return;demoData.settings[el.dataset.demoSetting]=el.checked;saveDemo();message('Настройка сохранена в браузере.');}));
 $('demo-reset').addEventListener('click',()=>{if(!demoMode)return;try{localStorage.removeItem(DEMO_KEY);}catch{}demoData={...demoDefaults,settings:{...demoDefaults.settings}};renderDemo();message('Демо-профиль сброшен к исходным данным.');});
 
-const achievementGroups=[
-['ПОСВЯЩЕНИЕ','Призыв Арены|Создай аккаунт BX ARENA.','Избранный|Заверши оформление профиля игрока.','Новое имя в летописи|Сохрани уникальный никнейм.','Лицо бойца|Добавь аватар и описание профиля.','История начинается|Укажи своего основного бойца.','Полное посвящение|Заполни все основные поля профиля.','Связь с внешним миром|Подключи подтверждённый игровой аккаунт.','Наследие бойца|Опубликуй заполненный профиль.','Знак принадлежности|Выбери эмблему BX ARENA.','Возвращение в мир живых|Вернись на арену после перерыва.'],
-['ПРИСУТСТВИЕ','Первый вдох|Посети арену после регистрации.','Постоянный гость|Заходи на арену несколько дней подряд.','Непоколебимый|Поддерживай регулярную активность.','Дух воина|Будь активен на арене в течение недели.','Железная дисциплина|Сохраняй серию ежедневных посещений.','Легенда возвращается|Вернись после длительного отсутствия.','Верность клану|Участвуй в жизни сообщества.','Ночной охотник|Посети арену в ночное время.','Ранний вызов|Посети арену ранним утром.','Вечный странник|Набери продолжительную историю активности.'],
-['КРОВЬ И СТАЛЬ','Первый вызов|Сыграй первый подтверждённый матч.','Кровь на песке|Одержи первую победу.','Горький урок|Получи первое поражение и продолжи путь.','Боец без страха|Сыграй серию матчей.','Закалённый в битвах|Набери установленное число матчей.','Ветеран арены|Проведи много официальных матчей.','Неудержимый|Одержи серию побед.','Без пощады|Выиграй несколько матчей подряд.','Серия возмездия|Победи соперника после поражения ему.','Последний выживший|Выиграй решающий матч серии.','Сокрушитель|Победи сильного соперника по рейтингу.','Машина войны|Набери крупную серию побед.','Палач легенд|Победи игрока из верхушки рейтинга.','Непобеждённый|Заверши серию матчей без поражений.','Тысяча битв|Достигни большого общего числа матчей.'],
-['ТУРНИРНАЯ СЛАВА','Призванный на турнир|Зарегистрируйся на первый турнир.','Вступивший в битву|Сыграй первый матч турнира.','Первая кровь турнира|Одержи первую турнирную победу.','Выживший в отборе|Пройди отборочный этап.','Полуфиналист|Дойди до полуфинала турнира.','На пороге величия|Выйди в финал турнира.','Первый трофей|Выиграй первый турнир.','Чемпион арены|Стань чемпионом турнира.','Защитник короны|Выиграй турнир повторно.','Двукратный чемпион|Завоюй два чемпионских титула.','Властелин турниров|Собери несколько титулов.','Бессмертная легенда|Заверши сезон с чемпионским титулом.'],
-['РЕЙТИНГ И МАСТЕРСТВО','Первый шаг к вершине|Получи первый подтверждённый рейтинг.','Претендент|Поднимись в рейтинговой таблице.','Среди избранных|Войди в верхнюю часть рейтинга.','Элитный боец|Достигни высокого рейтингового дивизиона.','Кошмар рейтинга|Победи нескольких рейтинговых соперников подряд.','Вершина мира|Займи первое место рейтинга.','Несокрушимый рейтинг|Удерживай высокую позицию несколько обновлений.','Король сезона|Заверши сезон на первом месте.'],
-['СООБЩЕСТВО','Голос арены|Оставь первый одобренный комментарий.','Связанные судьбой|Добавь первого подтверждённого друга.','Союзник|Помоги новичку освоиться на арене.','Уважаемый боец|Получи отметки уважения от игроков.','Голос сообщества|Набери активность в обсуждениях.','Наставник|Помоги нескольким новым игрокам.','Душа BX ARENA|Стань заметным участником сообщества.'],
-['ТАЙНЫЕ ДОСТИЖЕНИЯ','Fatality!|Заверши матч специальным игровым условием.','Flawless Victory|Выиграй матч, не проиграв раунд.','Comeback|Выиграй матч после критического отставания.','Против всех|Победи нескольких соперников в одном событии.','Проклятие девяти поражений|Прерви длинную серию поражений победой.','Тайна Древних|Открой скрытое условие события.','Последний из легенд|Победи действующего чемпиона.','Mortal Kombat|Собери набор ключевых боевых достижений.']
-];
-const achievementIcons=['mask','fist','target','bolt','trophy','crown','shield','medal','skull','laurel','gloves','bracket','flawless','dragon'];
-const iconPaths={
-mask:'<path d="M4 5 12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11z"/><path d="m6 10 4 1 2-2 2 2 4-1M9 15h6"/>',
-fist:'<path d="M4 12V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M4 12h5"/>',
-target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',
-trophy:'<path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v6m-5 2h10"/>',
-crown:'<path d="m3 7 5 4 4-7 4 7 5-4-2 13H5z"/><path d="M5 16h14"/>',
-shield:'<path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/>',
-medal:'<circle cx="12" cy="14" r="6"/><path d="m8 8-2-6h5l1 6m4 0 2-6h-5l-1 6m0 4v4m-2-2h4"/>',
-skull:'<path d="M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14z"/><circle cx="9" cy="11" r="1.5"/><circle cx="15" cy="11" r="1.5"/><path d="M10 16h4m-2 0v4"/>',
-laurel:'<path d="M5 20C2 15 3 7 8 4c1 4 0 7-2 9m13 7c3-5 2-13-3-16-1 4 0 7 2 9M7 17l3-2m7 2-3-2M9 8l2 2m4-2-2 2"/>',
-gloves:'<path d="M7 21c-2-2-3-5-3-8V8a2 2 0 0 1 4 0v4-8a2 2 0 0 1 4 0v7-6a2 2 0 0 1 4 0v7-4a2 2 0 0 1 4 0v6c0 4-2 7-5 9z"/>',
-bracket:'<path d="M4 3v6h6m4 0h6V3M4 21v-6h6m4 0h6v6M10 6l4 6-4 6m4-6h4"/>',
-flawless:'<path d="m12 2 2.5 6 6.5.5-5 4 1.5 7L12 16l-5.5 3.5L8 12.5l-5-4L9.5 8z"/>',
-dragon:'<path d="M4 17c5-1 5-7 10-8 2-.5 4 .5 6 2-3 0-4 2-5 4 2 0 3 1 4 3-4-1-6 0-8 3m-3-8-4-2 1 5"/>'
-};
-function renderAchievements(){
- const root=$('achievement-list');if(!root)return;
- const rows=achievementGroups.map((group,gi)=>'<section class="achievement-group"><h3>'+group[0]+'</h3><div class="achievement-grid">'+group.slice(1).map((entry,i)=>{const [name,condition]=entry.split('|');const icon=achievementIcons[(gi*3+i)%achievementIcons.length];const rarity=i===group.length-2?'epic':i===group.length-1?'legendary':i%4===2?'rare':i%3===1?'uncommon':'common';return '<article class="achievement-card is-locked" aria-label="'+name+'. Пока не получено."><div class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+iconPaths[icon]+'</svg><span>×</span></div><div class="achievement-copy"><div class="achievement-card-top"><strong>'+name+'</strong><i class="rarity-'+rarity+'">'+({common:'ОБЫЧНОЕ',uncommon:'НЕОБЫЧНОЕ',rare:'РЕДКОЕ',epic:'ЭПИЧЕСКОЕ',legendary:'ЛЕГЕНДАРНОЕ'})[rarity]+'</i></div><p>'+condition+'</p></div></article>';}).join('')+'</div></section>').join('');
- root.innerHTML=rows;
-}
-renderAchievements();
-
 const tabs=[...document.querySelectorAll('[data-account-tab]')];
-function selectTab(tab){tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accountTab===tab)));$('profile-form').hidden=tab!=='profile';$('achievements-panel').hidden=tab!=='achievements';$('connections').hidden=tab!=='connections';$('password-settings').hidden=tab!=='security';$('session-panel').hidden=tab!=='security';if($('demo-settings'))$('demo-settings').hidden=tab!=='settings';}
+function selectTab(tab){tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accountTab===tab)));$('profile-form').hidden=tab!=='profile';$('connections').hidden=tab!=='connections';$('password-settings').hidden=tab!=='security';$('session-panel').hidden=tab!=='security';if($('demo-settings'))$('demo-settings').hidden=tab!=='settings';}
 tabs.forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.accountTab)));const requestedTab=new URLSearchParams(location.search).get('tab');selectTab(tabs.some(b=>b.dataset.accountTab===requestedTab)?requestedTab:'profile');
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
