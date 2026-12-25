@@ -110,6 +110,7 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 .bx-notice__icon svg { display: block; width: 17px; height: 17px; }
+.bx-notice__achievement-image { display: block; width: 50px; height: 50px; object-fit: contain; }
 
 .bx-notice__text { min-width: 0; }
 
@@ -177,20 +178,25 @@ html.lenis { scroll-behavior: auto !important; }
   border-left-color: #e10613;
   background: linear-gradient(112deg, #221610 0%, #140d0b 70%, #241a0c 100%);
 }
+.bx-notice--achievement { grid-template-columns: 54px minmax(0, 1fr) 20px; }
 .bx-notice--achievement .bx-notice__icon {
-  border-color: #e1061366;
-  background: linear-gradient(145deg,#3a1018,#1b0a10);
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #ff6570;
 }
+.bx-notice--achievement .bx-notice__icon svg { width: 40px; height: 40px; }
 .bx-notice--achievement .bx-notice__bar { background: linear-gradient(90deg, #e10613, #ff5966); }
 
 @media (max-width: 760px) {
   .bx-stack {
-    top: 70px;
+    top: auto;
     right: 12px;
-    bottom: auto;
-    left: 12px;
-    width: auto;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    width: min(88vw, 340px);
   }
   .bx-notice { margin-bottom: -58px; padding: 9px 10px 12px 11px; }
   .bx-stack:hover .bx-notice,
