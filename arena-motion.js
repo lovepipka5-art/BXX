@@ -318,55 +318,32 @@
     if (message) toast(message, { level: 'error' });
   });
 
-  // Приветствие показываем один раз для каждого аккаунта и при явном входе,
-  // и при первом восстановлении сохранённой сессии после загрузки страницы.
+  // ВРЕМЕННО: диагностическое приветствие появляется на каждой загрузке,
+  // чтобы проверить видимость стека уведомлений на разных устройствах.
+  notify({
+    title: 'Добро пожаловать на арену',
+    description: 'Первый заход на сайт. Временно показывается при каждом обновлении страницы.',
+    level: 'achievement'
+  });
+
   var knownUserId = null;
 
   function userIdOf(session) {
     return (session && session.user && session.user.id) || '';
   }
 
-  function showWelcomeOnce(session) {
-    var id = userIdOf(session);
-    if (!id) return;
-    var key = 'bx-welcome-toast-v1:' + id;
-    if (readStore(key)) return;
-    writeStore(key, true);
-    var user = session.user;
-    var name = user.user_metadata && (user.user_metadata.display_name || user.user_metadata.full_name);
-    notify({
-      title: 'Добро пожаловать на арену',
-      description: name ? 'Рады видеть тебя, ' + name + '. Хороших боёв!' : 'Вход выполнен. Хороших боёв!',
-      level: 'achievement'
-    });
-  }
-
-  // При обычном восстановлении сессии событие auth уже могло пройти до
-  // регистрации слушателя — сверяем текущую сессию после инициализации auth.
   setTimeout(function () {
     var auth = window.BXArenaAuth;
-    var session = auth && auth.session;
-    knownUserId = userIdOf(session);
-    if (session && session.user) showWelcomeOnce(session);
+    knownUserId = userIdOf(auth && auth.session);
   }, 1200);
 
   window.addEventListener('bx:auth', function (event) {
     var session = event.detail && event.detail.session;
     var id = userIdOf(session);
-    if (knownUserId === null) {
-      knownUserId = id;
-      if (session && session.user) showWelcomeOnce(session);
-      return;
-    }
-    if (id === knownUserId) {
-      if (session && session.user) showWelcomeOnce(session);
-      return;
-    }
+    if (knownUserId === null) { knownUserId = id; return; }
+    if (id === knownUserId) return;
     knownUserId = id;
-    if (session && session.user && id) unlockAchievement('auth');
-    if (session && session.user) {
-      showWelcomeOnce(session);
-    } else {
+    if (!session || !session.user) {
       toast('Ты вышел из аккаунта. Арена будет ждать.', { level: 'info' });
     }
   });

@@ -186,11 +186,11 @@ html.lenis { scroll-behavior: auto !important; }
 
 @media (max-width: 760px) {
   .bx-stack {
-    top: 70px;
+    top: auto;
     right: 12px;
-    bottom: auto;
-    left: 12px;
-    width: auto;
+    bottom: 14px;
+    left: auto;
+    width: min(88vw, 340px);
   }
   .bx-notice { margin-bottom: -58px; padding: 9px 10px 12px 11px; }
   .bx-stack:hover .bx-notice,
