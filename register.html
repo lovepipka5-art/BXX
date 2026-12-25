@@ -10,15 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="arena-navigation.css?v=4">
-  <link rel="stylesheet" href="arena-auth.css?v=61">
+  <link rel="preload" as="image" href="uploads/bx-auth-bg-poster.jpg?v=2" media="(min-width:681px)" fetchpriority="high">
+  <link rel="preload" as="image" href="uploads/bx-auth-bg-tall-poster.jpg?v=2" media="(max-width:680px)" fetchpriority="high">
+  <link rel="stylesheet" href="arena-navigation.css?v=5">
+  <link rel="stylesheet" href="arena-auth.css?v=130">
   <link rel="stylesheet" href="arena-editorial.css?v=1">
-  <link rel="stylesheet" href="arena-notification-panel.css?v=1">
-  <script src="arena-navigation.js?v=8" defer></script>
+  <script src="arena-navigation.js?v=9" defer></script>
   <script src="arena-notifications.js?v=1" defer></script>
-  <script src="arena-auth.js?v=34" defer></script>
+  <script src="arena-auth.js?v=66" defer></script>
   <script src="arena-auth-topbar.js?v=1" defer></script>
-  <script src="arena-auth-motion.js?v=16" defer></script></head>
+  <script src="arena-auth-motion.js?v=19" defer></script>
+  <link rel="stylesheet" href="arena-notification-panel.css?v=1">
+</head>
 <body class="bx-auth-page" data-bx-auth-mode="register">
   <header class="topbar bx-auth-topbar">
     <button type="button" class="menu-button" id="menu-toggle" aria-label="Открыть меню" aria-controls="bx-navigation" aria-expanded="false">
@@ -37,7 +40,6 @@
       <a href="Турнирная%20сетка.dc.html">Турниры</a>
       <a href="Новости%20арены.dc.html">Новости</a>
     </nav>
-  </header>
   <div class="bx-auth-topright">
     <div class="bx-topbar-tools">
       <div class="bx-search">
@@ -71,6 +73,7 @@
     </div>
     <a class="bx-auth-home-link" href="Bender X Arena.dc.html"><svg class="bx-auth-home-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span class="bx-auth-home-label">На главную</span></a>
   </div>
+  </header>
   <div id="bx-auth-bg-mark" aria-hidden="true"><img src="uploads/1784499586717-019f7c76-1764-77c6-9c60-732c8958b10c.png" alt=""></div>
   <div id="bx-auth-root"><h1 class="bx-auth-visually-hidden">Регистрация игрока BX ARENA</h1></div>
   <noscript>
