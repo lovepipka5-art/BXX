@@ -70,6 +70,7 @@
   var noticeStack = null;
   var NOTICE_LIMIT = 3;
   var lastNotice = { key: '', at: 0 };
+  var NOTICE_DELAY_TOKEN = {};
 
   var NOTICE_ICONS = {
     success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -97,7 +98,21 @@
     if (card.bxBar) { try { card.bxBar.kill(); } catch (error) { /* no-op */ } }
     var remove = function () { if (card.parentNode) card.parentNode.removeChild(card); };
     if (gsap && !reduced()) {
-      gsap.to(card, { opacity: 0, y: 10, scale: 0.97, duration: 0.24, ease: 'power2.in', onComplete: remove });
+      if (card.bxEntrance) card.bxEntrance.kill();
+      var isAchievement = card.classList.contains('bx-notice--achievement') || card.classList.contains('bx-notice--welcome');
+      if (isAchievement) {
+        var exit = gsap.timeline({ onComplete: remove });
+        var copy = card.querySelector('.bx-notice__text');
+        var badge = card.querySelector('.bx-notice__icon');
+        var reward = card.querySelector('.bx-notice__reward');
+        if (copy) exit.to(copy, { autoAlpha: 0, y: -5, duration: 0.16, ease: 'power1.in' }, 0);
+        if (reward) exit.to(reward, { autoAlpha: 0, y: -5, scale: 0.82, duration: 0.19, ease: 'power1.in' }, 0.02);
+        if (badge) exit.to(badge, { autoAlpha: 0, x: -8, scale: 0.82, rotation: 10, duration: 0.2, ease: 'power2.in' }, 0.03);
+        exit.to(card, { autoAlpha: 0, x: 28, scale: 0.98, duration: 0.26, ease: 'power2.in' }, 0.1);
+        card.bxExit = exit;
+      } else {
+        gsap.to(card, { opacity: 0, y: 10, scale: 0.97, duration: 0.24, ease: 'power2.in', onComplete: remove });
+      }
     } else {
       remove();
     }
@@ -114,6 +129,14 @@
     var level = data.level || 'info';
     var xpReward = data.progressionToken === XP_NOTIFY_TOKEN ? Math.max(0, Number(data.xpReward) || 0) : 0;
     if (!NOTICE_ICONS[level]) level = 'info';
+
+    if ((level === 'achievement' || level === 'welcome') && data.noticeDelayToken !== NOTICE_DELAY_TOKEN) {
+      var queuedPayload = {};
+      Object.keys(data).forEach(function (name) { queuedPayload[name] = data[name]; });
+      queuedPayload.noticeDelayToken = NOTICE_DELAY_TOKEN;
+      window.setTimeout(function () { notify(queuedPayload); }, 2000);
+      return null;
+    }
 
     var key = title + '|' + description;
     var now = Date.now();
@@ -161,8 +184,9 @@
     if (gsap && !reduced() && (level === 'achievement' || level === 'welcome')) {
       var entrance = gsap.timeline();
       entrance.fromTo(card,
-        { autoAlpha: 0, x: 24, clipPath: 'inset(0 0 0 100%)' },
-        { autoAlpha: 1, x: 0, clipPath: 'inset(0 0 0 0%)', duration: 0.48, ease: 'power4.out', onComplete: function () { gsap.set(card, { clearProps: 'clipPath' }); } });
+        { autoAlpha: 0, x: 32, scale: 0.98 },
+        { autoAlpha: 1, x: 0, scale: 1, duration: 0.48, ease: 'power3.out' });
+      card.bxEntrance = entrance;
       var badge = card.querySelector('.bx-notice__icon');
       if (badge) entrance.fromTo(badge, { autoAlpha: 0, scale: 0.42, rotation: -18 },
         { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.48, ease: 'back.out(2.4)' }, '-=0.22');
@@ -393,7 +417,7 @@
   // а не при простой попытке отправить форму.
   window.addEventListener('bx:registration-success', function (event) {
     var accountId = event.detail && event.detail.userId;
-    unlockAchievement('registered', 420, accountId);
+    unlockAchievement('registered', 0, accountId);
   });
 
   try { trackAchievements(); } catch (error) { /* no-op */ }
