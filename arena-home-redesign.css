@@ -267,3 +267,14 @@
 @media (prefers-reduced-motion:reduce) {
   .bx-home .hero-fighter-card > img,.bx-home .hero-secondary .icon,.bx-home .mode-art { transition:none; }
 }
+.bx-home .classic-register .register-cup {
+  position:absolute;
+  z-index:0;
+  left:1%;
+  bottom:0;
+  width:auto;
+  max-width:min(38vw,420px);
+  max-height:88%;
+  opacity:.15;
+  pointer-events:none;
+}
