@@ -111,6 +111,7 @@
     if (!title && !description) return null;
 
     var level = data.level || 'info';
+    var xpReward = data.progressionToken === XP_NOTIFY_TOKEN ? Number(data.xpReward) || 0 : 0;
     if (!NOTICE_ICONS[level]) level = 'info';
 
     var key = title + '|' + description;
@@ -125,9 +126,11 @@
     card.innerHTML =
       '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
       '<div class="bx-notice__text">' +
+        (level === 'achievement' ? '<span class="bx-notice__eyebrow">ДОСТИЖЕНИЕ РАЗБЛОКИРОВАНО</span>' : '') +
         (title ? '<p class="bx-notice__title"></p>' : '') +
         (description ? '<p class="bx-notice__desc"></p>' : '') +
       '</div>' +
+      (xpReward > 0 ? '<span class="bx-notice__reward"><b>+' + xpReward + '</b><small>XP</small></span>' : '') +
       '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
       '<span class="bx-notice__bar" aria-hidden="true"></span>';
 
@@ -232,7 +235,9 @@
  auth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.8 14.5 5l3.3-.1 1.1 3.1 2.3 2.4-1.2 3.1.1 3.3-3.1 1.1-2.4 2.3-3.1-1.2-3.3.1-1.1-3.1-2.3-2.4 1.2-3.1-.1-3.3L9 6.1z"/><path d="m8.5 12.2 2.2 2.2 4.8-4.8"/></svg>'
  };
  var ACH_KEY = 'bx-achievements';
-  var VISIT_KEY = 'bx-visits';
+  var XP_KEY = 'bx-progression-v1';
+  var XP_NOTIFY_TOKEN = {};
+  var XP_REWARDS = { first_visit: 0, returned: 0, all_sections: 0, bracket: 0, registered: 0, auth: 50 };
 
   function readStore(key) {
     try {
@@ -247,54 +252,78 @@
     try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* no-op */ }
   }
 
+  // One level per 100 XP. Only confirmed sign-in currently grants XP;
+  // page visits, clicks and client-side form submits are not reward sources.
+  function currentAccountKey() {
+    var auth = window.BXArenaAuth;
+    return (auth && auth.session && auth.session.user && auth.session.user.id) || 'guest';
+  }
+
+  function progressionStorageKey() {
+    return XP_KEY + ':' + currentAccountKey();
+  }
+
+  function achievementStorageKey() {
+    return ACH_KEY + ':' + currentAccountKey();
+  }
+
+  function progressionState() {
+    var stored = readStore(progressionStorageKey()) || {};
+    var total = Math.max(0, Number(stored.total) || 0);
+    return { total: total, level: Math.floor(total / 100) + 1, current: total % 100 };
+  }
+
+  function updateProgressionUI() {
+    var panel = document.querySelector('[data-bx-progression]');
+    if (!panel) return;
+    var state = progressionState();
+    var fill = panel.querySelector('[data-bx-xp-fill]');
+    if (fill) fill.style.width = state.current + '%';
+    var level = panel.querySelector('[data-bx-xp-level]');
+    if (level) level.textContent = String(state.level);
+    var total = panel.querySelector('[data-bx-xp-total]');
+    if (total) total.textContent = String(state.total);
+    var left = panel.querySelector('[data-bx-xp-left]');
+    if (left) left.textContent = String(100 - state.current);
+    var bar = panel.querySelector('[role="progressbar"]');
+    if (bar) { bar.setAttribute('aria-valuenow', String(state.current)); bar.setAttribute('aria-valuetext', state.current + ' из 100 XP до следующего уровня'); }
+  }
+
+  function awardXP(amount) {
+    var previous = progressionState();
+    var total = previous.total + Math.max(0, Number(amount) || 0);
+    writeStore(progressionStorageKey(), { total: total });
+    updateProgressionUI();
+    var next = progressionState();
+    if (next.level > previous.level) {
+      var panel = document.querySelector('[data-bx-progression]');
+      if (panel) {
+        panel.classList.remove('is-level-up');
+        void panel.offsetWidth;
+        panel.classList.add('is-level-up');
+        window.setTimeout(function () { panel.classList.remove('is-level-up'); }, 900);
+      }
+      window.dispatchEvent(new CustomEvent('bx:level-up', { detail: { level: next.level, total: next.total } }));
+    }
+    return next;
+  }
+  document.addEventListener('DOMContentLoaded', updateProgressionUI);
+  updateProgressionUI();
+
   function unlockAchievement(id, delay) {
     if (!ACHIEVEMENTS[id]) return false;
-    var state = readStore(ACH_KEY) || {};
+    var key = achievementStorageKey();
+    var state = readStore(key) || {};
     if (state[id]) return false;
     state[id] = Date.now();
-    writeStore(ACH_KEY, state);
+    writeStore(key, state);
     var data = ACHIEVEMENTS[id];
     window.setTimeout(function () {
-      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], duration: 6200 });
+      var xp = XP_REWARDS[id] || 0;
+      if (xp) awardXP(xp);
+      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], xpReward: xp, progressionToken: XP_NOTIFY_TOKEN, duration: 6800 });
     }, delay || 0);
     return true;
-  }
-
-  function pageKey() {
-    var file = (window.location.pathname.split('/').pop() || 'index').replace(/%20/g, ' ');
-    try { file = decodeURIComponent(file); } catch (error) { /* no-op */ }
-    if (!file || file === 'index.html' || file.indexOf('Bender') === 0) return 'home';
-    if (file.indexOf('Бойцы') === 0) return 'fighters';
-    if (file.indexOf('Новости') === 0) return 'news';
-    if (file.indexOf('Расписание') === 0) return 'streams';
-    if (file.indexOf('Топ') === 0) return 'rank';
-    if (file.indexOf('Турнирная') === 0) return 'bracket';
-    if (file.indexOf('О арене') === 0) return 'about';
-    if (file.indexOf('account') === 0) return 'account';
-    return 'other';
-  }
-
-  var ALL_SECTIONS = ['fighters', 'news', 'streams', 'rank', 'bracket', 'about'];
-
-  function trackAchievements() {
-    var key = pageKey();
-    var visits = readStore(VISIT_KEY) || {};
-    var firstEver = !readStore(ACH_KEY);
-    var previousDay = visits.__day || '';
-    var today = new Date().toDateString();
-
-    visits[key] = Date.now();
-    visits.__day = today;
-    writeStore(VISIT_KEY, visits);
-
-    var allSeen = ALL_SECTIONS.every(function (section) { return !!visits[section]; });
-
-    window.setTimeout(function () {
-      if (firstEver) unlockAchievement('first_visit');
-      else if (previousDay && previousDay !== today) unlockAchievement('returned');
-      if (allSeen) unlockAchievement('all_sections', 700);
-      if (key === 'bracket') unlockAchievement('bracket');
-    }, 6000);
   }
 
   window.addEventListener('bx:toast', function (event) {
@@ -305,16 +334,7 @@
     toast(data.message || data.text || '', data);
   });
 
-  // Заявка на турнир: ловим отправку любой формы регистрации.
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || !form.closest) return;
-    if (form.closest('.classic-register-panel, [data-bx-register], #register-form, form[name="register"]')) {
-      unlockAchievement('registered', 400);
-    }
-  }, true);
-
-  try { trackAchievements(); } catch (error) { /* no-op */ }
+  // Не начисляем награды по клиентскому submit: успешный ответ сервера пока не подтверждается здесь.
 
   window.addEventListener('bx:auth-error', function (event) {
     var message = event.detail && event.detail.message;
@@ -339,10 +359,14 @@
   window.addEventListener('bx:auth', function (event) {
     var session = event.detail && event.detail.session;
     var id = userIdOf(session);
-    if (knownUserId === null) { knownUserId = id; return; }
+    if (knownUserId === null) {
+      knownUserId = id;
+      if (session && session.user && id && event.detail && event.detail.event === 'SIGNED_IN') unlockAchievement('auth');
+      return;
+    }
     if (id === knownUserId) return;
     knownUserId = id;
-    if (session && session.user && id) unlockAchievement('auth');
+    if (session && session.user && id && event.detail && event.detail.event === 'SIGNED_IN') unlockAchievement('auth');
     if (session && session.user) {
       var name = session.user.user_metadata && (session.user.user_metadata.display_name || session.user.user_metadata.full_name);
       toast(name ? 'Ты на арене, ' + name : 'Вход выполнен. Добро пожаловать на арену.', { level: 'success' });
@@ -1953,7 +1977,10 @@
   api.achievements = {
     unlock: unlockAchievement,
     list: function () { return ACHIEVEMENTS; },
-    seen: function () { return readStore(ACH_KEY) || {}; }
+    seen: function () { return readStore(achievementStorageKey()) || {}; }
+  };
+  api.progression = {
+    snapshot: progressionState
   };
   api.motion.refresh = function () {
     if (ScrollTrigger) ScrollTrigger.refresh();

@@ -113,10 +113,10 @@ function renderHeader(button,user){
  }
  button.replaceChildren(avatar);
 }
-function publish(next){
+function publish(next,eventType){
  session=next||null;
  renderHeader($('bx-auth-trigger'),session?.user);
- window.dispatchEvent(new CustomEvent('bx:auth',{detail:{session}}));
+ window.dispatchEvent(new CustomEvent('bx:auth',{detail:{session,event:eventType||'STATE_CHANGE'}}));
 }
 function ready(){
  if(!initializing)initializing=(async()=>{
@@ -125,10 +125,10 @@ function ready(){
    client=window.supabase.createClient('https://fewfpimbfgxlzghfqkmc.supabase.co','sb_publishable_5Pgf3aTIsP_HwmrO5RakEA_H4DF7Mny',{
     auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:authStorage},global:{fetch:boundedFetch}
    });
-   client.auth.onAuthStateChange((_event,next)=>publish(next));
+   client.auth.onAuthStateChange((event,next)=>publish(next,event));
   }
   const {data,error}=await deadline(client.auth.getSession());
-  if(error)throw error;publish(data.session);return client;
+  if(error)throw error;publish(data.session,'INITIAL_SESSION');return client;
  })().catch(error=>{initializing=null;throw error;});
  return initializing;
 }
@@ -276,7 +276,7 @@ $('bx-auth-help').onclick=()=>setMode(mode==='email'?'login':'email');
    else result=await deadline(c.auth.signInWithPassword({email,password}));
    if(result.error)throw result.error;
    $('bx-auth-password').value='';
-   if(result.data?.session){publish(result.data.session);if(authPage())location.href=accountURL;else close();}
+   if(result.data?.session){publish(result.data.session,selected==='register'?'SIGNED_UP':selected==='email'?'OTP_SENT':'SIGNED_IN');if(authPage())location.href=accountURL;else close();}
    else {if(selected==='register')revealResend(email);announce(selected==='email'?'Если аккаунт с этой почтой существует, мы отправили ссылку для входа.':'Проверь почту и подтверди регистрацию. Если письмо не пришло, можно запросить его повторно после таймера.');}
   });
  };
