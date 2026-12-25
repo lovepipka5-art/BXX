@@ -1,0 +1,512 @@
+/* =============================================================================
+   BX ARENA — motion & interface layer
+   GSAP 3.15 (ScrollTrigger · SplitText) · Lenis 1.3 · Swiper 11 · Typed.js 2.1 · Toastify 1.12
+   -----------------------------------------------------------------------------
+   Правила слоя:
+   1. Ни один элемент не скрывается из CSS — начальные состояния ставит только JS.
+      Если библиотеки не загрузились, сайт выглядит и читается как раньше.
+   2. Всё декоративное выключается при prefers-reduced-motion.
+   3. Селекторы ограничены домашней страницей (.bx-home) и оболочкой разделов
+      (.arena-shell-page), чтобы не ломать admin/account/юридические страницы.
+   ========================================================================== */
+
+:root {
+  --bx-motion-accent: #ed1024;
+  --bx-motion-accent-hot: #ff2638;
+  --bx-motion-paper: #f5f2ee;
+  --bx-motion-muted: #a9a1a4;
+  --bx-motion-line: #4b2530;
+  --bx-motion-ink: #08090c;
+  --bx-motion-ease: cubic-bezier(.16, 1, .3, 1);
+  --bx-motion-ease-out: cubic-bezier(.22, .8, .25, 1);
+  --bx-motion-shadow: 0 18px 44px #000000a8;
+}
+
+/* -----------------------------------------------------------------------------
+   1. Lenis — плавный скролл (правила из lenis.css, встроены, чтобы не плодить файлы)
+   -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* -----------------------------------------------------------------------------
+   2. Индикатор прогресса чтения (только главная — в разделах уже есть свой)
+   -------------------------------------------------------------------------- */
+.bx-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 240;
+  height: 3px;
+  pointer-events: none;
+  background: #ffffff12;
+  mix-blend-mode: normal;
+}
+.bx-progress > span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--bx-motion-accent) 0%, #ff6a3d 62%, #ffe9ec 100%);
+  box-shadow: 0 0 16px #ed1024b8;
+  will-change: transform;
+}
+
+/* -----------------------------------------------------------------------------
+   3. Уведомления и достижения — стек карточек в стиле sonner
+   Иконка + заголовок + описание, стек до трёх карточек: в покое они сложены,
+   по наведению раскрываются. Без библиотек, только transform/opacity.
+   -------------------------------------------------------------------------- */
+.bx-stack {
+  position: fixed;
+  z-index: 300;
+  right: 22px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 340px);
+  pointer-events: none;
+}
+
+.bx-notice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 20px;
+  gap: 9px;
+  align-items: start;
+  margin-bottom: -50px;
+  padding: 10px 11px 13px 12px;
+  border: 1px solid #4b2530;
+  border-left: 3px solid var(--bx-motion-accent);
+  border-radius: 8px;
+  background: linear-gradient(112deg, #1b1116 0%, #100b0e 72%, #1a0c10 100%);
+  box-shadow: 0 18px 44px #000000a8;
+  color: var(--bx-motion-paper);
+  pointer-events: auto;
+  transition: margin-bottom .28s var(--bx-motion-ease-out), transform .28s var(--bx-motion-ease-out);
+  will-change: transform, opacity;
+}
+
+.bx-notice:last-child { margin-bottom: 0; }
+
+.bx-stack:hover .bx-notice,
+.bx-stack:focus-within .bx-notice { margin-bottom: 10px; }
+
+.bx-notice__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ff263859;
+  border-radius: 50%;
+  background: #ff26381f;
+  color: #ff5563;
+}
+
+.bx-notice__icon svg { display: block; width: 17px; height: 17px; }
+
+.bx-notice__text { min-width: 0; }
+
+.bx-notice__title {
+  margin: 0;
+  font: 700 13px/1.28 "Oswald", "Manrope", system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: var(--bx-motion-paper);
+}
+
+.bx-notice__desc {
+  margin: 3px 0 0;
+  font: 500 11.5px/1.4 "Manrope", system-ui, sans-serif;
+  color: var(--bx-motion-muted);
+  overflow-wrap: anywhere;
+}
+
+.bx-notice__close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: -2px -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a9a1a4;
+  font: 400 16px/1 "Manrope", system-ui, sans-serif;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease;
+}
+
+.bx-notice__close:hover { color: var(--bx-motion-paper); background: #ffffff14; }
+.bx-notice__close:focus-visible { outline: 2px solid var(--bx-motion-accent-hot); outline-offset: 2px; }
+
+.bx-notice__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--bx-motion-accent), #ff6a3d);
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+/* Уровни */
+.bx-notice--success { border-left-color: #37d67a; }
+.bx-notice--success .bx-notice__icon { border-color: #37d67a59; background: #37d67a1f; color: #4ade8a; }
+.bx-notice--success .bx-notice__bar { background: linear-gradient(90deg, #37d67a, #0f9d58); }
+
+.bx-notice--error { border-left-color: var(--bx-motion-accent-hot); background: linear-gradient(112deg, #26090f, #140a0d 74%, #2a0a11); }
+
+.bx-notice--warn { border-left-color: #ffb020; }
+.bx-notice--warn .bx-notice__icon { border-color: #ffb02059; background: #ffb0201f; color: #ffc45c; }
+.bx-notice--warn .bx-notice__bar { background: linear-gradient(90deg, #ffb020, #d97f06); }
+
+.bx-notice--info { border-left-color: #59a7ff; }
+.bx-notice--info .bx-notice__icon { border-color: #59a7ff59; background: #59a7ff1f; color: #7bbcff; }
+.bx-notice--info .bx-notice__bar { background: linear-gradient(90deg, #59a7ff, #2f6fd0); }
+
+.bx-notice--achievement {
+  border-left-color: #e10613;
+  background: linear-gradient(112deg, #221610 0%, #140d0b 70%, #241a0c 100%);
+}
+.bx-notice--achievement .bx-notice__icon {
+  border-color: #e1061366;
+  background: linear-gradient(145deg,#3a1018,#1b0a10);
+  color: #ff6570;
+}
+.bx-notice--achievement .bx-notice__bar { background: linear-gradient(90deg, #e10613, #ff5966); }
+
+@media (max-width: 760px) {
+  .bx-stack {
+    top: 70px;
+    right: 12px;
+    bottom: auto;
+    left: 12px;
+    width: auto;
+  }
+  .bx-notice { margin-bottom: -58px; padding: 9px 10px 12px 11px; }
+  .bx-stack:hover .bx-notice,
+  .bx-stack:focus-within .bx-notice { margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-notice { transition: none; }
+}
+
+/* -----------------------------------------------------------------------------
+   3.1 Появление объектов при скролле
+   Начальные состояния (opacity + сдвиг) ставит только JS. В CSS нет ни
+   display:none, ни фильтров: без скриптов и при prefers-reduced-motion
+   страница выглядит как обычно.
+   -------------------------------------------------------------------------- */
+.bx-motion [data-bx-enter="waiting"],
+.bx-motion [data-bx-enter="armed"] {
+  will-change: opacity, transform;
+}
+
+/* После проявления инлайновые стили снимаются, и элемент живёт как раньше. */
+.bx-motion [data-bx-enter="idle"] {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-motion [data-bx-enter] { will-change: auto; }
+}
+
+/* -----------------------------------------------------------------------------
+   4. Карточки-«плашки» с подсветкой под курсором (spotlight)
+   -------------------------------------------------------------------------- */
+.bx-spot-host {
+  position: relative;
+  isolation: isolate;
+}
+.bx-spot-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s var(--bx-motion-ease);
+  background:
+    radial-gradient(260px circle at var(--bx-mx, 50%) var(--bx-my, 50%), #ff26384d, transparent 70%),
+    radial-gradient(460px circle at var(--bx-mx, 50%) var(--bx-my, 50%), #ed10241f, transparent 76%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bx-spot-host:hover::after,
+  .bx-spot-host:focus-within::after { opacity: 1; }
+}
+
+/* -----------------------------------------------------------------------------
+   4.2 Сцены главной: щепотка стилей под приёмы Xports
+   Сами движения считает GSAP, здесь только то, что нельзя сделать инлайном:
+   видимая «поверхность» объекта, маска для буквенных заголовков и мелочи
+   для картинок.
+   -------------------------------------------------------------------------- */
+/* «Поверхность» объекта: видимая оболочка, которая едет вместе с блоком.
+   Раньше у карточки турнира и ленты результатов не было своего фона, и при
+   анимации двигался только текст внутри — выглядело так, будто анимируются
+   одни заголовки. Теперь у объекта есть собственная подложка с рамкой и
+   отступами: движется вся карточка целиком.
+
+   Только на главной и только для сценических объектов. У блоков с готовой
+   рамкой (панель входа, видео-кадр) поверхность отключается киндом plain. */
+.bx-home [data-bx-surface] {
+  position: relative;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #4a222a;
+  border-radius: 4px;
+  background:
+    linear-gradient(152deg, #ffffff08, #ffffff00 46%),
+    linear-gradient(180deg, #180f13, #0d0a0e 74%);
+  box-shadow: 0 26px 52px -40px #000, inset 0 1px 0 #ffffff0d;
+}
+
+/* У объектов с собственной рамкой (панель входа) подложку не рисуем. */
+.bx-home [data-bx-surface="plain"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Заголовкам внутри поверхности не нужен собственный верхний отступ. */
+.bx-home [data-bx-surface] > .feed-heading:first-child,
+.bx-home [data-bx-surface] > h2:first-child { margin-top: 0; }
+
+@media print {
+  .bx-home [data-bx-surface] { background: none; box-shadow: none; }
+}
+
+/* Пульс блока: по верхней кромке оболочки пробегает световая линия.
+   Сам блок не сдвигается и не масштабируется — его позицию держит прокрутка,
+   а любое вмешательство в transform давало рывок. Меняется только положение
+   и прозрачность псевдоэлемента, поэтому раскладка не пересчитывается. */
+.bx-home [data-bx-pulse] {
+  position: relative;
+}
+.bx-home [data-bx-pulse]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  width: 22%;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s ease;
+  background: linear-gradient(90deg, transparent, #ff2638 48%, #ffd9dd 74%, transparent);
+  box-shadow: 0 0 8px #ff263880;
+  transform: translateX(var(--bx-pulse-x, -34%));
+}
+.bx-home [data-bx-pulse].is-pulsing::before { opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home [data-bx-pulse]::before { display: none; }
+}
+@media print {
+  .bx-home [data-bx-pulse]::before { display: none !important; }
+}
+
+/* Буквы заголовка под прокрутку: держим их в собственной строке, чтобы
+   mask не резал выносные элементы шрифта. */
+.bx-home .bx-scrub-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Картинки, которые «наплывают» на зрителя, рендерим без лишних пересчётов. */
+/* Сцены держим на собственном слое: масштаб большой секции и съезд блока
+   без этого пересобирают слой на каждом кадре — отсюда рывки прокрутки. */
+.bx-home [data-bx-scene="pin"],
+.bx-home [data-bx-scene="side"],
+.bx-home [data-bx-scene-pin="next"] {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@media print {
+  .bx-home [data-bx-scene="pin"],
+  .bx-home [data-bx-scene="side"],
+  .bx-home [data-bx-scene-pin="next"] { will-change: auto; }
+}
+
+.bx-home [data-bx-scene="zoom"] {
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-home .bx-scrub-char { will-change: auto; }
+  .bx-home [data-bx-scene="zoom"] { will-change: auto; }
+}
+
+@media print {
+  .bx-home .pin-spacer { display: contents !important; }
+}
+
+/* -----------------------------------------------------------------------------
+   5. Заголовки, разрезанные SplitText, + Typed.js
+   -------------------------------------------------------------------------- */
+.bx-motion .bx-split-line {
+  display: block;
+  will-change: transform;
+}
+
+.bx-motion .hero-context-typed {
+  display: inline-block;
+  min-width: 16ch;
+  text-align: center;
+}
+.bx-motion .typed-cursor {
+  display: inline-block;
+  margin-left: .18em;
+  color: var(--bx-motion-accent-hot);
+  font-weight: 700;
+  animation: bx-caret 1.05s steps(2, end) infinite;
+}
+@keyframes bx-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.bx-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -----------------------------------------------------------------------------
+   6. Слайдер Swiper для второстепенных лент (мобильный «свайп-дек»)
+   -------------------------------------------------------------------------- */
+.bx-deck.swiper,
+.swiper.bx-deck {
+  overflow: hidden;
+  padding-bottom: 30px;
+  touch-action: pan-y;
+}
+.bx-deck .swiper-wrapper { align-items: stretch; }
+.bx-deck .swiper-slide { height: auto; }
+.bx-deck .swiper-slide > * { height: 100%; }
+.bx-deck .classic-stream-card {
+  width: min(84vw, 380px);
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--bx-motion-line);
+  border-top: 2px solid var(--bx-motion-accent);
+  border-radius: 4px;
+  background: linear-gradient(150deg, #1a1216, #0d0b0e);
+}
+.bx-deck-pagination.swiper-pagination {
+  position: absolute;
+  inset: auto 0 6px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.bx-deck-pagination .swiper-pagination-bullet {
+  width: 18px;
+  height: 3px;
+  margin: 0 !important;
+  border-radius: 0;
+  background: #f5f2ee38;
+  opacity: 1;
+  transition: background .25s ease, width .25s ease;
+}
+.bx-deck-pagination .swiper-pagination-bullet-active {
+  width: 30px;
+  background: var(--bx-motion-accent-hot);
+}
+
+/* -----------------------------------------------------------------------------
+   7. Точечные микро-взаимодействия
+   -------------------------------------------------------------------------- */
+/* Табло турнира: цифры «прокручиваются» при смене значения */
+.bx-motion .tournament-clock b { display: inline-block; will-change: transform; }
+
+/* Метка прямого эфира получает аккуратную пульсацию */
+.bx-motion .live-label { position: relative; }
+.bx-motion .live-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  animation: bx-live-ring 2.6s var(--bx-motion-ease-out) infinite;
+  pointer-events: none;
+}
+@keyframes bx-live-ring {
+  0% { opacity: .55; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* Ручка-«плёнка» для карточек, которые появляются после загрузки данных */
+.bx-motion [data-bx-reveal] { will-change: opacity, transform; }
+
+/* -----------------------------------------------------------------------------
+   7.1 Герой: «табло арены» — механический split-flap
+   Каждая буква живёт в своём окошке (маска), внутри которого перелистывается.
+   Геометрия в CSS, анимация в arena-motion.js. После вступления окошки
+   открываются (is-open), чтобы тени текста не обрезались.
+   -------------------------------------------------------------------------- */
+.bx-home #hero-title .bx-slot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: baseline;
+  padding: .08em .03em .18em;
+  margin: -.08em -.03em -.18em;
+}
+
+.bx-home #hero-title .bx-slot.is-open { overflow: visible; }
+
+.bx-home #hero-title .bx-flash {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: -1;
+  width: 54%;
+  height: 118%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(255, 38, 56, .85) 0%,
+    rgba(237, 16, 36, .34) 46%,
+    transparent 74%);
+  filter: blur(22px);
+}
+
+@media (max-width: 760px) {
+  .bx-home #hero-title .bx-flash { width: 68%; height: 110%; filter: blur(16px); }
+  .bx-home #hero-title .bx-slot { padding: .06em .02em .14em; margin: -.06em -.02em -.14em; }
+}
+
+/* -----------------------------------------------------------------------------
+   8. Доступность и печать
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .bx-motion .typed-cursor { animation: none; }
+  .bx-motion .live-label::after { animation: none; opacity: 0; }
+  .bx-deck-pagination .swiper-pagination-bullet { transition: none; }
+  .toastify,
+  .toastify.bx-toast { animation: none !important; transition: none !important; }
+  .bx-spot-host::after { display: none; }
+}
+@media print {
+  .bx-progress,
+  .bx-spot-host::after,
+  .toastify { display: none !important; }
+}

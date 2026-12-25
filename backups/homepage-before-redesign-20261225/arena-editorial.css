@@ -1,0 +1,38 @@
+:root {
+  --editorial-canvas: #101012;
+  --editorial-surface: #19191c;
+  --editorial-line: #343438;
+  --editorial-text: #f4f2ef;
+  --editorial-muted: #b7b6ba;
+  --editorial-red: #d6212b;
+  --editorial-action: #ba1924;
+  --editorial-focus: #f5a4a9;
+  --editorial-paper: #e7e3dd;
+  --editorial-display: Oswald, 'Arial Narrow', Arial, sans-serif;
+  --editorial-body: Manrope, Arial, sans-serif;
+  --editorial-mono: 'IBM Plex Mono', monospace;
+}
+
+/* The navigation is shared with the existing arena shell. */
+#bx-navigation {
+  background: var(--editorial-canvas) !important;
+  border-color: var(--editorial-line) !important;
+  color: var(--editorial-text) !important;
+}
+#bx-navigation .brand small, #bx-navigation .nav-label,
+#bx-navigation .side-mark, #bx-navigation .sidebar-bottom p { display: none !important; }
+#bx-navigation .brand strong { font: 700 21px/1.15 var(--editorial-display) !important; }
+#bx-navigation .nav { margin-top: 34px !important; gap: 2px !important; }
+#bx-navigation .nav a { color: var(--editorial-muted) !important; letter-spacing: 0 !important; }
+#bx-navigation .nav a:hover, #bx-navigation .nav a[aria-current] {
+  background: var(--editorial-surface) !important;
+  color: var(--editorial-text) !important;
+}
+#bx-navigation .nav a[aria-current="page"] { box-shadow: inset 2px 0 var(--editorial-red) !important; }
+#bx-navigation .nav a[aria-current] .icon { color: var(--editorial-focus) !important; }
+#bx-navigation :focus-visible, [data-arena-menu]:focus-visible { outline-color: var(--editorial-focus) !important; }
+#bx-navigation .sidebar-bottom { padding-inline: 14px !important; }
+#bx-navigation .sidebar-bottom a { min-height: 44px; }
+@media (max-width: 760px) {
+  #bx-navigation #bx-nav-close { background: var(--editorial-surface) !important; border-color: var(--editorial-line) !important; }
+}
