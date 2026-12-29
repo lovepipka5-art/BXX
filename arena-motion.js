@@ -122,18 +122,31 @@
     var card = document.createElement('div');
     card.className = 'bx-notice bx-notice--' + level;
     card.setAttribute('role', level === 'error' ? 'alert' : 'status');
-    card.innerHTML =
-      '<span class="bx-notice__icon" aria-hidden="true">' + ((level === 'achievement' && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; })) ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info)) + '</span>' +
-      '<div class="bx-notice__text">' +
-        (title ? '<p class="bx-notice__title"></p>' : '') +
-        (description ? '<p class="bx-notice__desc"></p>' : '') +
-      '</div>' +
-      '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
-      '<span class="bx-notice__bar" aria-hidden="true"></span>';
+    var isAchievement = level === 'achievement';
+    var badgeIcon = (isAchievement && data.icon && Object.keys(ACHIEVEMENT_ICONS).some(function (id) { return ACHIEVEMENT_ICONS[id] === data.icon; }))
+      ? data.icon : (NOTICE_ICONS[level] || NOTICE_ICONS.info);
+    card.innerHTML = isAchievement
+      ? '<span class="bx-notice__icon bx-notice__icon--large" aria-hidden="true">' + badgeIcon + '</span>' +
+        '<div class="bx-notice__text">' +
+          '<p class="bx-notice__eyebrow">ДОСТИЖЕНИЕ ПОЛУЧЕНО</p>' +
+          (title ? '<p class="bx-notice__title"></p>' : '') +
+          (description ? '<p class="bx-notice__desc"></p>' : '') +
+          (Number.isFinite(Number(data.xp)) && Number(data.xp) > 0 ? '<strong class="bx-notice__xp"></strong>' : '') +
+        '</div>' +
+        '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
+        '<span class="bx-notice__bar" aria-hidden="true"></span>'
+      : '<span class="bx-notice__icon" aria-hidden="true">' + badgeIcon + '</span>' +
+        '<div class="bx-notice__text">' +
+          (title ? '<p class="bx-notice__title"></p>' : '') +
+          (description ? '<p class="bx-notice__desc"></p>' : '') +
+        '</div>' +
+        '<button class="bx-notice__close" type="button" aria-label="Закрыть уведомление">&times;</button>' +
+        '<span class="bx-notice__bar" aria-hidden="true"></span>';
 
     // Текст только через textContent — данные никогда не становятся разметкой.
     if (title) card.querySelector('.bx-notice__title').textContent = title;
     if (description) card.querySelector('.bx-notice__desc').textContent = description;
+    if (isAchievement && card.querySelector('.bx-notice__xp')) card.querySelector('.bx-notice__xp').textContent = '+' + Number(data.xp) + ' XP';
 
     var close = card.querySelector('.bx-notice__close');
     close.addEventListener('click', function () { dismissNotice(card); });
@@ -215,12 +228,12 @@
   /* --- Достижения ------------------------------------------------------- */
 
   var ACHIEVEMENTS = {
-    first_visit: { title: 'Первый вход', description: 'Добро пожаловать на арену BENDER X.' },
-    returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.' },
-    all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.' },
-    bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.' },
-    registered: { title: 'Первый шаг', description: 'Регистрация принята. Подтверди почту и выходи на арену.' },
-    auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.' }
+    first_visit: { title: 'Первый вход', description: 'Добро пожаловать на арену BENDER X.', xp: 50 },
+    returned: { title: 'Возвращение', description: 'Ты вернулся на арену — она это ценит.', xp: 100 },
+    all_sections: { title: 'Разведка', description: 'Все разделы арены изучены.', xp: 100 },
+    bracket: { title: 'Сетка', description: 'Турнирная сетка открыта.', xp: 100 },
+    registered: { title: 'Первый шаг', description: 'Регистрация принята. Подтверди почту и выходи на арену.', xp: 50 },
+    auth: { title: 'Свой', description: 'Вход выполнен — теперь ты внутри.', xp: 50 }
   };
 
   var ACHIEVEMENT_ICONS = {
@@ -255,7 +268,7 @@
     writeStore(ACH_KEY, state);
     var data = ACHIEVEMENTS[id];
     window.setTimeout(function () {
-      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], duration: 6200 });
+      notify({ title: data.title, description: data.description, level: 'achievement', icon: ACHIEVEMENT_ICONS[id], xp: data.xp, duration: 6200 });
     }, delay || 0);
     return true;
   }
