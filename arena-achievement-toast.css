@@ -11,11 +11,11 @@
   min-height: 74px;
   margin-bottom: -46px;
   padding: 9px 9px 10px 7px;
-  border: 0;
-  border-left: 4px solid #ed2638;
-  border-radius: 0 11px 0 0;
-  background: linear-gradient(90deg, #47131f 0 66px, #812233 66px 67px, #171116 67px 100%);
-  box-shadow: 0 14px 34px #0009;
+  border: 1px solid #532330;
+  border-left: 3px solid #ed2638;
+  border-radius: 4px 12px 4px 4px;
+  background: radial-gradient(ellipse at 93% 0%, #e5233518, transparent 38%), repeating-linear-gradient(135deg, #ffffff06 0 1px, transparent 1px 16px), linear-gradient(90deg, #3c131f 0 65px, #702535 65px 66px, #191318 66px 100%);
+  box-shadow: 0 16px 36px #000a, 0 0 22px #b81e3014;
   will-change: transform, opacity;
 }
 .bx-notice--achievement.bx-notice--has-reward { grid-template-columns: 48px minmax(0, 1fr) 48px 18px; width: min(340px, calc(100vw - 36px)); }
@@ -107,7 +107,7 @@
     padding: 8px 8px 9px 5px;
   }
   .bx-notice--achievement,
-  .bx-notice--welcome { background: linear-gradient(90deg, #47131f 0 59px, #812233 59px 60px, #171116 60px 100%); }
+  .bx-notice--welcome { background: radial-gradient(ellipse at 93% 0%, #e5233518, transparent 38%), repeating-linear-gradient(135deg, #ffffff06 0 1px, transparent 1px 16px), linear-gradient(90deg, #3c131f 0 58px, #702535 58px 59px, #191318 59px 100%); }
   .bx-notice--achievement.bx-notice--has-reward { grid-template-columns: 44px minmax(0, 1fr) 44px 18px; width: min(340px, calc(100vw - 36px)); }
   .bx-notice--achievement .bx-notice__icon,
   .bx-notice--welcome .bx-notice__icon { width: 42px; height: 42px; }
