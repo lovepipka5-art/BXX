@@ -1,101 +1,192 @@
-/* BX ARENA — achievement unlock toast.
-   Reference-led layout: centered at the top, emblem left, copy right, XP at the edge.
-   Geometry is intentionally defined here so it does not inherit the tiny generic toast. */
+/* BX ARENA — achievement unlock toast: high-contrast combat HUD */
 .bx-stack {
+  position: fixed !important;
   top: calc(76px + 18px + env(safe-area-inset-top, 0px)) !important;
   right: auto !important;
   bottom: auto !important;
   left: 50% !important;
   width: min(94vw, 520px) !important;
   transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
   gap: 12px !important;
   pointer-events: none !important;
-  z-index: 450 !important;
+  z-index: 9999 !important;
 }
-.bx-notice--achievement {
-  box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: 76px minmax(0, 1fr) auto 22px !important;
-  align-items: center !important;
-  column-gap: 15px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 112px !important;
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  padding: 15px 18px !important;
+.bx-stack > .bx-notice.bx-notice--achievement {
   position: relative !important;
   isolation: isolate !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) 48px 20px !important;
+  align-items: center !important;
+  column-gap: 13px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 108px !important;
+  margin: 0 !important;
+  padding: 14px 16px !important;
   overflow: hidden !important;
-  border: 1px solid #625052 !important;
-  border-left: 3px solid #e10613 !important;
-  border-radius: 5px !important;
+  border: 1px solid #76515a !important;
+  border-left: 4px solid #ed1024 !important;
+  border-radius: 3px !important;
   background:
-    linear-gradient(90deg, transparent 0 82px, #ffffff12 82px 83px, transparent 83px),
-    radial-gradient(ellipse at 2% 100%, #c20e293b 0%, transparent 46%),
-    radial-gradient(ellipse at 100% 0%, #a51b2c30 0%, transparent 48%),
-    repeating-linear-gradient(115deg, #ffffff07 0 1px, transparent 1px 8px),
-    linear-gradient(112deg, #393033 0%, #242022 28%, #171416 65%, #2b171b 100%) !important;
-  box-shadow: 0 18px 42px #000d, inset 0 1px 0 #ffffff25, inset 0 -1px 0 #000, inset 0 0 30px #0006 !important;
+    linear-gradient(90deg, #ed1024 0 4px, transparent 4px 100%),
+    linear-gradient(105deg, #3a3033 0%, #272124 27%, #171316 58%, #260d13 100%) !important;
+  box-shadow: 0 18px 46px #000e, inset 0 1px 0 #ffffff35, inset 0 -2px 0 #000b, inset 0 0 24px #0008 !important;
   color: #f5f2ee !important;
+  text-align: left !important;
 }
-.bx-notice--achievement::before {
+.bx-stack > .bx-notice.bx-notice--achievement::before {
   content: "" !important;
   position: absolute !important;
-  z-index: 0 !important;
-  inset: 0 auto 0 0 !important;
-  width: 82px !important;
-  pointer-events: none !important;
-  background:
-    linear-gradient(145deg, #ffffff2b 0%, transparent 24%),
-    linear-gradient(35deg, transparent 0 42%, #e1061345 43% 45%, transparent 46%),
-    repeating-linear-gradient(135deg, #ffffff0d 0 1px, transparent 1px 7px),
-    linear-gradient(145deg, #625558 0%, #393033 38%, #211a1d 76%, #50121d 100%) !important;
-  clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%) !important;
-}
-.bx-notice--achievement::after {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 0 !important;
+  z-index: -1 !important;
   inset: 0 !important;
   pointer-events: none !important;
-  background: linear-gradient(135deg, transparent 0 70%, #f02a3912 70.2% 70.8%, transparent 71%), linear-gradient(0deg, #0006, transparent 30%, transparent 80%, #ffffff0c) !important;
+  background:
+    linear-gradient(115deg, transparent 0 18%, #ffffff0b 18.2% 18.6%, transparent 18.8% 100%),
+    repeating-linear-gradient(135deg, #ffffff0a 0 1px, transparent 1px 6px),
+    linear-gradient(90deg, #e106132b 0%, transparent 31%, transparent 72%, #e1061324 100%),
+    linear-gradient(0deg, #0009 0%, transparent 42%, #ffffff12 100%) !important;
 }
-.bx-notice--achievement .bx-notice__icon {
+.bx-stack > .bx-notice.bx-notice--achievement::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 34% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  background: linear-gradient(135deg, transparent 0 48%, #ed10242b 48.4% 49.2%, transparent 49.6% 100%) !important;
+  clip-path: polygon(36% 0,100% 0,100% 100%,0 100%) !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon {
   position: relative !important;
   z-index: 1 !important;
   display: grid !important;
   place-items: center !important;
   box-sizing: border-box !important;
-  width: 70px !important;
-  height: 70px !important;
-  border: 1px solid #b65b65 !important;
-  border-radius: 4px !important;
-  background: linear-gradient(145deg, #ffffff20, #ffffff04 46%, #00000048), linear-gradient(145deg, #494044, #191619) !important;
-  color: #f5e4e5 !important;
-  box-shadow: inset 0 0 0 2px #ffffff0c, inset 0 -9px 16px #0007, 0 6px 15px #000b !important;
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 !important;
+  border: 1px solid #c06a73 !important;
+  border-radius: 2px !important;
+  background: linear-gradient(145deg, #625257, #302529 55%, #1b1518) !important;
+  color: #fff0ef !important;
+  box-shadow: inset 0 0 0 3px #ffffff0d, inset 0 -8px 14px #0009, 0 5px 14px #000b !important;
 }
-.bx-notice--achievement .bx-notice__icon svg { display: block !important; width: 48px !important; height: 48px !important; filter: drop-shadow(0 2px 3px #000e) drop-shadow(0 0 6px #e1061340) !important; }
-.bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image { display: block !important; width: 64px !important; height: 64px !important; object-fit: contain !important; filter: drop-shadow(0 3px 4px #000d) !important; }
-.bx-notice--achievement .bx-notice__text { position: relative !important; z-index: 1 !important; min-width: 0 !important; }
-.bx-notice--achievement .bx-notice__title { margin: 0 !important; color: #fff !important; font: 700 18px/1.2 "Oswald", "Manrope", system-ui, sans-serif !important; letter-spacing: .015em !important; text-shadow: 0 1px 8px #000b !important; }
-.bx-notice--achievement .bx-notice__desc { margin: 5px 0 0 !important; color: #d0c6c8 !important; font: 500 13px/1.45 "Manrope", system-ui, sans-serif !important; }
-.bx-notice--achievement .bx-notice__reward { position: relative !important; z-index: 1 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; min-width: 42px !important; color: #f3c27f !important; text-shadow: 0 1px 10px #e9a94b44 !important; }
-.bx-notice--achievement .bx-notice__reward b { font: 900 20px/1 "Oswald", "Manrope", system-ui, sans-serif !important; }
-.bx-notice--achievement .bx-notice__reward small { margin-top: 3px !important; color: #e8b56e !important; font: 800 10px/1 "Manrope", system-ui, sans-serif !important; letter-spacing: .12em !important; }
-.bx-notice--achievement .bx-notice__close { position: relative !important; z-index: 2 !important; align-self: start !important; margin: -5px -5px 0 0 !important; color: #c9bfc1 !important; }
-.bx-notice--achievement .bx-notice__bar { z-index: 2 !important; height: 3px !important; background: linear-gradient(90deg, #760b17 0%, #e10613 58%, #d8a65f 100%) !important; }
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon svg {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  filter: drop-shadow(0 2px 3px #000e) drop-shadow(0 0 7px #ed10245c) !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image {
+  display: block !important;
+  width: 60px !important;
+  height: 60px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 3px 4px #000e) !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__text {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 1px 0 !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__title {
+  margin: 0 !important;
+  color: #fff !important;
+  font: 700 17px/1.18 "Oswald", "Manrope", system-ui, sans-serif !important;
+  letter-spacing: .025em !important;
+  text-shadow: 0 2px 5px #000d !important;
+  overflow-wrap: anywhere !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__desc {
+  margin: 5px 0 0 !important;
+  color: #e0d7d9 !important;
+  font: 500 12px/1.4 "Manrope", system-ui, sans-serif !important;
+  overflow-wrap: anywhere !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__reward {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: center !important;
+  min-width: 42px !important;
+  margin: 0 !important;
+  padding: 7px 4px !important;
+  border-left: 1px solid #b78a5b70 !important;
+  color: #ffd18b !important;
+  text-shadow: 0 1px 9px #ed9e3b66 !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__reward b {
+  font: 900 19px/1 "Oswald", "Manrope", system-ui, sans-serif !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__reward small {
+  margin-top: 4px !important;
+  color: #f2c27e !important;
+  font: 800 9px/1 "Manrope", system-ui, sans-serif !important;
+  letter-spacing: .14em !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__close {
+  position: relative !important;
+  z-index: 2 !important;
+  align-self: start !important;
+  justify-self: end !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: -5px -5px 0 0 !important;
+  color: #e4dadd !important;
+}
+.bx-stack > .bx-notice.bx-notice--achievement .bx-notice__bar {
+  z-index: 3 !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #8b0918 0%, #ed1024 58%, #f0bc78 100%) !important;
+}
 .bx-stack .bx-notice { margin-bottom: 0 !important; }
-.bx-stack:hover .bx-notice, .bx-stack:focus-within .bx-notice { margin-bottom: 0 !important; }
+.bx-stack:hover .bx-notice,
+.bx-stack:focus-within .bx-notice { margin-bottom: 0 !important; }
+@media (max-width: 760px) {
+  .bx-stack {
+    top: calc(62px + 14px + env(safe-area-inset-top, 0px)) !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: min(94vw, 480px) !important;
+    transform: translateX(-50%) !important;
+  }
+}
 @media (max-width: 520px) {
-  .bx-stack { top: calc(62px + 14px + env(safe-area-inset-top, 0px)) !important; width: min(94vw, 480px) !important; }
-  .bx-notice--achievement { grid-template-columns: 58px minmax(0, 1fr) auto 18px !important; column-gap: 10px !important; min-height: 94px !important; padding: 11px 12px !important; }
-  .bx-notice--achievement::before { width: 70px !important; }
-  .bx-notice--achievement .bx-notice__icon { width: 56px !important; height: 56px !important; }
-  .bx-notice--achievement .bx-notice__icon svg { width: 42px !important; height: 42px !important; }
-  .bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image { width: 52px !important; height: 52px !important; }
-  .bx-notice--achievement .bx-notice__title { font-size: 15px !important; }
-  .bx-notice--achievement .bx-notice__desc { font-size: 12px !important; }
-  .bx-notice--achievement .bx-notice__reward { min-width: 34px !important; }
-  .bx-notice--achievement .bx-notice__reward b { font-size: 17px !important; }
+  .bx-stack > .bx-notice.bx-notice--achievement {
+    grid-template-columns: 54px minmax(0, 1fr) 39px 18px !important;
+    column-gap: 9px !important;
+    min-height: 92px !important;
+    padding: 10px 11px !important;
+  }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon svg {
+    width: 39px !important;
+    height: 39px !important;
+  }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image {
+    width: 49px !important;
+    height: 49px !important;
+  }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__title { font-size: 14px !important; }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__desc { font-size: 11px !important; }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__reward { min-width: 34px !important; }
+  .bx-stack > .bx-notice.bx-notice--achievement .bx-notice__reward b { font-size: 16px !important; }
 }
