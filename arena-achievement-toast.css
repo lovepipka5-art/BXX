@@ -113,3 +113,147 @@
   .bx-notice--achievement {transition:none!important}
 }
 .bx-auth-page .bx-stack {top:auto;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:auto;width:min(520px,calc(100vw - 24px))}
+
+
+/* BX ARENA — compact achievement unlock. Original toast footprint retained. */
+.bx-stack { width:min(88vw,340px)!important; }
+.bx-notice--achievement {
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:62px minmax(0,1fr) 48px 20px!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+  min-height:104px!important;
+  margin-bottom:-50px!important;
+  padding:10px 10px 13px 9px!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid #494044!important;
+  border-left:2px solid #a91625!important;
+  border-radius:5px!important;
+  color:#f4f0ef!important;
+  background:
+    linear-gradient(110deg,transparent 0 74px,#ffffff0b 74px 75px,transparent 75px),
+    radial-gradient(ellipse at 6% 110%,#a20e1d35 0%,transparent 42%),
+    radial-gradient(ellipse at 92% 0%,#8d182225 0%,transparent 48%),
+    repeating-linear-gradient(118deg,#ffffff04 0 1px,transparent 1px 5px),
+    linear-gradient(112deg,#282326 0%,#171416 38%,#101012 76%,#1d1215 100%)!important;
+  box-shadow:0 16px 38px #000b,inset 0 1px 0 #ffffff12,inset 0 -1px 0 #000!important;
+}
+.bx-notice--achievement::before {
+  content:""!important;position:absolute!important;z-index:0!important;
+  inset:0 auto 0 0!important;width:72px!important;height:100%!important;
+  pointer-events:none!important;clip-path:polygon(0 0,74% 0,100% 50%,74% 100%,0 100%)!important;
+  background:
+    linear-gradient(145deg,#ffffff24 0%,transparent 23%),
+    linear-gradient(35deg,transparent 0 39%,#e106132b 40% 42%,transparent 43%),
+    repeating-linear-gradient(135deg,#ffffff0a 0 1px,transparent 1px 8px),
+    linear-gradient(145deg,#4a4144 0%,#282326 34%,#171416 68%,#350d14 100%)!important;
+  box-shadow:inset -1px 0 #c74a5555!important;
+}
+.bx-notice--achievement::after {
+  content:""!important;position:absolute!important;z-index:0!important;
+  inset:0!important;pointer-events:none!important;
+  background:
+    linear-gradient(135deg,transparent 0 66%,#e1061310 66.2% 66.8%,transparent 67%),
+    linear-gradient(0deg,#0005,transparent 24%,transparent 82%,#fff08)!important;
+}
+.bx-notice--achievement .bx-notice__icon {
+  position:relative!important;z-index:2!important;
+  display:grid!important;place-items:center!important;
+  box-sizing:border-box!important;width:58px!important;height:68px!important;
+  min-width:58px!important;max-width:58px!important;
+  margin:0 auto!important;padding:2px!important;
+  border:1px solid #a34a53!important;border-radius:2px!important;
+  clip-path:polygon(13% 0,87% 0,100% 14%,100% 86%,82% 100%,18% 100%,0 86%,0 14%)!important;
+  background:linear-gradient(145deg,#ffffff12,#00000030)!important;
+  color:#f4dede!important;
+  box-shadow:inset 0 0 0 3px #ffffff0a,0 5px 15px #0009!important;
+}
+.bx-notice--achievement .bx-notice__icon svg {
+  display:block!important;width:42px!important;height:42px!important;
+  max-width:100%!important;max-height:100%!important;
+  filter:drop-shadow(0 2px 3px #000c) drop-shadow(0 0 5px #e1061338)!important;
+}
+.bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image {
+  display:block!important;width:54px!important;height:62px!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  filter:drop-shadow(0 3px 4px #000d)!important;
+}
+.bx-notice--achievement .bx-notice__text {
+  position:relative!important;z-index:2!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-self:stretch!important;min-width:0!important;width:100%!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+}
+.bx-notice--achievement .bx-notice__text::before {
+  content:"ДОСТИЖЕНИЕ ПОЛУЧЕНО"!important;display:block!important;
+  margin:0 0 6px!important;padding:0!important;
+  color:#f5f1ef!important;font:800 13px/1.05 "Oswald","Manrope",sans-serif!important;
+  letter-spacing:.015em!important;text-transform:uppercase!important;
+  white-space:normal!important;
+}
+.bx-notice--achievement .bx-notice__title {
+  display:block!important;margin:0!important;padding:0!important;
+  color:#fff!important;font:800 12px/1.2 "Manrope",sans-serif!important;
+  letter-spacing:0!important;overflow-wrap:anywhere!important;
+}
+.bx-notice--achievement .bx-notice__desc {
+  display:block!important;margin:4px 0 0!important;padding:0!important;
+  color:#bdb4b6!important;font:500 9px/1.3 "Manrope",sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+.bx-notice--achievement .bx-notice__reward {
+  position:relative!important;z-index:2!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;justify-content:center!important;
+  box-sizing:border-box!important;width:48px!important;min-width:48px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#f0bb73!important;
+  text-shadow:0 1px 8px #f0ad4938!important;
+}
+.bx-notice--achievement .bx-notice__reward b {
+  display:block!important;font:900 17px/1 "Manrope",sans-serif!important;
+  letter-spacing:-.05em!important;white-space:nowrap!important;
+}
+.bx-notice--achievement .bx-notice__reward small {
+  display:block!important;margin:4px 0 0!important;
+  color:#e7b66f!important;font:800 9px/1 "Manrope",sans-serif!important;
+  letter-spacing:.16em!important;
+}
+.bx-notice--achievement .bx-notice__close {
+  position:absolute!important;z-index:4!important;top:5px!important;right:5px!important;
+  width:17px!important;height:17px!important;margin:0!important;
+  color:#b9afb2!important;background:transparent!important;
+}
+.bx-notice--achievement .bx-notice__bar {
+  position:absolute!important;z-index:3!important;left:0!important;right:0!important;
+  bottom:0!important;height:2px!important;border-radius:0!important;
+  background:linear-gradient(90deg,#780b17 0%,#e10613 58%,#d7a45e 100%)!important;
+}
+.bx-stack:hover .bx-notice--achievement,
+.bx-stack:focus-within .bx-notice--achievement {margin-bottom:10px!important}
+@media(max-width:380px) {
+  .bx-stack {width:min(88vw,340px)!important}
+  .bx-notice--achievement {
+    grid-template-columns:56px minmax(0,1fr) 43px 18px!important;
+    gap:7px!important;min-height:98px!important;padding:8px 8px 12px 7px!important;
+  }
+  .bx-notice--achievement::before {width:65px!important}
+  .bx-notice--achievement .bx-notice__icon {
+    width:52px!important;min-width:52px!important;max-width:52px!important;height:62px!important;
+  }
+  .bx-notice--achievement .bx-notice__icon svg {width:38px!important;height:38px!important}
+  .bx-notice--achievement .bx-notice__icon .bx-notice__achievement-image {width:48px!important;height:56px!important}
+  .bx-notice--achievement .bx-notice__text::before {font-size:12px!important;margin-bottom:5px!important}
+  .bx-notice--achievement .bx-notice__title {font-size:11px!important}
+  .bx-notice--achievement .bx-notice__desc {font-size:8px!important}
+  .bx-notice--achievement .bx-notice__reward {width:43px!important;min-width:43px!important}
+  .bx-notice--achievement .bx-notice__reward b {font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .bx-notice--entry-css,.bx-notice--entry-css .bx-notice__icon,
+  .bx-notice--entry-css .bx-notice__title,.bx-notice--entry-css .bx-notice__desc,
+  .bx-notice--entry-css .bx-notice__reward {animation:none!important}
+}
