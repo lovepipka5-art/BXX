@@ -6981,3 +6981,158 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-art{
 
 /* Provider row precedes all credential fields in the reference composition. */
 .bx-auth-page #bx-auth-form>label[for="bx-auth-email"]{order:4}
+
+
+/* BX AUTH v132 — hard reset of the old modal/card composition.
+   The page uses a native dialog as its content host; reset its legacy sizing
+   before laying out the reference composition. */
+body.bx-auth-page #bx-auth-dialog{
+  display:block!important;position:relative!important;inset:auto!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+body.bx-auth-page #bx-auth-dialog::backdrop{display:none!important;background:transparent!important}
+body.bx-auth-page #bx-auth-root{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-layout{
+  display:grid!important;grid-template-columns:minmax(430px,44%) minmax(0,56%)!important;
+  grid-template-rows:minmax(680px,calc(100svh - 76px))!important;
+  grid-template-areas:"content art"!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  min-height:680px!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:0!important;gap:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;background:#050507!important;box-shadow:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+  grid-area:content!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;
+  height:auto!important;margin:0!important;padding:36px clamp(28px,5vw,76px)!important;
+  overflow:visible!important;background:#050507!important;border:0!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-art{
+  grid-area:art!important;position:relative!important;display:block!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:680px!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:#a70818!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-scene,
+body.bx-auth-page #bx-auth-dialog .bx-auth-scene-drift{
+  display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-scene-photo,
+body.bx-auth-page #bx-auth-dialog .bx-auth-scene-video{
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:58% 40%!important;
+  filter:saturate(1.12) contrast(1.08) brightness(.9)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-scene-shade{
+  position:absolute!important;inset:0!important;z-index:3!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 40%,rgba(0,0,0,.42))!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-art-bottom{display:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-close{display:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{
+  display:block!important;box-sizing:border-box!important;width:100%!important;max-width:520px!important;
+  min-width:0!important;max-height:none!important;height:auto!important;margin:0 auto!important;padding:0!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;width:100%!important;margin:0!important;padding:0!important;
+  border:0!important;overflow:visible!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-card-brand,
+body.bx-auth-page #bx-auth-dialog .bx-auth-modes,
+body.bx-auth-page #bx-auth-dialog #bx-auth-title,
+body.bx-auth-page #bx-auth-dialog #bx-auth-caption{display:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-player-heading{
+  display:block!important;position:static!important;order:0!important;width:auto!important;
+  margin:0 0 25px!important;color:#fff!important;
+  font:800 clamp(38px,3.8vw,56px)/.96 Oswald,Impact,sans-serif!important;
+  letter-spacing:-.025em!important;text-transform:uppercase!important;text-shadow:none!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;margin:0 0 20px!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p{
+  display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 13px!important;
+  color:#b8b5bd!important;font:800 12px/1.3 Manrope,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p::before,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>p::after{content:""!important;display:block!important;flex:1!important;height:1px!important;background:#37343b!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-provider-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-provider{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;min-width:0!important;min-height:88px!important;padding:10px 6px!important;
+  border:1px solid #35343b!important;border-radius:0!important;background:#101015!important;color:#f5f3f2!important;
+  clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-provider-index,
+body.bx-auth-page #bx-auth-dialog .bx-provider-copy small,
+body.bx-auth-page #bx-auth-dialog .bx-provider-action,
+body.bx-auth-page #bx-auth-dialog .bx-auth-other>small{display:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-provider img{display:block!important;width:32px!important;height:32px!important;object-fit:contain!important;filter:grayscale(1) brightness(1.55)!important}
+body.bx-auth-page #bx-auth-dialog .bx-provider-copy{display:block!important;text-align:center!important}
+body.bx-auth-page #bx-auth-dialog .bx-provider-copy strong{font:800 12px/1.2 Manrope,Arial,sans-serif!important;text-transform:uppercase!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-name-label{order:2!important}
+body.bx-auth-page #bx-auth-dialog label[for="bx-auth-email"]{order:3!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-password-wrap{order:4!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-confirm-wrap{order:5!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-login-options{order:6!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent{order:7!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-message{order:8!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-resend{order:9!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-submit{order:10!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-switch{order:11!important;display:block!important;margin:18px 0 0!important;text-align:center!important;color:#92909a!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields>label,
+body.bx-auth-page #bx-auth-dialog #bx-auth-password-wrap>label{display:block!important;margin:0 0 14px!important;color:#c5c2c9!important;font:800 12px/1.35 Manrope,Arial,sans-serif!important;text-transform:uppercase!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields input{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:56px!important;
+  margin-top:8px!important;padding:14px 15px 14px 44px!important;
+  border:1px solid #37343c!important;border-left:4px solid #e10613!important;border-radius:0!important;
+  background:#0c0c11!important;color:#fff!important;font:500 15px/1.4 Manrope,Arial,sans-serif!important;
+}
+body.bx-auth-page #bx-auth-dialog #bx-auth-fields input:focus{border-color:#e10613!important;outline:0!important;box-shadow:0 0 0 2px #e1061328!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon{position:relative!important;display:block!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-field-icon>svg{position:absolute!important;top:calc(50% + 4px)!important;left:14px!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;pointer-events:none!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-show{position:absolute!important;right:9px!important;top:19px!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent{margin:8px 0 0!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent label{display:flex!important;align-items:flex-start!important;gap:10px!important;margin:0!important;text-transform:none!important;font-size:12px!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-consent input{flex:none!important;width:19px!important;height:19px!important;min-height:19px!important;margin:0!important;padding:0!important;accent-color:#e10613!important}
+body.bx-auth-page #bx-auth-dialog #bx-auth-submit{
+  display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:60px!important;
+  margin:22px 0 0!important;padding:15px 18px!important;border:0!important;border-radius:0!important;
+  background:linear-gradient(105deg,#e10613,#c90018)!important;color:#fff!important;
+  clip-path:polygon(4% 0,100% 0,100% 76%,96% 100%,0 100%,0 24%)!important;
+  font:800 18px/1 Oswald,Impact,sans-serif!important;text-transform:uppercase!important;
+}
+body.bx-auth-page #bx-auth-dialog .bx-auth-switch a{color:#fff!important;text-decoration:none!important}
+body.bx-auth-page #bx-auth-dialog .bx-auth-switch a:hover{color:#ff4350!important}
+@media(max-width:680px){
+  body.bx-auth-page #bx-auth-dialog .bx-auth-layout{
+    display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-rows:none!important;
+    width:100%!important;min-height:0!important;height:auto!important;overflow:visible!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-art{
+    order:0!important;flex:none!important;width:100%!important;height:clamp(340px,43svh,430px)!important;
+    min-height:340px!important;max-height:430px!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-scene-photo,
+  body.bx-auth-page #bx-auth-dialog .bx-auth-scene-video{object-position:58% 34%!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-content{
+    order:1!important;display:block!important;width:100%!important;padding:25px 22px calc(38px + env(safe-area-inset-bottom))!important;
+  }
+  body.bx-auth-page #bx-auth-dialog #bx-auth-form.bx-auth-card{max-width:560px!important}
+  body.bx-auth-page #bx-auth-dialog #bx-auth-player-heading{
+    position:absolute!important;z-index:8!important;top:56px!important;left:22px!important;
+    width:54%!important;max-width:310px!important;margin:0!important;
+    font-size:clamp(43px,11.5vw,70px)!important;line-height:.92!important;
+    text-shadow:0 3px 22px #0008!important;
+  }
+  body.bx-auth-page #bx-auth-dialog .bx-auth-provider-list{gap:7px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-provider{min-height:84px!important;padding:9px 4px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-auth-provider img{width:30px!important;height:30px!important}
+  body.bx-auth-page #bx-auth-dialog .bx-provider-copy strong{font-size:11px!important}
+  body.bx-auth-page #bx-auth-dialog #bx-auth-fields input{min-height:54px!important}
+}
