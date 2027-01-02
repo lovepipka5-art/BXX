@@ -173,6 +173,7 @@ function validatePlayerNick(){
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
  $('bx-auth-player-heading').textContent=signup?'Создать аккаунт':'Профиль игрока';
+ const artHeading=document.querySelector('.bx-auth-art-heading');if(artHeading)artHeading.textContent=signup?'Создать аккаунт':'Войти в аккаунт';
  const switcher=document.querySelector('.bx-auth-switch');
  if(switcher){switcher.querySelector('span').textContent=signup?'Уже есть аккаунт?':'Нет аккаунта?';switcher.querySelector('a').textContent=signup?'Войти':'Создать аккаунт';switcher.querySelector('a').href=pageURL(signup?'login':'register');}
  $('bx-auth-title').textContent=signup?'':emailOnly?'Вход по ссылке':'С возвращением!';
@@ -258,7 +259,7 @@ function mount(){
   <img class="bx-auth-fight-word" src="1798860770047.png" alt="" decoding="async">
   <img class="bx-auth-scorpion" src="1798860011431.png" alt="" decoding="async" fetchpriority="high">
  </div>
- <div class="bx-auth-art-bottom" aria-hidden="true"></div>
+ <div class="bx-auth-art-heading" aria-hidden="true">Создать аккаунт</div><div class="bx-auth-art-bottom" aria-hidden="true"></div>
 </section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
