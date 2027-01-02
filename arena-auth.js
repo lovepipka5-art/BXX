@@ -251,21 +251,14 @@ function mount(){
  if(dialog){dialog.id='bx-auth-dialog';dialog.className='bx-auth-shell';dialog.setAttribute('aria-labelledby','bx-auth-title');dialog.setAttribute('aria-describedby','bx-auth-caption');}
  /* Клип выбираем сразу при сборке сцены: телефону — вертикальный, десктопу — горизонтальный.
     Без повторного load() на телефоне — он ломает автоплей в iOS. */
- const bxAuthMobile=window.matchMedia('(max-width: 680px)').matches;
- const bxAuthVideo=bxAuthMobile?'uploads/bx-auth-bg-tall.mp4?v=2':'uploads/bx-auth-bg.mp4?v=2';
- const bxAuthPoster=bxAuthMobile?'uploads/bx-auth-bg-tall-poster.jpg?v=2':'uploads/bx-auth-bg-poster.jpg?v=2';
  if(dialog)dialog.innerHTML=`<div class="bx-auth-layout">
-<section class="bx-auth-art" aria-label="Арена BX ARENA">
- <div class="bx-auth-scene bx-auth-has-video" aria-hidden="true">
-  <div class="bx-auth-scene-drift">
-   <img class="bx-auth-scene-photo" src="${bxAuthPoster}" alt="" decoding="sync" fetchpriority="high">
-   <video class="bx-auth-scene-video" poster="${bxAuthPoster}" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="${bxAuthVideo}" type="video/mp4"></video>
-  </div>
-  <div class="bx-auth-scene-smoke"><i></i><i></i><i></i></div>
-  <div class="bx-auth-scene-flash"></div><div class="bx-auth-scene-embers"></div><div class="bx-auth-scene-embers bx-auth-scene-embers--fast"></div>
-  <div class="bx-auth-scene-shade"></div><div class="bx-auth-scene-grain"></div><div class="bx-auth-scene-caption" aria-hidden="true"></div>
+<section class="bx-auth-art" aria-label="Scorpion — BX ARENA">
+ <div class="bx-auth-scene" aria-hidden="true">
+  <img class="bx-auth-scene-photo" src="1798860582729-0a891038-9cc7-4913-9b22-27905d4e2f5f-01a2d471-c62e-7477-a87a-ed1c63e6e389.png" alt="" decoding="async" fetchpriority="high">
+  <img class="bx-auth-fight-word" src="1798860770047.png" alt="" decoding="async">
+  <img class="bx-auth-scorpion" src="1798860011431.png" alt="" decoding="async" fetchpriority="high">
  </div>
- <div class="bx-auth-art-bottom"><span class="bx-auth-art-kicker">BX / FIGHT NIGHT</span><strong>BENDER <em>X</em> ARENA</strong><div class="bx-auth-art-title">ТВОЙ ВЫХОД<br>НА АРЕНУ</div><span>Создай профиль бойца. Участвуй в турнирах. Оставляй свой след в истории матчей.</span></div>
+ <div class="bx-auth-art-bottom" aria-hidden="true"></div>
 </section>
  <div class="bx-auth-content">
  <button type="button" id="bx-auth-close" aria-label="Закрыть окно входа">×</button>
