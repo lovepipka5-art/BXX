@@ -6978,3 +6978,6 @@ body.bx-auth-page #bx-auth-dialog .bx-auth-art{
 @media(prefers-reduced-motion:reduce){
   .bx-auth-page .bx-auth-scene-video{display:none!important}
 }
+
+/* Provider row precedes all credential fields in the reference composition. */
+.bx-auth-page #bx-auth-form>label[for="bx-auth-email"]{order:4}
