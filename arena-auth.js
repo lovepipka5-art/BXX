@@ -173,6 +173,8 @@ function validatePlayerNick(){
 function setMode(next){
  mode=next;const signup=mode==='register',emailOnly=mode==='email';
  $('bx-auth-player-heading').textContent=signup?'Создать аккаунт':'Профиль игрока';
+ const switcher=document.querySelector('.bx-auth-switch');
+ if(switcher){switcher.querySelector('span').textContent=signup?'Уже есть аккаунт?':'Нет аккаунта?';switcher.querySelector('a').textContent=signup?'Войти':'Создать аккаунт';switcher.querySelector('a').href=pageURL(signup?'login':'register');}
  $('bx-auth-title').textContent=signup?'':emailOnly?'Вход по ссылке':'С возвращением!';
  $('bx-auth-title').hidden=signup;
  $('bx-auth-caption').textContent=signup?'Создай профиль бойца и участвуй в турнирах BX ARENA.':emailOnly?'Отправим ссылку для входа на твою почту.':'Войди, чтобы открыть профиль, турниры и историю матчей.';
@@ -280,6 +282,7 @@ function mount(){
  <p id="bx-auth-message" role="status" aria-live="polite"></p><button id="bx-auth-resend" type="button" hidden disabled>Отправить письмо повторно</button>
  <div id="bx-auth-consent" hidden><label class="bx-auth-terms" for="bx-auth-terms"><input id="bx-auth-terms" type="checkbox"><span>Принимаю <a href="Условия использования.html">правила арены</a> и <a href="Политика конфиденциальности.html">политику конфиденциальности</a></span></label></div>
  <button id="bx-auth-submit" type="submit"><span>Войти в аккаунт</span></button>
+ <p class="bx-auth-switch"><span>Нет аккаунта?</span> <a href="register.html">Создать аккаунт</a></p>
  <div class="bx-auth-other"><p><strong>Или войти через</strong></p><div class="bx-auth-provider-list">
   <button id="bx-auth-discord" class="bx-auth-provider bx-auth-provider-discord" type="button" aria-label="Войти через Discord"><span class="bx-provider-index" aria-hidden="true">01</span><img class="bx-auth-discord-icon" src="uploads/discord-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Discord</strong><small>Авторизация через Discord</small></span><span class="bx-provider-action">ВОЙТИ <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></span></button>
   <button class="bx-auth-provider bx-auth-provider-steam" type="button" disabled><span class="bx-provider-index" aria-hidden="true">02</span><img src="uploads/steam-auth-icon.png?v=1" alt=""><span class="bx-provider-copy"><strong>Steam</strong><small>Игровой профиль и статистика</small></span><span class="bx-provider-action">СКОРО</span></button>
