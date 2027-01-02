@@ -7215,12 +7215,11 @@ body.bx-auth-page .bx-auth-topbar{position:fixed!important;z-index:100!important
   min-height:350px!important;max-height:450px!important;clip-path:none!important;
  }
  body.bx-auth-page #bx-auth-dialog .bx-auth-scene-photo{object-position:center!important}
- body.bx-auth-page #bx-auth-dialog .bx-auth-fight-word{
-  left:0!important;top:8%!important;width:100%!important;height:75%!important;opacity:.65!important;
- }
+ body.bx-auth-page #bx-auth-dialog .bx-auth-fight-word{display:none!important}
  body.bx-auth-page #bx-auth-dialog .bx-auth-scorpion{
-  width:100%!important;height:98%!important;right:-1%!important;bottom:-2%!important;
-  object-position:center bottom!important;
+  width:132%!important;height:112%!important;max-width:none!important;
+  right:-16%!important;bottom:-3%!important;
+  object-fit:contain!important;object-position:center bottom!important;
  }
  body.bx-auth-page #bx-auth-dialog .bx-auth-art-heading{
   display:block!important;position:absolute!important;z-index:5!important;
