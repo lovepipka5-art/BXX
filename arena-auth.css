@@ -7246,3 +7246,7 @@ body.bx-auth-page .bx-auth-topbar{position:fixed!important;z-index:100!important
  body.bx-auth-page #bx-auth-dialog .bx-auth-art{height:350px!important}
  body.bx-auth-page #bx-auth-dialog .bx-auth-art-heading{left:16px!important;font-size:34px!important}
 }
+
+/* Remove remnants of the previous animated backdrop over the new layered artwork. */
+body.bx-auth-page #bx-auth-dialog .bx-auth-art::before,
+body.bx-auth-page #bx-auth-dialog .bx-auth-art::after{display:none!important;content:none!important}
